@@ -1,80 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795872458;
-	b=Wkz0jKQ4udCsxaWLlilsACAFyJ5E9PZ30VBq+xDjoaVr2hLxx5wHJR8byq6K5zC5Sgqg
-	 h0KuM6LFFuANDOTiBuuWXYLIRinqH9OoL3+whRNHi+aFga4Ra3POyf8t6reuayudAUI87
-	 RauuNV/7zRIQHBz+OsFr1IO/oD6ghP13XeQTTavdOVdCcOmx3ZdUChGrmNFPFX9DYCmZA
-	 e64FVm5eTFdk3kmUOE2iv281yJ9N/okOSghVexZrUkCeWvil7bIPuWgNxdVQTnwumoNcb
-	 ORxzNAH3VTF6BBZEuSfU+Mu9V7q8lLnKXXjITPdRw8vxqojhj3dOKDdWFa9p73sPnIg==
+	t=1795882955;
+	b=Qj4ncO5MQaOIkD/G0ibs+KBxyn1C3kKZH4PpRs3bmvfYy5AxffqK7kVg24cOz3uTonUK
+	 K9l7s/aKgxnE4G3ICVzukFOXxgVW4mRFq8wh/tBFcr2QHwK4Z1OE8Fx5ROlCW2FYaEC4S
+	 1O80F+J3h2CdTbrOXIqe8jNQOxE091+dHoTKDtl0xcjFsxBwX3LkfGo09pgPl1aif+aUK
+	 Awp9/dehrheMrsympOX+XNabnSR+crFK4ScrnY2op13lkJ0Pe4fiXgTl2zmt/puwfhsgn
+	 wu773N51J+0ROdK6x1O3oQrlrqbTBHlCUhoAKvUrQvt+WetxjDODWVUVwf1cssfJt/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795872458;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=z/Mx7FrYRyjcMUQ7L/H2F9WrTTWfG8Nx8r2n762Dl3I=;
-	b=jIydzoOX0jGmKFAPcqAZrUOuhv8Mi4EmTEsv5qOVYkwBaZLI6Ize0v6rIpYL9qKK+WEj
-	 OwxCnJvmdRVNHv1iWT3H4nV9nlxODHuT93M7ansRFlxS8OT6T6R8Rm+WRQHYCvo1Bb9bY
-	 fcnCa3/i3yf/O6JEiVRI2g0hzY1Ni644+ysolnB0oIG2OxzwN3gK+HVDgGneqJXa9chFy
-	 UhMHuQAi6dYBIDj0ngIUbYcaqFjL0hJlDvvBvoJMt0K89mktLVDJAGQlFkq/wh89NXp1q
-	 +IB7BBKuPctXdf6NSN+qKXHlJr8rNyoG+NsO7TsQVxC3WG0S+VGQC9jPckEe1DaDm2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795882955;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=fevVcnOI5t23TDnL9d7fzXXzjY3e1M3T0X0NL6idBZ0=;
+	b=N+yViHA/wT2YjL9jXQCFTaoEkCEDGjPDCpn4iOYENwrhd+TDBUvJFwrzwqWieRAuFkcU
+	 qH+8DNwn/1TZa+GYBTAVkEh5EFFkevpcwePzTm+U5LG12SvFeXJ7ztocTo0aCJuwx9gx5
+	 fpj0ldskapSKpuhW7TAyiHp61dc90Q/JjMrXmL5E6pIrSi5Lp1gI/mJWwSJg9j9Wl9yh4
+	 /AgmJyA8ZFAUCpWpPtaMJETKG3fbyGxL6QpFUHlOa0av28vPRJOrgLp9pEAQhYAU7/Ijl
+	 kn3c/bq6ZXjFj6leBJhqG69uturMLX48TrNBvgz8V1Vn+966I72G4aKyL8S2ZMEREQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JoDOy79E;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=HansenPartnership.com;
+	spf=pass smtp.mailfrom=HansenPartnership.com;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=Ocz+IQ68;
+	arc=none smtp.remote-ip=198.37.111.173
+Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 706AF606A31C
-	for <linux-coco@lists.linux.dev>; Sat, 28 Nov 2026 13:27:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 706AF606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92DE7606A321;
+	Sat, 28 Nov 2026 16:22:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92DE7606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JoDOy79E
+	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=Ocz+IQ68
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795872458; x=1827408458;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=YomhLU7Q+1ydoqrD0+PS6LLn+g7AH77gVzrh2Q31O8M=;
-  b=JoDOy79EuhI5A4wcHZditl1y+PKl6wV1NCPqdEeu2uCNFLulxUaczOre
-   kpTAks3uaxAGpS7/qKMzsMjF4FM4Xr9Vs69uYClM+wyOLo8/lTbzhJkVM
-   vufVFzCROAPmbsycFzgaMZsqauX6EhGyJxCyid5gL6Vd7ZI7PXMXdFhz5
-   6u1vuR5mB55dUhF2aOeupphJF6YhHlSw2X+MvV7HJ8mjeAjn6rPLmCwzD
-   /35U0oUcikKlRrsUgWkXhNbTIOWR1N4ovH8//nwLgVmrwSIFX2gpElYxe
-   zJIieZXHIxdr/w7gMtGHKEJC7g74Im6JBDVKlqkzpO/mpJxsfEheXlZ3d
-   A==;
-X-CSE-ConnectionGUID: hpNRsIBZSnqDTzF6licBrg==
-X-CSE-MsgGUID: 0dBLroL2RJOeF2yyau2u2Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4765806"
-X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
-   d="scan'208";a="4765806"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Nov 2026 05:27:37 -0800
-X-CSE-ConnectionGUID: wnprmHliRYeeQrE5ZQ9RVQ==
-X-CSE-MsgGUID: xlzUgupwT2qRFfp/6RsWAA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
-   d="scan'208";a="14595601"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by fmviesa013.fm.intel.com with ESMTP; 28 Nov 2026 05:27:34 -0800
-Date: Sat, 28 Nov 2026 21:17:11 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: Chao Gao <chao.gao@intel.com>
-Cc: linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, x86@kernel.org,
-	linux-coco@lists.linux.dev, kvm@vger.kernel.org,
-	rick.p.edgecombe@intel.com, kevin.tian@intel.com,
-	yilun.xu@intel.com, chao.p.peng@intel.com, baolu.lu@linux.intel.com,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Dave Hansen <dave.hansen@linux.intel.com>
-Subject: Re: [RFC PATCH 5/7] coco/tdx-host: Configure an IDE stream
-Message-ID: <awrUV1hbcekti2ym@yilunxu-OptiPlex-7050>
-References: <20261116111037.3478844-1-chao.gao@intel.com>
- <20261116111037.3478844-6-chao.gao@intel.com>
+	d=hansenpartnership.com; s=20151216; t=1795882953;
+	bh=9kh3+vW/W8KvRJl/PRNuPRmbYX8wSyEMbNGH+lnOxW0=;
+	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+	b=Ocz+IQ68Y4QxYHWRfYn4mzkW5VSxMcpdOr31/wUxc2c8TXffv+YKe9Yzq5TnrAWZU
+	 TMfVY/McBGOOumX8R+FAk3WqFDIPMcnzcv1xLLH0dH4jJGY57jcRpcQ5YPI6esdobQ
+	 PAlfN/3iRGqrmzR6MJ/5h2W8NHXYvr+c6RJzagiM=
+Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 27A2B1C0345;
+	Sat, 28 Nov 2026 11:22:33 -0500 (EST)
+Message-ID: <48b525faef9940b75f4c49e80491417d6d40e8fb.camel@HansenPartnership.com>
+Subject: Re: Discussion on policies around minimum rust version for
+ coconut-svsm
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: Gerd Hoffmann <kraxel@redhat.com>
+Cc: =?ISO-8859-1?Q?J=F6rg_R=F6del?= <joro@8bytes.org>, Mahmoud Nagy Adam
+	 <madam@amd.com>, coconut-svsm@lists.linux.dev, linux-coco@lists.linux.dev
+Date: Sat, 28 Nov 2026 11:22:32 -0500
+In-Reply-To: <awmeo3YNfKSxVkSO@nucbdw.ghoffman.csb.home.kraxel.org>
+References: 
+	<d79ddac2ab65877504ace5a1fa2eab9cab3d5db3.camel@HansenPartnership.com>
+	 <65vkyfqwo92zb.fsf@amd.com> <awglpsRXwJRS7aa5@8bytes.org>
+	 <ef51cb7df408839ce80921d9133020c46da3c27a.camel@HansenPartnership.com>
+	 <awkz05_7U4lmN17K@nucbdw.ghoffman.csb.home.kraxel.org>
+	 <c84cba39a4bc68a20efca97b617cddf107761838.camel@HansenPartnership.com>
+	 <awmeo3YNfKSxVkSO@nucbdw.ghoffman.csb.home.kraxel.org>
+Autocrypt: addr=James.Bottomley@HansenPartnership.com;
+ keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
+ lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
+ 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
+ RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
+ X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
+ HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
+ MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
+ FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
+ 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
+ K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
+ tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
+ 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
+ dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
+ QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
+ 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
+ 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
+ rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
+ L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
+ BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
+ yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
+ CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
+ jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
+ e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
+ ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
+ a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
+ L2jzOsA5663bw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2 
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -84,34 +101,46 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261116111037.3478844-6-chao.gao@intel.com>
 
-> +static int tdx_ide_stream_setup(struct tdx_tsm_link *tlink)
-> +{
-> +	struct pci_dev *pdev = tlink->pci.base_tsm.pdev;
-> +	struct pci_ide *ide;
-> +	int ret;
-> +
-> +	ide = pci_ide_stream_alloc(pdev);
-> +	if (!ide)
-> +		return -ENOMEM;
-> +
-> +	/* Configure IDE capability for RP & get stream_id */
-> +	ret = tdx_ide_stream_create(tlink, ide);
-> +	if (ret)
-> +		goto out_pci_ide_stream_free;
-> +
-> +	ide->stream_id = tlink->stream_id;
+On Fri, 2026-11-27 at 16:37 +0100, Gerd Hoffmann wrote:
+> =C2=A0 Hi,
+>=20
+> > Would I be right in guessing it's just Cstr16 and the variable
+> > interface you get from them?
+>=20
+> Yes, for the most part it is support for those uefi strings.
+> Also Errors and Status codes.
 
-Nits:
+So you can get the strings and errors from
 
-Maybe we don't save stream_id in tlink, it can later be accessed by
-tlink->ide->stream_id.
+https://crates.io/crates/r-efi
 
-And the function could be like:
+And widestring has a no_std version as well for Cstr16
 
-	ret = tdx_ide_stream_create(tlink, ide, &stream_id);
+https://crates.io/crates/widestring
 
-which aligns better with the comment "get stream_id".
+Both of which seem to have much more conservative rust version
+requirements than even coconut is proposing.  I think that's because
+both the above aim to be shippable by distros and uefi-rs doesn't seem
+to have any ambitions in that direction.  However, debian is trying to
+package it in testing, where the rust version is 1.97.1 and which
+should become stable some time in mid 2027; when that happens debian
+will actually be committed to uefi-rs bug fix backports even if the
+uefi-rs project goes beyond them in rust versions so we could rely on
+the debian stable branch to keep everything conservative if we can wait
+until Forky becomes stable?
+
+> The variable interface is actually internal, but it needs
+> parse uefi strings ...
+
+If the above works, I think that would solve the problem long term and
+coconut could actually stick with 1.88
+
+Of course, what this proves is that unless the direct and indirect
+dependencies are vetted for also following conservative rust version
+policies, coconut is going to get forced by them regardless of what its
+own policy is.  So what actual policy coconut follows is up to you.
+
+Regards,
+
+James
