@@ -1,133 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796043659;
-	b=X3qJUyvTlTMMXXYIRckK/4lt1XtCKpOV1AgNjPwRSi8qzNpAJ/giSG5jtTM6bqNLexl6
-	 AYApr7mkfVRqqEyrfFDOQ8uLt6zkBZeMZ3yNAjJj2KnIXxZSd3BInOGv6X4cQj/DBe8ke
-	 NN3xcoz6P+NnKJlLcRccuxGwB4S3grR+w4uhT7R0ZR0cubzxlqDSVpoRuifE+A8+N6Rgl
-	 Orqqsbgtp+7yCymmmaGGCo5jXbXq2+WE+rlVrBRGJTQiiiDudz9atY1r0pgOFttTq+AH7
-	 s9r7jDrBecA8Y92pnC5cMT3idQWzbmLjgeWX3qbQKM61PmKVPVj8Im8oSdiCFN/x4nQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043659;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=K5VHE37TBjidnaAMk2rYh9nH2apSUkfuM3sKjtORS94=;
-	b=dvyGLgfn7+OOaBTVQEPhuNDPR7GWPpA6fDkHPKOXGR8f/r6llbrSrfiOBEEVaZvV3Hwc
-	 TeBrJ1oeeqEI6rohfvFhOx+J5lCnaeDK92fsBnms6cLduFmhPPOAmduvxiVi3qT7w8Igv
-	 wpVtV7tMviXzon6zmw0YDqaVvHTWBAY5LtSSzHlTCNs/xv+s1ycDCBBdD1cGjWzZliUFi
-	 YFqagexXbewGQNmT0yxRwCzthSmtUY7sTJxAjNtznPAPksRX7o9rYCf8JBDsGhlxxBwb6
-	 7L/N0UnwoBckWSfwZYlCGwFbFTZWpN+inoU/iXYh8OlP5J17yg+d6BwsrBwUvDmbIjA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O7M5LnJp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796047248;
+	b=WytfZio4t4ocmj3uCsEh7CqawgAqzbMqrWYJJ9gKSoyLFD80HCjOfb7OCEpYnLEcrMzG
+	 xZ9GCDW0baLJ+J2wBaVKL74wD5brBBRVU54O2d/a2BZE5gP9YgiAMeuKvYl+9V5oTtOMX
+	 iNeZsPEzFJS7vBFTecRvdmfqOT0kJ4/U3SZq/7FyzC0lTg/HvGxJKLxMHmOncb6xujyEJ
+	 HupkRyfyErm9wJWOFeNo3SojypPxJ51lddrcwZGI1O6utABA1+OrK9bqR8XiV/P5mFZxg
+	 SuPhEf5A/t8fQGts2FAsmLhU1xXy1eAcGkxLjIYlJAI9/3Fh5xOgh5dqo7ZyQdNrEFA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047248;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=hy4/oI3ySaB85XdRkuZNz/jATFZltjkt8o1uB0Hl8dU=;
+	b=darWnOSNNZMfjkUaqz7ZMP5d9R5SNdwRQEFICkm5g9XCTuQEiVMDCE9g5h1xHKOGzETX
+	 jz7W7imSXgVYyH/fnafhDaxM4asFeAI4hWVYhQq0GcE94/drcNcnxKcbwu9cp2LnxSgCh
+	 7dL+vd6sGslrApu3Mqc4dCAJMXM76CFTB03JOAdM2HXPdBOVfo/PCpuA5dfK++2yZBA5F
+	 a70adeeBz1sWdXaAWjixhWjd2iYyWg97gYMFj5dRQKnOqA8ybzgbNDa0+1D7jhqsU2/0Z
+	 jmPL7wHw06iVipiTC33wsbpV+nk/8JamSo40DNdR/fMklhERvIbc1nMBhRHhA01D0fw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=gtcifJxO;
+	arc=none smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D741606A331
-	for <linux-coco@lists.linux.dev>; Mon, 30 Nov 2026 13:00:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D741606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A930A606A31C
+	for <linux-coco@lists.linux.dev>; Mon, 30 Nov 2026 14:00:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A930A606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O7M5LnJp
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=gtcifJxO
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c14a204305so7023529e87.3
+        for <linux-coco@lists.linux.dev>; Mon, 30 Nov 2026 06:00:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796043659; x=1827579659;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=K5VHE37TBjidnaAMk2rYh9nH2apSUkfuM3sKjtORS94=;
-  b=O7M5LnJpkzgd39by9U6Pr3IrHXqmndcfz9Ch5IdtMqKyhyHLSf2RwoP4
-   f2BoEe/nGekXITx7ZUnYOhrUkJiU+EjvLXk//NK3LIxCVvgh0yXd3a3TR
-   MaqIaHBi/9Fw/NZ1+CjO2tTI0fBGTaYwfYmno6Dk65Ejcv0PFhGbCxw5c
-   RLneQsy7VUSGRJCaH9OCbeIjpt9Qn95hdZ2T/Oh8pivL6OLnJsrHAduhA
-   wQIOsE/tcRVlcxUUtjInh1LhlQFZqByu3K2F5jhG8t0Tjl8qz5tE6qlbt
-   brlkwEeo7JbXMvF4kXWjd+7hF88j9SurvMaDMWlQhxMuK0cFUemVbNHlB
-   g==;
-X-CSE-ConnectionGUID: 293vT1BUQzmPusVBWGQoZw==
-X-CSE-MsgGUID: bILOc71+T9iu3kHOA2WSsQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4763308"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4763308"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 05:00:40 -0800
-X-CSE-ConnectionGUID: 0aCNdHHIRRq8GVuGvSLqoA==
-X-CSE-MsgGUID: YKoWnjCdTjeESgFxjo+WcQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="14616071"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
-  by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 05:00:39 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 05:00:38 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 05:00:38 -0800
-Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.67) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 05:00:38 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HE9NSg9E9FFd29V2b+TJHbsHBwwfwR/wm3N8cL7hhNPfBcU0L9rW/GcOBQc1pfxQq6/7e4Y35vWQ1rsmgQXVpznJNxQ6o6k586B+rztwpiUq4MW/YZvIWqToMNl3Ynf+wWCGOo53uc5ACwkCZExHRE+pU+BlX5RjIiexmhWMlDqcG6fR44BXQg21TMTqiNk4RLz2xLo018joGYmDS/s2mYR5rDZFux8GemQ9xYCgYtKk1oJeuMKjSijTLLCVvNVFRs1MYfqQ5EXBVwFeGnQEjhWazqE0nwMHeI+ufBVo+0oiOWZiXBqryi82rQgKz1d0s0InxxgJiVp+0r23Tn0hHA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=K5VHE37TBjidnaAMk2rYh9nH2apSUkfuM3sKjtORS94=;
- b=JyK2sB9UIMmFN6WZebQDUwGKOpdmwKMk/85DFGZnvpuBOBdH/PPHMQvniTF2+lbfArmkSw62HI6Umj6OtSBajFmS/mYsnhOIhpy/SjZF7ODtyAyi7KWhtDQEPsfVLNVAT20oTQwismkg3odyUiYksNElspyYVmOpmK5pYNlVVQF+mrSN2eDKKSD6YkHHJdGsGg7ntUu1VN2aDLuPCOsiPtdP9VW1+feFaRylE+i2HpZzuPtm6EFwk3r+OHF54JDNy+j/791VcGwt5Q6ssqtcgaVrpsRdtMVJMZ3KrZ4UmTmWltbyDVKHb6fRQ3mmprWdpZuRcOYnWD3izvWsdlT8eg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from IA0PR11MB8380.namprd11.prod.outlook.com (2603:10b6:208:485::21)
- by LY0PR11MB139054.namprd11.prod.outlook.com (2603:10b6:404:21c::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 13:00:36 +0000
-Received: from IA0PR11MB8380.namprd11.prod.outlook.com
- ([fe80::ea8e:eec4:f8d3:f95d]) by IA0PR11MB8380.namprd11.prod.outlook.com
- ([fe80::ea8e:eec4:f8d3:f95d%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 13:00:36 +0000
-Date: Mon, 30 Nov 2026 21:00:26 +0800
-From: Chao Gao <chao.gao@intel.com>
-To: Xu Yilun <yilun.xu@linux.intel.com>
-CC: <linux-pci@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<x86@kernel.org>, <linux-coco@lists.linux.dev>, <kvm@vger.kernel.org>,
-	<rick.p.edgecombe@intel.com>, <kevin.tian@intel.com>, <yilun.xu@intel.com>,
-	<chao.p.peng@intel.com>, <baolu.lu@linux.intel.com>, Bjorn Helgaas
-	<bhelgaas@google.com>, Kiryl Shutsemau <kas@kernel.org>, Dave Hansen
-	<dave.hansen@linux.intel.com>
-Subject: Re: [RFC PATCH 5/7] coco/tdx-host: Configure an IDE stream
-Message-ID: <aw1zai_20MOlZ9fl@intel.com>
-References: <20261116111037.3478844-1-chao.gao@intel.com>
- <20261116111037.3478844-6-chao.gao@intel.com>
- <awrUV1hbcekti2ym@yilunxu-OptiPlex-7050>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awrUV1hbcekti2ym@yilunxu-OptiPlex-7050>
-X-ClientProxiedBy: SI3PR03CA0001.apcprd03.prod.outlook.com
- (2603:1096:4:297::16) To IA0PR11MB8380.namprd11.prod.outlook.com
- (2603:10b6:208:485::21)
+        d=resnulli.us; s=google; t=1796047245; x=1796652045; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hy4/oI3ySaB85XdRkuZNz/jATFZltjkt8o1uB0Hl8dU=;
+        b=gtcifJxOW2h2Hjd0tbhZx4vNlojvmvTX4r3R6lq+tXcpO6uMgmYoD+ZdWTjbEmCxEA
+         9gry8CZiGxUWh+JGo3IyjZHqCVGoMHrNACrVt5jX+bfn/PxNKm308cMC1cUkbHNKvKvA
+         S20yitgsphBlkIJ3exCrgodzB9Ht9PUZdEtY0nZ6JHAau6zfEQYqDi/OypRdwFTZsOc2
+         o+8Rx9/u9FX4ypvBdBR21YHwMZBM3a4IqG8yifUhQKYZDOcf+lYGAl9EZghDQHFPXNxe
+         OdFdju2z4IOsFoNq0gNwyi92FzTgvLEiJdV1I4GZdfEnLNy+CqoBiNoIcz6CdhNkIZjB
+         fZsw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796047245; x=1796652045;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hy4/oI3ySaB85XdRkuZNz/jATFZltjkt8o1uB0Hl8dU=;
+        b=rjBOrud/F+ICAPXKFUKdHY6h9XTUa3L2uT3x05u7sQVRCWTp4dl4p/lUlOXALLROqQ
+         s+Me1atvB30b6G/WyURo/BJLP0CjNc3bOvqJhPi0UOg3LeZIwKNSA/jEI5uz2rpT2dMM
+         Sk5nBWeNzvhFHZJpFcsp5yD92HuoidKUOP2/DajDxgIJqb/49E0q00jl0pdWPy5Z+vMG
+         ljDRDpiciM32LNSf5Dn0QCoKP7Fst22tTfliSvjzzPXzvWVUr3vEDUh4JtQqvVGJyZVk
+         f6JSaeGPqQvCENIxDLekLdB0NPTRU/afRfj0hhyrgWtFSBrdyma5MRxDK0ZU/qcLZDDx
+         DsCg==
+X-Gm-Message-State: APuU4Z+MwLQN95s6SvkG8Ij3ZGTMHigCoKGbCQNXUI/HScB0kPmD06jO
+	VNdVX86g1IvAqN6Z2h5+hB1qSWEZZdAEnMIkFrfE0y6yiu88JGVxrZLFBAcTbnoHUcY=
+X-Gm-Gg: AZFdTZcnV/4MByPShKGlkveZy/bGuojFp4NCm0ou655S83TmPeo8Ox33qIzpb7XSo1W
+	El8naSAA2vfxV9iNqatkuYYbcCxIpVAk+J26LxKs8lcTERlPBwGNNLDSBZFXsoeIftsCD0o8lMp
+	5Exx5mRW1SD6c9bhxaLM3oDmS0B7hFguHiuR5mktca8fpnN6odzHQJgFgghsLPmUHlEICo8tTIZ
+	JKh7PgxF68zWjiIx7cuL7WmMQDVuF9ncCJDyE6ZTOm375IuA7KKHPKCQMumxtKgo8JXVOKBPvAT
+	lO6RhbvF+SlVQt26M7aSo4KccPZxuMewYhaJzTCIqux1uPRXFx8+rfGd8HbEK3jT1VAR0gsWLB7
+	h1L+mWy6CgVTMFnSAprgbBvBCRyKC6GuudNyVX9Y3j6pALDjzDcx7tVLw9PCOYV5/XcnTArG8BW
+	C9JnNDYNk9JzBVasN5xO6UPhM5uNDJcSSGOK83ONVd41yQ6kXGaW2qmlh31Y6Q690hL50Y2YmJy
+	8x8MRYtUD04LC1/VUrgSqQMJxxbhgXfOK1Uc2e4uivkDLF/kz0TmlCdYC2ghD9bRwHvfMGho+ZM
+	e1nQdaQyG0HR0BRpWeXvJXfK1hCv0SC3iD7C8+Gf
+X-Received: by 2002:a05:6512:b91:b0:5bf:ce1f:674d with SMTP id 2adb3069b0e04-5c1bc7b5b0amr10194378e87.15.1796047244374;
+        Mon, 30 Nov 2026 06:00:44 -0800 (PST)
+Received: from localhost ([140.209.217.212])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3afd7653359sm314311fa.16.2026.11.30.06.00.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 06:00:43 -0800 (PST)
+Date: Mon, 30 Nov 2026 15:00:38 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
+	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <aw16t1hwXcT89wRd@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -137,81 +107,265 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR11MB8380:EE_|LY0PR11MB139054:EE_
-X-MS-Office365-Filtering-Correlation-Id: 46e0a53c-bc1c-4c41-afc4-08df4ee1ed22
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|10067099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261021121427099003|261102123227099003|261022105027099003|261009223027099003|18002099003|22082099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: IAa67tWGVCb+hxlO0pDW46SDl9mrks6h8li9VAiaEmHjpEJ25xKuHKOfgEaseJkWAWewCZTN8WOrsubz6cD0wYGCkYWlutukv2B1MqnQBpwNEzfCUxONqqKm2DdT/yylqduG/KQ7nk+K5NC52YRg2tmfftyXyGrOHncCIya0sQ9+yuOQOG6SWOX2PskxvDIpxBFLKRqZraOemGppMYX2UV7aqRpY1NQ7k2psnWmvlmcnuu4hPkEAc80TcmGPquYE6vwViaC43sBhPYKV1Hhw06Ap9lhkbVDYXMHixntNeFQCWxNTd2CapI+j0+4UW4WaHizqhBXJl+QjcvUkqmLSd8XT60KU3seg1cpDOEQ6ie+JqEBdMSQsFEklqzkJP7YhC9JTn/64Dg/PSQrT9xwoLvshHMyjoy87fotXWx1ilOmm2V9AjxShy3w6lymmlqgOIstKuNhKzfHj/aZc5VM0M5kflBDW8/Du262Ht9aAOicH1GBEExE5kWDGO8bGMU0/rTrl0jeajSbIsCSpUfYSvAcE9tn3bptgscjx+A8r1ECfEAg8UzRtu5kM5ovReJ6AzV/LKdXimTPVdVhtE2itD0BZHFgDr6GieCBpn3LwsXc=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR11MB8380.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261021121427099003)(261102123227099003)(261022105027099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?+0IyvRAiTT+MB2+npu0bniFTFN2pJC25zoK/w34wHmtsPPvZ0OC2lcZVUU/N?=
- =?us-ascii?Q?uaFlgSzfjWWhGu37CNyhiiCzA6avHAfmNJ8DLV5+YO6xx4QyEoIg+JkksBvb?=
- =?us-ascii?Q?qmWUzNuSkY95gIOzi0tLLN+beuCcTDicARzigXjI9m4es/8LwCXewA+/I2RQ?=
- =?us-ascii?Q?/HrUUpVZftxw7+cO/K3iXIzuDpXYnkA/p7MtJ8kqvRdeve+UAoKG6Flph9uO?=
- =?us-ascii?Q?x9oDP6KOw9wq242SwmrBiy84rE9qZ8pJNdD7xQeKSyq/CQch4F+9/XWL0Srz?=
- =?us-ascii?Q?mRfg3kqI1zHgb51YAqauORaiWK2OfkSnessoBiP3DjkbSw17P9x8XzqWZd48?=
- =?us-ascii?Q?1OJpL7FGQxFd8AeEGXuP0y1CD1/nbJAi7u8xgu+9l5G2GzYc4DEm4Yzn9g/w?=
- =?us-ascii?Q?xlccRqUVW6IayyMQjXREyWj2q3WFnTp0kIruBOcuEWxo6mycJgt8vChZKwjM?=
- =?us-ascii?Q?X9fwFf0cQvgktrmSrV+jGQYXZYjGTfJWld9s0hrxkYZOihiX2nqN/zHD4LPA?=
- =?us-ascii?Q?vD1BoHm1yqF9L9pdslir+p6l8L58VPJ2tiQX0UrMWeIDx4mGbRiseNNeNbJV?=
- =?us-ascii?Q?rXTSUJ6aZKATyupgPBDINvQqQTzFIG+1dDSNEvjwk+wfR0npEdsu4yW37CiW?=
- =?us-ascii?Q?11vTMT6Hc9U5disRmlq/IuL65gg/wcajfoshzmYndUX6nqJr4N1mlYd9ov9W?=
- =?us-ascii?Q?7YYtKcapHhtC7iWJ28k0d0dsXvsMD5EcHrY0/EhmMrr4uu45GV+32L5xR1Au?=
- =?us-ascii?Q?O+7GdawT1ThFW3t1On96NKzUJDMV01fgjBPRkpJ0b4Za6rlK8p8w6SjfKYYA?=
- =?us-ascii?Q?U0DtsUnKRBe63E7UMsQgAjvtT3FaaMLLpCOam1eywjJOSXjsoJ0TDnh7x00A?=
- =?us-ascii?Q?3rAV5x1XZziCWnEqtPJYRKvQSWALDOkUjLjowMUN8P+m/ENVAQ4ZVjv+InGa?=
- =?us-ascii?Q?wltMYgUjXOqc+/uAsb7o7UCBIO1qbRaetAl+deDss1VeK6v3ztPNI9dms8W2?=
- =?us-ascii?Q?N1pwavZAZeM0eGo5gFG+EsxRyc/1UQWhsuH844fJoc0bDfcX/VLTHjRXgD0s?=
- =?us-ascii?Q?ZiwLySF9S7NA6dOpvZnGAhwBTUnCpmVgpXbefnG+dnxxAun/rzVwrnQsPVl0?=
- =?us-ascii?Q?bRFuremCRMehc/ai2HEi+2/PJU7DWVRLbZnbi78AGOgSmTw31vhrJ0x9N54G?=
- =?us-ascii?Q?Bzwf0UiLqE/8SWFe4TSeSXPB8wkI69X4elTWYUt1xcRB/QqslEN//2rZ3SFZ?=
- =?us-ascii?Q?tY5Cs8wz7rXfXFADTm14iWnSpcF1sGETAGjoedYuhkM1zxdX/iW4XjSyLKW2?=
- =?us-ascii?Q?7RtuQcBXNCvlN+ukRF3uN6ERcKv3LYUJPNNlKGf90yHs9133bO+t9zIjK0PB?=
- =?us-ascii?Q?a2XHrXbSTtFvt4hH9q6UHJmz/gmlGyea42DvS1XBq/OxGxioCLG9DiAoMagc?=
- =?us-ascii?Q?HdURjV2Q3kehWXn2yPqeacOPOHGKKvLmFXnEyllfKpHnPbNj5omToGeLTj8F?=
- =?us-ascii?Q?vA5BeRg2/YjTgv2HbU6QB1OEBYGZ6ujCRAeLi+DIV+CB9lJMrIowx3x+L26B?=
- =?us-ascii?Q?w1r/AUo5Yb2E4pyr5szKnwMeROAcqJnuRJEol1AzrOSjuzVLIaWS9dfX/SUJ?=
- =?us-ascii?Q?PzbJa8c014kD2lFPsjKQuEkN7CA+qRJCcrGfR2I4WBSX3cC6QGqjuY7ejKmi?=
- =?us-ascii?Q?YsaF5XBUpKeivhszGQFUWHJ583rr6n9/VjDHcH8PQirN+vtRIsew04puXwUz?=
- =?us-ascii?Q?g4MGDfWmow=3D=3D?=
-X-Exchange-RoutingPolicyChecked: Y7zbsRYJD4jJM1gVdifHtOjMznTYoQK+/FVN2hqc7GDec+046OUk8kgPGvprXUHTYiYNIhK27bSbhZtYPh0PSaboM3JGFrZF2fQaPIuxQh9uEiHFWNyDq9le+28XpYTnY3jnXiTcc+RU6vTQqaGjekptLyCCzE+OoNrC+5YfnNspcdYua5F2XQQ0yaG6+CoYdK8O6deuJQLXLg5QVcO5Llq0yLJgHt3ONhgL5qfnOBkCemgKjYbRUC3wzdynXMJfPtQcdO/stHsUZbqFE5tmcekJb7UMlnctRVtqCuJxnmVGpcOCwzHWXrnFdjmsHZ81hc/7++5utxGqAb+cNaezlw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 46e0a53c-bc1c-4c41-afc4-08df4ee1ed22
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR11MB8380.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:00:36.4550
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: CHeZYn7xVNAhar2d33ycJ3meVeTjPQY6N/13i7l4VEfyv+WQy1R07M7QlirWkc2Fxae6uFQ7wUXjJkUUFUQARg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR11MB139054
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179573913907.519186.8407997114208887089.b4-review@b4>
 
-On Sat, Nov 28, 2026 at 09:17:11PM +0800, Xu Yilun wrote:
->> +	/* Configure IDE capability for RP & get stream_id */
->> +	ret = tdx_ide_stream_create(tlink, ide);
->> +	if (ret)
->> +		goto out_pci_ide_stream_free;
+Fri, Nov 27, 2026 at 01:25:39AM +0100, jgg@nvidia.com wrote:
+
+[...]
+
+>> +ops:
+>> +  # What the device can do, and its family's fields.
+>> +  device-get:
+>> +    type: action
+>> +    fd-access: read
+>> +    reply:
+>> +      # What the device supports, fixed for its life.
+>> +      caps:
+>> +        # Present when the device produces evidence.
+>> +        evidence?:
+>> +          # One per object evidence-get can produce.
+>> +          objects[16]:
+>> +            # The device's handle for the object in requests.
+>> +            id: uint(..15)
+>> +            # What the object is.
+>> +            class: evidence-class
+>> +            # The layouts a standard defines that the object may have. At
+>> +            # least one of formats and vendor-formats is present.
+>> +            formats[4]?: evidence-format
+>> +            # The layouts its vendor defines that the object may have.
+>> +            vendor-formats[4]?: evidence-vendor-format
+>
+>How do we want to fit AMD's unique GUID scheme into this?
+>
+>I'm not sure we should be passing a GUID from userspace to select an
+>opaque blob. If not then the kernel could have the GUID list and
+>report the correct evidence formats as options here?
+>
+>But then this is maybe a bit limiting because the format is supposed
+>to be the basic envelope, but the AMD version uses almost the same
+>format but they are still different. Though I suppose the difference
+>in the nonce calculation warrants a second format.
+>
+>And then how does generic userspace even know which one to pick? List
+>them all? Should kernel give some 'default signed evidence' ID ?
+
+Nothing in this series takes a GUID. The referenced github all_2
+branch does, for now: its evidence-get carries over configfs-tsm's three
+attributes as optional request fields,
+
+  service-provider?: string(1..128)
+  service-guid?: binary(16)
+  service-manifest-version?: uint(..u32-max)
+
+all three or none, taken only by a device whose evidence caps have
+the service flag. That is the GUID from userspace selecting an
+opaque blob that you doubt. Perhaps we can do this differently:
+
+As I understand the SVSM side, a guest under an SVSM has two
+reports. The PSP's has the challenge as REPORT_DATA. The SVSM's has
+SHA-512(challenge || manifest) there, the manifest being either the
+table of all services or one service's own, which is what the GUID
+selects. Same structure, different binding, so two formats, as you
+say.
+
+For a guest under an SVSM that has a vTPM, device-get would list:
+
+  id  class
+  0   signed      the PSP's report
+  1   signed      the SVSM's report over all services
+  2   auxiliary   the services manifest, which 1 binds
+  3   signed      the SVSM's report over the vTPM
+  4   auxiliary   the vTPM's manifest, its EK public area,
+                  which 3 binds
+  5   cert-chain  the certificate table
+
+each with its format; the last two classes are on the branch, not
+in this series. The caller names a report and its manifest by ID in
+one evidence-get. The kernel maps GUIDs to formats and learns which
+services are there from the services manifest, so no GUID crosses
+the uAPI and a new service is a line in the kernel's table.
+
+For the default I'd say the objects come in the provider's order of
+preference, so generic userspace takes the first signed one whose
+format it knows. Would that do, or do you want it explicit?
+
+
+>
+>So many questions :(
+>
+>> +            # The longest the object gets; a blob this long always holds it.
+>> +            max-length: uint
+>> +            # A signed object's challenge lengths: each entry is one length,
+>> +            # or a range from min-length to max-length.
+>> +            challenge-lengths[8]?:
+>> +              # A single length.
+>> +              length?: uint(1..4K, bytes)
+>> +              # The shortest of a range.
+>> +              min-length?: uint(1..4K, bytes)
+>> +              # The longest of a range.
+>> +              max-length?: uint(1..4K, bytes)
+>
+>The comments should be more prescriptive on how userspace has to
+>handle this. I guess if length appears then that length must be used,
+>otherwise within the range described by min/max length
+>
+>But I wonder if this is worth some additional schema support to define
+>a tagged union?
+
+What if we just simply drop length and just have min-length and
+max-length? Then min-length==max-length is just a special case.
+
+
+
+>
+>> +        # Present when the device has MRs.
+>> +        mr?:
+>> +          # The MR operations the device provides.
+>> +          flags: mr-device-caps
+>> +      # The device's family's fields.
+>> +      info: extension device-info
 >> +
->> +	ide->stream_id = tlink->stream_id;
+>> +  # Evidence objects, written into the caller's blobs. A signed object is made
+>> +  # by the call, over the challenge, and never reused; the others are read as
+>> +  # they stand at the call.
+>> +  evidence-get:
+>> +    type: action
+>> +    fd-access: read-write
+>> +    availability: dynamic
+>> +    optional: true
+>> +    request:
+>> +      # Bound into each signed object named: pass a verifier's nonce, or a hash
+>> +      # binding one to your context, never data a peer chose. Present exactly
+>> +      # when a signed object is named, and of a length each of them takes.
+>> +      challenge?: binary(1..4K)
+>> +      # The objects to produce, each named once.
+>> +      objects[16]:
+>> +        # The object, by the ID device-get lists.
+>> +        id: uint(..15)
+>> +        # Where the object is written. One too short for it fails the op with
+>> +        # EMSGSIZE, and error-info's required-length says how long it has to
+>> +        # be.
+>> +        data: blob(out, va)
 >
->Nits:
->
->Maybe we don't save stream_id in tlink, it can later be accessed by
->tlink->ide->stream_id.
->
->And the function could be like:
->
->	ret = tdx_ide_stream_create(tlink, ide, &stream_id);
->
->which aligns better with the comment "get stream_id".
+>What will this be like when we add memfd later?
 
-Looks good to me. Caching the stream_id in tlink needs a justification,
-and I don't see a good one.
+The field lists more backings: blob(out, va memfd dma-buf).
+It's on github branch all_2.
 
-As I said in [1], I plan to drop func_id as well, because it can be
-derived from the pci_dev at runtime.
 
-[1]: https://lore.kernel.org/all/awzkWJ3aM6buVQm1@intel.com/
+>
+>> +    reply:
+>> +      # One per object, in request order.
+>> +      results[16]:
+>> +        # The layout it came in, where a standard defines it. Exactly one of
+>> +        # format and vendor-format is present.
+>> +        format?: evidence-format
+>> +        # The layout it came in, where its vendor defines it.
+>> +        vendor-format?: evidence-vendor-format
+>> +        # The bytes written to its blob.
+>> +        length: uint
+>> +      # Present when the evidence depends on the MRs.
+>> +      mr-generation?: record
+>
+>Later we will need to add 'tsm controlled challenge' meaning the challenge is
+>an output not an input,
+
+That fits later without breaking anything: the request's challenge is
+optional already, a result would carry the challenge the TSM chose,
+and device-get would say per object which of the two it is.
+
+
+>
+>> +
+>> +  # The MRs' IDs and descriptions, which do not change; mr-read returns
+>> +  # values, which change with every extension and are read from the hardware.
+>> +  mr-get:
+>> +    type: query
+>> +    fd-access: read
+>> +    optional: true
+>> +    suggested-reply-length: 4K
+>> +    request:
+>> +      # Only this MR; every MR without it.
+>> +      id?: uint(..u32-max)
+>> +    reply:
+>> +      # One per MR, ordered by ID.
+>> +      items[]:
+>> +        # The device's handle for the MR in requests.
+>> +        id: uint(..u32-max)
+>> +        $include: mr-desc
+>> +
+>> +  # One MR's values, and the MR generation they belong to.
+>> +  mr-read:
+>> +    type: query
+>> +    fd-access: read
+>> +    optional: true
+>> +    suggested-reply-length: 4K
+>> +    request:
+>> +      # The MR to read, by the ID mr-get lists.
+>> +      id: uint(..u32-max)
+>> +    reply:
+>> +      mr-generation: record
+>> +      mr-values: record
+>
+>Can we leave the generation for a followup with more understanding
+>what it will be used for and how it is computed?
+
+Okay. Will move that to journal follow-up.
+
+
+>
+>> +
+>> +  # Extends banks of the MR by digests, as TPM2_PCR_Extend.
+>> +  mr-extend:
+>> +    type: action
+>> +    fd-access: read-write
+>> +    optional: true
+>> +    request:
+>> +      # The MR to extend, by the ID mr-get lists.
+>> +      id: uint(..u32-max)
+>> +      # For the banks to extend, each once, in any order.
+>> +      mr-values: record
+>> +    reply:
+>> +      mr-generation: record
+>
+>The comment should say that mr-values must include exactly every bank
+>inside the MR, not more or less.
+
+A subset is meant. v1 wanted every bank, and review of it brought up
+DRTM, which may extend only one bank while several are active:
+
+https://lore.kernel.org/all/auOVbGYJjIQTN53z@MjU3Nj/
+
+So a bank that is not named is not extended, as with TPM2_PCR_Extend,
+and a bank the MR does not have is refused. The comment says neither,
+I'll fix it.
+
+
+>
+>If we want to later add something like a log entry as an option this
+>is easy to extend for that, right?
+
+Yes, a request can gain optional fields. The all_2 branch does that:
+mr-extend takes the data to hash instead of digests, and what to record
+in the journal with it.
+
+
+>
+>This API eventually needs certificates. I expect that Intel is
+>including the certificates embedded within the EAT returned here as
+>signed evidence. AFAIK ARM does the same
+>
+>But AMD seems to pass them through 'auxblob' in tsm_report, so there
+>should be a certificates API here to get them. SPDM also has them
+>detached from the evidence.
+
+I'd not add an op for them. An evidence object has a class, and the
+full branch adds cert-chain beside signed and event-log, so certificates
+could be listed by device-get and read by evidence-get like the log is.
+
+
+Thanks for the review!
+
+
