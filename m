@@ -1,187 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.7
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796031739;
-	b=pRkPCarfj0wsnwX8uS7TBK7V0VAtACnokVz5pMn7SmGTtfmXWZBG6KXrCM5HVUlx8p7P
-	 vK6wxNk0XmS8enFUNMr9RhivNl8GDsxo1pc0wwFnkzb8sIw0TH/elxegTSaARg5gwCRkY
-	 XpumiqX/czNxA/lw7OgyNueAJPZEhiNSTKwGHXvgjaZNqCQkaiu00Z73pGGQq12A75GTd
-	 It9DHuu2dZbvkXXYjHHpgSGcAZUnDbrqK/0eW9uLfe9f+mtVSkEpEKPdoCeHxJ1QLz6DT
-	 mDxm0L643f2A9kRCAHng//7uAKovohfqKhhw7+RdpZEGwbrmqYTONpsyZFn5flGHT6g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031739;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796032831;
+	b=B3QNF4hiRsveTnNf2zGKImdlU6Fb1PriqSHERlNT65lEYVCqk/ZYHF4ObGAOWL1Tc/aI
+	 tNmVqzytnaEg9t9PJrey6q4ViCTsOH9WNt7dVorRslKXpK37tPz+J7wx/EvrPB1hffAEk
+	 0N3pD8Zjq3mRSxTaX5bKRNdnvC1iNBMD4gWhXTT6bjLQb6qLN7Ek96T5vTrgBZ7CAn4l2
+	 ulzikpj7rq0qI+5A3PFbzYjvtASkVK2OaIjYUmC7E1S9kPmm6mU2MYCRCX1N4BXpTRhSG
+	 fbweunxS8haD5s3R4LDcLyWF5mFmlYfhfpeE/mJu1FXZhdHLDMJE82aA+rMXPdedmkg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032831;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=5WVwwnd2PTQwaQ5d6yfLFoHIgDZtHlGqRYdhpkbla1M=;
-	b=1+hwKZlnYDYo9nqqeg02kjOfkHcNvNZM8IOcRmOdj6GdZ212PWFzEFjijcUFs6jHbN9i
-	 cc5olWDvfLndd1+tShCbh9l8MDmUkrlmwLKzZ86f2/mb1PleaF3YTdhj363VpiUkBiVVw
-	 9v5n8ufjJP8TkMxtmvoDiiFWJxIGjREmPWa/CL6NE+owILqWktIeQhSqTMel9T062gYf8
-	 j2GcI5xxQOVcRcydy9SSERfl1uOG+zhqLy0B0qgZvJTu0v5IyEC78mRT9/f3BXKrF4413
-	 tpEtstA8tL7mDtOl50gkzNwXal6ZPre0PlE6tJ+D8v0RgY5PyQIal8MXhRpW3s/5F4g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PBBW3UJp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=oiDUMarOPbbPPbU+r8EEISjuJk8vXJYLRhXaIOGXqiI=;
+	b=ZT0MeZeyAxIN/NimFFXyxgWF0RsVFTB2VSQsHyign4WdClNOqcIaJueqylhbflILA/Vs
+	 diAKBvb6kFB2aQWl2WYaXz3FQCL1/KOhNnB44I87e+ewmdoGARIjeovS4L1IK6EtdiJ0U
+	 LNpN99nuu6sCk7ZNQZXfMPd+7T8YvNRNf7bkvDNMnv3ncd9STyheDocOnoclHQqZh0m0B
+	 5xJvHuYp2RWUgl1YWMU+riaWWyy+hwz97DefkcjwkHLIeTupq+0Ec9/llKrgF+NzkMGbU
+	 Msl4av2UsRItWh8pnhmWU2WOeSWzMjwgLyiOo3lFdNeU+ddgKx2JMJIb0RDZBLQ65iA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LRb2QPx2;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD51606A320;
-	Mon, 30 Nov 2026 09:42:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AD51606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5564606A32F
+	for <linux-coco@lists.linux.dev>; Mon, 30 Nov 2026 10:00:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5564606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PBBW3UJp
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LRb2QPx2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796031738; x=1827567738;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=5WVwwnd2PTQwaQ5d6yfLFoHIgDZtHlGqRYdhpkbla1M=;
-  b=PBBW3UJpHUJv6UsLthxbGDKXMSx9IzDdrzx5l5rBIVr1CaEFM9xl8Dhy
-   5tX8AZtkDEltw3cKM7o1FEuNrKTCZrhOGSKLq0Nw4xlazq5wDy9Qt1Pi6
-   fcwwe7s+6A1p3UKUgIhnSTVrrspa+97YvPWnrRCQPlf7JqjtjIrFQHrL0
-   Mqb+Wj0t1/H6Q3lnzdfnaHYQZjoDSDNbg0GSs8J2anT7FyKym0IysSX1f
-   ovjLTbzuRr8qlXz2WDZYIbZ3HJpazi534s+yp2odArj2wLTPe00ZajmuZ
-   Ac58czT33aBR1XVyRkBPrttAGWQDBOCC9+9ARm5WdCmzRN6v2JrNKFAkS
-   Q==;
-X-CSE-ConnectionGUID: O4i+SCyPQ1eErloKa4a/Tw==
-X-CSE-MsgGUID: LtO84aiXTVOInn1qP3e49A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4697353"
+  t=1796032830; x=1827568830;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=oiDUMarOPbbPPbU+r8EEISjuJk8vXJYLRhXaIOGXqiI=;
+  b=LRb2QPx2ff4PbVWo72kOkYrr/ERXvmntaj89F7oMmgjmT5cXLUGMt248
+   BUz/ZHKcO+lV59nzxoIcete7XX59PJUmG3bKajMmrxqzajsOXgeZV+bGz
+   7Sj53Jf+pvJ25LVkn1743PLB0vuAbbny416EbqDDh2yGeNfYjwitEErbz
+   uoO+vUYNwCyR0vGLP/ruSHS2x+2lRzOz3lMQ6UF2XmrOeSgNIqe+k2Vca
+   f0xnNbFRdqLOKR1Ow82j3ios4yeWl811ypVRlHiCEQSGE4koqv99gTsbg
+   VpIj7l+W4+MtF/n9DIoi289NIx4U8mdRgVq69ykHzfgDdLv9E6wq/u71V
+   w==;
+X-CSE-ConnectionGUID: A07cdZGuS6ex1buSbCydrg==
+X-CSE-MsgGUID: e2g1iK/PTUC5kw2vq5EXkQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4707452"
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4697353"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 01:42:10 -0800
-X-CSE-ConnectionGUID: 4JxDV3a+TZmyyLPMb6aGqg==
-X-CSE-MsgGUID: mQl/sILnSiS1MblvPwi1vg==
+   d="scan'208";a="4707452"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 02:00:29 -0800
+X-CSE-ConnectionGUID: g4UG3rWFS1mKYfzJ/cpEfQ==
+X-CSE-MsgGUID: hmL0MuMDQc6sEHP6f7ZkuA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13496416"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 01:42:11 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 01:42:10 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 01:42:10 -0800
-Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.44) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 01:42:10 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cYk0Xemv28ikLcWuXZvN0LEzQRbLhP+/qiP+XWcQ4JWiI+49Z0N/pYkrUY6UZjs7XHWzUlZRVLLmK/C97U98AVCuPIOWOmxnSFhu82eBngHLrQo6wiefoA1LTWOTHK9wAw+m9Sh5xPH+AHFGa218z4Q0bkDeOSWs2092nzbAEHmz6v7R9qaoehjcRE1tJKQYkYUuS36Hts3zA1lfLts30Rn39BTnoZTVyCapD8indXBZuS2jjg19EAGzfNH1ApNpUHcc5agKKb6FwnzWkEd0jUtav1i9wdua5kmnx7osPCITPHN1Qau0psQY1pu6VqQ9kd3ql518V/VQOKBQ6Wpsmw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5WVwwnd2PTQwaQ5d6yfLFoHIgDZtHlGqRYdhpkbla1M=;
- b=IOHxEwN+v+obZwhPD1xJED2wouA+5LsfYCZPjeqmaQFZwj23ao6mJOnCTsnA32crALnE0n6QFi5nbycGbx9LMhK1lgeY9HYC9BHjtTS35yXHSCZuZx21Zh8jVf6kNBD32ey84E4uj06jpXpQFC6NSiJ6gkw6klUTm8iB4a48ITYJFJrNA4ZiykOtXVf+iGm4lB3cfU2qJk4Cq1hju+wxA8NDs+izU8EKZAlvY6LrQ9boKpzmqTFJBj5GxnrhlE9Luag6Aw94fsk7lk1/QLwAvIwe2/wUSMxQMBGm82L4JhO36Qn1OGfYrtfBQyaAj8IoDl3e6B+IdqBXIN5Z8p/OhA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from CO1PR11MB4835.namprd11.prod.outlook.com (2603:10b6:303:9e::22)
- by SJ0PR11MB5134.namprd11.prod.outlook.com (2603:10b6:a03:2de::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 09:42:07 +0000
-Received: from CO1PR11MB4835.namprd11.prod.outlook.com
- ([fe80::d051:d948:c209:9225]) by CO1PR11MB4835.namprd11.prod.outlook.com
- ([fe80::d051:d948:c209:9225%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 09:42:07 +0000
-From: "Tian, Kevin" <kevin.tian@intel.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>, Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-CC: Alexey Kardashevskiy <aik@amd.com>, "linux-coco@lists.linux.dev"
-	<linux-coco@lists.linux.dev>, Dan Williams <djbw@kernel.org>, Leon Romanovsky
-	<leon@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Jonathan Cameron
-	<jonathan.cameron@huawei.com>, Xu Yilun <yilun.xu@linux.intel.com>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J . Wysocki"
-	<rafael@kernel.org>, Steven Price <steven.price@arm.com>, Suzuki K Poulose
-	<suzuki.poulose@arm.com>, Lukas Wunner <lukas@wunner.de>, Ashish Kalra
-	<ashish.kalra@amd.com>, Tom Lendacky <thomas.lendacky@amd.com>, Herbert Xu
-	<herbert@gondor.apana.org.au>, "driver-core@lists.linux.dev"
-	<driver-core@lists.linux.dev>, "linux-pci@vger.kernel.org"
-	<linux-pci@vger.kernel.org>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>
-Subject: RE: [PATCH v1 04/10] PCI/TSM: Defer TSM vDEVICE allocation until
- device setup completes
-Thread-Topic: [PATCH v1 04/10] PCI/TSM: Defer TSM vDEVICE allocation until
- device setup completes
-Thread-Index: AQHdeyV1OI633kpfKEi1Qtnyshbunbc8WnOAgAIfn4CAAF+vgIABGNeAgACI3QCABevwcA==
-Date: Mon, 30 Nov 2026 09:42:06 +0000
-Message-ID: <CO1PR11MB483588431AE988C5E744B97E8C4E2@CO1PR11MB4835.namprd11.prod.outlook.com>
-References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
- <20261123083337.2731019-5-aneesh.kumar@kernel.org>
- <5e04323f-dfdc-4956-acee-bcc09926726d@amd.com> <yq5aqzg99uio.fsf@kernel.org>
- <20261125141947.GD246011@ziepe.ca> <yq5ald6gul7q.fsf@kernel.org>
- <20261126151448.GO246011@ziepe.ca>
-In-Reply-To: <20261126151448.GO246011@ziepe.ca>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CO1PR11MB4835:EE_|SJ0PR11MB5134:EE_
-x-ms-office365-filtering-correlation-id: 626cfead-ae95-4a27-6041-08df4ec632c7
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|376014|7416014|23010399003|366016|4143699003|18002099003|22082099003|10067099003|11063799006|5023799004|56012099006|261028144727099003|261102130727099003|261102123227099003|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|38070700021;
-x-microsoft-antispam-message-info: x1D54a7sLDpmIev/JdbX24xmR++UQ2CwlEwMXqU92IOl0yiOlYQ/Q+NNvKSzUTnTunPpESljEqYQf5Cf+HUz5CP1T2GGXYpjt2A8IxV4JAOawY7eb8HoVZoVztLPS32324kswtItHM7NZsWzNh6MC+Bua8kHg2sWY+FhFbgpQZhzAFAdUTNw/DUDDwc8c6HhnBjjmBSiZNCGfIIqitibdJq8YlG9TjWp3e5xPMKhchuUvrVrgQiiSRkTDJBsqg17YevZHrmZWighFkWb0KGf73Jm5vqtO5pWWvxZFqXSsBMkKg0kkCzGEpVYc8ln13Ancx2csdXPjj0056X1W3HdJMwhRMwcaa1qsHPewZjR2Y+kHq4zcBGnDMYnZ+vJJnoOKi6T8JUWSTalP10ata3EvJpl/L7HA9UEACYmvPIr2Lr5O4sstYqz6rfWTuf7zRlGJcKRXqv3h1VkUV77OyntFYLZ+5b8swCLbR/xqVp994GiMajv25eH3zXC2EmeCjoOI0A+XPoUtZE8C9EdwhQja4ZTsWR4FyTu5jh6VJMlm1PJL3lHzE0TlfpWBrGt6pIqy1r5pYYYaqiJGzcspa2BFzCLNZ0HJPAOm05pCkQn195YvKBll7NwSZalSQYgtkFYmUg+kB99VgNUuuGktilkzovPjt9WN25MiPnMEaQyCAGBANBHwTCv9e6a72vCJ4xjIq+ulsTM2pHnKA/8hrRapg==
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4835.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(23010399003)(366016)(4143699003)(18002099003)(22082099003)(10067099003)(11063799006)(5023799004)(56012099006)(261028144727099003)(261102130727099003)(261102123227099003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?cPI2Rq5KTA55XOQ/HAoCEh30qQaJhaAW+Q/DuBYwkJMI6eTph7KsA1mwXpSX?=
- =?us-ascii?Q?5aC5GfcmsqnobpRA8PEpTwM6Ab3oJpWBUyuy8Oq2+1s3NGJKcikS5dzHfZ/1?=
- =?us-ascii?Q?p1saxS7fQ1i8eqEPGN0uxDLFEUo/d/hM9xGWzsIKHbf+3Z0tRxVw4dyNHI7a?=
- =?us-ascii?Q?noEfu8bOXzHr/JK1QYput38PgLlbh3sn+xFQfl6yuPg1hkZSfkoLupb9ulKv?=
- =?us-ascii?Q?GnBzlqMWJLe11A6Cvi/FIetw6r2G1qf4NpomwdBGOYNbAdkIeH+SrXr5J7wd?=
- =?us-ascii?Q?+kzsdyAA5mL9lfFOG7Q4gstcI88xa/vr0jdBVwjU4NY63ya7zgGskWZsC0Vo?=
- =?us-ascii?Q?QeGlhfzaS/dTFX13wDfJoyZ2RqMXlij+ZAWDLIYn4HDSEbGHv036X0hdhIVQ?=
- =?us-ascii?Q?tYVzkGg8XXW/N01XM6IZ6kQES7ik/6G5xJzUAbwTedtJ0ra0DuswOpbNLAUI?=
- =?us-ascii?Q?gYbSDHookz0oDD0YUufwv0/WkOL3RFprcQkNGQ2dzUv27QeqymloWtZsTRQO?=
- =?us-ascii?Q?moov/g1jvn5HcztmPtBpCt5r7Cjf8juNpd0R89hLsIYE4TUEhWWzj+qz2XLC?=
- =?us-ascii?Q?HxICVgNYQu4Lf6T2sywRwwuH1ADTNcElkojzH5v1C5eLnz9yEQviwF5M7YJs?=
- =?us-ascii?Q?l9SIlGWJSDB8lx/QGSg3pF4vUcfoYpYgZtyt1NDe87PRyXQT1GVkwrbfzE61?=
- =?us-ascii?Q?oMFDWg0YenAS7dTmIdS9FAxev7LPWSLq2XKIukJ0I1RLxCJJmWG6742E4roF?=
- =?us-ascii?Q?BESr1Orukjm618HkCVtsAHN0heuMC2GKX27r8MY8aBp3bp12klr3hsGmREYU?=
- =?us-ascii?Q?qsIW3Kum/0q5cS9ElIGnD2ar7FwFS5ntnnLtZoTbFi14v/nAMPuCQ+/e0HdK?=
- =?us-ascii?Q?iJHuB3HcFzHPY0c4ey5geK+Z8IWcoNg9TkRsg9vbnFFZRd/7YHJ7ZjepFHYa?=
- =?us-ascii?Q?dq0F82FNVH3A1CQJ3xlfoUs3LnJLiflz4EwSiAtWJCnIfd+M++zOmoyARtVF?=
- =?us-ascii?Q?p6Y5D0hseam/DbG6u472m/vsp4Q8kU5dhJXvC2+qYzCCQVQKlsowSckX4nJJ?=
- =?us-ascii?Q?PU5RMqbgYpkJSpdyV2yagSSERNjvu2m9qOCUFGb73MurwozinAJU1NSaQjy2?=
- =?us-ascii?Q?JTFw6U/k28RjS+B2vdbCe7xwkl4LpER2FUJ+K6kKJiMS23vCrbDrDDGnp9YA?=
- =?us-ascii?Q?05VEFc+leHYodHV+0+vuYV6zXH7NclTnGKfoZHYUwtNMHSyM9LbDQXichM54?=
- =?us-ascii?Q?8mn5c+RkSsDvbie4GOXlReM6bGgi7jnkSn+b6jgYfN4AZgRV8+cUZulIHzQi?=
- =?us-ascii?Q?gt6Kn/yYIiaZhRH6MjPlXUAM691TLbSsqWDQS0jE49Fg8X3DKyB9DkuocFUE?=
- =?us-ascii?Q?OuCpTW60yoWNM3NJGjBkwCfrEDz2iELD/CzAwH5qMKdcqpeut6AS9ewhO5aK?=
- =?us-ascii?Q?Cwy2SSmQj9DmHXYJbW+pJdrKp4oey57lfEmenDUVsf90NkJRhg1IwIaSgEfG?=
- =?us-ascii?Q?bcJRWTcq/FInwpbDWY5I+6o/KVIU2HfszrY3bRLDIqUmMZZNnRGFyJyDB2y7?=
- =?us-ascii?Q?LxMQYYfWIaVFtX434j7/MalyBubxfXlYjjIeA0XGPZpy1vXoh867JSAKOJWN?=
- =?us-ascii?Q?uo1SLtCt/ZXF8AVjwzEvDQFSGgI5nyZKI4yboDoT2Cndx0ZrGZtDBulCPbuA?=
- =?us-ascii?Q?dIV/uDkTdOGvQuJlsxGN6EpAXqrQyhel0EY6Kpr15IK3mKIEur3ijXWNjC2N?=
- =?us-ascii?Q?r7Vgi3dXLQ=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+   d="scan'208";a="12773175"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by orviesa004.jf.intel.com with ESMTP; 30 Nov 2026 02:00:25 -0800
+Date: Mon, 30 Nov 2026 17:49:47 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: Xiaoyao Li <xiaoyao.li@intel.com>
+Cc: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
+	"x86@kernel.org" <x86@kernel.org>,
+	"Hansen, Dave" <dave.hansen@intel.com>,
+	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
+	"kas@kernel.org" <kas@kernel.org>,
+	"seanjc@google.com" <seanjc@google.com>,
+	"mingo@redhat.com" <mingo@redhat.com>,
+	"Peng, Chao P" <chao.p.peng@intel.com>,
+	"pbonzini@redhat.com" <pbonzini@redhat.com>,
+	"Tian, Kevin" <kevin.tian@intel.com>,
+	"jgg@nvidia.com" <jgg@nvidia.com>,
+	"aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
+	"Verma, Vishal L" <vishal.l.verma@intel.com>,
+	"hpa@zytor.com" <hpa@zytor.com>,
+	"tglx@kernel.org" <tglx@kernel.org>,
+	"nicolinc@nvidia.com" <nicolinc@nvidia.com>,
+	"Gao, Chao" <chao.gao@intel.com>, "bp@alien8.de" <bp@alien8.de>,
+	"aik@amd.com" <aik@amd.com>
+Subject: Re: [RFC PATCH 00/15] PCI/TSM: coco/tdx-guest: Implement TDX-Connect
+ PCIe TDISP (phase2)
+Message-ID: <aw1Guy+3v/J7bKL6@yilunxu-OptiPlex-7050>
+References: <20260924041032.1096569-1-zhenzhong.duan@intel.com>
+ <de1262f3-4097-4aa0-bcee-0dad05ec5538@intel.com>
+ <8acf514600526e3a2b0af151b0fa8a7b7a779c81.camel@intel.com>
+ <5b6837a8-f8bc-4e7f-8419-01853eecd531@intel.com>
+ <244d504ddfefd2c2bfc17da62f71685dc8b4205c.camel@intel.com>
+ <b87c690b-9be1-475a-a63a-eb0d7825d794@intel.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -191,50 +103,129 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: VLyLQpC7uO/xTjSsHy8aHNJl1HfURLNFS16smoCz57G59jJv5zsTA3JT9k3lcnRDhHbV5FeNpIyL9DAEguUTlV+Dq+HIbFiKvBJpTiEEysW+herOC+vYqYAKBpCzy8XlyTwRa+UNJJyT2F0SHl8TypMFh7JYhnNAgv9UyIUJwkhzsGttygO5HFFtz8l9TdcMkqTgAnFz0oIw7aoCZk14UEmBJproncOV05jlk2nHssGTpHx5xC32lxGX5G47yYAzmsgYQQpZObYnMI0crTDn3QlQ5lGzrWu3J3TveSDpJaGVHchBAqKUqAX3JTGcH3N0j+08AowNmDgUtginixHVOg==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4835.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 626cfead-ae95-4a27-6041-08df4ec632c7
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 09:42:07.2084
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: A37k7ByVN5ykFdvG9UIMrMQbmUyga/kmPPoom+y7sK5vD5iud7pMuCOn54HJTutz6K4S6OTNPQHVGIIzkMfjOQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR11MB5134
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <b87c690b-9be1-475a-a63a-eb0d7825d794@intel.com>
 
-> From: Jason Gunthorpe <jgg@ziepe.ca>
-> Sent: Thursday, November 26, 2026 11:15 PM
->=20
-> On Thu, Nov 26, 2026 at 12:34:57PM +0530, Aneesh Kumar K.V wrote:
-> > Jason Gunthorpe <jgg@ziepe.ca> writes:
-> >
-> > > On Wed, Nov 25, 2026 at 02:07:19PM +0530, Aneesh Kumar K.V wrote:
-> > >
-> > >> That is what this patch does. If IDE setup is not complete but the
-> > >> device already has tsm0 attached and connected, pci_tsm_context_get(=
-)
-> > >> returns an error from cca_vdevice_init(), preventing the device from
-> > >> being assigned to the VM.
-> > >
-> > > If the device has not been fully accepted on the SPDM side then you
-> > > should not be able to create an iommufd vdevice for it, nothing else.
-> >
-> > That is what this patch does.
->=20
-> Well, it doesn't exactly. It adds some code without any users and
-> doesn't explain why we need to export a lock or add more core code for
-> this activity.
->=20
-> Nor does any of the naming imply it is only to be used for iommufd
-> vdevices.
->=20
-> It is problematic to be hacking the core code without any drivers, I
-> know we are kind of stuck with this, but lets try to limit changes to
-> supporting stuff that is potentially about to be merged. viommu is
-> fairly down the road still due to all the dependencies.
->=20
+> >>>> 4. TDX_PAGE_ALREADY_ACCEPTED is listed as the possible return code for
+> >>>>    TDG.TDI.MMIO.ACCEPT while the description of TDG.TDI.MMIO.ACCEPT reads:
+> >>>>
+> >>>>      If the page is already MMIO_MAPPED, skip the page.
+> >>>>
+> >>>>    They conflict with each other and lead to confusion.
+> >>>
+> >>> I'd think if the page size is incorrect it should return
+> >>> TDX_MMIO_ACCEPT_SIZE_MISMATCH. If it is already accepted it should return
+> >>> TDX_PAGE_ALREADY_ACCEPTED. In the case of mismatched size but already
+> >>> accepted
+> >>> page, ideally it would return TDX_PAGE_ALREADY_ACCEPTED, but it would be ok
+> >>> if
+> >>> it returns TDX_MMIO_ACCEPT_SIZE_MISMATCH.
+> >>
+> >> For private memory accept, if the mapping is not accepted by the guest yet:
+> >>
+> >>  - when accept level > mapped level, SIZE_MISMATCH is returned so that guest
+> >> can
+> >>    try accepting at a lower level.
+> >>
+> >>    TDX_MMIO_ACCEPT_SIZE_MISMATCH is also returned for MMIO in such case. They
+> >>    are consistent.
+> >>
+> >>  - when accept level < mapped level, EPT violation happens so that host can
+> >>    demote the mapping.
+> >>
+> >>    There is no behavior defined for such case. But I think the reasonable
+> >> option
+> >>    is also to EPT violation to the host to request the host maps at lower
+> >> level.
+> >>    Forcing the guest to a higher level doesn't sound reasonable because the
+> >>    guest might not want the whole range of 2M MMIO is accessible by the
+> >> driver.
+> >>
+> >> Regarding ALREADY_ACCEPT, we need it for private memory because a successful
+> >> acceptance of private memory will clear the content to 0. TDX module don't
+> >> know
+> >> the intent of the guest, so it makes sense to return an error code to tell
+> >> guest
+> >> the page is already accepted without clearing it. If guest wants to clear the
+> >> page, it can do it itself.
+> >>
+> >> But for MMIO, there is no such clearing semantic. Skip on the already-accepted
+> >> MMIO page and return success seems to have no problem. Besides, private memory
+> >> accept is operating on a single (huge) page but the MMIO accept is operating
+> >> on
+> >> a range. Return ALREADY_ACCEPT would increase the complexity on the output to
+> >> tell the current status but without any real benefit.
+> > 
+> > In the past discussion on private memory accept, someone made the point that re-
+> > accepting memory should be fixed in the caller because it could be a weakness
+> > used to attack the guest. If the kernel is confused, the host could zero memory
+> > for the guest as part of some attack, or the new caller of accept could be
+> > surprised by un-zeroed memory. This came up when the memory hot replug bug that
+> > was eventually fixed in qemu partly to avoid allowing survival of re-accepting
+> > memory in the guest. (and caught by the already accepted error code). We
+> > discussed if the guest could handle the error by simply re-zeroing the memory
+> > after a double accept. But then the debate was whether this would cover up bugs.
+> > 
+> > I think a similar case could be made for MMIO, which is probably the purpose of
+> > this error? 
+> 
+> Re-accept of memory has the effect to reset the memory content 0. But re-accept
+> of MMIO doesn't do any harm, as I see it.
+> 
+> > The guest could get confused about which MMIO address is mapped at a
+> > particular GPA?
+> 
+> I'm not sure. Guest doesn't care the mapping between MMIO and GPA. The TSM and
 
-btw this is a host-side change. It shouldn't be included in a guest series.=
-..
+I would not say "guest doesn't care the mapping ...", guest absolutely
+cares whether a GPA is correctly mapped to the expected MMIO...
+
+> secure firmware will help validate that the host VMM has mapped the GPA to the
+> correct MMIO resource of the corresponding haredware device.  And MMIO cannot be
+
+... and yes TDX module helps guest to make the validation via TDG.TDI.MMIO.ACCEPT
+
+> converted between shared/private back and forth runtime. During the lifetime,
+> guest kernel only needs to accept the private MMIO once after the device is
+> locked and accepted.
+> 
+> > There must be some trusting intended as part of the operation or
+> > why even have the MMIO accept in the guest in the first place.
+> 
+> We have two reasons:
+> 1. the same for the page accept. Accepting the page/MMIO by the guest prevents
+> host from mapping a new page/MMIO to the GPA without guest's awareness.
+> 
+> 2. TDX module will validate that the host maps the correct MMIO resource to the
+> GPA.
+> 
+> > So I think if we don't need the error, why even need the MMIO accept call at
+> > all? But we probably want both.
+> 
+> The ALREADY_ACCEPT error code and MMIO accept are two things. We care if the
+> MMIO is accepted or not, but we don't care how many times the MMIO is accepted.
+
+The definition of TDX_PAGE_ALREADY_ACCEPTED is still not 100% clear to
+me, does it mean:
+
+ 1. A GPA is already accepted, regardless of where the GPA is mapped to.
+
+Or
+
+ 2. A GPA is already accepted && the GPA-to-MMIO mapping is also correct.
+
+If it is the later, seems good to drop the error.
+
+But AI tells me the module code implements the former, that seems a problem
+we can't ignore.
+
+Thanks
+
+> 
+> > And I also don't see a major simplicity benefit to dropping error. What is the
+> > savings?
+> 
+> It makes the guest code simpler that the guest doesn't need to implement the
+> skipping itself.
