@@ -1,68 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796020530;
-	b=3RXHIu6VZt0++yNlPvKtJ8reUcc8MF9iR8615wxTmg6xv/+ZNsZ3r0RErrkszu86XVVE
-	 mIMLOF32EVABwTagFDsHPV/mXgKchZ7AUJelYwdWOEM5+y5Glt7xH3VcalQH015fO56ki
-	 /d6kBQ4gP7IkicXOSg1KhspGU55qG7Aba9JO3KIFqYDhP4njit2JcbOReEQO2kigf3ulT
-	 D1WaawTfzqGn96e2dRIMoTs9eDgk56baTDj/knWYbaikZxEVjOpWAF2v1s0TZoNujdex1
-	 iIAF7Yos4px7vo3xLcJoCVwMhOcLS0cMT+oqr1CcUyfRM7AGLgkkrzdjVaWesPlCwQg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796020530;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=d1h0x4Je6domVQPNe7wGRmdpG1Lm8oOW0gicoMauGl4=;
-	b=1tjEG6dzMtB9eUZgzbrW2I7a8ag2MiTuWOvTwqMj+ASepRJcsfrZk130AZDJ7EIem8gj
-	 owGC1JI9Psv5ZkxghvRyXZQ2mX9OmHDsvIPYZ8grvddrNKJKwMXgbXN16oQwYBJtBTKB9
-	 j99xCigqyXRrXlhFLaj/UfUAvKN9DROHg0C9N5F0PExrlmK2wsI3QeDwDzso89wsz/Fip
-	 RenjavhlyBSWRno4BoojyTQkuGopFy8/reCSLPdaeJduwuzBE8/fJHkSYTftw1wz1/X1i
-	 NcBUmcnhF3B1Kxo1FrrKSrR7cyE8MP4xTfz0b6byvbmQy7J5kB9+rzHRa72cG68MVPQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z23I+c0c;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796025742;
+	b=ENF8rEGFBmIAplCmxecM1htG8NMNyLAe7CdXeVBp5HmjyD4nbmgFyX+4usrFYSWbJVlY
+	 kus0iv3aXp/GhFjTV7MWOrKSEixLlTNdx54tdiCWd37vYuL4oN0TD+i4WaYv7oXdXCqQd
+	 ATSwNG4AVPOx3vmXV0SIIp/I2J5Bfy10DXK09ZHMK45VsTNeyMCLuWUD8n8Hn3jwzxHIS
+	 vKnpoMEs5B8kEYOySGEnFyoZWZl5m2KPsWpI6VxQlRuBgdGVh3NiO03mb4I1cWYAogjYd
+	 YDYJaf3RGY31mV5EVlSuzHdDBxpeecwI/bC3uKKgfeeF0aJ3mP5qhRKfBRCrlO9+eIw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025742;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=rDxj1UgvRC0L/LWI8UJdaFZdtcdpymC1BxlqYNBa6GE=;
+	b=gIfLzQsGv70iefRcL7nm7Dw5BWO+WjuuDJro8b+W/tlHEWwH9dJVETp9HmwyQBQoXP3p
+	 CrW7UWUwnILHNGHO+biaJEca8aZgEa2MoJoukv/mMsqGuQqTdOLLpWORUi8S1Xs54Wi1f
+	 +SsQOiwFFAHbpKFQTZEFGe3dLPJqPBsemWUxIb5BgFJYiqwBn9VyI2TQQVeWDDSmCDfzk
+	 xNK6KgjdMcC+ICMBpk+8cHtOpnQHMKe7DifZnJ98RI04OK1xAIihBRTGRhTZIa+mCHsh9
+	 D1kCZMkt0aDzNibwBnFd+/NK3imds6RcIwjKUWLYxXO3+A/UyPtaTbCB7obRCIcIjQg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IsQQ93LA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
+Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E937606A33D
-	for <linux-coco@lists.linux.dev>; Mon, 30 Nov 2026 06:35:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E937606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 813FE606A68D
+	for <linux-coco@lists.linux.dev>; Mon, 30 Nov 2026 08:02:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 813FE606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z23I+c0c
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IsQQ93LA
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c344fc3e3aso7719e87.0
+        for <linux-coco@lists.linux.dev>; Mon, 30 Nov 2026 00:02:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796025740; cv=none;
+        d=google.com; s=arc-20260327;
+        b=caR2Tg5ZfUjNm1v7q6PRNdRt/X2zxH+0wTLStRkc+dQjAeKzXKu2rOyyzTxQRfhmAf
+         W14+gp14e5CFDVQTzkCrpIxKf8xOpZRtsniPo50BFEtEKw1boD6mDF5IoVQpuRjtU8DY
+         0yLitK81kEj6Ymvsg6Pr8tOEK3YnP62Jqzy57qJ8EKGOX2bcbmDy20N70JNLC8QngtBf
+         e00Wzxua2zYKapM52lQPxVIDZitVlinYCbS+kGAjLURZaII9kSQKhYaRA3nflaynFK0V
+         bx1XU2X9xRedEqJ4//nUoKoeY02/BU9IS0Y85F82u1axRXKdep7TVnk1Qz6z6neTfJTz
+         i/RQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=rDxj1UgvRC0L/LWI8UJdaFZdtcdpymC1BxlqYNBa6GE=;
+        fh=JDim/3Sv13IiCrcfuOrzIPJXU+lbOcNP8y1PWiICS8c=;
+        b=l9T4jdUat+NtCFJYfrtynBdwWBxf3GI5f/iShPs9pvHiz3/NfBqaOXq43pyLbAyfEL
+         Jx2TemYklNcvgZNHaP91oRVwVTuLgZSLxybW4WMNfaoMtsuA0OxtvHmfqFoN2YI1QGLq
+         hIwU2JRiFTLP4FPTNB1YUqEK6wB/Uzwqmv3x1BaJFSTCw4Ruf0DrvU78gjd5LNHy/utl
+         doPTwsEIu8mz4fVtt/AOqNGy0fnc4q7ZK5UQCpfd8VGB7VvclzORufyeOpR1aCtm2eD0
+         x7qGo22lT0etqlN2XHhsxTx1RMHv0fPMWNY3hqHvHuRydvV/dADxcKrcQzTeD7WsN7KF
+         jwbg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796020529; x=1827556529;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=d1h0x4Je6domVQPNe7wGRmdpG1Lm8oOW0gicoMauGl4=;
-  b=Z23I+c0cQK2sR8Sr3ID6Is3fHaPQmocTZn9OB+uIPTHMg8J0QGn8/+N3
-   kC4ljG+DJFrxd+prL++OxQYU9gYs34obglVaXvRjuZayJIzqEUZbzVvhw
-   nqYOx84Y8oYLXo2B9wzT+05sDj/JiJb0Hj932kqEEowOU0pb9s6zy04WI
-   4VIAWfP405Aqgoej+yMRbsF/lKNuLhFPq8O83WT7ikCsYXnCspKOdkeCU
-   MJQ4dMNTTuDNcj3pLVI/QtOTAFctq1megivWeinS0g6sn/AEnxml0fas6
-   qrSri8++WLjPHJrM8A6mGJN/mbLTEGk7qSNIxcJ/+qEDrXEB320qVVH0F
-   w==;
-X-CSE-ConnectionGUID: sFLFuotsRGyrP+BrNZmzLg==
-X-CSE-MsgGUID: IhXsqzMRSPmlE5q2+YN90A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4901196"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4901196"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 22:35:29 -0800
-X-CSE-ConnectionGUID: KYSYl5DsRL6MApEu1FcBJQ==
-X-CSE-MsgGUID: Hmc65yTWS/CoWjuCgraN6g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12726436"
-Received: from xiaoyaol-hp-g830.ccr.corp.intel.com (HELO [10.124.240.106]) ([10.124.240.106])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 22:35:23 -0800
-Message-ID: <bf1428fd-464b-48e5-9d47-e8da5dd45a32@intel.com>
-Date: Mon, 30 Nov 2026 14:35:21 +0800
+        d=google.com; s=20260707; t=1796025740; x=1796630540; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rDxj1UgvRC0L/LWI8UJdaFZdtcdpymC1BxlqYNBa6GE=;
+        b=IsQQ93LAZuICPBNc6JjtwxacAfDfSe0GtjeHK1yHLB7Oqw1bVYDZp4Asmkd0DB1U7C
+         gjw3+goQRe6zUYiUNjkawsKagkRSNle2D14W3fxHW5aXAgKioDBiqlBFgUalAd4WYe3R
+         XHXJo4S/B2c7gk6/KH+5N4BowMW2AAjm7787140tt+dYD6pJncBphwZUxRtmDC5ZirB4
+         dS1JbqUvW4lJxbzy5xlgRUjJ4JGzFt1CD58cvU5KTgN+loHt4CJuvklovlEPLrtmPmex
+         MfTmhTmo/fgbxBqL+XHDnyqn2z17JsNOiqDyjss3aPzMCr8hFZW1bU7VcbSyXWDjI4mj
+         sGFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796025740; x=1796630540;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=rDxj1UgvRC0L/LWI8UJdaFZdtcdpymC1BxlqYNBa6GE=;
+        b=NygRrvmZ/EfMrP52QCj8VNXilzeO/XC/ASgAsZydJXhsB/cTQlqX4lDP+SmQB06hSH
+         0AJyBhmK/VnmLnjGj8KlBMCYfuVNFg2XrbLYCveeRN10GANXTvcnwZ+A2p6iFPkZ6Yw3
+         lzvxATkbptHPI4lafiD9mvd3OInL7gsAPhd1EpqNc3d+pxHIMLu8oLeh7fjLslVmwqNp
+         TEAWl7qn+gwYyCeYx6WgSMFuzIJFdRbRSz/vtFvUsLdN0IvQ97YCqoG/e0jiHZZKClDb
+         Q16IBWZEOjd6wfy5SB4ge3npcvKgxX3iUfmmvlSFb/+j4YA8xbCvvFGHUDEYxkKxRSXW
+         mHEA==
+X-Forwarded-Encrypted: i=1; AL+hErHDR/+PIaMRFSnVEF6Ye+A4WQQ0D+XzZFeun+5lVeCrQryjZW6Trru2RyXNVGJTMc6JYN+Fq5++/NUJ@lists.linux.dev
+X-Gm-Message-State: APuU4Z9eRNSI8r+dVJYGx7SS/ngBVvBY7OB809wR5vhIV5tL2ZAeEoqM
+	zMO3InufaHjxqTnh0JD9InYmbzqinK8T66juCnUZJwC16z0h5adFQITCE8FBwItS2eoB3x31M7B
+	fb4q4zP1EhbcaQnq7zJ0JeUJVwuHI2quxaesqhHI8
+X-Gm-Gg: AZFdTZenC+Rkl/7xHnTSYSO/AAaomenlpEZMhoND3d6Ec/pm6x7q6imJv1z1aDwO3gy
+	GcVfkwjPEjs/yaIM8uwfKzgY2t0qnxyZwXCb3KZuFAMcUZFJmb4BusocyX1kcFjwFQ9C164LaFi
+	4X7LitigSuecZZaoFbrXy4PoOrRnYY6lVYlKXk5sy1kNOzxxdphjUXypLQWY5Jwap5e/O0dbLm/
+	eWFPy+Pu8weN/eGQ6Nu8CP9UtnRO/EBlj2mol+OV1lPMPE7KLreFFAstv7GWckxR9xcgsW757h2
+	BS0kOmRdyRP5t749etJYMIdarkiRXZHJszqiAwbPVfoCeCgZlgGyaL+U3NZ28b5FcoM0/SXUFQJ
+	1C3iQtsfcnzLczi3lwozeaLtmVdr2DAOST8ZQfZXIhvu+E0Agsj7fOfbd96tWz2/axyjOFgWJV6
+	jQwCD4ck5sxRIWIAC8UvF1ZGgcWqm11nTmGrtBZ1YXiQ8cNK0=
+X-Received: by 2002:a05:6512:1250:b0:5c1:4cd1:131e with SMTP id
+ 2adb3069b0e04-5c21a261fbamr990505e87.11.1796025738504; Mon, 30 Nov 2026
+ 00:02:18 -0800 (PST)
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -72,158 +104,40 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 00/15] PCI/TSM: coco/tdx-guest: Implement TDX-Connect
- PCIe TDISP (phase2)
-To: "Tian, Kevin" <kevin.tian@intel.com>,
- "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "Duan, Zhenzhong" <zhenzhong.duan@intel.com>, "x86@kernel.org"
- <x86@kernel.org>
-Cc: "Hansen, Dave" <dave.hansen@intel.com>,
- "dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
- "kas@kernel.org" <kas@kernel.org>, "seanjc@google.com" <seanjc@google.com>,
- "mingo@redhat.com" <mingo@redhat.com>, "Peng, Chao P"
- <chao.p.peng@intel.com>, "pbonzini@redhat.com" <pbonzini@redhat.com>,
- "jgg@nvidia.com" <jgg@nvidia.com>,
- "aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
- "Verma, Vishal L" <vishal.l.verma@intel.com>, "hpa@zytor.com"
- <hpa@zytor.com>, "tglx@kernel.org" <tglx@kernel.org>,
- "nicolinc@nvidia.com" <nicolinc@nvidia.com>, "Gao, Chao"
- <chao.gao@intel.com>, "bp@alien8.de" <bp@alien8.de>,
- "aik@amd.com" <aik@amd.com>,
- "yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>
-References: <20260924041032.1096569-1-zhenzhong.duan@intel.com>
- <de1262f3-4097-4aa0-bcee-0dad05ec5538@intel.com>
- <8acf514600526e3a2b0af151b0fa8a7b7a779c81.camel@intel.com>
- <5b6837a8-f8bc-4e7f-8419-01853eecd531@intel.com>
- <244d504ddfefd2c2bfc17da62f71685dc8b4205c.camel@intel.com>
- <b87c690b-9be1-475a-a63a-eb0d7825d794@intel.com>
- <CO1PR11MB4835B54EDF27C7EFA4F113108C412@CO1PR11MB4835.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: Xiaoyao Li <xiaoyao.li@intel.com>
-In-Reply-To: <CO1PR11MB4835B54EDF27C7EFA4F113108C412@CO1PR11MB4835.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261123104233.95710-1-steven.price@arm.com> <20261123104233.95710-3-steven.price@arm.com>
+In-Reply-To: <20261123104233.95710-3-steven.price@arm.com>
+From: Fuad Tabba <tabba@google.com>
+Date: Mon, 30 Nov 2026 08:01:42 +0000
+X-Gm-Features: Aa3M54p6RROCOeZwhFYjmbz84v47I-Ua8_3-ZFyMvRi_divT3TUxV6AhRjLMNsE
+Message-ID: <CA+EHjTyUYSbzXu2bZKyWxgkrLwh+Pq+wL0MVgQvoSPcHSTRLFQ@mail.gmail.com>
+Subject: Re: [PATCH v4 02/11] KVM: arm64: CCA: Introduce Realms
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>, 
+	Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei <alexandru.elisei@arm.com>, 
+	Christoffer Dall <christoffer.dall@arm.com>, linux-coco@lists.linux.dev, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
+	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
+	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Kohei Enju <enju.kohei@fujitsu.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On 11/27/2026 4:13 PM, Tian, Kevin wrote:
->> From: Li, Xiaoyao <xiaoyao.li@intel.com>
->> Sent: Thursday, November 26, 2026 4:10 PM
->>
->> On 11/26/2026 1:47 AM, Edgecombe, Rick P wrote:
->>> On Wed, 2026-11-25 at 16:32 +0800, Xiaoyao Li wrote:
->>>> On 11/25/2026 3:41 AM, Edgecombe, Rick P wrote:
->>>>> On Tue, 2026-11-24 at 14:01 +0800, Xiaoyao Li wrote:
->>>>>> 1. The requirement of R8-R15 are reserved to 0 on TDG.DMAR.ACCEPT.
->>>>>>
->>>>>>    This is the first leaf in TDCALL/SEAMCALL that explicitly requires some
->>>>>>    unused  registers to be 0. Without justification of why it must to be
->>>>>> such,
->>>>>>    we are going to propose to remove this requirement and it helps drop
->>>>>> the
->>>>>>    PATCH 13.
-> 
-> TDG.VM.RD/WR and TDG.VP.RD/WR require RCX must be 0, so it's not
-> the first example.
+Hi Suzuki,
 
-I missed them. Thanks for catching this!
+On Mon, 23 Nov 2026 10:42:22 +0000, Steven Price <steven.price@arm.com> wrote:
+[...]
+> Introduce the Realm VM flavor and per-VM state tracking. Realm and
+> protected pKVM states are mutually exclusive, so share their storage
+> in kvm_arch. Adjust the protected VM helpers for the new flavor.
 
-I think they are reserved to 0 because their host SEAMCALL counterpart,
-TDH.MNG.RD/WR and TDH.VP.RD/WR, have R10 defined to identify the TD and VCPU.
-But for guest TDCALL, no need for such identifier. It is reasonable to reserve
-the R10 on TDG.VM.RD/WR and TDG.VP.RD/WR to make the API consistent with host
-side SEAMCALL and reserve the ability for future extension.
+nit: this patch no longer changes the helpers, only their pKVM callers
+in arm.c, etc...
 
-...
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 
->>
->> Re-accept of memory has the effect to reset the memory content 0. But re-
->> accept
->> of MMIO doesn't do any harm, as I see it.
-> 
-> dumb question - why would the guest want to re-accept a memory, in
-> different sizes? is there a concrete example?
-
-No. It's not telling that the guest wants to re-accept a memory, but telling
-that the success of re-accepting a memory has the semantic of "the memory is
-initialized to zero". This "resetting to 0" behavior sometimes causes problem so
-we don't want re-accept of memory to return success, but return an error code of
-TDX_PAGE_ALEARDY_ACCEPTED.
-
-But for MMIO, re-accept has no such additional semantic. It looks OK to return
-success for MMIO re-accept.
-
->>
->>> The guest could get confused about which MMIO address is mapped at a
->>> particular GPA?
->>
->> I'm not sure. Guest doesn't care the mapping between MMIO and GPA. The
->> TSM and
->> secure firmware will help validate that the host VMM has mapped the GPA to
->> the
->> correct MMIO resource of the corresponding haredware device.  And MMIO
->> cannot be
->> converted between shared/private back and forth runtime. During the
-> 
-> is it true? when the device transitions from locked to unlocked it then goes
-> from private to shared?
-
-My wording of "runtime" seems not that accurate. Let's say it this way. There
-are two states of a device, bound and unbound. During the lifetime of each
-state, whether the MMIO is private and shared is determined and we cannot change
-part of the MMIO into a different shared/private state.
-
->> lifetime,
->> guest kernel only needs to accept the private MMIO once after the device is
->> locked and accepted.
->>
->>> There must be some trusting intended as part of the operation or
->>> why even have the MMIO accept in the guest in the first place.
->>
->> We have two reasons:
->> 1. the same for the page accept. Accepting the page/MMIO by the guest
->> prevents
->> host from mapping a new page/MMIO to the GPA without guest's awareness.
->>
->> 2. TDX module will validate that the host maps the correct MMIO resource to
->> the
->> GPA.
->>
->>> So I think if we don't need the error, why even need the MMIO accept call
->> at
->>> all? But we probably want both.
->>
->> The ALREADY_ACCEPT error code and MMIO accept are two things. We care
->> if the
->> MMIO is accepted or not, but we don't care how many times the MMIO is
->> accepted.
->>
->>> And I also don't see a major simplicity benefit to dropping error. What is
->> the
->>> savings?
->>
->> It makes the guest code simpler that the guest doesn't need to implement
->> the
->> skipping itself.
-> 
-> simpler compared to treating ALREADY_ACCEPT as success?
-
-yes. If re-accept of MMIO will return ALREADY_ACCEPT. Even by treating it as
-success, guest code still needs something like below:
-
-diff --git a/arch/x86/coco/tdx/tdx_connect.c b/arch/x86/coco/tdx/tdx_connect.c
-index 01c12b459570..da049ea30764 100644
---- a/arch/x86/coco/tdx/tdx_connect.c
-+++ b/arch/x86/coco/tdx/tdx_connect.c
-@@ -69,7 +69,10 @@ int tdx_mcall_tdi_mmio_accept(struct pci_dev *dev,
-                .r9 = size >> PAGE_SHIFT,
-        };
-
--       ret = __tdcall(TDG_TDI_MMIO_ACCEPT, &args);
-+       do {
-+               ret = __tdcall_ret(TDG_TDI_MMIO_ACCEPT, &args);
-+       } while (TDCALL_RETURN_CODE(ret) == TDX_PAGE_ALREADY_ACCEPTED);
-+
-        if (!ret)
-                return 0;
+Cheers,
+/fuad
