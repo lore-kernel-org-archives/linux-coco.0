@@ -1,103 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048402;
-	b=COzFKOKXH/PM4ESQcs9nIgxdRJfa6jjm6XLNlyDreWKEJ7WBczeaMos0JIIe/T9yCQwY
-	 SlqxvV6qjtvXYJM/0lccezA55NF7DCaHqNgeXeTHv86r+K0CqjmNiHjgHSffQUJi44wgs
-	 2wgGriid7EDRGB705qF72thc1BT7/NciA81zfOscL9Jt+0F5cLn7kCyT4RMsNl3jtpd+X
-	 taMTroVkcAmWY9ZTzO1mo9JmIbvgCiEyJbr6a4KYSItO3sUmT/xK+uhcHqnMr2FPrEum7
-	 fGBNEhxm015r1OIMovaMgiDmiuCGX6Bd8xgwtXsgULOXmjZ3wXQxJ6xyG6FQUM5St3g==
+	t=1796048751;
+	b=zMRcjYYV0IB5SwJUROq/hxRE/2tEOMpTM265TI0sYTWxHqj5muyhYSrIt6aw0j58Gv3k
+	 YzisN3rbC4BFVXN/Vh3rRZUuxBaIuB/owrRfE8m5JjPshkQJskOTBihshOgkLrdl83C1Y
+	 vkSqgBq4mtJhFTLr46Vrl6OTCcf7Y6zAYWRYtau/ygLia9YhgZs7MVpgM+jmbw9hz8cdp
+	 xOVTS/TAHfw5toKJ1GaR5xqnkTT3PopR+gtmvry1uqMS7YLFejXvj3+iIwonmHp4WDiNc
+	 JzM+4WuwBjKDi+B4T4byVaE2N7biyTuqMu+hnMsGEZMXdNOBQif3eN7pH4nUOVx+8KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048402;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=7CtcVUGI1/fc//QAFc/0IZQlbIOE8eEHtGptu4HE0l8=;
-	b=2G482W5nZPqST/BPdIbsMHn97+ujo28b8xKSIDjSxkxLyYtGDuj/+8Pfv/m0aJ3cq9bK
-	 OyxFw27KEhk6G2bJI7qhQVAXyK9oQGX0kh/v+3L0IXelgwjq2Vh/fCGNPe+eAdo3A90bC
-	 IksFMpiH4l+neWOt+fkjikoOyBm20uc5WhP1fXD/hIlirThEPRVUCUR+NDtUkjS6GO/5q
-	 yOA+rSW3ExXyGhmI5LazfW8WZzTubYUgEbJi0vNaDkRF46GjvAMeTl8/Ooqf7ev7yL4iR
-	 yKzMWHc6aq4M+Hem72QH4qwlr6ZgWTg+MIKC4tEpVqa7DSBT4th7Z1yPyr0T7DQs9uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048751;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=aSH1doEDgwOIlN5DPT1131M3j58wldENs/AqLN4P0EU=;
+	b=AffxnkOUfMub5zCVy6VD2zwKozH3Tx5uKB9SR1aEkgcbVwr+kXFe+TB+odBS967YgGv4
+	 sAA2ZbEk69K4PIk3CPiG90XHaIXoIK1tfKHV1Eo5ldQChFkmpt2Ax+5bJsjETLCKwmoC6
+	 zjeaVtsqueHAbLXzZWvSD5A4aa1gGN4dHY94XkBZdY1TLkxhtcY3Zf5taHreMEiWCYWnk
+	 a92e2nm9GlWrgxxxhbsYRV5ry0WJzbEa/eCnuWgFfRF0isFjqU2lUGt4tsK31cGU3tYdj
+	 4pqyZL0Hdx0B+w90+1LKGexSyDl+kRT0XorOIbnsx75DtScJ9iv4hEdhqczBbHnaPiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=nAaSG3sP;
-	arc=none smtp.remote-ip=209.85.167.44
-Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13656606A68D
-	for <linux-coco@lists.linux.dev>; Mon, 30 Nov 2026 14:20:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13656606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=gLDIuLid;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 57061606A31C;
+	Mon, 30 Nov 2026 14:25:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57061606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=nAaSG3sP
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5be4fea434bso9868128e87.1
-        for <linux-coco@lists.linux.dev>; Mon, 30 Nov 2026 06:20:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796048399; x=1796653199; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7CtcVUGI1/fc//QAFc/0IZQlbIOE8eEHtGptu4HE0l8=;
-        b=nAaSG3sPnraKMX1jn28BMxZ8g6uC2MyZwPFnMN0fsB0zBUUakkOxnBNfsKpbEUXnay
-         1MyzD7Zs5Rfi0tK34Wu2TqZbUrfhxsxISxJ0qCakbosWuNyulyg5AtQIAHYKvHB+Rnkk
-         vyRF5AaU8wyHkOwtCMwPXInTvoDE+Y5TBOXcri9SWS8NGPGcDsRDPjuYfDW9kDse+Gh8
-         U6z6fFkp+mQXYSjjhebumM6myJ0AUjWgVfUF/Dj60w5G63Nv76NqmekIct0cj6UEHjUF
-         V5YnirjO1pBXR4vqWqV1ZMme8oXcyGOsmdO3/5sMiOfghet9ldXof7JrhCwOifz0mIWR
-         l+ig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796048399; x=1796653199;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7CtcVUGI1/fc//QAFc/0IZQlbIOE8eEHtGptu4HE0l8=;
-        b=IVL8W/7lmfFrnx2HGed3KqxsPhLtz9LVah9fUn8ES2cCuJak0wPBlirZSsitGEA7zT
-         mqT1bePFCo9twrHwJTnH1IthqU/EG6U1xwLIRJEzfKvHb+oSjZcbgWQ9uw6+XCxWv5K+
-         jeOTEXTPG6aNFtG7O9+aB/s/BZ/5sAxFj4JZDYTkBrNX5mzGZnpKkY+Mm3jr3j9yW/5+
-         YalIu37AjwgH+3Ol08esaTT+t8JMxMrwz8XVET4U0h1CU+JDWPdkzIDIg+rOfBNAcUDE
-         YmxZW+xR+UTyzqYWuYXNthMS5hipdED7fH6CSe6HGR8PeMvQ/9qAboWqLHLEG43l8Lgb
-         DiCw==
-X-Gm-Message-State: APuU4Z++JIE7VX2NPbPKyK4wcA4yoz5t6/7BX8usNwWOTgvA96OpJJSt
-	RIvqd+Yz5mokT9xwIF5sslrTboTOhZPAAz18bqnpKnzs+cZPro3mefqaAauPc2z1PuA=
-X-Gm-Gg: AZFdTZc+Sz5XiJpvvCY1FKgSunjsUDPpTtx7Wt57YYM/u6Y1swWENWe1K9ze2hDfk/9
-	YOrcd0UN0oOyBt8Y6mMvzyd+VQvgQPhtlGF1qSMSuFIiV8o8okdrjj/D/fqxUSwdIqXA30mwDe2
-	hUoVnUsxqbkZrf/WN6uGyHx5nA/T1+uqkF53CXh4fGsJj4NfkiNOlDzhF4FyBd12IZ+nSHmqTG7
-	vn1d7CZsPNB35JDlu+zzlkZOc5rF4xswCqw+mD0ozM1lCGKIoQIuQxHc5tEemJX+buubBzmpnXl
-	TS84zDgHLghniMIz+OdHq7P1adzmLklDGvPWNha5efSCaCPPqxJGSXp90/zH0AXHObAvYH2idfM
-	fy3OGGVNHxt4P6ZJzmXceAEnMBVpLyfH+WCLOu/FEGJcRmTWwNMmutVxS3KelKiE5iUsmK3I1/N
-	FiRQzhImyXnxr9M0RrU+wQacfvo4hnuVRjkgLEl08xpv1e3nGj+881Bhv1pN5amCWSymkC4/niE
-	nLCOJ9uSMvNpAWLNtiioO35iiGQm26uhuAmeZfeYNieXVekJCZ8FM5W8T5BGeuB0kxCiceAkTbR
-	2KiCX1MYZZLHuCFxmonKoX6alIoj6JEw48Tkkbdq
-X-Received: by 2002:a05:6512:401d:b0:5c3:38ba:937e with SMTP id 2adb3069b0e04-5c338ba9530mr3590064e87.13.1796048399105;
-        Mon, 30 Nov 2026 06:19:59 -0800 (PST)
-Received: from localhost ([140.209.217.212])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bcf332c9sm8416352e87.7.2026.11.30.06.19.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 06:19:58 -0800 (PST)
-Date: Mon, 30 Nov 2026 15:19:54 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
-	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
-	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance
- core
-Message-ID: <aw2B8Bz6hClyrtUY@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-4-jiri@resnulli.us>
- <179573913907.519186.16798649738277789303.b4-review@b4>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=gLDIuLid
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6450A1655;
+	Mon, 30 Nov 2026 06:25:46 -0800 (PST)
+Received: from e122027.arm.com (unknown [10.57.63.145])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 532193F7D8;
+	Mon, 30 Nov 2026 06:25:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796048749; bh=xL3WWgSH8xMsLvAJgiHcpkPHTYzKj9tsyAD6TqaMxzA=;
+	h=From:To:Cc:Subject:Date:From;
+	b=gLDIuLidG7+SuEC05BgLp4z4a+/bervtG7LrzVveCMGn3ppgcyCaZh0LPNdI5G7yK
+	 RQ3UdWk/cVOumWAhtnu0o8wrkM8j0McOj91h+0fCWCTPR8Ulp2kSyXYhNW3FvzBoHY
+	 cQz5LWsaNM7xKj9ZU6hu2eXD9qVJ4XDMSnVqD/KU=
+From: Steven Price <steven.price@arm.com>
+To: kvm@vger.kernel.org,
+	kvmarm@lists.linux.dev
+Cc: Steven Price <steven.price@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	James Morse <james.morse@arm.com>,
+	Oliver Upton <oliver.upton@linux.dev>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Joey Gouly <joey.gouly@arm.com>,
+	Alexandru Elisei <alexandru.elisei@arm.com>,
+	Christoffer Dall <christoffer.dall@arm.com>,
+	Fuad Tabba <tabba@google.com>,
+	linux-coco@lists.linux.dev,
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+	Gavin Shan <gshan@redhat.com>,
+	Shanker Donthineni <sdonthineni@nvidia.com>,
+	Alper Gun <alpergun@google.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+	Emi Kisanuki <fj0570is@fujitsu.com>,
+	Vishal Annapurve <vannapurve@google.com>,
+	WeiLin.Chang@arm.com,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Kohei Enju <enju.kohei@fujitsu.com>
+Subject: [PATCH v5 00/11] KVM: arm64: CCA: Prepare Realm memory management
+Date: Mon, 30 Nov 2026 14:25:21 +0000
+Message-ID: <20261130142534.219108-1-steven.price@arm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -107,222 +82,118 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179573913907.519186.16798649738277789303.b4-review@b4>
+Content-Transfer-Encoding: 8bit
 
-Fri, Nov 27, 2026 at 01:25:39AM +0100, jgg@nvidia.com wrote:
->> Add provider validation, instance registration and lifecycle management
->> for the attestation family. Each instance is a device of the attestation
->> class, with a node under /dev/attestation/, and embeds its CTLV
->> instance and node.
->> 
->> The provider descriptor is one immutable evidence and MR contract; MR
->> state follows in the next patch. The core object can be compile-checked
->> here. CONFIG_ATTESTATION remains unwired until the CTLV handlers land.
->> 
->> Assisted-by: Cursor: GPT-5.6 Sol
->> Assisted-by: Cursor: Claude Opus 5.5
->> Signed-off-by: Jiri Pirko <jiri@nvidia.com>
->> ---
->> RFC->RFCv2:
->> - gave attestation its own device, class and /dev/attestation/ nodes,
->>   each a struct ctlv_device
->> - dropped the goto from attestation_registry_insert()
->> - noted that instance indexes are never reused
->> - selected CRYPTO_HASH_INFO
->> - selected CTLV instead of depending on it
->> - kept each guard() on one line
->> - dropped the journal from the Kconfig help
->> - dropped read(), poll() and the event teardown
->> - refused hash algorithms the hash-algo enum does not list
->> - gave each evidence object a class and the formats it may have
->> - dropped max_total_output_length
->> - took each signed object's challenge lengths as a list, ascending
->>   and disjoint
->> - left the object count and challenge length limits to CTLV
->> - added attestation_evidence_write(), for blobs of any length
->> - let a request omit the challenge
->> - separated the steps of the longer functions
->> - took an MR's algorithms in any order, each once
->> - let mr_extend get the digests of some of an MR's banks
->> - required mr_read of a provider with MRs, as every MR can be read
->> - said that an MR's extend cap is fixed
->> - took the UAPI headers from include/uapi/ctlv/
->> - named evidence objects by ID, and had the provider give each
->>   result's format
->> ---
->>  MAINTAINERS                         |   1 +
->>  drivers/attestation/Kconfig         |  12 +
->>  drivers/attestation/Makefile        |   4 +
->>  drivers/attestation/core/core.c     | 429 ++++++++++++++++++++++++++++
->>  drivers/attestation/core/internal.h |  21 ++
->
->Traditionally subsystems put their core code in the top dir and
->drivers in sub dirs, or loose in the main dir too. The really big big
->subsystems use a subdir for core.
+This series adds the memory management plumbing for CCA, building on the
+basic RMM support [1]. Thanks to everyone who reviewed and tested the
+earlier versions.
 
-Okay. Makes sense.
+The patches introduce internal Realm VM state, prepare Realm stage-2
+setup and teardown, and provide RTT mapping and invalidation helpers.
+Realm memslots are restricted to the lower half of the IPA space because
+the protected and shared halves alias each other. The final patch
+connects the helpers to KVM's stage-2 MMU operations.
 
+This is the memory management portion of the larger Realm host series.
+Realm descriptor creation, REC entry and exit, activation, and the new
+uAPI follow in the integration stack. This series alone does not enable
+Realm creation.
 
->
->I think in this case we should skip the core/ subdir. Linus has also
->complained about the directory name stuttering like core/core.c in the
->past.
->
->> [ ... 78 lines skipped ... ]
->> +/* A reply carries only what hash-algo in ctlv-attestation.yaml lists. */
->> +static bool attestation_algorithm_valid(enum hash_algo algorithm)
->> +{
->> +	return algorithm >= 0 && algorithm <= HASH_ALGO_SHA3_512 && hash_digest_size[algorithm] &&
->> +	       hash_digest_size[algorithm] <= HASH_MAX_DIGESTSIZE;
->
-><= HASH_ALGO_SHA3_512 should be < ARRAY_SIZE(hash_digest_size) ?
+The integration branch [2] includes Realm creation, REC entry and exit,
+and the remaining host support on top of this series. The MM branch [3]
+contains just this series.
 
-Sure.
+Changes since v4:
+- Permit private-only guest_memfd backing by dropping the arm64 memslot
+  check that previously required mmap-capable guest_memfd.
+- Restrict Realm memslots to the protected IPA half and advertise Realm
+  private-memory support in separate patches. Remove the early
+  post-creation Realm memslot change restriction; faults validate the
+  guest_memfd state when mappings are made.
+- Unmap only private mappings during Realm teardown. Drop RTT folding
+  during unmap; shared invalidation uses atomic splits and unmaps the
+  enclosing block if a split cannot be allocated.
+- Preserve completed RMI mappings on partial failure or interruption,
+  and account for partially mapped writable backing memory.
+- Skip stage-2 debugfs dumps for Realms because the host cannot read
+  their RTTs.
 
+Changes since v3:
+- Keep pKVM-specific protected VM handling in the nVHE path and move
+  stage-2 destruction dispatch before basic Realm infrastructure.
+- Derive the Realm RTT start level from VTCR, matching KVM's minimum
+  two-level stage-2 layout for narrow IPAs on 64K-page hosts.
+- Split Realm guest_memfd and userspace-backed faults into dedicated
+  paths, leaving the native fault handlers unchanged.
+- Unmap earlier shared mappings when a later RMI map call fails.
+- Clarify the early memslot validation rationale and the arm64-wide
+  effect of in-place guest_memfd conversion.
 
->
->> +}
->> +
->> +static int attestation_mr_props_validate(const struct attestation_provider *provider,
->> +					 const struct attestation_mr_props *props)
->> +{
->> +	DECLARE_BITMAP(seen, HASH_ALGO__LAST) = {};
->> +	size_t index;
->> +
->> +	if (!props || !props->name || !*props->name || strlen(props->name) > 128 ||
->> +	    !props->algorithms || !props->algorithms_count || props->algorithms_count > 23)
->> +		return -EINVAL;
->
->The magic numbers should come from someplace..
+Changes since v2:
+- Move RMM mode reservation and RMI availability and feature checks to
+  the integration stack.
+- Require mmap-capable guest_memfd backing for all arm64 VMs and route
+  all guest_memfd faults through gmem_abort().
+- Store the Realm Descriptor physical address from initial Realm setup,
+  and improve SRO cleanup and RTT teardown error handling.
+- Use a local MMU cache for RTT invalidation, handle failed splits, and
+  validate returned RTT levels.
+- Bound protected RMI mapping calls to the encoded range and tighten
+  RTT creation, retry, and error handling.
+- Split common stage-2 destruction dispatch into its own patch before
+  registering the Realm stage-2 MMU operations.
 
-Agreed.
+Changes since v1:
+- Add a guest_memfd prerequisite patch that checks whether the backing
+  file supports mmap when preparing an arm64 memslot.
+- Combine the RMI availability and feature checks into one patch, and
+  move Realm vCPU feature restrictions to the integration stack.
+- Correct Realm IPA sizing and RTT teardown, including teardown before
+  activation, RTT accounting, and handling of missing or folded RTTs.
+- Rework RTT mapping to respect IPA and physical alignment, handle
+  partial RMI progress, and retry interrupted operations.
+- Preserve private mappings when a Realm guest_memfd memslot deletion is
+  rejected, and tighten Realm fault handling and stage-2 destruction.
 
->
->> +	for (index = 0; index < props->algorithms_count; index++) {
->> +		enum hash_algo algorithm = props->algorithms[index];
->> +
->> +		if (!attestation_algorithm_valid(algorithm) ||
->> +		    __test_and_set_bit(algorithm, seen))
->> +			return -EINVAL;
->> +	}
->> +	if (props->extendable && !provider->mr_extend)
->> +		return -EINVAL;
->> +	return 0;
->> +}
->> +
->> +/* What device-get and evidence-get carry, as ctlv-attestation.yaml bounds it. */
->> +#define ATTESTATION_EVIDENCE_OBJECTS_MAX 16
->> +#define ATTESTATION_EVIDENCE_FORMATS_MAX 4
->> +#define ATTESTATION_CHALLENGE_LENGTHS_MAX 8
->> +#define ATTESTATION_CHALLENGE_MAX 4096
->
->> +/* Moves with each value appended to evidence-format. */
->> +#define ATTESTATION_EVIDENCE_FORMAT_LAST CTLV_ATTESTATION_EVIDENCE_FORMAT_CCEL
->
->Should the general schema processor be checking these? Seems odd they
->are just open coded here when it has the information..
+[1] https://lore.kernel.org/all/20261007073537.2454351-1-suzuki.poulose@arm.com/
+[2] https://gitlab.arm.com/linux-arm/linux-cca
+    branch: cca-host-mm/v5/integration
+[3] https://gitlab.arm.com/linux-arm/linux-cca
+    branch: cca-host-mm/v5/mm
 
-Agreed, The generator will emit the bounds the spec declares as
-constants, and the core will use those, so nothing is open coded and
-a regen follows the spec. The checks stay where they are, as they
-fail a provider at probe; the schema processor does check the same
-when a reply is built, but only then, and with a warning.
+Steven Price (7):
+  KVM: arm64: guest_memfd: Drop mmap requirement for memslots
+  KVM: arm64: Dispatch stage-2 destruction by VM flavor
+  KVM: arm64: CCA: Add basic infrastructure for creating a realm
+  KVM: arm64: CCA: Destroy RTTs
+  KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers
+  KVM: arm64: CCA: Advertise private memory support for Realms
+  KVM: arm64: CCA: Support runtime faulting of memory
 
+Suzuki K Poulose (4):
+  KVM: arm64: CCA: Introduce Realms
+  KVM: arm64: Pass range filter to stage2_unmap_range
+  KVM: arm64: CCA: Restrict Realm memslots to the lower IPA half
+  KVM: arm64: CCA: Add Realm stage-2 MMU operations
 
->
->> [ ... 110 lines skipped ... ]
->> +static int attestation_registry_insert(struct attestation_dev *att)
->> +{
->> +	unsigned long index;
->> +	void *old;
->> +	int ret;
->> +
->> +	guard(mutex)(&attestation_registry_lock);
->> +	if (attestation_next_index > UINT_MAX)
->> +		return -ENOSPC;
->> +	index = attestation_next_index;
->> +	ret = xa_reserve(&attestation_instances, index, GFP_KERNEL);
->
->This is usually written as xa_alloc_cyclic()
->
->> +	if (ret)
->> +		return ret;
->> +
->> +	xa_lock(&attestation_instances);
->> +	if (attestation_parent_exists(att->node.dev.parent)) {
->
->Why? What's the issue if a device wants a bunch of attestation end points?
->
->> [ ... 19 lines skipped ... ]
->> +bool attestation_registered(struct attestation_dev *att)
->> +{
->> +	bool registered;
->> +
->> +	lockdep_assert_held(&att->lock);
->> +	xa_lock(&attestation_instances);
->> +	registered = xa_get_mark(&attestation_instances, att->index, ATTESTATION_REGISTERED);
->> +	xa_unlock(&attestation_instances);
->
->No need for the spinlock here
->
->> [ ... 50 lines skipped ... ]
->> +static int attestation_op_pre(struct ctlv *ctlv, struct ctlv_op_ctx *ctx)
->> +{
->> +	struct attestation_dev *att = attestation_from_ctlv(ctlv);
->> +
->> +	mutex_lock(&att->lock);
->> +	if (!attestation_registered(att)) {
->> +		mutex_unlock(&att->lock);
->> +		return -ENODEV;
->> +	}
->
->I'm struggling to figure out why there is an xa mark, it doesn't seem
->needed by anything?
->
->The revoke flow is already handled by the common code with:
->
->	scoped_guard(rwsem_read, &ctlv->registration_lock) {
->		if (!ctlv->registered || !ctlv->family)
->			return -ENODEV;
->		ret = ctlv_op_exec(cfile, &exec, snapshot, &reply, &reply_len);
->	}
->
->Why does it need two layers of the same thing?
->
->In fact, why does the xarray exist at all? Its only purpose is to
->de-duplicate the parent, which seems pointless and not something a
->subsystem should do. Seems like it can be removed. It is confusing
->that the xarray gives an id but then the ctlv has an idr which then
->gives a different id.
+ arch/arm64/include/asm/kvm_emulate.h |  29 +
+ arch/arm64/include/asm/kvm_host.h    |  27 +-
+ arch/arm64/include/asm/kvm_mmu.h     |   9 +-
+ arch/arm64/include/asm/kvm_rmi.h     | 107 ++++
+ arch/arm64/kvm/Kconfig               |   1 +
+ arch/arm64/kvm/Makefile              |   2 +-
+ arch/arm64/kvm/arm.c                 |  13 +-
+ arch/arm64/kvm/mmu.c                 | 313 +++++++++--
+ arch/arm64/kvm/pkvm.c                |   2 +-
+ arch/arm64/kvm/psci.c                |   3 +-
+ arch/arm64/kvm/ptdump.c              |   4 +-
+ arch/arm64/kvm/rmi.c                 | 808 +++++++++++++++++++++++++++
+ drivers/firmware/arm_rmm/rmi.c       |  10 -
+ include/linux/arm-rmi-cmds.h         |   8 +
+ 14 files changed, 1273 insertions(+), 63 deletions(-)
+ create mode 100644 arch/arm64/include/asm/kvm_rmi.h
+ create mode 100644 arch/arm64/kvm/rmi.c
 
-You are right, nothing in this series needs it. It is there for
-in-kernel consumers, like IMA. It selects an instance by its parent
-and holds on to it by index. I'll take the registry out of this series
-and leave revoke to CTLV.
+-- 
+2.43.0
 
-After IMA is work will be posted, I'll look at finding the instance
-through the class device instead, so there is one ID and no limit on the
-endpoints of a parent.
-
-
->
->> [ ... 146 lines skipped ... ]
->> +static void __exit attestation_module_exit(void)
->> +{
->> +	WARN_ON_ONCE(!xa_empty(&attestation_instances));
->> +	xa_destroy(&attestation_instances);
->> +	ctlv_device_class_unregister(&attestation_class);
->> +}
->> +
->> +module_init(attestation_module_init);
->> +module_exit(attestation_module_exit);
->
->subsys_init
-
-Okay. Thanks!
-
->
->-- 
->Jason
