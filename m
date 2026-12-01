@@ -1,49 +1,42 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144189;
-	b=OjNCaPjV3OOSpezTrOKj+fOFPFYZCxX7LosGN2DAhsLZB8oElPrbqod2lrDwosVHsCVK
-	 wVIgMqffr0A8QQcgyv2BZASYuCvVR6JqeIM3OQelmyfEMYM+0vC6OsLlfGyZa/CZ3urFG
-	 xyzwqhBmpLkWxOv/kqh8Ftsb9VRZLkroSwrQjUn5mLIAfzwdz7Eo/4yimbOag19hutMMS
-	 g0VmYmUkGJG9pZLLti1tUo9A5qkL0QgkTgCDe0CU8D3ycLMXoE9gTvoslNfLCtwrJV+8T
-	 nnxYVUQc0vm+/zqXZvoKHn0wPgIwVAkRDHHjvdksFtEUNQh5uG/nYB0E3tmOoyCQFNg==
+	t=1796144782;
+	b=MlY4JUlbo1uQYIChPQV+1GrHIq93uppw1vbS/HeWHTa+kg3IPen/CiAVBTx+h7c3z7o+
+	 CE2K62gsynWl9Vvy35D2Fk6dJe5Fuc+DwlNNQwcIi66T/gYkogz54d5tyQvRfrf8sQMNH
+	 TSb9IEvfjJ3W1jJnpeBPqMdKsXj3EEzQJLz++EoSa/cGLBz7m3bEfB4Cwl76sCZArG6zy
+	 K1cyhsKcFBfDraN/JTabpFg/Vpq341TNSkLdaanmKCCH5SJmNn+8GGPjlcxrNyBrsLLL0
+	 K98gGHO7OqiR+tHUdBN9/Xi9+MKzflBIonXD/odgPkuwC5gE+Z5G6dxI3iao758zNrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144189;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=p2iMvUA5Vw5iJK2R2gammA5hcS3LKWHe1Mkiww5Nf7w=;
-	b=2BDNdALI0Fp7y/SIBUtOtnQOu4gLpIbi1PTOU78gm41xwJ/LbwNFC7joU6r9AMjbfd3x
-	 2my93dVp/69aQGyMdapq55P1HScNmO8ozFzMxuFxCSQk/nFMlgs0F6Eco8Gc2mNIIoSld
-	 34ab/dRUrUjVPZqkiIloBQdpKFx1ZhoZC+0aKfCZy/7Q8+qf/6wALRE5MTHMaf5E9PrOo
-	 s9IVLtWKaAtnRhZCUBA2hEbO4hVzjcjErDOnyoOgcsqXFK196RW1qyLifrUDlfxcj0AmD
-	 /DM8bihiEqeokJrX6mFHnJl5TypAAX2ecCIimwNyJxTxzXHCughdHtN0oBHgq+0EI9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144782;
+	h=DMARC-Filter:Received:Date:From:To:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
+	bh=xDbalgzEAw/WnFSbBGkgGjKeJW+sRal2no/fT1tGXpI=;
+	b=kQxcY4SFcmkLIJg9mwxHQ+H87zVdhV1629k8LpMStE6Su+Bis5NMc1RnD/tLESLNyEG4
+	 8PwdGgUjw7HZXwub2xWbymNSqNT5SqOTUB139zyW7vxG1SA9ZstTsxdsaEkvlDJg0UgRc
+	 MN4KOQ97UVGpVyoKUIDnfFtSVdIj0fuSXVUuRknijn3KYyT39t9OG+64LSsyl7VA4jLx/
+	 TS2xCk6KUW6sK0Ix/famMU9Fcv6Pa/CW8wPQf1SQgUy4gXmpKeq+cE46t5D2KtLrWTIVk
+	 XCSAQpkKMxUEedi9k8nJisNyOs2g15gXMZsnYLyeFBiitpYlEh3XcIAyYQcZspnE89A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kLxbxEK+;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AE8A6606A322;
-	Tue,  1 Dec 2026 16:56:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE8A6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kLxbxEK+
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 92CD11575;
-	Tue,  1 Dec 2026 08:56:24 -0800 (PST)
-Received: from [10.57.33.131] (unknown [10.57.33.131])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EC7D43F86F;
-	Tue,  1 Dec 2026 08:56:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796144187; bh=3bInKBW5u38Eso0NKj+LH2HeR+0/dBGbvM9d0K4dyWw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=kLxbxEK+wova674dT2yntUiiGl6ulLkOGsPepgS3csRP1BXj2VQ3FTvyj049d7utw
-	 XKk5fQfs7B4IYWrQPifg7JXr9qveiCQsN+hGs4nJaTGoJNQigtst2ESUQrsyLjbYEO
-	 UjzkZdcNNGBTL1ClG7C0LFpdKzlV2dqtdDpxUxV4=
-Message-ID: <eeb72b6c-1f26-4cb4-8ede-cfd0b3145bad@arm.com>
-Date: Tue, 1 Dec 2026 16:56:22 +0000
+	dmarc=none header.from=8bytes.org;
+	spf=pass smtp.mailfrom=8bytes.org;
+	arc=none smtp.remote-ip=85.214.250.239
+Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9B5AF606A31A;
+	Tue,  1 Dec 2026 17:06:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B5AF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
+Received: from 8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.8bytes.org (Postfix) with ESMTPSA id 35DAA2453C1;
+	Tue,  1 Dec 2026 18:06:20 +0100 (CET)
+Date: Tue, 1 Dec 2026 18:06:19 +0100
+From: =?utf-8?B?SsO2cmcgUsO2ZGVs?= <joro@8bytes.org>
+To: coconut-svsm@lists.linux.dev, linux-coco@lists.linux.dev
+Subject: SVSM Development Call December 2nd, 2026
+Message-ID: <aw79zcfFV1WktK7a@8bytes.org>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -53,42 +46,37 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 05/11] KVM: arm64: CCA: Add basic infrastructure for
- creating a realm
-Content-Language: en-GB
-To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org,
- kvmarm@lists.linux.dev
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
- <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
- Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>
-References: <20261130142534.219108-1-steven.price@arm.com>
- <20261130142534.219108-6-steven.price@arm.com>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <20261130142534.219108-6-steven.price@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-On 30/11/2026 14:25, Steven Price wrote:
-> Introduce the skeleton functions for creating and destroying a realm.
-> The requested IPA size is checked against both the KVM and RMM limits.
-> 
-> The actual work of constructing the realm will be added in future
-> patches.
-> 
-> Signed-off-by: Steven Price <steven.price@arm.com>
+Hi,
 
-Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+Here is the call for agenda items for this weeks SVSM development call.  Please
+send any agenda items you have in mind as a reply to this email or raise them
+in the meeting.
 
+Currently on the agenda:
 
+	- Discussion with SVSM downstream consumers (Linux distros, CSPs, ...,
+	  ?) and the community about requirements around Rust compiler
+	  updates.
+
+	- New GitHub PR state handling proposal involving the Draft PR state.
+
+	- Handling of TCG TPM security fixes.
+
+We will use the LF Zoom instance. Details of the meeting  can be found in our
+governance repository at:
+
+	https://github.com/coconut-svsm/governance
+
+The link to the COCONUT-SVSM calendar is:
+
+	https://zoom-lfx.platform.linuxfoundation.org/meetings/coconut-svsm?view=week
+
+The meeting will be recorded and the recording eventually published.
+
+Regards,
+
+	Jörg
