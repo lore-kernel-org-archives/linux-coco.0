@@ -1,49 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796212178;
-	b=L+8qrbF4jZ0kgavxm6O8y8mDvE0ZilAQGuhi/R3Vj+JzV8PTzv2SFHIYWHqOX+AqUhvF
-	 4ebTOLBZFAlL2Tc5t0k9PTC9YhKhlsH7154km6KRbYZCI5OrcOL2ZSMRDJFwh+MZ5mQcj
-	 1c8DpwHsInVG1Az3ccZ3DtF1Umg/wRgJOQLsyCkdzHc4aA0tid1EUMFdpTyr7g26N8/I/
-	 UVJtskGJqi3m6FD6vIdWL4n3VyxB4mmo4zTNBHuVQalHosZVGvzbvc5WVsqL1331UJVSv
-	 KjverA+TxUDQEwlXOYCwwFA8Ppnee5gdoqj2Kcdpsp3DHOs7GR0RgwfnK5hr9eikcmQ==
+	t=1796214554;
+	b=ECWqP9z2NVS/GhWwC9bRf96bBCWanLfuh99DrVpRON5/0hb6LDw/OZkrvCiemFf28Fch
+	 0cieXe9Fd2DWV8Mopa5KFMAGFzKU3NVUeV/k0iNfekyF3SPivstDQiujuLzZP+TfflGmZ
+	 Vyr9bxt6RIgRmyUwcFwJXnB4ZC6+s2LuCpdYJxv5MQAwnFssUHpPoLcJJ7m2fgj+KO1VN
+	 q/XL7J+V4drngFIN8Jv4yOevTG9hJX7jXEOh0A60FbqK+DLWqEVUztT2WHPMQpO1koW29
+	 +/IxMatOsUKY5gl68wVYXGWh3f/zy+ZYi1EP4Eqn2zTH6Q918AvSESX6OfKFD2+qzpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796212178;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=/mlRp0x4Nv/gTV4EnNeKr6RoKg1t/SDB6BDr6uhexdc=;
-	b=YgtN/r7Ja61BgA07in62JA/AlR5PjhA1N6a72bpIFZxJ04Iyu4vfI39ZYb05e58qj5sT
-	 RE9hJHZClqhc7DxqVTkb43b9sMp1wL1pc2kwthwrTX+rM/NZvYdI125HbQ0mP2RyW/Ojk
-	 TotCLLIiEONEV6SmnI/aU9x9F51Ya4AEeZth0ipw/ADQ6a4BEPO2AOpLkUcCk6jey6IGE
-	 DOgOhitqu5vOYwAPZhM6LX0ERZlHgPCypnOSj6rJLkR0nRsSokJMhSSJGHYJgEuv8kXZ1
-	 JnVyR+pdfIkeIg1k6qz7t53EdEcDQXzcKKLwQaB6tVUTQMXblf339ygFQe+ke1UAEaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214554;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=R/VOeYQxYCJazqzdQMM+3t4n0Uovc8cZEIfIkDkVB7M=;
+	b=zlfYQSdJc8hNzXzaEs0CYvC7VfoNC/9b7S+U1LSnG4YPlmrEBdu15Uumrcy16JaWXFIY
+	 WSsd8J9J/UxKX6fEjfENij2Z7XQW49Y7ViHQfQg59T07PT/Xgmjo2XYROfBoLsF2t051I
+	 oDyH4MadVWD7Yn9cSxOIAnqU+QycsjXAlYmWDku5DVZJxeAR2WEC1k514EHIQMd3B/1Mm
+	 eD3QCM4Yn5rwwS2Exn+e57yHEB1viVkSkzc8h1pvTDJN8zUf3mEWdlkX/7sjpLPeNK4os
+	 9/5MynVs/K3l71RCYnxSLJspqnzxzXsWF/Z5vW/LA3nrq2wvS0fWxBiL9ywh3OJEP/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="HlK/iCFz";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6FBD4606A329;
-	Wed,  2 Dec 2026 11:49:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FBD4606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AnQMf+dr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A92606A31A;
+	Wed,  2 Dec 2026 12:29:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HlK/iCFz
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0E6F81682;
-	Wed,  2 Dec 2026 03:49:35 -0800 (PST)
-Received: from [10.57.53.204] (unknown [10.57.53.204])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7066A3F7D8;
-	Wed,  2 Dec 2026 03:49:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796212177; bh=QpeYVi9fM/LoaZyBb6FhExLHVFrnrwvNt6pAHFrR/x8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=HlK/iCFzvJ+U3/7gTfTocL+/8wn5YkPoRxLbwcPIZAtghnUF+mTnFD8xpIR/MV5BM
-	 9xsTe8Cd+5HOT7a4fey71+NsM0DWrTvTtmKbKAVWRsF03XK2qJNHN2b5s33cOuDrkB
-	 dz5HgJ1+X1vDyQbguCTpQ1ukUJsUjVwJ7AQkBDII=
-Message-ID: <cd9f627d-00d6-4355-bc7e-db792bd3dd8c@arm.com>
-Date: Wed, 2 Dec 2026 11:49:29 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AnQMf+dr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD9EA1F000C1;
+	Wed,  2 Dec 2026 12:29:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796214553;
+	bh=R/VOeYQxYCJazqzdQMM+3t4n0Uovc8cZEIfIkDkVB7M=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=AnQMf+dr9lmBhK79r+xO/7joVcgjyjqQEAoeWOue4X40ZMcEIq3K77fFW7lJikjOJ
+	 caKELHxHMmaUYwxvWxwwmgfIKIgRDw/rr++aaIZVIdjHvolntL7+pauark8PV5r6Ld
+	 NhSkwmZORVHl7WeDyUD9qEXAuwEGkf+u6PG1/rnZiNCvE3UKvlVFjiNKs6QCCcXdwa
+	 uwzPn2mw2Buxv8k8Db33fta/CzKl+/mig5co6anMXgYBlYcNaP0kTSq1M14htyi58E
+	 3rX0SIJHDq/LwaRpha1bG6hm9LsnFdyFwr4g9ZT4cCcgOCIuzkqvSp220X3gct73CE
+	 2LmikxXQ+lTsw==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Xu Yilun <yilun.xu@linux.intel.com>
+Cc: linux-coco@lists.linux.dev, Alex Williamson <alex@shazbot.org>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jacob Pan <jacob.pan@linux.microsoft.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Krishna Reddy <vdumpa@nvidia.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Samuel Ortiz <sameo@rivosinc.com>,
+	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+	Steven Price <steven.price@arm.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+	patches@lists.linux.dev
+Subject: Re: [PATCH v10 03/18] virt: coco: tsm: Remove the device from
+ lookup before PCI teardown
+In-Reply-To: <awztUJSERsGu9P9M@yilunxu-OptiPlex-7050>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-4-aneesh.kumar@kernel.org>
+ <awztUJSERsGu9P9M@yilunxu-OptiPlex-7050>
+Date: Wed, 02 Dec 2026 17:58:59 +0530
+Message-ID: <yq5a7bhr50j8.fsf@kernel.org>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -53,70 +88,79 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 07/11] KVM: arm64: CCA: Add Realm RTT mapping and
- invalidation helpers
-To: Suzuki K Poulose <suzuki.poulose@arm.com>, kvm@vger.kernel.org,
- kvmarm@lists.linux.dev
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
- <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
- Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>
-References: <20261130142534.219108-1-steven.price@arm.com>
- <20261130142534.219108-8-steven.price@arm.com>
- <54c43dbb-1f39-4bd9-986c-e4bfe71d118d@arm.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <54c43dbb-1f39-4bd9-986c-e4bfe71d118d@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-On 01/12/2026 23:15, Suzuki K Poulose wrote:
-> On 30/11/2026 14:25, Steven Price wrote:
->> Add the RMI RTT creation and unmap helpers needed by CCA Realm stage-2
->> memory operations. REC exit handling and guest requested RIPAS changes
->> follow in the vCPU series.
->>
+Xu Yilun <yilun.xu@linux.intel.com> writes:
 
-[...]
+> On Wed, Nov 25, 2026 at 01:41:06PM +0530, Aneesh Kumar K.V (Arm) wrote:
+>> PCI connect looks up a TSM by ID under pci_tsm_rwsem. Previously,
+>> pci_tsm_unregister() released that lock after tearing down PCI state
+>> while the TSM was still in the class lookup. A racing connect could then
+>> attach a new PCI context that the teardown would never see.
+>> 
+>> Remove the device from the class lookup before pci_tsm_unregister() that
+>> destroy their contexts. Drop the device reference only after PCI
+>> teardown completes.
+>> 
+>> Reviewed-by: Kevin Tian <kevin.tian@intel.com>
+>> Cc: Alexey Kardashevskiy <aik@amd.com>
+>> Cc: Jason Gunthorpe <jgg@ziepe.ca>
+>> Cc: Lukas Wunner <lukas@wunner.de>
+>> Cc: linux-coco@lists.linux.dev
+>> Fixes: 3225f52cde56 ("PCI/TSM: Establish Secure Sessions and Link Encryption")
+>> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+>> ---
+>>  drivers/virt/coco/tsm-core.c | 20 +++++++++++++-------
+>>  1 file changed, 13 insertions(+), 7 deletions(-)
+>> 
+>> diff --git a/drivers/virt/coco/tsm-core.c b/drivers/virt/coco/tsm-core.c
+>> index 3e45b58183e2..863e2f5bb166 100644
+>> --- a/drivers/virt/coco/tsm-core.c
+>> +++ b/drivers/virt/coco/tsm-core.c
+>> @@ -56,8 +56,8 @@ static struct tsm_dev *alloc_tsm_dev(struct device *parent)
+>>  	return no_free_ptr(tsm_dev);
+>>  }
+>>  
+>> -static struct tsm_dev *tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
+>> -						 struct pci_tsm_ops *pci_ops)
+>> +static int tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
+>> +				     struct pci_tsm_ops *pci_ops)
+>>  {
+>>  	int rc;
+>>  
+>> @@ -66,13 +66,12 @@ static struct tsm_dev *tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
+>>  	if (rc) {
+>>  		dev_err(tsm_dev->dev.parent,
+>>  			"PCI/TSM registration failure: %d\n", rc);
+>> -		device_unregister(&tsm_dev->dev);
+>> -		return ERR_PTR(rc);
+>> +		return rc;
+>>  	}
+>>  
+>>  	/* Notify TSM userspace that PCI/TSM operations are now possible */
+>>  	kobject_uevent(&tsm_dev->dev.kobj, KOBJ_CHANGE);
+>> -	return tsm_dev;
+>> +	return 0;
+>>  }
+>>  
+>>  struct tsm_dev *tsm_register(struct device *parent, struct pci_tsm_ops *pci_ops)
+>> @@ -96,14 +95,21 @@ struct tsm_dev *tsm_register(struct device *parent, struct pci_tsm_ops *pci_ops)
+>>  	if (rc)
+>>  		return ERR_PTR(rc);
+>>  
+>> -	return tsm_register_pci_or_reset(no_free_ptr(tsm_dev), pci_ops);
+>> +	rc = tsm_register_pci_or_reset(tsm_dev, pci_ops);
+>> +	if (rc) {
+>> +		device_del(dev);
+>> +		return ERR_PTR(rc);
+>> +	}
+>> +	return no_free_ptr(tsm_dev);
+>
+> These changes don't make functional difference, it is just trying to
+> use the same function calls as the tsm_unregister(). I still don't
+> think they are needed:
+>
 
->> +
->> +void kvm_realm_unmap_range_filter(struct kvm *kvm, unsigned long start,
->> +                  unsigned long size, bool may_block,
->> +                  enum kvm_gfn_range_filter attr_filter)
->> +{
->> +    /*
->> +     * MMU notifier callbacks only invalidate shared mappings, which can
->> +     * fall back to unmapping a larger block if an atomic split fails.
->> +     * Private invalidation uses a local cache instead of the eager
->> split
->> +     * cache protected by slots_lock.
->> +     */
->> +    struct kvm_mmu_memory_cache cache = { .gfp_zero = __GFP_ZERO };
-> 
-> Is it better to keep a cache in struct realm that can be used here
-> instead of the local cache ? That could be reused for RMI_POPULATE
-> and even SET_RIPAS.
+OK, I will move the tsm_register() changes to the next patch.
 
-The benefit of the local cache is it avoids locking issues. We drop
-mmu_lock to allocate pages so that doesn't help coordinate a shared
-cache, and holding it makes using another lock tricky without causing
-lock ordering issues. SET_RIPAS already makes use of the vCPU cache and
-RMI_POPULATE doesn't currently use a cache.
-
-So a local cache is certainly much easier to reason about and without
-evidence of it causing performance issues I'd be keen to keep it this way.
-
-Thanks,
-Steve
-
+-aneesh
