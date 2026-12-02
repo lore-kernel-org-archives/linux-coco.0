@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796189024;
-	b=L31uEV6jpk2qcrMLCtl6epINJL52pa0ybbpJSMOoNeaWvKantWtIV69Ux+z442XCJLaK
-	 mOc05wfAzrFDBrER0SrntAs0Dg5KFNDBjHDCosYyiyK4sd0n0aXKsosBGJZe/4obdmSew
-	 XJavW0Pjm3vL4sYMwjzEUj6l7hWXFXjr/XuyZ+pvv4ON1Hd6PhcspjH8ety7jO0maHNn4
-	 7HF1fGRcNOnJ320DeZfbvkwj0aYJbOqLWrN6El3vL3fFjFL/pDLdRj6mubkMAV8b+J/7Z
-	 aMdpn++whqeXpqsbqsVhSh5QJBSRfd1Nlnv9NOVxvGiCwfatF6etJgImKUEqfK/BTOA==
+	t=1796190015;
+	b=hydBSckvUWa4Kg7igWXTLpQqUxvCTtvosX/sRCkUUfeBUghI2Z5xCWSM+QyFUE8UWiPK
+	 wfzpkMHxFJNeIk87KwPsTQLadpclP7Xk7KVZdH34rE9mu2JonbrO+zt7RKWZ37EnC2o6r
+	 Xh0mjTCksAHJNEhBYdaJI24jdwd6mAPTuEJ7aS2wuBnnpuiM3MbQghbohTXtzhfnhKe36
+	 XPiCNcl8MPozI0MWl1owNhzAArv4WE+i8jj5lEV7aLhZBoUvKekhd2lKhks93RLebpCWW
+	 Y6V9/Ms3LGEZoGjwDhDJUAGsV1kz7lrSsaJAk6qT6YinTfUoWj/d1td4hX/SJNDIoFw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796189024;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796190015;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
 	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
@@ -24,71 +24,83 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ebAp4bZnJ8dQkpuwjgoVIJb3XBoijYixkU6mRxRXjdk=;
-	b=Mo6xB6MzaRfbNoa7SBKOAfT/br8XrjEYnnSpaCl9qJ1Ian6eY+j9MKNn3oI4Nn79AZnO
-	 rtqYZYFUmjg0nhsHC20uDPW5saw73ZJlQPQqBf5LjEM1OXMAJ1fqYz8Ii9dOCtEeItYyp
-	 rotw0LUHOR4Lu/h7XV8Z35DD72VMAeeFiMDi8f8cxC1sqUNJLnOiukELd/7I7VpTInBFp
-	 StGJRt+l8kYcuiBM0v9TkHFwYrnCxzRIX3oIgSrwsES6mdyzDW3//fyVxDSYoEIuUlqya
-	 2wt0TVZkbH3lv28HfbPqyjiiYalZedcTzmuUBO+G5hv5skUoz5XkYNEiOwUU1bQKZoA==
+	bh=yVyuiboe3T4Rvo7h8AzYnEr59w5uCAq4CGLxtnqdZWU=;
+	b=mkRIDFmk1JEFpGco8vhuqMdniZ7yrtOKVSnwgYgx2bDa0R/DwMPs0spGJRFSmufCTqvI
+	 PtOJuXqCBLQv7nEIRGNyQFvJ1DU7l8+/nvhvOAjiaKJGgmyLYsodfR+VyK7QWAU9VdDXE
+	 4TYccVbNOOOvXHPUNcrVXHKKg5oYC6LyH+4XFYtbKYmOmLNGh3Izpwdyo2X5xkINl94vU
+	 EfLuoydWLhwoO+CC7DeDVlKRQOI4P85KZqUq+SxbkNWZucPdKGR8oLXs/PaVUcg6Icqj1
+	 CBjS8Jq6CXVR4BjeKxSujpEt46xx9jEoLPPagj4ZdxgwZHbtYEtrYHt5FodR3bB/RnQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=RUKVuTDN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.49
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010049.outbound.protection.outlook.com [52.101.61.49])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=P8boJGaB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.41
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013041.outbound.protection.outlook.com [40.93.201.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F437606A323
-	for <linux-coco@lists.linux.dev>; Wed,  2 Dec 2026 05:23:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F437606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDA0606A322;
+	Wed,  2 Dec 2026 05:40:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADDA0606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=RUKVuTDN
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=P8boJGaB
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ttbxtKUqSQ6SidLotjlCXFA5tKCHYePiHtdPBi6BKHlWoXpwKvT9J0vNNzsZaFNEAHUseRht+oRKNDGfZsawsgNcaot1kgrFSwhlVQcWhxBlfJjF5EERPtkQ1t2FisDfnks7891R/xcUPES2o9TmOdgUyNwpMbxx30J9cqd3VNVSO4j7jEHvqg+3Ub44B8oN6sp9twWlng+A5RM8HZD6ITYaT3a7hMXZClEm4dCHyk5eIYzX95PZCYkWS+mvO1It8svNhU0ThsxZD5qfoL1lg4kD9xeOFu3usTuIfA4Y3CEI86fjGMiBagT127LvrrBwks5WwVytAXb0wlmnWRcN/Q==
+ b=fZrLiWCIyF4/mg9CbwSk9vnnNrdf/9SDeKF13kYp50FDBC2loR6wuSU3OHuY1WvpT7b194RAFz9ACldEbznFrjI814yRN5E1Wyp+QdTAguoeutdCzrmUpjoPyG8zOnT8zFCBrXUCC0pgx033xE/p46GSOC6lvnUk9cfGA50MdO90LcTyLBKb4aam7VmF2N+zYXvWHYy1A/QOOfHDNYPi91dsuJ+0prryLLKZO58n+zjTi1pFQ3ZPl7JYim0lbikEC9qiKVc2Y5j9hTJ9ARGfCHYSVpQAUTL/W+LmBgVApt/7RHM9tZShY2CHZyut3N8tUam9GtNosMcB98TmycBT+A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ebAp4bZnJ8dQkpuwjgoVIJb3XBoijYixkU6mRxRXjdk=;
- b=jLLFWbwig5VnB1s2ZhVNKw28Q9sjIW0lez3MOYosVgCjTN0w3XSidTbTJs7mo47XWlgN/rBzf3gdYIXrlJ35hfpMlbX5ynXADRKKxvyYHOMs9kZtTC02MFMIAvNxZ69bv3xCSxEaZx5pj4ooRvOVVRJimhdbb5UHhV9KOSlO3I+IuusG+O/9yFMlUGPOSRw7d1jwUNehFhfLm+SJGnEJ20YovY+M1EvhvkoTk/iYOXZCiDunx6hs7RcnLhvMeuczJla92tbsV6V5K2UjnfiRPkCqXgQOwWqbOv7k0I2aXcnBp2roIFrese7gZeYjaslouCYVrkLxtoBYSdcBDf2h6w==
+ bh=yVyuiboe3T4Rvo7h8AzYnEr59w5uCAq4CGLxtnqdZWU=;
+ b=jPev312x7OWus9BfZ0XibcF5Mt6/Vqy2xhJR33qXwX6tjKjhZbjYrUepY0Sxch704okb6kENslaRO0KeAO8M1kE7a8ec5czbPt4MqOmTaN/YTGiqiEI3OJcuHej0vCHxFleZnUyr9b3TqNQ4z0IVbmiglUql66vdxvS1qwQ+KVlJtPrUebw/PNp+2vautkwqB0zWYC6hJ7SNdw1eOCyycu+Lx32CZdfyoobWMEMXfmVCK+Kml5c4Moc5FIfcVmbLvJ3DUsUHwqGTPOqyeY56yGuAK+0T6XSAU+DKIqGVeQcqbDToGzrHBGv9OxvfME2+dWwUMnpqN5Pyc1Xn33XKAg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ebAp4bZnJ8dQkpuwjgoVIJb3XBoijYixkU6mRxRXjdk=;
- b=RUKVuTDNDRr5hMzvKm9F+lKwkoazWhlK7yAxwzeGQKjcKrs3diJNipQGXwsbR5iYIi+01SbfIcVEk6ajr0+I8OoBMmwrZkuIT+rODwHUKGQ3gXsinsLo6uyn8YORco3IxVr7Gffz6r0Kcl7hVSXPkUs+wnoEKolomY/4468f+GI=
+ bh=yVyuiboe3T4Rvo7h8AzYnEr59w5uCAq4CGLxtnqdZWU=;
+ b=P8boJGaBwkbAHk5d9QibUZsiU9e/vyar8eh+8KyRyFF1lnmCMlDvBbW7qC/xQP5oUcHrspO443MUskvT0wiZski+XXd1PHCyO0wzkgNbM39W1M51hjYynLM5Jfh3IkACezmdiu9QVDDPuLXf50eNZ42FkAds8GRZV2JkPkcOVgA=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by EAYPR12MB999180.namprd12.prod.outlook.com
- (2603:10b6:303:2c2::7) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.4; Wed, 2 Dec 2026
- 05:23:38 +0000
+ (2603:10b6:806:4db::10) by PH7PR12MB5832.namprd12.prod.outlook.com
+ (2603:10b6:510:1d7::6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 05:40:06 +0000
 Received: from SA1PR12MB999228.namprd12.prod.outlook.com
  ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
  ([fe80::4dba:119e:8e7c:37b3%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 05:23:38 +0000
-Message-ID: <2a158114-4d2d-453d-9d3f-e84795766ebc@amd.com>
-Date: Wed, 2 Dec 2026 16:23:32 +1100
+ 05:40:04 +0000
+Message-ID: <1266b093-68e6-4b0f-82c7-0ba624c84189@amd.com>
+Date: Wed, 2 Dec 2026 16:39:54 +1100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] MAINTAINERS: Update TSM file coverage and repository
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, linux-coco@lists.linux.dev
-Cc: Jason Gunthorpe <jgg@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
+Subject: Re: [PATCH v1 01/10] PCI/TSM: Report active IDE streams per host
+ bridge
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Jason Gunthorpe <jgg@ziepe.ca>
+Cc: linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
+ Leon Romanovsky <leon@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Xu Yilun <yilun.xu@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J . Wysocki" <rafael@kernel.org>, Steven Price
+ <steven.price@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
  Tom Lendacky <thomas.lendacky@amd.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- "David S. Miller" <davem@davemloft.net>
-References: <20261116075420.76205-1-aneesh.kumar@kernel.org>
- <d3ddb1a9-51d5-474c-8dd1-b52865b880ba@amd.com> <yq5a4id5bec9.fsf@kernel.org>
+ Herbert Xu <herbert@gondor.apana.org.au>, driver-core@lists.linux.dev,
+ linux-pci@vger.kernel.org, kvm@vger.kernel.org, patches@lists.linux.dev,
+ Dan Williams <dan.j.williams@intel.com>
+References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
+ <20261123083337.2731019-2-aneesh.kumar@kernel.org>
+ <f377271d-353f-4c8e-94d5-98159a66ab28@amd.com>
+ <20261124024842.GB9566@ziepe.ca> <yq5azeux9xxm.fsf@kernel.org>
 From: Alexey Kardashevskiy <aik@amd.com>
 Content-Language: en-US
-In-Reply-To: <yq5a4id5bec9.fsf@kernel.org>
+In-Reply-To: <yq5azeux9xxm.fsf@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY5P282CA0076.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:10:201::6) To SA1PR12MB999228.namprd12.prod.outlook.com
+X-ClientProxiedBy: SY5PR01CA0048.ausprd01.prod.outlook.com
+ (2603:10c6:10:1fc::18) To SA1PR12MB999228.namprd12.prod.outlook.com
  (2603:10b6:806:4db::10)
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
@@ -100,114 +112,152 @@ List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|EAYPR12MB999180:EE_
-X-MS-Office365-Filtering-Correlation-Id: 05ee67a1-9adb-43a6-c592-08df50346b94
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|PH7PR12MB5832:EE_
+X-MS-Office365-Filtering-Correlation-Id: 866104c0-2a6c-4dc1-eb0e-08df5036b73c
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|261009223027099003|10067099003|261102123227099003|11063799006|4143699003|56012099006|261022105027099003|261026140227099003|261026121527099003|261021121427099003|261028144727099003|18002099003|22082099003;
+	BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|10067099003|56012099006|261022075727099003|261022113327099003|261022115727099003|261021135927099003|261026121527099003|261021123027099003|261026130827099003|261021121427099003|261022105027099003|261021130227099003|261026140227099003|261028144727099003|261102123227099003|11063799006|261009223027099003|22082099003|18002099003|4143699003|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	0q/2L3DhpVYkj7TTPvIhKoHvsR0QKhiL1dNcUUD+Vo0y2I+3u6483AJ15UdyQv4M6Ch8qYAn1GM8zZxgaNuOImzkcLsL5dcnhkGb6pZM0TMaQrFshb2FGwUgsqoOkfJ8ZN/B1Xzj3NgJ3CsMMDevYFBfeWyK4vfM4PcvorSUbKJqWxDsWGA+nBcv6JQH6RQiFdVVLsjv/FfvMhsmsweo094cPSUFtuimb4QWLewJetvRSWqWSDp/HKCV7HyacyX1+dUtwZLIHDwBAgByZ9AbIhkLcAwknJQNbRi/iPg4+eI7TCTvBPvTA3myIhOsORqvFlLkPhFT9FkoWlta8ZalMeVT2APJ6Z00FI2p7bi4oTh2/ly6RdHRA4avpkgTx7559KlA+5QhMe44COgPqZnri1WXEeYLyCyo1fecjoGWKlnjq0qU3gueji7qO9xwHfnftsGn6u34upTX+mAzepQmks0S12sB3AImvfGREgO2HN0mzWVm7CTxXJHAa8yWpUa8b1kgl9PQgxplX0D64CndQ2HZvGtHWKLJpzdv5QMZ2WDNdbCXKVh89nlogkgYDbT10oaKjyZkESvc4zWEsNZdvemCTc+IXBR44TzLRohCWBPRc98UPqfsMgALA+sqtS7D3lPbmI92GOiW7W1d4QcuBGB32CC9l8+MFi5BaPFl1PA=
+	MN8LgQfR+mUvE+OWKrNq6kX9MVpRttvX4cUomZksC0bFXqMiKhbur8/6jJ+f4tHtYgUNupzLiM8OgEkzANWK5E9+I1OjvcJRfO4PB6zpY4smwgG3jv7YbwoMgIHGFMPDtN6CGpHkfjgh5FU5vACANnZB4YGvr2NBvn/qfp/4gwPEmkVpBeDwsurmnIU5G18uY0BdaTL4nrzMRnxpH7yX6+SlgEePlU/XuUc+8o9kX0q9liYb8n7Jhvfu9uj2ZflYb0GF0i0R0rCCD37UeBTjFWuYnhtc3Cqh94p6x/9v8gVa48CrgFt+Vk4yTiyqFKYbreBSfo3SH01cvJCHaSt9NN7KT6uDGxPOLEq/6+j/0H3TFpggiWfHF4kqmEHpJqZGGfJmYzkb9iQF3Ufoix/VqurZ0eX+OyRXXZvUdyvo/j4SXp/I+2robqx7yJrqNT4udxc8RcVqT9pgHy1T7LDchEEIVRIpB9vONc2AHwPzurawzWio0wqx24UPQfuc+Y3qUgVsfrN4VCvKcYmNmOAZX0GO5kybY6HJpmcF9PCLl1W4BUy7NuB+9+Zvt6SPn8DM2/Aajt8mNERpHyPMxgV4ElhE1WkCbHXQWJFlk3ETt1+kWaBF/pidtxXD4tFaCov2
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(261009223027099003)(10067099003)(261102123227099003)(11063799006)(4143699003)(56012099006)(261022105027099003)(261026140227099003)(261026121527099003)(261021121427099003)(261028144727099003)(18002099003)(22082099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(10067099003)(56012099006)(261022075727099003)(261022113327099003)(261022115727099003)(261021135927099003)(261026121527099003)(261021123027099003)(261026130827099003)(261021121427099003)(261022105027099003)(261021130227099003)(261026140227099003)(261028144727099003)(261102123227099003)(11063799006)(261009223027099003)(22082099003)(18002099003)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?NnY4SkpuZG4yM0hUOEFpQWhkdFFVKzJHMFVPVU44RG9HdDhCSHJOZlM5T1JG?=
- =?utf-8?B?UjY0c1lreGM4bkgydXFGemtITnhYRWdJWFlXMW5lUTlFSzRUNDl1NEVmQ0VV?=
- =?utf-8?B?dXRSQzFCWHU5NHNWeSt6MlN2N1hRUURhVTM2eXhGNnpHaGZ5KytuZ3A1TGgz?=
- =?utf-8?B?U2wxUWZjWCt4MEE4L3FvNXZpWmZKeHJyTUhCbnRHSWpRdm5OSVNiWWxLTnVW?=
- =?utf-8?B?U0NkcFFiSDVaWGx0OCs2VXlVYlc5NGpnZXZCSGpQNlZ4NjJCMGc0Ni82RGpB?=
- =?utf-8?B?MHRLK21pTkZvSENWMEdqbDc2OFU2OVllSStQQU5ZZG5odzdsZEdQQWxLQ0Zx?=
- =?utf-8?B?VXZVMUF1aVhiVTBUbWU1ZDlyMzk1Tk4vaEQwbUtlMEdHN2hLTVM4Z0wydmVw?=
- =?utf-8?B?RkV6YTZhcGQ5NDdrTjNYd25OeTl4QjVYV0tGcURQVE5EOXlDNHpNTGxxZEh1?=
- =?utf-8?B?M3pPN2JRcktUYWhZNno4aFhhcE5aSCtKOVZtb1k0a0RZcVZFbFdDS1gydlNY?=
- =?utf-8?B?UlJtcmJOcXg2a1RTbzIvVmxrVU5vQ2hOSGhldGt0SHZ0Vy9kSnN3eDByMHEr?=
- =?utf-8?B?TWhra0hJYUh4bzRGUC9HazJZZmwwNTRXaVFsb1pYZTZmWUZtaXJ1TWdBSkJH?=
- =?utf-8?B?SDA4d2p3NGFvMm9TYWZqOWRMSjFyMUFwWkhENlBPTE0xNFB1N0xHNGZ1U3BJ?=
- =?utf-8?B?MVJpOUtJc3ZRWVA2eVhaUmkzL2RFSXB2R3AvR3FYRncydkwwRlozeEFyWnFB?=
- =?utf-8?B?TGV0VWxuQk9TQTlYUXBzNXlsTE1DR2graW1DM0NWWHBwZlQrMUZLYmdtY1pG?=
- =?utf-8?B?ejZZRGlWR1hSbzdaUlN4S2g3Y3RtT1JIUW9QbVZMRkx2aElKZ1ZnVjFBWnBt?=
- =?utf-8?B?WSs4YzBpaG1QQTZYSWdCbHF4aGEya1hwSlA0dXYzYWZlMDNLQ1JNa2QzdVo4?=
- =?utf-8?B?b0VuNWFnai9xUWFXbDB0UzdtNEhBUkg4cU1GK2pHYytnY0x1aWVidVQ2WkJt?=
- =?utf-8?B?VE5wNTBzRDVBTFJ3MzZzbWpqNytTVk9XU1VsQldTeFcyQ3Zrd3dTNkltaU5I?=
- =?utf-8?B?Zmg3N1FRdmZlR0JNU3FsbFh6ZmtjR2RNN1dvazVoQWJ2TlR0Nkg5WTFtZWM5?=
- =?utf-8?B?aXVuY2VaOFZiNG9BSjhHWlZWdkMzSEUxTDJLSENtS3lRTHkxdzZHMnFJME8y?=
- =?utf-8?B?eWFRQzJHYlFvZUp2N1M2M1dvOHlNMFdIME9wVTVhaDFIQmFxMHVVSC8wS2Y2?=
- =?utf-8?B?ZWd3REYyUVlCVmYrNjFGZjNBZWRCMlBySzdWRU81d2szUDJxTkJJNTc0NE5O?=
- =?utf-8?B?c29yWjZmYXRxN0hpOEVuYjBpV1RQSWRrQ2R5QkxqcVpoVDFBTk5XRUQ5M3JN?=
- =?utf-8?B?ckNUR05peDlrQWNQY3JkQlJBOFdVeGU4VlNjdDl5Z1NkWlhIVGlRdmhZQjRj?=
- =?utf-8?B?NSt3Zk8walhHeDVicU1hZElWK0YwcU56L0FLQURBU0ltdWdyZmhOUGNTVG01?=
- =?utf-8?B?VjFMQklCd1REVklnelNTM0Z1SjR6WmNOWlZQOTVLZDBMQStHTVVVWVdhczUy?=
- =?utf-8?B?ak1uRUc2WkpKS2xNYkxncVVaaGJ2VGYxZmx3S1pGWWFOMFhRcFBlTFpIWUNw?=
- =?utf-8?B?WStuUWR2L0NXN2JxQ3Q3UXpNNUpMaitaa05KT095bzM0WkJsVFJablZoL0cv?=
- =?utf-8?B?UHVDUWNXUit2MWpDY0ZPcTNBb0QyTWJCd3dNcFBGaDNDVnlEaFlKTDZqWngv?=
- =?utf-8?B?RnJpYytWNkxYTGJPbFBkbVY3WFNNRzIrMUZleHhoZC9FM2lBa0tzM1VUclFu?=
- =?utf-8?B?K2xnZ1l1alRzb1piUURpMUhpSVpkYVlXL1UzMW9NTXQxTVVCa0tTdWRyTkFI?=
- =?utf-8?B?Y1VTeEpIU1NKMkhJWW9RWmxvY3lBQmJ1ajIvbjVkV0w4VzYvdlFjVEFrQy9t?=
- =?utf-8?B?Y3ZReHlJUlRsc2RySkhQdmREOTg3YzZwY3dFV3RTRXJFUjhsRnd0STZqL2pz?=
- =?utf-8?B?d3lYNzFYR1ZiUEtpdzRlSmR3eFFHM2ZmWHNNZlliWTBSQ3h3WGZYSGQ1RG5Q?=
- =?utf-8?B?cGlNU01na2pYWTVnTDhnNnlYT09Wb2VPdTU4K1NXSzFpZ2t4OTVQNFJLVHJD?=
- =?utf-8?B?SlQ0a2xSK3pMK2Q4bmdYTWJ3cGRzRmVKOEkySXJCeXBOd3l6aUhFaDI5Q3d1?=
- =?utf-8?B?L01xcm1KODRwUGZxN1Zhcit5U1FVc1VseFVJTCtENmhGTVQrOHZXMVNiNU9v?=
- =?utf-8?B?aTR6eXdLZmpZb2toVDhKaVFpNUFSRFczOEh5Y0JrNGEyRyttK08rZWIvRXp6?=
- =?utf-8?Q?vQNfeq4wQNTRtzqXWp?=
+	=?utf-8?B?RjY2Qm9rTVRKNHdqbDBDWXVKN2VuRkJ5Z2hPb3lycnI0aGczS2wrTVE5TEZI?=
+ =?utf-8?B?ZGtkU0pCc2hxc0RmOGlmYmlpL3l1VHJJMWxTeHpvSTFZL2JPVWhUeUxwU25h?=
+ =?utf-8?B?NWJWSmdTYkdPQVRHakRhbG0xU0xaL3RpdEZLUnpnbzRhTkZVclppMWUycmRU?=
+ =?utf-8?B?YTBveW9neFVqQ0dkWUVJdHpFemdFMU5mZkUvTThpK054S0oxTERERVVJRDRO?=
+ =?utf-8?B?MUJrYXlJOEVIb3grcUpHRWtkNXg3MW1iWG0waVQ4L2xIZTdENXUvcTV5Z1hL?=
+ =?utf-8?B?TVBrWmNnMkdpSWh3UVBOSmNoWVp4NDJvSFlKdFZSeGk5d1h4QjRHeU5lYmR2?=
+ =?utf-8?B?aWl6ckRudnZYWHJDbytCdU95b3puM216bzBRY0UySHRVaHdwZlRTSUc1ZWtD?=
+ =?utf-8?B?N0xBZXRtWGY2aXU2MDJrQ3I4ZUVQVnpubHJhK3R4K0p0NytXajBFeWNHMjBV?=
+ =?utf-8?B?dTNYVWUyUnNZOFdFaFhVdC9sRVdyU3ZxY0tHMEIwWlpkUmJrVVhSVDBPaEUx?=
+ =?utf-8?B?VnJzaFJ1bkZJZ2R0QUtHOWRLc2tJbmtZOGhJdlhFenh0aXBoREk4TUxrY0Q3?=
+ =?utf-8?B?RlJLKzZNR0pYbHMrbjl0N0dsTGt3emlMekp4YUdGTlNpbityZFFFMnIvRmU0?=
+ =?utf-8?B?SWZiK24wMURLVlZIeXZhUlcwa1gyRmV6eE5ucUhNdG5NcWpMU0lWdjlpMkRt?=
+ =?utf-8?B?TnJiZnlxU3dXMHY3dituM09uRmlQMEZldDRlSFJoSmxJUklGSUluT0NRME50?=
+ =?utf-8?B?NkI4SzdjaDZkRUxGMEU0ZENDZEliMjRhdlJDT3QwdFU2L1ZOcGVhS3NlcC9G?=
+ =?utf-8?B?T3Q3SG1qbndkbjl4S2E3SXRUaHFlOEVZdkR2ZnMxZWZiYnV5MVJSWHAyYU05?=
+ =?utf-8?B?UmRPa3B4aGRLZnFKcDNDdklZMEVhMGFpNEtLYXhPand5eXg5ZHcrYmgxTG1Q?=
+ =?utf-8?B?OEdEZ0tPMWZTTXBBZHBRQmQ0TGVQM052Zi85MER0QTVZYkZBakRzVHVWdC9k?=
+ =?utf-8?B?blowcCtHdTY2VkpHQk1HUkRZenhLWXRVejNZYy8vbUJ6OVhoRHI3ZFBuK09U?=
+ =?utf-8?B?a1VOVktsU1VDbkRDM1UyQXdwdmdSS3NmMDZWU0hnbWtxSk1RckZ5MW5uTzBN?=
+ =?utf-8?B?RDFSTDVDSzh4UDVZSUpYQkNQbHZPa0hPWHJ2SW13R092N2tEK1Rwc0dBR3Nu?=
+ =?utf-8?B?ZUN0bjlsZGtod3FvNktUaWZ0MG9Zb0dtWWFCYkZYWFQ5eWg1YVBqRUJvYWZ5?=
+ =?utf-8?B?dFdWTHdJM3FKWDhVZ2V6eWJ3ei9ZVzNFSEh5dm9HdzNCa3BXYzFlMFdGSzRi?=
+ =?utf-8?B?NWlqWGZZcUE0SGFiOW1mbmVjV2lEQTU1dmE1RVFXWmF2V0dXdUZHaS9VcEdm?=
+ =?utf-8?B?TzMvQi9PR3NYVmxYd3JMMXllT211WHpPMTZJU3VIck9oejVnY05SRnQ4bzhs?=
+ =?utf-8?B?TEZUdEU3YS85aDBVT3NySG52NkROZUg5UW04dE1QSXd1bjc2S20xak9peXBB?=
+ =?utf-8?B?NGkvM1NleS9NTHQ0cnIvemlUbHZtUW9MQlhYWFZhSjVwRXdja3NJbldsd2JD?=
+ =?utf-8?B?aVd0OXlwaFZzYWxvVFc4N1kxRytzb00xNGJHRnFLS2loNWtQV1VTc2ZHNkZk?=
+ =?utf-8?B?b2N2Q3dXcVFCYnZma0V5NGZtaXAxWGp5cVJmRVRWbkNJQnQ0dTRPQWhJSHpj?=
+ =?utf-8?B?SVRyQWMyNndieU1wSFVseHg5Qk84TFBHTFNLMXNpektsTGxuVmZ3QWJONG9H?=
+ =?utf-8?B?R2FPREFuQnZNWGs3RVA1TFdaZVRERUlDZnJ3aDM4cFRHL0FCbnNvMzJpMThU?=
+ =?utf-8?B?bXZRdm50TGtIc0tXK1BhOVNCcktmcThDVDJES0pjT010NERjaG9zbFdkRkhn?=
+ =?utf-8?B?WGMrZW1aYzdWK1RFQ1NsNVFEOHV1MWdLdkg4YXhVT0ZHWEliZ3BoUDFVMTlI?=
+ =?utf-8?B?SE45QmdJV1BMTHk0MlZVS29mTnV4THJnalcyVTNMclBPVlFaTm9rTEo1ZjQ0?=
+ =?utf-8?B?M2w2YVJCSjN5bjJVTDlZK2diUkFsMzVUYm1uekRsZWZyZ3p0Z2JhYmlrRHFY?=
+ =?utf-8?B?Yi9YdWNNK0RENUNuM29lMUNTb3ZhMjlCQzZuWCsvZk83VnNqRVRsR3luVGZm?=
+ =?utf-8?B?My9jb1BGRDdhUm4rQmh4ZHpMUVIzc0hGYkNWTXNQcldIRVR6NnJTYW5WaW1V?=
+ =?utf-8?B?TkhTM0xWdGFpbDNKcjM2MEV4UVdrSFpjRGdpakhRd3NyNjhqTmZFZTdhTkRV?=
+ =?utf-8?B?TUhWMEwyTTRSMU11bGxsL25ncEtFVkpLNFl1K1ZEOXRBN0k1ekxhTmNBMGto?=
+ =?utf-8?Q?y3L+NqgtOA1I+AvSMb?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 05ee67a1-9adb-43a6-c592-08df50346b94
+X-MS-Exchange-CrossTenant-Network-Message-Id: 866104c0-2a6c-4dc1-eb0e-08df5036b73c
 X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 05:23:38.5985
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 05:40:04.3786
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: nz/Ocg9Vxvic/GaeFRbyGDcYw4Lz/6rQrHdkV5RAt8rc27RLOD4/mRoqlbkyf9URED/P/vHc4pLZ0bZL7Cqxxg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: EAYPR12MB999180
+X-MS-Exchange-CrossTenant-UserPrincipalName: cnL+ROJtYGh/6p3l9IB5yqK+/+HCprknDyo52X5GBIEfIVAz9rv0ZqsyLJzvRLynhztu3b52t+b7RRrzqn/R/A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB5832
 
-On 25/11/26 17:43, Aneesh Kumar K.V wrote:
-> Alexey Kardashevskiy <aik@amd.com> writes:
+On 25/11/26 18:23, Aneesh Kumar K.V wrote:
+> Jason Gunthorpe <jgg@ziepe.ca> writes:
 > 
->> On 16/11/26 18:54, Aneesh Kumar K.V (Arm) wrote:
->>> Add drivers/virt/coco/tsm-core.c and git repository to the TSM entry.
+>> On Tue, Nov 24, 2026 at 11:11:49AM +1100, Alexey Kardashevskiy wrote:
+>>> On 23/11/26 19:33, Aneesh Kumar K.V (Arm) wrote:
+>>>> From: Dan Williams <dan.j.williams@intel.com>
+>>>>
+>>>> The first attempt at an ABI for this failed to account for naming
+>>>> collisions across host bridges:
+>>>>
+>>>> Commit a4438f06b1db ("PCI/TSM: Report active IDE streams")
+>>>>
+>>>> Revive this ABI with a per host bridge link that appears at first stream
+>>>> creation for a given host bridge and disappears after the last stream is
+>>>> removed.
+>>>>
+>>>> For systems with many host bridge objects it allows:
+>>>>
+>>>>       ls /sys/class/tsm/tsmN/pci*/stream*
+>>>>
+>>>> ...to find all the host bridges with active streams without first iterating
+>>>> over all host bridges. Yilun notes that is handy to have this short cut [1]
+>>>> and from an administrator perspective it helps with inventory for
+>>>> constrained stream resources.
+>>>>
+>>>> Link: http://lore.kernel.org/aXLtILY85oMU5qlb@yilunxu-OptiPlex-7050 [1]
+>>>> Reviewed-by: Xu Yilun <yilun.xu@linux.intel.com>
+>>>> Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+>>>> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+>>>> ---
+>>>>    Documentation/ABI/testing/sysfs-class-tsm | 13 ++++
+>>>>    drivers/pci/ide.c                         |  4 +
+>>>>    drivers/virt/coco/tsm-core.c              | 95 +++++++++++++++++++++++
 >>>
->>> Cc: Alexey Kardashevskiy <aik@amd.com>
->>> Cc: Jason Gunthorpe <jgg@nvidia.com>
->>> Cc: Lukas Wunner <lukas@wunner.de>
->>> Cc: linux-coco@lists.linux.dev
->>> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
->>> ---
->>>    MAINTAINERS | 2 ++
->>>    1 file changed, 2 insertions(+)
->>>
->>> diff --git a/MAINTAINERS b/MAINTAINERS
->>> index ccbcdc0799b9..720fe907885b 100644
->>> --- a/MAINTAINERS
->>> +++ b/MAINTAINERS
->>> @@ -28545,11 +28545,13 @@ M:	Jason Gunthorpe <jgg@nvidia.com>
->>>    R:	Lukas Wunner <lukas@wunner.de>
->>>    L:	linux-coco@lists.linux.dev
->>>    S:	Maintained
->>> +T:	git git://git.kernel.org/pub/scm/linux/kernel/git/tsm/linux.git
->>>    F:	Documentation/ABI/testing/configfs-tsm-report
->>>    F:	Documentation/driver-api/coco/
->>>    F:	Documentation/driver-api/pci/tsm.rst
->>>    F:	drivers/pci/tsm.c
->>>    F:	drivers/virt/coco/guest/
->>> +F:	drivers/virt/coco/tsm-core.c
->>>    F:	include/linux/*tsm*.h
->>>    F:	samples/tsm-mr/
+>>> I'll take to the tsm tree, thanks!
 >>
+>> Lets not take any new sysfs APIs please. These all need a careful
+>> thing and we are not having a good history right now on any of these.
 >>
->> I wonder if we can/should also do this now?
->>
->> +F:     drivers/crypto/ccp/sev-dev-tsm.c
->> +F:     drivers/crypto/ccp/sev-dev-tio.*
->>
+>> I'm not even sure what this is supposed to be for, is it debugging?
 > 
-> I guess we need an Acked-by from the crypto maintainers before I can add
-> this in the next iteration of the patch?
+> 
+> I think this helps users identify active IDE streams and determine how
+> many secure streams remain available on the host bridge. I would not
+> classify it as a debugging-only aid.
+> 
+> A sample output for a toplogy given below
+> # lspci -t
+> -[0000:00]-+-01.0-[01]--+-00.0
+>             |            \-00.1
+>             +-02.0-[02]----00.0
+>             \-03.0-[03]----00.0
 
-We need, and I've trying to reach out to them but no luck so far :-/
 
+"sudo pciutils/lspci -vvs 0000:e1:00.0" prints IDs (for example ID0) in:
+
+SelectiveIDE#0 Ctl: En+ XT- NPR- PR- CPL- PCRC- CFG- HdrEnc=no Alg='AES-GCM-256-96b' TC0 TeeLim+ ID0 Default
+
+
+should be enough to get the picture of streams. I have a silly script for that:
+
+https://github.com/AMDESE/linux-kvm/commit/d2f2e4780b427222003c9b6d4ec2772a53bef87e
+
+So the sysfs is cure but not necessary and I'd think ctlv will report some of that at some point later on. Thanks,
+
+> #
+> 
+> # pwd
+> /sys/class/tsm/tsm0/pci0000:00
+> # ls
+> 0000:00:01.0  0000:00:03.0              pci_bus  stream0.0.0  trust_policy
+> 0000:00:02.0  available_secure_streams  power    trust        uevent
+> # cat available_secure_streams
+> 255
+> # ls -al stream0.0.0
+> lrwxrwxrwx 1 root root 0 Jan  1 00:48 stream0.0.0 -> 0000:00:02.0/0000:02:00.0
+> #
+> 
+> Here, I have set up an IDE stream with 0000:02:00.0.
+> 
+> The previous discussion cited in the cover letter indicated a need for
+> this because the number of streams available at the host bridge level is
+> limited.
 > 
 > -aneesh
 
