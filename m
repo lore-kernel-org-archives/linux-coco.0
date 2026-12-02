@@ -1,97 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.35
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796215591;
-	b=tdWzMHDqHTxpnhSqRbdsVn4wtjDYgrRnlikYVk2iA6JcsxjeIZiTMYBXZkQ9IXlBo/c1
-	 OD5vm9NTOHlk60gOtT+Drkr8WegFbB9My96eL22tem8znZh5Ts9f482FTSSzomb4pdlP8
-	 Az2b5qON3HRcprhf0Nd9/zCG9cQAsP8NA1wTl10v/IXfuwzPNTOqI4B6U53Iebm9h1lfu
-	 fUKigDHAHRFuuJYhNsAGNBnIM7PTUS6ziuO2s9dToCQA5INvh1OCa7lBthiNeCWfoap2e
-	 FcHOyPBLVRRex7Zc2FAcsGms1+JhJPng5n037nOgbJg1w7omG2ymn0pRIEo0EkJ7vEA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215591;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zjqMBPSXUc7Iz4/nuh8TpNHhs5r3r42IKg347YObnpw=;
-	b=FGBGHHh/UDwcV9n5srxmQHDxgrkJUrb4HV8Ivm8cdBKCHmrYcxpTIlSMIH6QqnXjoSrx
-	 l3Zmb2Q3NTLsH6Pmn65n5wvy/i7HXhGzDp1op2u1M1KiySqzz2R1gyAMQZmdlE5b5rkLZ
-	 GnMHVuvZjyrTtRc2DB2gbpxNSNdVjOhQ1dBM1mS/FnSMkRm5WGxoUX60anWtV8/waGZHX
-	 Tyh5U13thimGn9/QRvwrFiXSo3TqmkvBDiwjKDvDIcs6eNePI4gi3NQY6j9J06q+U2VCo
-	 V/GyNhxCpw61YgyHpI8ItLoTMraSIvtjAmr1aJN0ycWhu8XoIRlPXCgRgJ43PPB9GYA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=wOXUPx2Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.35
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011035.outbound.protection.outlook.com [40.93.194.35])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796217376;
+	b=SXOnUxl1piKQ0vqLFQKu6PIyPxG6Dn7XWZMxSEgukpMzsZJOeqK54eLY9B00CEplvANv
+	 zOG1FEpx27QKuKcdYoO1u3zNqZhfhL4eBG+2FEu1tA/9zqGOKMkJ1H6PL6f7755J2Qiyt
+	 TOrhF18qC0Pn9QMiDcJtBrULwHXKwi6b4clVjl1iCFhK4B5UEpKULMzBaRx4vwQ6gvHRr
+	 bss3nbPuDRlvpqrkZ0gWyT/n87oXjVwZVK7hZRSb/yuFVDWwglUtv9WNJKx/VsgPa8ntl
+	 KUDxYRiTUkfypf9SdReRd4EmlpJNCvfjUD/i3bRM1KOjBDNy1lG9imv9s0PjOdJMXNQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217376;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=smRY6MVoPA2RhAjVTFWkfcBxGLjdRhWB8qQo+32mLXg=;
+	b=dUXkywdM0Xo9eh8OSxnxCzG8NZKnugxng2VQmOa49b0S6+ogpX+A30enq8mWHsOEm9S/
+	 94YnSzJ9uerP3p0ZPjKjVtwQ2lpj25PX5UymzI1BNUHOd9IYkbFzEdDqB2uVrVqkJ1d9t
+	 ek3Lou6fYCayuTvkIcwijj5PmlWs4TL/h/sk7r4FnnVMlJB93qg4C2kwUCoM3nvDO3aHm
+	 StB1PKA+qi+7scFIp7OpwvbGfLxRmr4mTeK6shlzwr2nkg7mKC6MeKMfG+OQgPRcaqbtP
+	 lHabKiLSHL5XPI3jKsnd56ws23Ev2E7tHX0B2ylfEk95Yfj+c5xOmIQqwi//CYqZ6fQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUYix0yX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC785606A329
-	for <linux-coco@lists.linux.dev>; Wed,  2 Dec 2026 12:46:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC785606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF342606A31A;
+	Wed,  2 Dec 2026 13:16:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=wOXUPx2Y
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DiP4RmjTr2evugMFnKuKfWwVRTlvGuPnP66jYdv6VQV/NUy6ZBR0Ers71l22MzdaCX9dSZjEFQLCodLQSJJ87x75iw4AYzlsoHyvn2/+klwoKX2uS5rqtyCnbnJNbY8jwsWyBEYSG2lOqxclsrkqt+e/3dCZUJaXR9AB5mw5XzKAybcAYd3Lyi4nM1Wx9iyAZwUFxJL4+iBGJzhEq8sIUbdP0dEB/ZDRr6bsxRqBDv+cFO0jii604DHbzFcFauHF+gZ1QjFSZ57RMfuhghdpsTF5uPQZf5c6B2H0BcYPWA72quCtZh9+VnuQ5IU9i0Mi+kWhHZcuPuQVon9nhSni4w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zjqMBPSXUc7Iz4/nuh8TpNHhs5r3r42IKg347YObnpw=;
- b=ONwlrPExGAFgFAAOoZzAHQpMgNqyIK3qFMvqGH12vk4aQ5l0vErr7DUAHQBHR4z7jP+SCNJobE+RurJTjX/qbS3fjYik96+3e3o6OaHkZ23OQhkn7TzWebNB3JfTO24TEcZzjPnJumxEXY+RFroHzcnhKx9K3kiq7BbZwok3T51ngyT8BBSKEEZnCbOff1gXPPsXVZd7TNL+eaiaa7P0yFGGe+wx851p6hcwIm5A1QBwDH6oPYYlJ1LoXO4sCRljG0zIGZkJt+zhQsNCbOW5hq+6uLViNVEBUk/6ps61nFi5yxidks+kED/clnrvfCa7v37pCnmCqrX8CXSkPPnMcw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zjqMBPSXUc7Iz4/nuh8TpNHhs5r3r42IKg347YObnpw=;
- b=wOXUPx2YZ7bzmqlzX4KLfx3JeWNGSUyncpAfJ8yCVw4OlLyyh7kwW/sq7d89eG/vCqJeg7e4fSQyE/2feQRyLCsW3vkHBjEru9meUkFmDzOAy2TAS+7oZswI1WBTdmhIPLJe7jlKJKOkk0pTu7nUcTaYBUEcNQb57UyC514xd34=
-Received: from BN8PR04CA0059.namprd04.prod.outlook.com (2603:10b6:408:d4::33)
- by SA0PR12MB4496.namprd12.prod.outlook.com (2603:10b6:806:9b::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Wed, 2 Dec
- 2026 12:46:26 +0000
-Received: from BN3PEPF00022BD6.namprd03.prod.outlook.com
- (2603:10b6:408:d4:cafe::84) by BN8PR04CA0059.outlook.office365.com
- (2603:10b6:408:d4::33) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Wed, 2
- Dec 2026 12:46:26 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- BN3PEPF00022BD6.mail.protection.outlook.com (10.167.248.101) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 12:46:25 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 06:46:25 -0600
-Received: from [192.168.1.100] (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 2 Dec 2026 06:46:21 -0600
-Message-ID: <7964c570-4f9b-4f19-bbfc-c0e52894f560@amd.com>
-Date: Wed, 2 Dec 2026 18:16:20 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUYix0yX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E195C1F00893;
+	Wed,  2 Dec 2026 13:15:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796217376;
+	bh=smRY6MVoPA2RhAjVTFWkfcBxGLjdRhWB8qQo+32mLXg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=cUYix0yXptxyM/8sw9L5dQDygPwqjEopw8EgPhCwdLGb8NQ42XwcbXugSVnw2K3sl
+	 IAARNvYBd39PLoTH2id3bAjHLzjMZOVAIBuG6icf1zgJWg+f3Aw2o7rUcA5EEoq0Ho
+	 lU59jxlnXikeR0rXcMxKHIAtdgbxWdaniFBIGOkW3PGB+cHUGnNUtrZ6In1lxBy3EY
+	 /3p3OOKjALu2GaXd5HnhcWjaAluhUpHgMwifcr21uWIjfM/t9Rro+3qOHwSkPTr0+G
+	 vpK84d5VAjzBrZZ9s1J+Xmrj+yYvflbohj4aTHYokfZNqzMDRW0zYbmOxbzuqdKTYs
+	 LP5K9lla5uCAg==
+Message-ID: <e9bd2bc9-19ef-4618-b23b-801e738b1f55@kernel.org>
+Date: Wed, 2 Dec 2026 14:15:44 +0100
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -102,188 +52,130 @@ List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] x86/sev: Handle DR7 accesses in the #VC handler after
- GHCB teardown
-To: Ashish Kalra <Ashish.Kalra@amd.com>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
-	<x86@kernel.org>, <hpa@zytor.com>, <thomas.lendacky@amd.com>,
-	<nikunj@amd.com>
-CC: <kvm@vger.kernel.org>, <linux-coco@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-References: <4f8dc645aafd49c65dfa5456f097b4d3122862e4.1796158168.git.ashish.kalra@amd.com>
+Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
+ selection on arm64
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+ Eric Curtin <ericcurtin17@gmail.com>
+Cc: linux-kernel@vger.kernel.org, Eric Curtin <eric.curtin@docker.com>,
+ Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Muchun Song <muchun.song@linux.dev>, Mike Rapoport <rppt@kernel.org>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>,
+ Sabrina Dubroca <sd@queasysnail.net>, Christian Brauner
+ <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
+ Tony Luck <tony.luck@intel.com>, "Guilherme G. Piccoli"
+ <gpiccoli@igalia.com>, Richard Cochran <richardcochran@gmail.com>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Yixun Lan <dlan@kernel.org>, Troy Mitchell
+ <troy.mitchell@linux.spacemit.com>, Miguel Ojeda <ojeda@kernel.org>,
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ Russell King <linux@armlinux.org.uk>,
+ Samuel Holland <samuel.holland@sifive.com>, Chen Wang <chen.wang@linux.dev>,
+ Inochi Amaoto <inochiama@gmail.com>, Gary Yang <gary.yang@cixtech.com>,
+ Fugang Duan <fugang.duan@cixtech.com>,
+ CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe
+ <rick.p.edgecombe@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Nick Terrell <terrelln@fb.com>,
+ David Sterba <dsterba@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>,
+ Guo Ren <guoren@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, linux-security-module@vger.kernel.org,
+ netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ linux-mm@kvack.org, linux-riscv@lists.infradead.org,
+ spacemit@lists.linux.dev, rust-for-linux@vger.kernel.org,
+ sophgo@lists.linux.dev, x86@kernel.org, linux-coco@lists.linux.dev,
+ kvm@vger.kernel.org, bpf@vger.kernel.org,
+ linux-mediatek@lists.infradead.org, linux-renesas-soc@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org,
+ llvm@lists.linux.dev, linux-media@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org
+References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
+ <aw_jWZ_swp33wzh7@gremlin>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
-From: "Aithal, Srikanth" <Srikanth.Aithal@amd.com>
-In-Reply-To: <4f8dc645aafd49c65dfa5456f097b4d3122862e4.1796158168.git.ashish.kalra@amd.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <aw_jWZ_swp33wzh7@gremlin>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BD6:EE_|SA0PR12MB4496:EE_
-X-MS-Office365-Filtering-Correlation-Id: eaa75a8a-91b0-4db7-b377-08df50724724
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|376014|1800799024|23010399003|82310400026|10067099003|261026140227099003|56012099006|261021121427099003|11063799006|261022075727099003|261009223027099003|261021123027099003|261102123227099003|261022105027099003|261026121527099003|261028144727099003|18002099003|22082099003|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	HYia1N9X8PgPiE705j2fFMFLXwki1YtjTbu1t/g4/DLc4BDB/ez4GI23PgS1kJlvSiQHnTO7k0BwHuwhxFrbc4qJI6NZfFAJd0JX5BSGabcG10w5jLuCmAKpyzjkCJtvLFwgXyi1OTjW5pDC5XkTyqqvIL7OI3FTga5x+WG39aXr9i2w3MatZKwPekW57BTaw6w/6VY5KA+HpF2t4FaQQ6wll2J1+aQTXVw3k2EhXlDE0h3EVT/XgOasKvTdHMT7k1neV5Nn+81atYU52jtQlMoHd5zKv5OGw3l2H56m8j7fOfJp6gp05NpShdQ7ZPJa9fIQvIZDM284HF4/9+fPsIbaEAQIhQBaXRN7ciaBDSkk952ZGMMgP5F5LW6HOhDAJQQ98/gYzC2uZKxWzNpNW4hXIQRsgWfc1M9FfdvTxA8uoWc4QqvRcZdJdzvT6/0vz2wSjhtFGNvkJbiWp4/MqUKx1YGpeQquNSF9F5m6vxcIbSFmIAwcr5TjLvbw5ERKC+mg8+CDTFq9NF+KFOPn3y2+4WPo1NzNQRWH8vMGd04gQ+crnRorGaHkeuwwzVBILnNaCDDA2V7MtsI1q4epTqqC5x/hY/G3htxsJEF9p8r28qQSAStRViT7XoFgshKOp5/1CMTDGK02Hwgwxm2PMjw+TAS0MPrYn4r6viPXgmKYbAo+32m0xeNl0vQz2ESse1SCRgWJ+XU6nUchpMT59Q==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(376014)(1800799024)(23010399003)(82310400026)(10067099003)(261026140227099003)(56012099006)(261021121427099003)(11063799006)(261022075727099003)(261009223027099003)(261021123027099003)(261102123227099003)(261022105027099003)(261026121527099003)(261028144727099003)(18002099003)(22082099003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	6pPvnqOT8AC6Avj5fMaCsBMegz6UI1KWMo7byZEFNIhdHlfo7AQDZxTYIiNcklkLu4Ssic2co7xVq7Yr/b9qwi/7eMybI+2bNxmVjw9RTdT2Pnwj2pLp20CHoECqS+s/HWcKGRB36qubmATCf4jonpB/3kG6PlZ5sBZZkyZ3fyLmT2lN9JtWe/Ak6Q/djx/eIuHTz6rsRE0b3tMZZJGKvhSCS+GlqsBI44zq8wcCXfJwQuAC0SetxJEDowOpKtlVwyEnvEsoRMtxxmwPh6UKux5jSllqrTjzaHOgWnt48DhnIizf8xptOoPbvMB8DPqEdaABu2MeQ44/R8/uSTD6I7IdNBZQ7CfCVtmgyidFs9G/rXW0Xyza9EC75MXqbAPq5YqdCSobvkf92kWoEK3Kb+2GE6jcNeDaxuJgvJZhGlJ8mfh6lEnYvI2YBUo89P0C
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 12:46:25.9545
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: eaa75a8a-91b0-4db7-b377-08df50724724
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN3PEPF00022BD6.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR12MB4496
 
-On 12/2/2026 2:30 AM, Ashish Kalra wrote:
-> From: Ashish Kalra <ashish.kalra@amd.com>
+> >>
+>>  .clang-format                                 |    807 +
 > 
-> machine_kexec() calls hw_breakpoint_disable(), which writes DR7. On
-> SEV-ES/SNP guests that do not have DebugSwap enabled, DR7 accesses are
-> intercepted and delivered to the guest as a #VC exception, which is
-> normally serviced through the GHCB.
+> <... 12 MiB of text ...>
 > 
-> By the time machine_kexec() runs, snp_kexec_finish() (called from
-> native_machine_shutdown()) has already converted the per-CPU GHCBs and
-> the boot GHCB back to private, set boot_ghcb to NULL and cleared
-> sev_cfg.ghcbs_initialized. The DR7 write therefore raises a #VC that
-> dereferences a NULL GHCB pointer and the kexec fails.
-> 
-> Before commit 3645eb7e3915 ("x86/fred: Fix early boot failures on
-> SEV-ES/SNP guests"), __sev_get_ghcb() returned the per-CPU GHCB in this
-> window. That page had already been converted back to private, so the
-> hypervisor could not read the request nor write a response, and the
-> guest treated its own stale GHCB contents as a successful reply. The DR7
-> write was silently dropped and the kexec only worked by accident. Since
-> that commit, __sev_get_ghcb() returns the now NULL boot_ghcb instead.
-> 
-> The GHCB MSR protocol cannot help here: apart from CPUID, it has no
-> request that corresponds to an intercepted instruction, so a DR7 access
-> cannot be forwarded to the hypervisor without a GHCB.
-> 
-> Instead, once the GHCBs have been torn down, handle the #VC without a
-> GHCB: verify that it is a genuine DR7 access and complete it locally,
-> returning the reset value for reads and dropping writes. This is safe
-> because, without DebugSwap, the hypervisor only tracks the DR7 value and
-> cannot load it into the encrypted VMSA, and the kexec'ed kernel writes
-> DR7 again in cpu_init(). Only DR7 accesses are currently handled this
-> way; any other #VC in that window terminates the guest with a new,
-> specific reason code instead of dereferencing a NULL GHCB.
-> 
-> Fixes: 3074152e56c9 ("x86/sev: Convert shared memory back to private on kexec")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ashish Kalra <ashish.kalra@amd.com>
-> ---
-> v4:
->   - Check that the instruction really is a DR7 access with
->     vc_check_opcode_bytes(). (Tom, Sashiko AI review)
->   - Terminate if DebugSwap is enabled, as DR7 accesses are not
->     intercepted then. (Sashiko AI review)
->   - Handle the NULL GHCB returned by __sev_get_ghcb() instead of
->     open-coding the teardown check before it. (Tom)
->   - Rename vc_handle_exception_no_ghcb() to vc_handle_no_ghcb() and
->     make it return bool; vc_no_ghcb is already the early-boot #VC
->     entry point. (Tom)
->   - Rename GHCB_TERM_NO_GHCB to GHCB_TERM_VC_NO_GHCB. (Tom)
-> 
-> v3:
->   - Handle the DR7 access in the #VC handler once the GHCBs have been
->     torn down (decode it and complete it locally) instead of skipping
->     the DR7 write at the hw_breakpoint_disable() call site. Any other
->     #VC in that window terminates the guest with a new reason code.
->     (Boris, Nikunj)
->   - Drop the Suggested-by/Reported-by/Tested-by tags since the fix was
->     reworked.
-> 
-> v2:
->   - Move the check into hw_breakpoint_disable() through a new
->     snp_hw_breakpoint_disable() helper.
->   - Drop CC_ATTR_GUEST_DEBUG_VIRT and read DebugSwap from sev_status.
-> 
->   arch/x86/coco/sev/vc-handle.c     | 35 +++++++++++++++++++++++++++++++
->   arch/x86/include/asm/sev-common.h |  1 +
->   2 files changed, 36 insertions(+)
-> 
-> diff --git a/arch/x86/coco/sev/vc-handle.c b/arch/x86/coco/sev/vc-handle.c
-> index 954df836ac65..a233ea5c867e 100644
-> --- a/arch/x86/coco/sev/vc-handle.c
-> +++ b/arch/x86/coco/sev/vc-handle.c
-> @@ -873,6 +873,39 @@ static __always_inline bool vc_from_invalid_context(struct pt_regs *regs)
->   	return is_vc2_stack(sp) && !is_vc2_stack(prev_sp);
->   }
->   
-> +static bool vc_handle_no_ghcb(struct pt_regs *regs, unsigned long exit_code)
-> +{
-> +	struct es_em_ctxt ctxt;
-> +	long *reg;
-> +
-> +	/* Without a GHCB, only DR7 accesses are currently handled */
-> +	if (exit_code != SVM_EXIT_READ_DR7 && exit_code != SVM_EXIT_WRITE_DR7)
-> +		goto fail;
-> +
-> +	if (sev_status & MSR_AMD64_SNP_DEBUG_SWAP)
-> +		goto fail;
-> +
-> +	if (vc_init_em_ctxt(&ctxt, regs, exit_code) != ES_OK)
-> +		goto fail;
-> +
-> +	if (vc_check_opcode_bytes(&ctxt, exit_code) != ES_OK)
-> +		goto fail;
-> +
-> +	reg = vc_insn_get_rm(&ctxt);
-> +	if (!reg)
-> +		goto fail;
-> +
-> +	if (exit_code == SVM_EXIT_READ_DR7)
-> +		*reg = DR7_RESET_VALUE;
-> +
-> +	vc_finish_insn(&ctxt);
-> +
-> +	return true;
-> +
-> +fail:
-> +	sev_es_terminate(SEV_TERM_SET_LINUX, GHCB_TERM_VC_NO_GHCB);
-> +}
-> +
->   static bool vc_raw_handle_exception(struct pt_regs *regs, unsigned long error_code)
->   {
->   	struct ghcb_state state;
-> @@ -882,6 +915,8 @@ static bool vc_raw_handle_exception(struct pt_regs *regs, unsigned long error_co
->   	bool ret = true;
->   
->   	ghcb = __sev_get_ghcb(&state);
-> +	if (!ghcb)
-> +		return vc_handle_no_ghcb(regs, error_code);
->   
->   	vc_ghcb_invalidate(ghcb);
->   	result = vc_init_em_ctxt(&ctxt, regs, error_code);
-> diff --git a/arch/x86/include/asm/sev-common.h b/arch/x86/include/asm/sev-common.h
-> index 01a6e4dbe423..b0a64a49875c 100644
-> --- a/arch/x86/include/asm/sev-common.h
-> +++ b/arch/x86/include/asm/sev-common.h
-> @@ -209,6 +209,7 @@ struct snp_psc_desc {
->   #define GHCB_TERM_SECURE_TSC		10	/* Secure TSC initialization failed */
->   #define GHCB_TERM_SVSM_CA_REMAP_FAIL	11	/* SVSM is present but CA could not be remapped */
->   #define GHCB_TERM_SAVIC_FAIL		12	/* Secure AVIC-specific failure */
-> +#define GHCB_TERM_VC_NO_GHCB		13	/* #VC that can't be handled without a GHCB */
->   
->   #define GHCB_RESP_CODE(v)		((v) & GHCB_MSR_INFO_MASK)
->   
-> 
-> base-commit: 75b8262a97abcb972ef897dad5f94d425157b635
 
-Tested v4 on top of 7.4.0-rc5[fe6ff8d]; kexec and kdump works fine with 
-this patch.
+Lol, Thundbird froze trying to reply to the original message. Not sure what went
+wrong here.
 
-Reported-by: Srikanth Aithal <Srikanth.Aithal@amd.com>
-Tested-by: Srikanth Aithal <Srikanth.Aithal@amd.com>
+Congrats Eric, you are the first person (agent?) to crash my mail client with AI
+schlop.
 
+-- 
+Cheers,
 
+David
