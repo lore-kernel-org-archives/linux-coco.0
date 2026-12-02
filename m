@@ -1,71 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796241711;
-	b=fFPPvLP3zBh+lGeJ1b0q2YUfLMwoqp9p1eeAdhped31gCtq6AAEPqnQ9rDzte3w9xKeV
-	 dVgebOprzRuXbKK+T1tlZR7AVzQg5vkmfnUu+U6KutuWI84sLZIcqVnwbslAR/tRrcgvF
-	 2GqA9EdedDGfMqlXFrVbMMIIo16W9PYLz5QLE75FtYOQ/1iU3Iway4S3+pFjdkZyUPCvy
-	 sTy6iuI/e8U89Baf1D1BpRIrHHtPDDq/kOIHYG9CRpozkrFgrNLA64uKp9K4sZj2uS7s8
-	 MHow7DuVkI6Le9tz1LmZScdyKlVrynII8NrfgmtEXXrpl4C/jQpA62PtkgSd2XchpZw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796241711;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=eu7f5b1t9ByzlzEQrmj8Ibmp+i9qWWHt97yQ4RjFEqE=;
-	b=OqaUaUxarvudvGdORgN2apaXlMsPpCJLYfV0TyVEtOmMMf6dDCBWSLTVKxDXbN11igtI
-	 MbS1zkK40UyuuLUYkHbL8f6V+lYkBTu12ESe2G719/I+mB37pC/m6m0+kLsanAvt9dZwT
-	 byBQLiBSpqD7Jex6ryMCHkdOMbyNsEDwZUb0a+qyM43woHG7E+5guHR3n2GbJqCE+Cw7e
-	 i/HM/r4Bq9iOTecK+0zBuQGbtOGWj5q6N2PYgYaCf5hoFkeguegCpTPFP0Ibo9PtPHaE4
-	 7baODVwupwILNorNloE9j/D+EhmeSN6SLflPPKnoAoiPAqccX1WyVlQ8lsuEFH/CLJw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ze+Uev55;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.38
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796242301;
+	b=vCnbW/bI0oC74kEM8ryIIrpziJit6H1Fnw+qESkKjkT+/wzlN7c7u99ZcSdZdmLZPCti
+	 UwdfQx/CzcQQemo3y6hVrzMzlKbnCyiCv9HjTDwzF4dxhndONvDoU9Ro9uk+1MEkKRcZV
+	 jLl9jF1ez5KY7gU1MVQRdOcCMpy7qq+s9EbjFyZVA1HiwaBZ0lFOiPepX3sWAO/az0ff9
+	 Api1te9rwe+Gn+AsBSQROvsG4ou4NGDhNhOmD+lWX2jdC1rMStox+1Dv83DrlxAnO0vAF
+	 l2gmuy6KSkbc+HkGr+bHnF6Vaay8OTReiPMpHUFvdiaux7kv8exiz1nnq+O6SQC0J1Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242301;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=EaJacoL51OIvfxYY155MM5ZZWMT3WtqsDCHL8ifiFgY=;
+	b=s4YmoNhDAio2uKribFkJlmDj0stipr9bJIUuvyg3VIdYhF8n1erI/ZuNY3A3WcMC2Y0L
+	 pxBQt9Lk3vl3EM3SEdVTJNCA7InJmvk9Sp2sEDDHAQiPPbuF4tGOwLGbNeipAs9og4go7
+	 3AzwzNkC8ye05es8ft5DOBTyXVrbfmtD+Tk2vxExMODsWUOxlX8C7ECl/2fM7gK4UDmqZ
+	 t0lPnvq7/kiaL7reyVuJFYQcrdGxv8KjWkeFZ29hQhwEQ5CA9+Y7nzQz/b5dD4qEPcA9O
+	 1XCi8OInV/KAgC6MXNnk6IYCPem6mgpSLQ8HFCipbT6xDHU0jyyd8w1ZwcQUi5dUnMA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ofaYY5z5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.38
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012038.outbound.protection.outlook.com [40.107.200.38])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7238C606A337
-	for <linux-coco@lists.linux.dev>; Wed,  2 Dec 2026 20:01:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7238C606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B0AA606A337
+	for <linux-coco@lists.linux.dev>; Wed,  2 Dec 2026 20:11:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B0AA606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ze+Uev55
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796241710; x=1827777710;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:references:in-reply-to:to:cc;
-  bh=eu7f5b1t9ByzlzEQrmj8Ibmp+i9qWWHt97yQ4RjFEqE=;
-  b=Ze+Uev55jO+PErHr852Hd08o3o0F2FoZ3q+675altyLbxbeAex1rN+c7
-   POqOoM/U1JfWw1w/p40lRWfqBWCyjqbr9uhokFzRYGGaMuXBD404Pg1jd
-   39QG2umGzxy9+Um2ZyaoFo9kdPrp/qsR/MYX+JQE/q9EgYzNdd9+fxZYa
-   P+dG/loJsdUDbIA6vG70zCMb8AUtRBm6tbz/rIn1b7iDzRxJj8t0Bz5eS
-   C6yPkFv+oHdMcrtN+8Y5kvPe0WusShClnicRaN7aF51coehI3wnonfNXy
-   wzh4n2ceyGlecOX0rjk3HxHzLKFvLUsgzh6hjgL0HKjcUkwOQje806FHK
-   g==;
-X-CSE-ConnectionGUID: Oi811fvZSK+8k17x7ZUF/Q==
-X-CSE-MsgGUID: 48PmhB7iQTGYsalPAuBwpg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5183872"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5183872"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:59:49 -0800
-X-CSE-ConnectionGUID: HWGydakcRvOuQtPPv5ojxg==
-X-CSE-MsgGUID: O7X5PlNTQUqY9XryB7mAwA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13912271"
-Received: from vverma7-desk1.amr.corp.intel.com (HELO [192.168.1.200]) ([10.125.108.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:59:49 -0800
-From: Vishal Verma <vishal.l.verma@intel.com>
-Date: Wed, 02 Dec 2026 12:59:36 -0700
-Subject: [PATCH v6 2/2] x86/early_printk: Add earlyprintk=tdx to drive the
- UART with TDVMCALLs
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ofaYY5z5
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TWcPWm11PfL/HSNhXFj1dXO2/42Sx4OmZI9PqWXpVKVEDPJOdpcp4rbTgDOPlai3a/3b0FToAcvOJE7lljnjsLljGAM7Ku11Y6DaWhDYErY6bAjn6n5sLSb7oibHqGFuWHjqhIPJff+gaU5Pfp9o01u+2725H8aLNAa5lJQfqoabF0FccitWIZtmudFVF/IMC9IoFeYOk9bBITvtBOWG/k2RanCWR1l5CH8M8S6fH+uU6RP2vewMWzLWR9Gj1//xk/bHePiGZYaH4ma12nsJQG7m1fzCepozuKsY/aoRwFFU10Tq4VSZPqUXDqfoGMHaWmPOiCrb2YGcMTp8+l6Jag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=EaJacoL51OIvfxYY155MM5ZZWMT3WtqsDCHL8ifiFgY=;
+ b=xGbPiCP4fXp/ZeM5aSTmtak8ws4JgSk3TO2QcARVUWXDhQDU+YvIlNQuabZIsqynjeGQ0SxB3rnRhCZTLQqnNBXl0mV7d2cAP7xW7M4qq39rrG2uv4tcXbd71JDnQwkioo2q/t4FxWV/+LqyeXGh/Uj7O+/LTC6McEwCTUQoxZtucrfwIvVDoaMGc6azoZ7/0E22mHLgMvCarTGZ7ki3yMj87mTNWDc98C6IT7Vf4D7utrmDCjqTENIP1PQt5XxcLxGA+XIPfb8tdgQj+fw6/rCzZ4g+7xuOY604xzzp0YC+qIhm6tljPfonTHqShKDobktZlkzk23c8rYhOJ5uf1Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=EaJacoL51OIvfxYY155MM5ZZWMT3WtqsDCHL8ifiFgY=;
+ b=ofaYY5z5D/lvmymXGxQEb8m/HNy2WRvBYLJ3iQoyheBKkzJKGPDZXxpkjTwPq2+mQP02ZrSPrq6uPraeO0WDh8Yr3gizFhy+/mStrxqjv8DPbA2IO/OYzQvR5d+rioJ4pVpLkdzZK8TBrkg7XoZ3Z8z0M0LvNJmhza4/K1+2IP/5+Wuu0Drwb0KWyi6afMzzqDoR5IyYr17yLxSd511HAklK7SQQuay0ABGu9w5DpfweGXrPFdTLb+rwso4xmxSTCFhNr/hgFPGtMlGIKU29CA0P70ABVGoCo5RvqcOeifdOF8agIJBDCWlKGXGg9l0736rj0t0hiQ9JAW+dB18dzA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by IA1PR12MB6459.namprd12.prod.outlook.com
+ (2603:10b6:208:3a9::11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 20:11:32 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 20:11:32 +0000
+Date: Wed, 2 Dec 2026 16:11:30 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Jiri Pirko <jiri@resnulli.us>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
+	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de,
+	ksinyuk@kernel.org, rodrigo.vivi@intel.com, cedric.xing@intel.com,
+	sameo@meta.com, drdeeglaze@gmail.com,
+	James.Bottomley@hansenpartnership.com, aik@amd.com,
+	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
+	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
+ and generated files
+Message-ID: <20261202201130.GA1083313@nvidia.com>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-9-jiri@resnulli.us>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261113160838.2512652-9-jiri@resnulli.us>
+X-ClientProxiedBy: MN2PR05CA0038.namprd05.prod.outlook.com
+ (2603:10b6:208:236::7) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -75,192 +109,86 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-b4-tdx_earlyprintk_tdcalls-v6-2-779b5ae3a85d@intel.com>
-References: <20261202-b4-tdx_earlyprintk_tdcalls-v6-0-779b5ae3a85d@intel.com>
-In-Reply-To: <20261202-b4-tdx_earlyprintk_tdcalls-v6-0-779b5ae3a85d@intel.com>
-To: x86@kernel.org, Dave Hansen <dave.hansen@linux.intel.com>, 
- Kiryl Shutsemau <kas@kernel.org>, 
- Rick Edgecombe <rick.p.edgecombe@intel.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-kernel@vger.kernel.org, linux-coco@lists.linux.dev, 
- kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
- Vishal Verma <vishal.l.verma@intel.com>, 
- Nikolay Borisov <nik.borisov@suse.com>
-X-Mailer: b4 0.17-dev-e5168
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6362;
- i=vishal.l.verma@intel.com; h=from:subject:message-id;
- bh=hxa3KdfQ5xZsEQdezuiNepPs6g/Nq4ak82o3Qy0cdhE=;
- b=owGbwMvMwCXGf25diOft7jLG02pJDNkCFWtbBI4FnPf87XOPRSHij3fC70JplUMds2oSv+yW+
- JcWf6W0o5SFQYyLQVZMkeXvno+Mx+S25/MEJjjCzGFlAhnCwMUpABO5PomR4VGNudHx33aXPzeG
- By4/JXB6F4NVdLCf5Q0HVePqngCZJwz/dB7cl+dbKqH5wWz/w8bpKwvldqqms7Npf/Pz3nG0Z2M
- BMwA=
-X-Developer-Key: i=vishal.l.verma@intel.com; a=openpgp;
- fpr=F8682BE134C67A12332A2ED07AFA61BEA3B84DFF
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|IA1PR12MB6459:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0f61200f-8568-4e38-4820-08df50b07504
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|11063799006|4143699003|18002099003|22082099003|56012099006|10067099003|261026121527099003|261102124527099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info:
+	pBBjKjFGjBHlEZXhTCt4jM4XL0scJg0VhGZySwhgJHeCVFnBmk5BcIsGG7otwGsw8bdVS0tchRVB4GQEuhxxRrMqWgTO33JNRM7Y5JipOgQozFfTs/pIX3X+6H70QeShFO6UXwm87hKO7fx0BEfOeCPnfVpXJ5ZirKH7y4NTwooOWaTfX+uMLJJbK+SEYexapLIBsMZL2jrfBQ/RtEeSZ4RqBjNPKTSVFxgq1tsY0CwHBLD0mwAFCgGgzH6U8FmP33dN/uAlJSWRi2Exik1ziyN7JEAzP8n21TztBKBkMH/bxUh1NYPKymv3DWqW7sP7Y0BEzfy9xFCSVWWzg0ZS0rCeJ0zIh3gE5YeMzJcuccRAOSgH8aqQgeivHZ0jZDewTk2SBurkqKQICzAn7+WWJMcPsCUQnErrVcmWc+JYjC9V4gYXQuankCkZYJqbDq252zSr57UcVBK4H3jhqrainZDFFjTQfba29sFj54qF1aGlqsZW8D7WSv2UyEMef9I0VE7ldk/WzWYdG9QmEq70tEiechN5Kn2TMSJ60yRmk0Y=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(18002099003)(22082099003)(56012099006)(10067099003)(261026121527099003)(261102124527099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?FmtqeQ8eAvKXq/dUO0izaVx04PUcrzxVdZ9H9QksGlY5dNBMEQnR/OF7akYr?=
+ =?us-ascii?Q?OkrD89U//fas9wi+/fB5WQ8h5BIGDyRZt8jZCtUSeQDkP55cSszfgkjxoBHQ?=
+ =?us-ascii?Q?ZUoUOeWOEsTE/gGLEAaE8NdNQ0tBO4OPVzxXj1wtWJZKZmTF9nEKWtA6NrWH?=
+ =?us-ascii?Q?GPLCq/4EyBtDfbe5dNnOzdcB3nGLq5bIlqHG7MRJUVippK+Qd7RNHltNpyf8?=
+ =?us-ascii?Q?sM2LWMdL+Qzi1VNpc1cw6pRrqmzNEF0v2sQqnOE5N+S8l09/zUnEmTRMFzOe?=
+ =?us-ascii?Q?+kllRob/AxV3IZ1eDefJRpKu4yenr1z4c0x3uLEOeJjFemFMOo5jW6pjwr9b?=
+ =?us-ascii?Q?xyAtutgpOuhLBVsTL93STCfZK9nUyp/jBvIHJZActl0DEKFUAQ6pm9B9vOQf?=
+ =?us-ascii?Q?+OphzGteB15UrKLGZxdMeU9G7vz4K7NH0do6cXpQl7n683YuHhVoIVNzv+0S?=
+ =?us-ascii?Q?f2tFesubzex4kW/sCdoJe6+pkspnfL2vYZ+68uGdZZ6oDP389w3/ztGPez6S?=
+ =?us-ascii?Q?wrh0AicPgMfQZRxo5TKR1SM2XBtMvSpzWqMDwVSdrupWSKDlk91L4AktNbQd?=
+ =?us-ascii?Q?uqpS72IxDWddYni9HtTvQu4nmIEex7o6+n9d/FASZiHCmOibz0De0Dho541n?=
+ =?us-ascii?Q?1XKeQCEgtliBerUNNl27stbL9oHkaDQ6EqtJFTf9wfGfk6Ug2cfmGyjAI5qs?=
+ =?us-ascii?Q?LAlHZMEHrx7QH5pR1zFehAZjLa5BZnws/PGxOFhioEWLDRWGTKt5BYOagPCL?=
+ =?us-ascii?Q?9hJpNdKodGUJ0VA+x78p/3gCJiWRc57XchiAyMgUuTOTL1iLMWf0nmDOTVur?=
+ =?us-ascii?Q?X9WZNMZFUZEOJc98FR+AfXK+1rXx6lPpFi5YNXdk961upUAyUqhPwP1WHRSc?=
+ =?us-ascii?Q?zcvUsQhOeX3hpoAU0U5zre9B2dkNwq+zv7jmbjHxKSriVRXUuDMQUsNX2Na4?=
+ =?us-ascii?Q?vOVLdg5HQk8/2OcC6/H1Mim2N7ynC4mzg+/Eim68DyfwFPGtcbgWutaHp/vS?=
+ =?us-ascii?Q?uk0DvjVyIz/tS/4fbNsGt/gCItEg0rkBqjthBO36/RropVhKpcJmXZNV0267?=
+ =?us-ascii?Q?wKR+lraxS9BtvJv3AGm+l5NmafzHmXeFWPoI7kOzYvTBB+/IxbThii9VCf/w?=
+ =?us-ascii?Q?ko/5AD/azkm5zFneGiQEV3qsG/dsv37JJn/mdcaYRF94uxk/l3Vr2KA33all?=
+ =?us-ascii?Q?BTgEdEYC/ZT4OhupEnixGX9eObQfgHr4ot24SvQKbDK1DCBnFrULW7BlTAZd?=
+ =?us-ascii?Q?mOGlQcln+LVqVJtbVbzCnIDWnYGzx7mKkh9lyyx4kpC4Fq+JSYZ6ytxBxEAx?=
+ =?us-ascii?Q?kSUxrEGvkbCLaWQMSsCBa3wZUlHqcK0jUN0zea+jSC+2cKomrFd3ZwZMu/Oq?=
+ =?us-ascii?Q?CcwVf4gV9krw9wUM0ejbBOHYXnxD3SbGMXrNWjXb7+0OiPEwwEm+JsK3mw6J?=
+ =?us-ascii?Q?yBmIkdzeds8jkRTl7d4QkjZA+cyhbmrAYN+vPjoIZT19zLaUvPck1KVKz1Lh?=
+ =?us-ascii?Q?imTgLa8Yh4koZSj34XDIKOZJOeYRezCMxzo6Ec+KNh0mhHAWzNjK9RnuNv1b?=
+ =?us-ascii?Q?sWezOecAbEgiJNqOEjI4ThNQZdbowwBThVNQg5knDqyuVl1GR7PdQ86qT7G8?=
+ =?us-ascii?Q?hDDNvrZChoSvAG15Y07KTQdQlbU+dSNOGTv+JrnQac1iOVrvne67jbX3iNPK?=
+ =?us-ascii?Q?542/rzmVEIpRRhA2DDB1dG1HxMnBsmT4dA7PAo5r+zPSlHkn?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0f61200f-8568-4e38-4820-08df50b07504
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 20:11:32.1565
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: CuCf79VUYZzy+t4AAAXLjC01OtpFl7i+pVMQc0XsYCGj6eDSzRjXh3vj1/eG25y+
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6459
 
-A TDX guest cannot execute port I/O instructions directly, but
-earlyprintk's serial console still issues plain inb()/outb() and lets
-each one fault into the #VE handler to be emulated as a TDVMCALL.
+On Fri, Nov 13, 2026 at 05:08:37PM +0100, Jiri Pirko wrote:
 
-While that works, it is a roundabout way to get a character out.
-early_serial_putc() polls the LSR, and then writes a byte, but since the
-TDX guest can't directly do port I/O, a #VE exception is raised. The #VE
-handler must call TDG.VP.VEINFO.GET to find out what faulted, and then
-it can issue the TDVMCALL that does the actual work.
+> +records:
+> +  # Fills ctlv-attestation's device-info.
+> +  device-info:
 
-This makes #VE a functional mechanism for doing I/O, which is not
-desirable, is unnecessarily complicated and fragile, and results in
-twice the number of calls into the TDX module.
+I feel like this should have some more syntax around it, this is not
+introducing a new record, but it is hooking an extension point set
+somewhere else. Without knowing about that there is no way to
+understand what is happening just from this text.
 
-Instead, add an earlyprintk=tdx option, which can issue the TDVMCALLs
-directly. Add a pair of tdx_serial_in() and tdx_serial_out() accessors
-and set them up in this case.
+Maybe it should be in an 'extensions' section for more clarity?
 
-Note that the output does not appear any earlier - "earlyprintk=" is an
-early_param(), so the console is still registered from
-parse_early_param(). This only changes how the bytes leave the guest
-once it is up.
+I'm also wondering about the symbol namespaces, how does that work?
 
-Signed-off-by: Vishal Verma <vishal.l.verma@intel.com>
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
-Reviewed-by: Nikolay Borisov <nik.borisov@suse.com>
----
- Documentation/admin-guide/kernel-parameters.txt |  8 +++++++
- arch/x86/include/asm/tdx.h                      |  4 ++++
- arch/x86/coco/tdx/tdx.c                         | 29 +++++++++++++++++++++++++
- arch/x86/kernel/early_printk.c                  | 20 +++++++++++++++++
- 4 files changed, 61 insertions(+)
+Like this is in the tdx yaml, so how does it know to look in the
+attestation yaml for this? Are the names system wide global or just
+global to all inheriting yamls?
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index dce9b8f3ae980..1b5d8edb81bf1 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -1550,6 +1550,7 @@ Kernel parameters
- 			earlyprintk=serial[,ttySn[,baudrate]]
- 			earlyprintk=serial[,0x...[,baudrate]]
- 			earlyprintk=ttySn[,baudrate]
-+			earlyprintk=tdx
- 			earlyprintk=dbgp[debugController#]
- 			earlyprintk=mmio32,membase[,{nocfg|baudrate}]
- 			earlyprintk=pciserial[,force],bus:device.function[,{nocfg|baudrate}]
-@@ -1563,6 +1564,13 @@ Kernel parameters
- 			Use "nocfg" to skip UART configuration, assume
- 			BIOS/firmware has configured UART correctly.
- 
-+			On x86, "tdx" is a fixed COM1 console, and takes no
-+			options. In a TDX guest the port is driven with
-+			TDVMCALLs rather than port I/O instructions, avoiding
-+			the #VE exception that would otherwise be taken to
-+			emulate every access. Outside a TDX guest it falls back
-+			to port I/O, behaving like "earlyprintk=serial".
-+
- 			Append ",keep" to not disable it when the real console
- 			takes over.
- 
-diff --git a/arch/x86/include/asm/tdx.h b/arch/x86/include/asm/tdx.h
-index 1fcfaed515fec..c6f6a60fbbac4 100644
---- a/arch/x86/include/asm/tdx.h
-+++ b/arch/x86/include/asm/tdx.h
-@@ -98,6 +98,10 @@ static inline bool tdx_early_handle_ve(struct pt_regs *regs) { return false; }
- 
- #endif /* CONFIG_INTEL_TDX_GUEST */
- 
-+/* Only referenced when X86_FEATURE_TDX_GUEST is enabled, no stubs needed */
-+__noendbr unsigned int tdx_serial_in(unsigned long addr, int offset);
-+__noendbr void tdx_serial_out(unsigned long addr, int offset, int value);
-+
- #if defined(CONFIG_KVM_GUEST) && defined(CONFIG_INTEL_TDX_GUEST)
- long tdx_kvm_hypercall(unsigned int nr, unsigned long p1, unsigned long p2,
- 		       unsigned long p3, unsigned long p4);
-diff --git a/arch/x86/coco/tdx/tdx.c b/arch/x86/coco/tdx/tdx.c
-index 9531490c9c246..74d4e479964dd 100644
---- a/arch/x86/coco/tdx/tdx.c
-+++ b/arch/x86/coco/tdx/tdx.c
-@@ -211,6 +211,35 @@ int tdx_get_max_quote_size(u64 *max_quote_size)
- }
- EXPORT_SYMBOL_FOR_MODULES(tdx_get_max_quote_size, "tdx-guest");
- 
-+/*
-+ * early_printk accessors for a TDX guest. Ask the VMM to do the port I/O with
-+ * TDG.VP.VMCALL<Instruction.IO> instead of executing IN/OUT and having the
-+ * resulting #VE emulate it.
-+ */
-+__noendbr unsigned int tdx_serial_in(unsigned long addr, int offset)
-+{
-+	struct tdx_module_args args = {
-+		.r10 = TDX_HYPERCALL_STANDARD,
-+		.r11 = hcall_func(EXIT_REASON_IO_INSTRUCTION),
-+		.r12 = 1,
-+		.r13 = TDVMCALL_PORT_READ,
-+		.r14 = addr + offset,
-+	};
-+
-+	if (__tdx_hypercall(&args))
-+		return 0xFF;
-+
-+	return args.r11;
-+}
-+ANNOTATE_NOENDBR_SYM(tdx_serial_in);
-+
-+__noendbr void tdx_serial_out(unsigned long addr, int offset, int value)
-+{
-+	_tdx_hypercall(hcall_func(EXIT_REASON_IO_INSTRUCTION), 1,
-+		       TDVMCALL_PORT_WRITE, addr + offset, value);
-+}
-+ANNOTATE_NOENDBR_SYM(tdx_serial_out);
-+
- /*
-  * The kernel cannot handle #VEs when accessing normal kernel memory. Ensure
-  * that no #VE will be delivered for accesses to TD-private memory.
-diff --git a/arch/x86/kernel/early_printk.c b/arch/x86/kernel/early_printk.c
-index cba75306e5b62..04dadcd73b857 100644
---- a/arch/x86/kernel/early_printk.c
-+++ b/arch/x86/kernel/early_printk.c
-@@ -21,6 +21,7 @@
- #include <linux/usb/xhci-dbgp.h>
- #include <asm/pci_x86.h>
- #include <linux/static_call.h>
-+#include <asm/tdx.h>
- 
- /* Simple VGA output */
- #define VGABASE		(__ISA_IO_base + 0xb8000)
-@@ -196,6 +197,20 @@ static __init void early_serial_init(char *s)
- 	early_serial_hw_init(divisor);
- }
- 
-+/*
-+ * Use early_serial_base (COM1) and same default baud rate as
-+ * "earlyprintk=serial"
-+ */
-+static __init void early_serial_tdx_init(void)
-+{
-+	if (cpu_feature_enabled(X86_FEATURE_TDX_GUEST)) {
-+		static_call_update(serial_in, tdx_serial_in);
-+		static_call_update(serial_out, tdx_serial_out);
-+	}
-+
-+	early_serial_hw_init(115200 / DEFAULT_BAUD);
-+}
-+
- static __noendbr void mem32_serial_out(unsigned long addr, int offset, int value)
- {
- 	u32 __iomem *vaddr = (u32 __iomem *)addr;
-@@ -414,6 +429,11 @@ static int __init setup_early_printk(char *buf)
- 			early_serial_init(buf + 4);
- 			early_console_register(&early_serial_console, keep);
- 		}
-+		if (!strncmp(buf, "tdx", 3)) {
-+			early_serial_tdx_init();
-+			early_console_register(&early_serial_console, keep);
-+			break;
-+		}
- #ifdef CONFIG_PCI
- 		if (!strncmp(buf, "pciserial", 9)) {
- 			buf += 9; /* Keep from match the above "pciserial" */
+It seems like this could be regreful down the road, maybe names should
+be fully qualified for extensions:
 
--- 
-2.56.1
+extensions:
+   attestation.device-info:
+        mrconfigid: binary(48)
 
+?
+
+Jason
