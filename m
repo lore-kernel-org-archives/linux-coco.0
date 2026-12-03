@@ -1,94 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312208;
-	b=fyvLc2WPkwbdHyUo9jw7t+jMRzEVeL1C+8j17w9yib2IR8/4uh8fu5gP6d+AlqWSBZDW
-	 8Q21gfFU72Ic8FI+/AxJId60/7RY9gJw9bFMwxR9tQVEaegALgwHcHnKWkOsfClMJ0EO1
-	 DAt+vQcSIj/gVZvW4FVWYbDW4PrFFz50pjdNaPQQXH7pPBTYIMUnQksD9Rtjd0QdXrLwE
-	 RZrtvVe6qmC43XWjxoYG+QLVFW0bjGGwr1IW9qx62lt7DrYYGlUUGDX8uEaH9uYcrLrEG
-	 i2x2NxY3g1EBaWE9CJ6f0uZNDbCbFQL3KqNVU9ue29RYWoaMhK6HDCfNRgkGSetYqLA==
+	t=1796312414;
+	b=qsxQh9tK5I+nd+MpnCUEi27T3Ip9sftwmefQcrh0KspgCorFTx59+nznLiHGqTIceMHt
+	 XkaHYi/jFA380NnSIkLcGAWdy+Vcsx/2T6LsoegBz2YI3YbODVYh4MLFH/Xf9b7yDa94n
+	 w1VhPnCrsJCloIYDeEc5hwO91nQ0qPtiabOyK8wAXhq3ojELQmV/Wss6d2mZuMzo/MwQZ
+	 3Euw3kZwPWp/jr3w/atB+76tR25GBljawF/SOzTL43T1K7CJfoelqrLHEqT6hok11rWOR
+	 avLaIcoHXQT6FWzBkqxboCiqtKr6XogPzr/NA/tZZL6ag4Q5mm7gVD/1E32oVkrO9hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312414;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=wLVI4hf5FgiHx4bzwLZ+buN63C9tMYWk3cL5reqjcXw=;
-	b=N/iY+C2mBIgFDWDgAZWqXQuEiji7jxKTg93Vs0a7/XqOPDa8DGDqYdAScqNJGUDn3ptR
-	 GdFP9VuqojkkIdmjSHHvTXC45jlusm7eh9lkcdZkOwncF2/zHgZ8pA9NnzD+zTLHicDLx
-	 e7FEprwKiaV+cGwEd9qRAQskY85qqJjVr/DLy6rjwz4nn2ZZ03muAftd5X6Gh9JQaNt8d
-	 ZpIIVtBdXOGoU6AmPTjfa2ZfgerP8YrY0rrEhjXR894HJG9NT7/bM7bUp9NkwCax4sfCr
-	 dn0FRa/fiXx9ktdvu/qqABUKvfCMLQ30KoNIA3luYhcpHFnvYCvTyuPRugWORN8iDLg==
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=g+WrmRiFjAKh0JthA3PXbSOZFW7rIP3BSqvUFe3FgM4=;
+	b=ITCXkcdhoaxEbdhdizY915oy35Am/pFqnmN810zatp8+0KcqDunDw0EvJPL7HJUZB7NU
+	 TtP6kUk8t/mIcKEbgzV8SLN6XR59a+a5sWLGyptdiwl2rqKhA7GNGbpMc1xhTB6e1s15o
+	 3g/eYh0KF6CyYeYwoRY5zH61fCgvJGPvEQ4Vx/FxUGauETuc1Y//9Rl253VZfCLlVuqM2
+	 AWMmeqQpglGYg+Qi+ojGJZKp4xYkp107puQh+JBDNLjxMgRKAawoj9LXYSlltgDIJ0in+
+	 LO/5cisRBayYtsb+Cuemcc6I5ZAwKVJGUWFa20UwvwE1OE3e/hv8qkzQoRArH68z8Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=ziepe.ca;
 	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=CaVHgZz0;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=D4OG6NwZ;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9826F606A682
-	for <linux-coco@lists.linux.dev>; Thu,  3 Dec 2026 15:36:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9826F606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5CCB606A334
+	for <linux-coco@lists.linux.dev>; Thu,  3 Dec 2026 15:40:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5CCB606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=CaVHgZz0
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-386d1859e1cso964627eec.0
-        for <linux-coco@lists.linux.dev>; Thu, 03 Dec 2026 07:36:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=D4OG6NwZ
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1a2761c69fbso423148c88.0
+        for <linux-coco@lists.linux.dev>; Thu, 03 Dec 2026 07:40:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796312207; x=1796917007; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wLVI4hf5FgiHx4bzwLZ+buN63C9tMYWk3cL5reqjcXw=;
-        b=CaVHgZz0Paw16GiAQVG5E293JvorCg7jyXp17KYLDsf/PrfrfMDLZwtLtG+TddDkiG
-         G3DPObA0qKhJFpiGVC5MBJ10F2OykLTztYlJW5vKW74AfYpuzsLH3k3heAuVopzsN15r
-         BClgaxGIK5PXy4kegz25cywNx7Pa1j5Et/Um0+U4RuAAZaA0G3u3srUqlKV6IMXOzH68
-         pkj1GzntMyE6fuJTLQX4l+rwcyeyH+VRR3mbycpvlTPYCGpaoy59KtQSqVvGk74QR1ep
-         8TBRkCDJd9OCbYONwKMb1LM03RoxAW9Mx4cZo+NRbMknjWK21AzuTUVxPMDvrM8BPkYZ
-         XBLg==
+        d=ziepe.ca; s=google; t=1796312413; x=1796917213; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=g+WrmRiFjAKh0JthA3PXbSOZFW7rIP3BSqvUFe3FgM4=;
+        b=D4OG6NwZatMRVB1wt+RCsx1yDBFwvD5DU+DvBr5atvxtRi8TktJdj+jwA5rx5LYs8o
+         Ex8eLWgAT305Hks5n6b0H3WA7+d2cTh6cWE5HDZC+so1kJSiTXoPnsFsNwU871pAzzTk
+         3ZttTGtfOh7z4PUWxaN0sNpD7z3I5fxBt0USusImcRJTpLVZurXK4iDnnadm4DV0q28R
+         4na+O2YZXdzo7Llx31vOh/WZ71qkDtq9g2EYeNdisCMand1E9C2dstkXLi5GduQg5dhO
+         J9Edje2HDmDKbHeweE5m3B+6FaYEeDxJOrV5tsUDNiLzD2Ycwgnzs7rX5HVQAM7kyd1h
+         5tjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796312207; x=1796917007;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=wLVI4hf5FgiHx4bzwLZ+buN63C9tMYWk3cL5reqjcXw=;
-        b=Zqy3pQc7VORBNOePRX2vsrNnmbXhy8v0DD/CHpX6GrxNIciUeXIUdZbaOX0iush+Lt
-         AHPylhceGHJS8bNLgOw0VfkaGTp0NTaui4zZoFasaZMWUswDzyR+lch5ndGATqqbEU6t
-         2Dc9/JAXCcKBvuYvD1F0QPgWjrcgkViwg3ctp7PBQrNwjgfVhm73bAnZ8ISu6la+hKao
-         5Ia2//dEEh+0QK4xo/7/SUZBRc7Bxas8qrxdXdr/3ke5yqFqMLgddjOZgbDR7WWQi06+
-         fh1YyEz4x2Z9k35np7TPlGx3/ydHOzcd9IxAz2FSd9O7zU127VBX0UP38Ivxiy75bus0
-         6YpA==
-X-Forwarded-Encrypted: i=1; AL+hErH6jsP1qblrKUyDK7Di0b1CWln+Tv/b4+Rop2RZJpwp7XP9v+QuWpNf5eU3CMcOZJY976E7ufozMiB4@lists.linux.dev
-X-Gm-Message-State: APuU4Z8x51PlDmN7IzRW1qMHuk+EEv3/yqoOXqEle7fZdWVc+3wzM17t
-	aIUjVQcoUHKaLoVvrgSDQeRs+VJcjrJWt9ZsDR4qy3hWQfO75/h1wfSrLlc9pLRPjhw=
-X-Gm-Gg: AZFdTZcGGt6VzMPEhqLOJ7lktXrBmFJJV8Hylj2LonA3IwM/+9/5N1OY7lVlJntDdYx
-	1vEGNCTgrsEZ42769SGmhq6m0K6xyk27skyHmYryN6ZlNhOPlGTFbMELPEFpHPtRRjVNJPo/cls
-	mCjBuzVljD+WdT7TOCsMcJY0ypaHQ3dib3g85uucPtVpKTc29HGigObjiNMxqTLCkVO1T9dtcG3
-	57BB8bs2T/C+CIvCGwqTZJonCRWmu0t9M0RcFUaXugQexMB1FS7PmloHFPwvWfe4fXH+9enbFgc
-	gF26UuaEPWRR2kI3eOASjXPJlMdCJhYQgLJgfo3IwDR/CU+mh/00vJikb6C0WLeP0A/le94tjA5
-	pFVVO1gWnAvPnrtVJ6b3UjR7/mJ7TBUazP6kfUzqve1bqyGdU82BpUdQZ6azl0pYLuCCpuKNUMj
-	7fvx9/xqslKhl+cC5VCtvi+8r8yfWFUnJfX+Y7QBSg4oys6B9kaP74wVLnjpmk8kMb8y5hQ6Fsj
-	QfdbLAvDeaY2s5JrQhUfsmIXvB/uac80QV4VnJ5Ary20C7HdevI1GAE9n15IIH3gViQKlkscwGC
-	HUE=
-X-Received: by 2002:a05:7301:4d02:b0:36c:a3ae:936e with SMTP id 5a478bee46e88-38742cf7cfdmr2341854eec.5.1796312206401;
-        Thu, 03 Dec 2026 07:36:46 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796312413; x=1796917213;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=g+WrmRiFjAKh0JthA3PXbSOZFW7rIP3BSqvUFe3FgM4=;
+        b=M2SvGw9ZolmYJYiIekB7G/Nf6d5gKYVN+M3Hx/KW3zPZvhg5rmkGaL+fsxlpFLJsBX
+         YAK3S7nwRGfJUYUmAasZaMH3O0jeBROekUXRU8ymlZJeSFiLofhioljrEEYrRN8Fk5Kd
+         MjhoikXJZ6pKDbnvfGfBo4eLQMM/aCFy0b1AXKb6HIJUfEs1Nqi0BQaOrECNQkuSBhg/
+         OGV5tw+3mHiEfLGbJcIQAtkoA0ioJGsi5MZwhmc7WF+xM7TPQtpcdJ2s5D47rbBD4fbb
+         TkhpwGDPzQ2tuWrBL6OxFZia0zgFICwVcreuzXq6I93Qfn+oDcv/kCqrJ4iXIcW5yMbZ
+         GG9A==
+X-Forwarded-Encrypted: i=1; AL+hErHArM4y0enBMV8yf01CzZTQv1Tx/n68CNh7l00BZzVoZaqiYPwmyBr5FxD07CIXgTgivgkaBqHp9iiA@lists.linux.dev
+X-Gm-Message-State: APuU4Z/58j0FS+U68+cUsa1gF4I6CAixvxCx756Fb4T5sELrm1Dx7o/b
+	driNFnvtOeGOFHX+QWSuIeSJyU4AAsFou3jZeegnbN7vA5/lQLETD2ux1NLWtLbNP6s=
+X-Gm-Gg: AZFdTZe4O1G3q9ZNZd9nzmz9/pS2gb9Hm95tktizkHm2eD40JXr4IktwEb4OcfI1KSg
+	e9YMPM6Rxk7WgWchzzYXPf5O2oYcte4aRASvSvfXiNJ/Dxh6+GsnTJmhJLGJJ6AXxyuONRkk5qe
+	kw7rR71azqgnslGGPpBp0kpXCFRRPgBKS1XpTI5Q2Sroi5rVALn2HhZmGEitF9uS9dKoihUaE3p
+	mOfknrkFS0InNc9PeRqF5oqYL2msiYXMoCjjPnCKmWPEXYW5UjEMhQJY4rWT177WFTITLUbSmYd
+	Mgl8qyc4Oh9HpPrGyKcw7mnhTSe9NvLwYvGMTX2rbdfJvrUcgqJmBYxrhdHvJN528reTz+VBNYB
+	KplcioKt+a8MxrFlpjxHEDIr2hBgOWBEObszr/19Heh2yWEIWMvIu8WlrBtk5w9mp7Nw5Sda3IH
+	Z6djvBIsSGKmrqGUrjo8Ii2jHsHxzDJ7i3lb9Bhqx6/xBC77ND0ksS+KIG8lWe5h7eg2qaC9+nb
+	SCzsgqnNfobfHKNiNONB9vk521jxVN01V3gFaVacGPMKuJ93DgmfDz3pRkAkiwF/2iZ5ufZfAXm
+	LBE=
+X-Received: by 2002:a05:701a:cc88:20b0:13e:5a50:1e17 with SMTP id a92af1059eb24-1b556823ad5mr42325146c88.3.1796312412690;
+        Thu, 03 Dec 2026 07:40:12 -0800 (PST)
 Received: from ziepe.ca ([140.209.225.78])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c371esm130328725eec.23.2026.12.03.07.36.45
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55682d301sm106608064c88.10.2026.12.03.07.40.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:36:45 -0800 (PST)
+        Thu, 03 Dec 2026 07:40:12 -0800 (PST)
 Received: from jgg by wakko with local (Exim 4.97)
 	(envelope-from <jgg@ziepe.ca>)
-	id 1xZ8rU-00000006lIB-2LN9;
-	Thu, 03 Dec 2026 11:36:44 -0400
-Date: Thu, 3 Dec 2026 11:36:44 -0400
+	id 1xZ8up-00000006liy-1Iqj;
+	Thu, 03 Dec 2026 11:40:11 -0400
+Date: Thu, 3 Dec 2026 11:40:11 -0400
 From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
-	linux-coco@lists.linux.dev,
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>, linux-coco@lists.linux.dev,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
@@ -122,11 +120,12 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
 Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
  DMA attributes
-Message-ID: <20261203153644.GA1074888@ziepe.ca>
+Message-ID: <20261203154011.GB1074888@ziepe.ca>
 References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
  <CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
  <20261202095446.2029567-16-aneesh.kumar@kernel.org>
  <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+ <yq5acxri2z11.fsf@kernel.org>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -136,104 +135,26 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+In-Reply-To: <yq5acxri2z11.fsf@kernel.org>
 
-On Thu, Dec 03, 2026 at 02:13:21PM +0100, Marek Szyprowski wrote:
-> On 02.12.2026 10:54, Aneesh Kumar K.V (Arm) wrote:
-> > Confidential-computing shared DMA allocations require CMA backing memory
-> > to be aligned to the architecture shared-memory granule. Passing explicit
-> > alignment orders through the DMA allocation stack exposes this derived
-> > constraint to callers and requires separate preferred and mandatory values.
-> >
-> > The DMA core already records whether an allocation needs shared backing in
-> > __DMA_ATTR_ALLOC_CC_SHARED. Pass allocation attributes to the DMA-contiguous
-> > entry points and derive the mandatory alignment there before calling CMA.
-> > Preserve the existing alignment clamping for ordinary allocations, while
-> > rejecting shared allocations whose granule exceeds CONFIG_CMA_ALIGNMENT so
-> > callers can fall back to the page allocator.
-> 
-> Do we really need to pass the information about required alignment to every
-> low-level allocator? I think that all low-level allocator obey the common rule
-> that the buffer is aligned to the nearest power-of-2 larger/equal to the
-> requested size.
+On Thu, Dec 03, 2026 at 08:26:42PM +0530, Aneesh Kumar K.V wrote:
 
-The CMA API is a little weird and doesn't do that..
+> Rather than passing an explicit alignment value through the call chain,
+> I thought it was clearer to pass the DMA attribute and derive the
+> required alignment where we check the CMA limit.
 
-dma_alloc_from_contiguous() is probably the wrong API for the users,
-all of them are doing like this:
+I think that is broadly right, but you should not be seperating the
+cc_make_shared() from the allocator, if the attrs is pushed down then
+the actual allocator function eventually called should be a shared
+version that returns shared memory.
 
-			page = dma_alloc_from_contiguous(NULL, 1 << order,
-							 order,
-							 false);
+And then of course that ultimate allocator function will do all the
+alignment adjustments internally.
 
-Which effectively makes everything aligned to the size in the first
-place. 
-
-I don't really understand why we have both
-
-static inline struct page *dma_alloc_contiguous(struct device *dev, size_t size,
-		gfp_t gfp, unsigned long attrs)
-
-And
-
-static inline struct page *dma_alloc_from_contiguous(struct device *dev,
-		size_t count, unsigned int order, unsigned long attrs,
-		bool no_warn)
-
-Can't the atomic pool just use dma_alloc_contiguous with a size
-instead of the other API?
-
-I say this because:
-
-> IMHO it would be much easier to ensure that the caller simply aligns the
-> requested buffer size to the shared-memory granule size?
-
-The overal design of this series is to hide the set_memory_decrypted()
-inside the allocators.
-
-So, IMHO, it is a mistake that cma_alloc() or related isn't calling
-the set_memory_decrypted, and all the remaing calls to
-cc_make_shared() look misplaced to me because they are not immediately
-linked to a low level allocator.
-
-dma_alloc_contiguous() has attrs in this series, and it can be updated
-to call shared versions of both the plain and CMA allocators and just
-return already shared memory directly.
-
-This would eliminate the rest of the open coding of cc_make_shared(),
-I think.
-
-With another little fix to allow the NULL dev we can just use it in
-the atomic pools directly. For example a little helper like this:
-
-static struct page *atomic_pool_alloc_single(struct dma_gen_pool *dma_pool,
-					     unsigned int order, gfp_t gfp)
-{
-	unsigned long attrs = dma_pool->cc_shared ? __DMA_ATTR_ALLOC_CC_SHARED : 0;
-	struct page *page;
-	void *addr;
-
-	if (cma_in_zone(gfp)) {
-		page = dma_alloc_contiguous(NULL, PAGE_SIZE << order, gfp, attrs);
-		if (page)
-			return page;
-	}
-
-	if (dma_pool->cc_shared) {
-		addr = alloc_cc_shared(gfp | __GFP_NOWARN, PAGE_SIZE << order);
-		return addr ? virt_to_page(addr) : NULL;
-	}
-
-	return alloc_pages(gfp | __GFP_NOWARN, order);
-}
-
-Shows how it would be organized.
-
-This helper is quite close to what __dma_direct_alloc_pages() does, so
-perhaps there is some room for further sharing in this twisty maze of
-allocator paths we have :\
+That is a much better justification for passing attrs further through
+the API, IMHO, because it is about calling the right kind of
+*alloctor* not applying some weird alignment adjustment.
 
 Jason
