@@ -1,49 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289872;
-	b=rE9JWiFsXMUGemoVeSuPdwz2lUJLjYc6F4WNRCjq+gOYwWSVCSuBCehPTlshSjITKZyM
-	 f4kEbHnJv6NxI5+uTN1KpQGB+rygqsFiez18+f23svCnfbZSQhgy3CsziShkT5iyzrl5U
-	 LqPwS+06JD8eXvvTbG0gM7ogQBiEXOXSz3Jac4+/AdpifAQCBdmErG92Lz7V58RNN0hPb
-	 hB3X8BWznMreRg6Wt8mDxXaA7+J3U8FwUOhPnq0vFdBQCSjqAnY5L78sneSnXdp+UcXPo
-	 Er2dod2Ow/1metoR4usr9lMIcs1g7OKosDdeeA4KcQpPtDXpSfe5XzuJaRAZBJ24dOg==
+	t=1796290180;
+	b=AGi3qix7eKIcJ+UNuhIy36BuA6nwuQAhKbKQRhf/FoBe9Ucug5skyqR/XovHjrFpMgDK
+	 pSnE+S5W8jJchhE+k8ws9AaTcqDMqAQOnxO914NFk6UXrgR+G22uVoY3S3n6fNJkT5pLo
+	 DVWcIg3X6amCJjF/dbgmwm7tbAZm9XJKzyGPZXJmhuQEdOcoVjjWZ45Y2IAoG3sxIr33D
+	 Zhwpx895Qae2SnYEKSrDmmKbRVzJBSyM/QahwWkPraidTTvGK2bqkqrvC0Byg2/nom37k
+	 FZ0kIRMICH9hPVrhv/ho6HcCrzq6LcsTxhS2W6q1pfJZDpOgPhw5N2/n26Mgh6no3ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289872;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=KFWjxDQvLyGcYgiE5mQdQgKWG3HqTZy8mO/CbAnZQfc=;
-	b=qQZJgec5mjTAer+3xJ6x9HVVcB0SyD84kg70+4CYRUTj+TAdaGB5fDcrLlj41ECTaPAe
-	 oGBWZuk8qnvuncf4FVHxU/reobE6n6MybxYSi4wEiIkWCessSpyenALE55zVtGc5r5EO0
-	 rWL8LtqhtowQURCmhfUzkf6blxEm2k7I7vo+BhgSsKHlIE9nZEACEwCw8baUk9bLMrrqM
-	 ksD0W5DHPy0/AeeKXCePzmimAV2HeGMIoiIiAG8XJ7K51ii8oon1NqCz8AoE8aJ0RObP3
-	 976XtFj7tWu+ydEllXkV5nKrFhbi2oQi+SD7Jnn3434oVOmxhsqEZZMV53noZQkHjpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290180;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=xXAV1gNrIWfpz954wD8uYNHjwRhai8vooceExahwkhw=;
+	b=ZeeN1mLWM2bMqemqf5UwFEWYbZBtq5IhvLg7x4D80YZFfcBhVKVihzxA3C2vtfVEyZvM
+	 I7oLJXGqZjF727PvQtdjuLqcwq90uqh1JVq2NAP5PJNJr6Je6huiTCrmZGifBILltnSXx
+	 mElPZZRKCEp27wVpFO5VC+m9Ovee5VYxhLMvnZpQ2hBqg14qDQKeBsutmTplwFb1EJaWV
+	 MUvtSBIjqsivKq5+SiNw7tHoWrr5MQncVWWl8CtyaXOQiRZYtAfuybvkhhOk6NmwtUYtN
+	 LYwy0d7ZLllN8ILIn+qvCWse5LDvtKxqVT4gIDHX3ixB2svf/nk8mtfFXyKcTnh7Ldw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lK46zaho;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 605FE606A322;
-	Thu,  3 Dec 2026 09:24:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 605FE606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=MYCz7OV8;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D8F8606A336
+	for <linux-coco@lists.linux.dev>; Thu,  3 Dec 2026 09:29:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D8F8606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lK46zaho
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4D77B1516;
-	Thu,  3 Dec 2026 01:24:27 -0800 (PST)
-Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 910AD3F7D8;
-	Thu,  3 Dec 2026 01:24:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796289870; bh=Rc/FwDt4eRZx+5f4aR/vcMVgyfDlmaJ5X7bvd1juEvc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=lK46zahogXSxXKWMBXLmg1QYjA1A3/3kBaP+LzzyfoLZHr+S2KrStG0F7Zc1gZU6h
-	 CYXcxsDWknRnaSvi04JSlKYkFbe51V8QtaDWDw/Iy39WHZaxDpzCzyrjI96ArymcMg
-	 Idgx1Woy98ppjUa8DDqqwHA65PISk+VB3pGxyhWo=
-Message-ID: <89d7e4e1-cf29-456a-af25-c78484bb15e4@arm.com>
-Date: Thu, 3 Dec 2026 09:24:20 +0000
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=MYCz7OV8
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so146560335e9.0
+        for <linux-coco@lists.linux.dev>; Thu, 03 Dec 2026 01:29:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796290178; x=1796894978; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xXAV1gNrIWfpz954wD8uYNHjwRhai8vooceExahwkhw=;
+        b=MYCz7OV8eyO5/Bt88hpTxlOBxSVEbmfuK45EHujpRNnoH4Ty/6a7mdZqZelAmaPmEj
+         YorKVyAgws+5A7ewqeNd3HzIGpGwNnU+AY+biA7pi79RoPxrQLxquxS4OYN+kJonkAoa
+         qjh8Y4vtbEY+3dck+h1GkK0lBDGK96wK2xV3556G0uraZ6kUteHQGLR8DfAgnbHsGqev
+         8AxcKdCGGswn/xfB2WC95JnUB8W36F1X0MBcrR0chM700Esp3qR9J0gzRaxYSc9PEKjR
+         mRj93IcLzsqsi3SgNA6mMuaX4qQ9IMCNhT4nj+DhOciqTGbxqf3IN26SlaOOdFWv/Qae
+         tT+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796290178; x=1796894978;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xXAV1gNrIWfpz954wD8uYNHjwRhai8vooceExahwkhw=;
+        b=tjm+EYKFbHIE3LWL2e6ogZ26GiObd49tZIi6B+VhGL5vaY5UHUL89lHYbWCEk/na07
+         alxFkEp4akSctg02tmeHFJWeJPC8XUw3cqQX0pIzE2+yGIK0AubBM0zr2L4Xc2HAahuF
+         pi4JICa4agMxXjp7LhLmXFt4rmm+57eO4SGLkltXh8tTNvt9zmypyjMUaiOYmtNEZ2sn
+         bp8H0zR2rTMUHd2xYGz8I5BToasnChVmMjzoMEQQT8qT8ttDzN7xIV1/LjUASasW6gZy
+         pq/J+4e+iLMbNxD0isqRAnAa3JUYPAG1pspgJLjvfyqGRfki7k/kdbcXYIkn2z+DfLxn
+         eeGw==
+X-Gm-Message-State: APuU4Z+N1IgQTk+DU0Zof9f7JwfmTe1sk/UK9NZVZPjqKLljknpp/TO2
+	HmaLcTXw6t2OSIwqo9XpcY/0Gw8uLRgIuZplXcNGGvPe4oydBwSfxisVadL07+/Sh1Y=
+X-Gm-Gg: AZFdTZfeENDs8/Htt+Ohe08eqbsC5lNqyMmlWioDK3DQqtWjOjEmgOuBJHW6xptNFY/
+	0HoLRzkYqNejIv5xCdZcTb6D0OV1ksim8XQ/iGnZbbEFyprLrHl+fFskTE0GTgHTZ2dO+OkejZx
+	05ARFwyvV2cmAKJkfA888YG4lVZQcJDK60Nc208YZ+7tlUmaM4g6aYVbRoVEwN7VIV2+t85JWYw
+	YMC3IpQkFQvdhD/NGg45kaHde3nchCB7+x4aggkFNl1r60BlXt7iMA8UN3WmYcZg/EgaTQYCVVB
+	3sOTpfz3mtLMzTjtm0Tm86OQKAhv+cjEmeF2T+vJbTVwT8CWGu02BGBbyPBXw0tKl40A0SY46So
+	dzi7dTij9XsnBQg9m1p95wdd4JZ61EAShVdlr3ZaZZCKSXu/hcNZ0rJIU0MgVxq57+7QpXifSDj
+	/fA8Ikeqper3NbjaWV1QAyIvIEQq9qbrOyNNvk5OLi1x8hdXmDPlErLivw28Jm/pE/45CBlBXn9
+	JRebozrGDKVxPj24kzPMQfWoYAddLb4Q7qyVliIRFTTUdS7A30Xu9QJfMLJdxFcoMfx2S7VKhRi
+	0kX6YpTuHX4WukzCciTubnYgnAn9N/L9LVb9cpGD
+X-Received: by 2002:a05:600c:5395:b0:4a3:5a98:c279 with SMTP id 5b1f17b1804b1-4bb8880e599mr830018825e9.8.1796290178399;
+        Thu, 03 Dec 2026 01:29:38 -0800 (PST)
+Received: from localhost ([140.209.217.212])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bba6a0d65fsm687592975e9.3.2026.12.03.01.29.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 01:29:37 -0800 (PST)
+Date: Thu, 3 Dec 2026 10:29:33 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
+	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <axE2Xv25W4rpwazS@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
+ <20261130202539.GA114472@nvidia.com>
+ <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+ <20261202142810.GB868208@nvidia.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -53,69 +111,35 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 00/11] KVM: arm64: CCA: Prepare Realm memory management
-To: Kohei Enju <enju.kohei@fujitsu.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
- Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
- <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
- Alexandru Elisei <alexandru.elisei@arm.com>,
- Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
- linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>
-References: <20261130142534.219108-1-steven.price@arm.com>
- <aw-gmEGDyoOgs5ek@FCCLS0092175.localdomain>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <aw-gmEGDyoOgs5ek@FCCLS0092175.localdomain>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202142810.GB868208@nvidia.com>
 
-On 02/12/2026 04:45, Kohei Enju wrote:
-> On 11/30 14:25, Steven Price wrote:
->> This series adds the memory management plumbing for CCA, building on the
->> basic RMM support [1]. Thanks to everyone who reviewed and tested the
->> earlier versions.
->>
->> The patches introduce internal Realm VM state, prepare Realm stage-2
->> setup and teardown, and provide RTT mapping and invalidation helpers.
->> Realm memslots are restricted to the lower half of the IPA space because
->> the protected and shared halves alias each other. The final patch
->> connects the helpers to KVM's stage-2 MMU operations.
->>
->> This is the memory management portion of the larger Realm host series.
->> Realm descriptor creation, REC entry and exit, activation, and the new
->> uAPI follow in the integration stack. This series alone does not enable
->> Realm creation.
->>
->> The integration branch [2] includes Realm creation, REC entry and exit,
->> and the remaining host support on top of this series. The MM branch [3]
->> contains just this series.
-> 
-> Hi Steve,
-> 
-> I've tested the v5 integration branch on our real hardware, and I
-> haven't seen any issues so far.
-> 
-> For the series:
-> Tested-by: Kohei Enju <enju.kohei@fujitsu.com>
+Wed, Dec 02, 2026 at 03:28:10PM +0100, jgg@nvidia.com wrote:
+>On Wed, Dec 02, 2026 at 03:01:58PM +0100, Jiri Pirko wrote:
 
-Thanks!
+[..]
 
-> I'd also like to review the series if time permits, but unfortunately
-> I've only had enough bandwidth for testing so far :D
+>> >> >Just to be clear about exactly what is being extracted from
+>> >> >hash_algo.. It is the total number of entries, not the maximum value
+>> >> >or something else.
+>> >> 
+>> >> I already have this changed in my work tree as:
+>> >> "supported-hash-algorithms[enum hash-algo]: enum hash-algo". I think it
+>> >> is enough, what do you think?
+>> >
+>> >I still look at it and wonder what value is inside the [], max value
+>> >or total number? Here we want total number
+>> >
+>> >The enum is certainly helpful though
+>> 
+>> the docs define it as "up to once per value of the enum". So it is the
+>> number of values,n ever the highest one.
+>
+>I guess my point is it should be clear enough without having to
+>consult the documentation. IMHO this YAML is not a good place to trade
+>succinctness for readability.
 
-No worries - having someone test this on real hardware is very valuable.
-
-Thanks,
-Steve
+Okay, will change this to:
+supported-hash-algorithms[num_entries(enum hash-algo)]: hash-algo
 
