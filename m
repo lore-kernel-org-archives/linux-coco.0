@@ -1,49 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291370;
-	b=36t3vxCuY7tFo3f0RQSVRhEQZQ97ZBBTS3W6wkuOqjDtjJxfDtVpS2JyKjdmFXmmbKj+
-	 Ovu/zvFh2+3rDn3Pmp+Bh8D0rh+rolblnZSMmHcCgxZiGjkhHpTcxmWFwTfDGNHzwJ0Oz
-	 /qqWN6fmB+L/OiTPugJTIk6na2D+Oj1kQcQBXW+pQlhab00wxiCtzobcF3C4TwYwXXBRT
-	 flE/uUIXehf7VnF9ji0ADV9hI6qzHHM/a2LaN+bORwgkhW7Z7uLia3s2g1tuntbzX2F87
-	 gF+oBaoP8Q6YyMRi1QkdPvpABU5PB2ivrFifO836dXR9GsLFKZUyGxnxYqkUNtK0yRA==
+	t=1796291613;
+	b=3X07WOC1c/eHl1vxXgvhpY+gD1PmZCyb7egp8utpeGYZw5X/Z+l1LsMs0JH7LuE0SNx4
+	 m7Bhc412sfUMokw2VXgvIUkpO0o9QOXoUYhAXw8a7mGjPRWZl0tKwFPot52GnXtuvdGam
+	 CyZ/q7vJNWfjfIa0ku/FOqOVC7qhcIUohQXamWVdeKb6cQmvZBc6FpK0I2aYaXATnMaJq
+	 rBYWT/iCfH4KxIJwjpDcg5r8svR7XePbsWYK4nscn2z1jhLOJ7aGZEAjYoDffGo2Lb5wB
+	 LcgUnYnj+1DLSqJ1GmR5R4ZUF/7LRl7teRloB7Vmdxsz61yyxHvQceJUuXw5ZmmQ6AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291370;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=zYy3rSV+KJxrh5rPrsg4hBedEYN4htVuFpm6DVwmvss=;
-	b=ZOUBSJ2Dg6Cw40iWUdCyEMnX7VYc0EAczZXYTQpBkNRFZdO6Xd07p6mgPLkdK8wOnIXV
-	 +VEpZiiKiSDpGG13XI5Kt60hgMUonE8dh0dkeFPoaMmuR0pPPiqxbokv9UJkztF0xe199
-	 33CltvtJPq7XpZuBP9ukN5Q0O9YnxhPgolWJSfe1+qk4s6qJV7P1Sacq3PYZD6orpiXhB
-	 oyMOoYLH+UMtLP2CYbNcpET9BCv1B/jYC42EYHmfMDuoBVUMvzwEdNOjumwY+scK6/IGI
-	 O9wG5E5dkpO3z6VFalX23YjzdB6GMzWtYPKkYq+a72F7kklkuMuk6fqUqfkSFwMqaVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291613;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=LlB+imsVQh/q3gTLv5fXxRflRqbhTrodQ3P0dMl6D2I=;
+	b=j72KQ5TOf5ydr/1b4hcp5CAvVVsWC/SWfcF8MyljpIbDthKONA3K5yWbG5xm3YxsZPd3
+	 JHy7H4jUAXtfCLUHy/jPHtQLSVKcJKL7vVxBHfQAZSVlwVUZz38SrUsKyAiSp+JqK5G6S
+	 K289WX5madKb0BFxqmAs2ahIEcU/QG02b9gHhrQaEyi8OEd2hNTr8rCvqqVOyFj1YcKmp
+	 kMVIhXNtbUYvmtljmh7T7JN5TeQZ20vJcskP3GeFutj34ND5sIeYfb7Ll+fG8p6yHKP78
+	 UrK5UsUlVFHIZFjYdwPWXrSTWKpC3pyYw92asRNE7YdaSSb0xN23MZ4PFvOIZF4jYtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XWrUD07N;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1D8D7606A32D;
-	Thu,  3 Dec 2026 09:49:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D8D7606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=mQ4T0ey1;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 914F3606A322
+	for <linux-coco@lists.linux.dev>; Thu,  3 Dec 2026 09:53:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 914F3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XWrUD07N
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5A0C21516;
-	Thu,  3 Dec 2026 01:49:26 -0800 (PST)
-Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D19F83F7D8;
-	Thu,  3 Dec 2026 01:49:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796291369; bh=+bUy5swivJxY4t2IRUbjE8jXg2u6Maop3gMOIfvC44E=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=XWrUD07NEJ4YgJkHFvG3YV+KZQEvMWqJXcl9OHGRdWCxxg2hJtouKiBoAdquzeAZR
-	 cVfWNDP1UNLN1Pff5i7Bi6xlKN5VJ8Tvfoz7lCirIkfsyuMc68AnTY/BzwI2Gfsn6R
-	 B9fqdlQaAtSU/JT6FGoZudqF+dlX4zkjtXt/CiBE=
-Message-ID: <a1662f0b-0b64-4d0d-9c2a-ede86d246be6@arm.com>
-Date: Thu, 3 Dec 2026 09:49:19 +0000
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=mQ4T0ey1
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a9be758734so9024688f8f.1
+        for <linux-coco@lists.linux.dev>; Thu, 03 Dec 2026 01:53:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796291611; x=1796896411; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LlB+imsVQh/q3gTLv5fXxRflRqbhTrodQ3P0dMl6D2I=;
+        b=mQ4T0ey1DxQ+FlKYYo+suAmq4l8FNR+s+KXZBY1c++ILIBoNDOl3gPlyRCS6pnxM2T
+         WCyyfE3902celpuTqyH+Q/sYEvgeQgJi4XWXfz57jmec1cgu+z9AvvQB8GV1VTA3wa0K
+         ccJcPZBc2CIXsg+D0DKOJsashG/PTM5gOzV1ZCrT3L+fpmZNdM+pLLVudUi0stfn6U8Y
+         XwlIT9IHOpcejck0EopZf4u69BlmOI0XmxHT5aEGZBU/3whz1oHjcU4xPYFd5LHLrLFJ
+         ZF5sJ/Pn5u5dGsKWaV4fjkGEvqSqtMCKZ8cbBzDYyFfCLKlu9aVYJdtmI+6OtftoqWhi
+         iHKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796291611; x=1796896411;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LlB+imsVQh/q3gTLv5fXxRflRqbhTrodQ3P0dMl6D2I=;
+        b=NRWUFJ0vYXfq3BMXWB41hTvDrm2m2DDqaz3P2IOtI795d5gj/C96peSO7cFgVxhmPT
+         trBYRoLU9wRo/+YIGzX1Hp1XLKQTJC5Y5/H+snRXGI0gi8cPpsLOpQ3JP8/jC0p0uCR3
+         jNkx4d9Ibax+5byQ8vJh2FlcnJgJy/oDioHkCHo/tmr+t7ry8yCuuOmrrC7R4HLKTy0O
+         GZpFtsMYbjQ8lYV2o8KY9aUeypMpYEltwaS8l2VV0+RKpqeTWv7DgbF+Yb9ykUkullxT
+         UTBwKmgG+/QWpmbtm+JumgTjQyLMV4bM6/SNP7iED83Y2aQGQt7vgeu+vpRGlqwnBDxM
+         NFdA==
+X-Forwarded-Encrypted: i=1; AL+hErG8VSF/Z17WUsaCaSPLQOU0xxP1vFQF4dwitNleB82Xk1REz62KpQ/L6I0kJnckmPi9thZeKT3yt64C@lists.linux.dev
+X-Gm-Message-State: APuU4Z9C2lGjDA9NXHxeSF+L2suFsAPYO9svLaPibA8HfBLpqySHd+82
+	mw9YbqBZ6PYenYWDBmJLc+io9ve2aMZV9ObBW3o/QtOUau8keD0/c+cGYvI3I2UeJA0=
+X-Gm-Gg: AZFdTZe2FwSsnI3DihVrK3PM3oqitWe4YHGnhVoZ+NjnQ/BDrRpfdIu9BZyNWWoqTCh
+	1s0EfDcxlALg57IWrsucRC6vg67DinWGgVm86fP8xct9D9pau2QoC9SoTqxQEeGo5DyAHptrsX+
+	bKUd+iiEFtSqdzME7cIDSD2jeyFUNDq2EKByntaWorUBNQHCtwVprIy6fsebbxYhsq/ycoeeIei
+	CW6XbtPDH6zuyzDNHgQjh6OyuiMkxrkgNNFb5v9rvUwD4PwUc29oH66aczMAved4mX9MEzV8vQ8
+	R14FIwhKlRHg4TWFR4btO7dCLG/Wivy6j6nK36loLl5QCAdA9ZPc72vkCMUHaY1lpGYWAP22EEm
+	peUSHZ1DgpVxfTruj4wwd4dzDAHzqbwUGTncOkozggPmpLOTCdBlULuPIWhtYf+2vay5OgZYC6L
+	R7iHlqs5xeQoiKh4rkax8B7jR2KTZWgqJPJveSDENQ9FqJJVm6JXV/f/tN6C86jXxoDdmvb7cpb
+	0g2PN6HmVAFtgkHzIDS7ucmNdoRny4nXbnTaD2RpTjtXtgeZ/LGQsm8M30aDppShZFVotlhcqBk
+	VApN0MR2CnBqhxHj9jodqjPCpdG7ml++PrI6zE8=
+X-Received: by 2002:a05:6000:4b1e:b0:48c:7143:610c with SMTP id ffacd0b85a97d-4abb2910b8fmr79230515f8f.36.1796291610743;
+        Thu, 03 Dec 2026 01:53:30 -0800 (PST)
+Received: from localhost ([140.209.217.212])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cea296f852sm5027600f8f.59.2026.12.03.01.53.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 01:53:30 -0800 (PST)
+Date: Thu, 3 Dec 2026 10:53:26 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, 
+	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
+ and generated files
+Message-ID: <axE7wbSd4S7dVTV2@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-9-jiri@resnulli.us>
+ <20261202201130.GA1083313@nvidia.com>
+ <axCOTHnGiBPYWppc@kernel.org>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -53,54 +109,22 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 10/11] KVM: arm64: CCA: Support runtime faulting of
- memory
-To: Fuad Tabba <tabba@google.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
- Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
- <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
- Alexandru Elisei <alexandru.elisei@arm.com>,
- Christoffer Dall <christoffer.dall@arm.com>, linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>
-References: <20261130142534.219108-1-steven.price@arm.com>
- <20261130142534.219108-11-steven.price@arm.com>
- <CA+EHjTyCzJigqUuQ2HQ1DEPjFKS1AW3JgRrxXP+u+DHfxueTrg@mail.gmail.com>
-Content-Language: en-GB
-From: Steven Price <steven.price@arm.com>
-In-Reply-To: <CA+EHjTyCzJigqUuQ2HQ1DEPjFKS1AW3JgRrxXP+u+DHfxueTrg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axCOTHnGiBPYWppc@kernel.org>
 
-On 01/12/2026 19:55, Fuad Tabba wrote:
-> Hi Steven,
-> 
-> On Mon, 30 Nov 2026 14:25:31 +0000, Steven Price <steven.price@arm.com> wrote:
-> [...]
->> diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
-> [...]
->>  static inline void kvm_fault_lock(struct kvm *kvm)
->>  {
->> -        if (is_protected_kvm_enabled())
->> +        if (kvm_vm_hyp_is_distrusting(kvm))
-> 
-> Could you move the conversions from is_protected_kvm_enabled() to
-> kvm_vm_hyp_is_distrusting() into their own patch, with the ptdump one
-> from patch 11? That would make it easier to see that they don't change
-> anything for pKVM VMs.
+Wed, Dec 02, 2026 at 10:31:56PM +0100, jarkko@kernel.org wrote:
 
-Good idea, yes that looks much nicer.
+[..]
 
-Thanks,
-Steve
+>
+>One more why that came to mind from this: why yaml? Not for or against;
+>I just have not found out so far where the roots are for that pick.
 
+The spec is input to a generator: the uAPI header, the kernel's
+schema tables, the user library, ctlvctl's tables and the ABI check
+all come out of it. So it has to be something a tool reads and a
+reviewer can still read in a patch, with comments. The kernel
+already writes its netlink specs and DT bindings in YAML, and the
+tools to check a file against a schema exist. Nothing deeper than
+that. Looks like the best fit for the job.
