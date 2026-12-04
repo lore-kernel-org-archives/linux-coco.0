@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.139.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381834;
-	b=2b1peENEpZmUKG4HzDwOFwiAwqYvXdBHKe17F2/3367WoszzXtEPVGxuMM9+5/mTgm/n
-	 HP5EnyPyjaEihnWpqU0os7sNKfrK7EkIkf+X268wPpiO4meukz9i7+y1xv8bHXxLtfE5i
-	 KcBYy69RYg8Waoon2zQt5FWiJq5Dqv1SLwxOE8BpHt/LShPGW5loscJ5xuLpJowHrK4e5
-	 uW/B/fQAJuembeHEygQg2UtZU+pLh+DAVRo/2xVbZG4e/VEowTU232wL4QQh6yj/Aue/G
-	 5oqhm6H6ArevgPGxR+h/9YjWzbHxkUL3tXfvN17exfjUs/XvKV9m1RWi9A9D0IaJ4dw==
+	t=1796383522;
+	b=LcJon+KLHegym59KQVH0GfTL2YgRVwV9hdSi7goy9+4M7P8vIitTd/nE8lZSEscjUxrN
+	 Nb6LTxcwTTbaG57MwUrby/MyeamZllG5Rcywmcon6itJG/02hTzdnmEn8Jt5E/lFwOr8M
+	 wFxJQ2dSX4KnRJIfFOsylt70pXUPky/G8Yz7Qo1eak8NwUppCqSbsxySmRK3OvBrRRtAy
+	 /n08uy4JVMNqLug5Ohtw2o1ufC0wS+X9Mk4dKyV0pSY8eJXCfyTe2Q21b1Tx9qea7XBdx
+	 qYm/U9Pq/Knr5xerZOuOFbpBWmabp71gNK4484uEdPbopCxhLSakyozvSS1NTGR3kOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383522;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pUjCHc0L/85u2zL8LLqMgzIGFwarfoh1LjTla5onZV8=;
-	b=u3QpMEYS6x90jND/bGEevEgLxiIMHPvFoO+RyRulXNpm9o4yqfwf+WC9LlNnEZGgLDjx
-	 0KLtTRykDaT7Lp+AD0KPu5w+jbTeNbfGuEVBSHrxQzjzApdLpoCSb2yT7LpzifCcYODKD
-	 gGst91ea/5jRO5Czy1bxXEDSn5cAILzqgxT8vDFYn4eH25oJw2QpsZ4kfvlNJf81BFxaU
-	 A4UvdAN3RM0VSMvvlQzFHzv55gbN1sGVlii9HhTJ+5cx8vHe3Xa1d+yoykxcL5C4hr7jE
-	 hsVbhsLYUpM1AzfU3Svx1qU4oViGvgnn1kKH0DOaYoIM38K9l6J4KMjshNY5giTeyJg==
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=TCep6vRdhBauonk+acS32ihYZ53/qIj5yx2NKBJ3WQY=;
+	b=fumaZcg5s2P3loky+UVjncCfCBFWxCnRGHcWBJySoDAIqYbcBRagM+Y6KN2uoEn4pUZA
+	 nPpgVfEWwrVJ6LGRVj2mXqpiB7MEtnRJsYbAjfEwM9y8xPCoCfQ6kaBTZp53+1+M7T6VA
+	 ++yRvukXC3wbt9NdbE0aq/77jEO1VzKPkwWDO58m5GinFOVuzozfrLb+TzL3B28bV1WLY
+	 ESUIvqP36yfNtkNGBBBg9P+2j5FZXBZ5jdKxs0DsDPyQXC1mi2Pd6DHpnXdzUNuPMYeAm
+	 ieFp4ZC5BEtMgy7bFLXYU4eVkHFUE1RQ23A7dcWuRI9qXP/WSjERt8FQ+srjCX7rdjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WLyOrrES;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b="eBUaE/By";
+	arc=none smtp.remote-ip=68.232.139.139
+Received: from esa6.hc1455-7.c3s2.iphmx.com (esa6.hc1455-7.c3s2.iphmx.com [68.232.139.139])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90FAD606A33D
-	for <linux-coco@lists.linux.dev>; Fri,  4 Dec 2026 10:57:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90FAD606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD5A606A322;
+	Fri,  4 Dec 2026 11:25:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DD5A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WLyOrrES
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796381834; x=1827917834;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=pUjCHc0L/85u2zL8LLqMgzIGFwarfoh1LjTla5onZV8=;
-  b=WLyOrrESiiQjMbcHyL66U8GNTYhnWOohf3kdeGs11kAZMNaYBptZBofY
-   ZkW3j6durejut8XRIX1KV4jW85J3TY7DsN6rhimpOJITcDN0vklD9oRMr
-   sgGkhUARWxXWOSHIC7+od5h8IRTWDqqnukFjLf0LVbsP7mgbD2d5RlJy1
-   6XPyrcLml3Ks/HGsImC2Y3fItZPlNC5sm4LYsBzZoaJyRqV0T5dPCNJcj
-   LTs2RexnBgHOvm7D5/7ff/CtevuIlEnxYuYBq522zTu4SYLy9cur3htBM
-   Rg6HK3UY4C0M7ybphs9QEoMiX/uUmFfIJ7ZonPB49xtviwIvqdNXDcyI0
-   g==;
-X-CSE-ConnectionGUID: YwYP3Yy0QBy1IFy8dfSR/Q==
-X-CSE-MsgGUID: GqELTRi4StmOPB1jGjaDpQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5244600"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5244600"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 02:57:13 -0800
-X-CSE-ConnectionGUID: OYGp3NVPTuKZB9ZpV7iXYg==
-X-CSE-MsgGUID: AJC4QI05QdG1DK9DHDvj1g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="15701109"
-Received: from 984fee019967.jf.intel.com ([10.23.153.244])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 02:57:13 -0800
-From: Chao Gao <chao.gao@intel.com>
-To: linux-kernel@vger.kernel.org,
-	linux-coco@lists.linux.dev,
-	kvm@vger.kernel.org
-Cc: yilun.xu@intel.com,
-	arjan.van.de.ven@intel.com,
-	binbin.wu@linux.intel.com,
-	Chao Gao <chao.gao@intel.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>
-Subject: [PATCH v4 2/2] x86/virt/seamldr: Support multiple sigstruct pages
-Date: Fri,  4 Dec 2026 02:59:48 -0800
-Message-ID: <20261204105951.1811487-3-chao.gao@intel.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261204105951.1811487-1-chao.gao@intel.com>
-References: <20261204105951.1811487-1-chao.gao@intel.com>
+	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=eBUaE/By
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1796383521; x=1827919521;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=n413w2omktDViKeuzwtx1oPXZgW4DN8U8VXQvt4xBkg=;
+  b=eBUaE/Byl5Ng6fQFTAVw0RkKGqBPonmATJ9sUhPG9eg0fuzYlCUr4dpl
+   /qIZaA8NrUCBECbWBYLp3kvX2o71atHU7+HLRXWieytaVNwFmPwPHxpF6
+   4ZEmIyv/Gl2Fb6t5QeqtkHI8SrcIAUNWhdpF8Y2EMygol28HFdkV57SIc
+   1JS5JxV8OctROqQF2e50QMTzSOjknqTaeeGBcklVaarQMsHd54vnq9TYV
+   DwsPoroqGWlWKn0MuHmR3N+9/9Oc/QHCsXB1rEeVarWCyOvorCw2LWbVl
+   XY9QFOm2DTBSTRpIKBmnbpeBRxZfiFABO4LbudX1MWQ5tuJAbviBHUn9X
+   A==;
+X-CSE-ConnectionGUID: EaM7LcORQHKR0Y486JFCCg==
+X-CSE-MsgGUID: VcZOa1KsQ92I4hY0c0uvMA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="268394803"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794841200"; 
+   d="scan'208";a="268394803"
+Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
+  by esa6.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 20:25:14 +0900
+Received: from az2nlsmgm1.o.css.fujitsu.com (unknown [10.150.26.203])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id 2D609406C67;
+	Fri,  4 Dec 2026 11:25:14 +0000 (UTC)
+Received: from az2uksmom1.o.css.fujitsu.com (unknown [10.151.22.202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2nlsmgm1.o.css.fujitsu.com (Postfix) with ESMTPS id CAF6EC00D7D;
+	Fri,  4 Dec 2026 11:25:13 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.8.40.253])
+	by az2uksmom1.o.css.fujitsu.com (Postfix) with SMTP id 4DA6D1800656;
+	Fri,  4 Dec 2026 11:25:08 +0000 (UTC)
+Date: Fri, 4 Dec 2026 20:25:05 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Steven Price <steven.price@arm.com>
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, catalin.marinas@arm.com, 
+	will@kernel.org, sudeep.holla@arm.com, maz@kernel.org, aneesh.kumar@kernel.org, 
+	gshan@redhat.com, jonathan.cameron@oss.qualcomm.com, kvmarm@lists.linux.dev, 
+	oupton@kernel.org, linux-coco@lists.linux.dev, alpergun@google.com, 
+	sdonthineni@nvidia.com, lpieralisi@kernel.org
+Subject: Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation
+Message-ID: <axKhzXOwZKl_hnwM@FCCLS0092175.localdomain>
+References: <20261203190500.429721-1-suzuki.poulose@arm.com>
+ <20261203190500.429721-2-suzuki.poulose@arm.com>
+ <9894b893-3911-4cb3-9ff5-3bcecca020ab@arm.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -92,88 +91,122 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <9894b893-3911-4cb3-9ff5-3bcecca020ab@arm.com>
 
-TDX module sigstructs are limited to 4KB. Each update image carries a
-sigstruct, which is handed to P-SEAMLDR in 'struct seamldr_params'
-along with the module binary. The structure has room for the physical
-address of only one sigstruct page.
+On 12/04 09:57, Steven Price wrote:
+> On 03/12/2026 19:05, Suzuki K Poulose wrote:
+> > Right now, we configure and activate the RMM at boot. This is not ideal
+> > if there are no users for it (e.g, KVM is not enabled in CCA mode with
+> > kvm-arm.mode=rmm). This disables useful features, like kexec reboot and
+> > hibernation. Delay the RMM activation and leave it to a user (KVM or
+> > PCI TSM which may use RMM as the TSM for IDE setup). Use an rmm_mutex
+> > to serialize the activation requests.
+> > 
+> > Suggested-by: Catalin Marinas <catalin.marinas@arm.com>
+> > Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> > ---
+> >  drivers/firmware/arm_rmm/rmi.c | 68 ++++++++++++++++++++++++++--------
+> >  include/linux/arm-rmi-cmds.h   |  1 +
+> >  2 files changed, 54 insertions(+), 15 deletions(-)
+> > 
+> > diff --git a/drivers/firmware/arm_rmm/rmi.c b/drivers/firmware/arm_rmm/rmi.c
+> > index 77255a90e0a6..8e53d4ff9ade 100644
+> > --- a/drivers/firmware/arm_rmm/rmi.c
+> > +++ b/drivers/firmware/arm_rmm/rmi.c
+> > @@ -15,9 +15,12 @@
+> >  
+> >  /* RMM v2.0 defines RmiFeatureRegister0 to RmiFeatureRegister4. */
+> >  static unsigned long rmi_feat_reg_cache[5] __ro_after_init;
+> > +static bool rmm_ready_for_activation;
+> >  static bool arm64_rmm_active;
+> >  static bool arm64_rmi_is_available;
+> >  
+> > +static DEFINE_MUTEX(rmm_mutex);
+> > +
+> >  /* is_rmm_active: Returns if the RMM is ACTIVE */
+> >  bool is_rmm_active(void)
+> >  {
+> > @@ -804,7 +807,7 @@ static int rmi_rmm_config_set(unsigned long cfg_ptr)
+> >  	return regs.a0;
+> >  }
+> >  
+> > -static int rmi_configure(void)
+> > +static int __init rmi_configure(void)
+> >  {
+> >  	unsigned long granule_feature;
+> >  	unsigned long granule_size;
+> > @@ -1081,23 +1084,10 @@ static int rmi_init_memory(void)
+> >  	return register_memory_notifier(&rmi_memory_nb);
+> >  }
+> >  
+> > -static int __init arm64_init_rmi(void)
+> > +static int rmm_do_activate(void)
+> >  {
+> >  	int ret;
+> >  
+> > -	/* If we can't agree on the RMI ABI version, don't proceed further */
+> > -	ret = rmi_check_version();
+> > -	if (ret)
+> > -		return ret;
+> > -
+> > -	ret = rmi_read_features();
+> > -	if (ret)
+> > -		return ret;
+> > -
+> > -	ret = rmi_configure();
+> > -	if (ret)
+> > -		return ret;
+> > -
+> >  	/* Activate the RMM */
+> >  	struct rmi_sro_state *sro __free(kfree) = kmalloc_obj(*sro);
+> >  	if (!sro)
+> > @@ -1123,6 +1113,54 @@ static int __init arm64_init_rmi(void)
+> >  	/* Mark the RMM is usable */
+> >  	WRITE_ONCE(arm64_rmi_is_available, true);
+> >  	pr_info("RMI configured\n");
+> > +	return 0;
+> > +}
+> > +
+> > +
+> > +/*
+> > + * rmm_activate - Activate the RMM if it is usable.
+> > + *
+> > + * Returns 0 on success. i.e., when the RMM has been activated (or is already
+> > + * ACTIVE).
+> > + */
+> > +int rmm_activate(void)
+> > +{
+> > +	int ret;
+> > +
+> > +	guard(mutex)(&rmm_mutex);
+> > +
+> > +	if (!READ_ONCE(rmm_ready_for_activation))
+> > +		return -ENXIO;
+> > +	if (READ_ONCE(arm64_rmi_is_available))
+> > +		return 0;
+> > +	if (READ_ONCE(arm64_rmm_active))
+> > +		return -ENXIO;
+> 
+> Since we've now got the rmm_mutex, why do we need these READ_ONCE() calls?
+> 
+>  * rmm_ready_for_activation is used only in this function and
+> arm64_init_rmi() both of which hold rmm_mutex. The write also doesn't
+> use WRITE_ONCE() which makes this look extra dodgy.
+> 
+>  * The other two have some minor justification because we have the
+> functions is_rmm_active()/is_rmi_available() which use READ_ONCE() and
+> hence pair with WRITE_ONCE() when setting. Although AFAICT those
+> WRITE_ONCE() calls are protected by rmm_mutex (they are set in the
+> rmm_do_active() call below), so there's no actual need for the
+> READ_ONCE() here. My preference would be to switch to the helpers rather
+> than encode the READ_ONCE here.
 
-TDX modules are moving to a post-quantum signature algorithm. Its
-signatures are far larger than the ones in use today, so the sigstruct
-no longer fits in 4KB.
+nit:
+KVM now checks the return value of rmm_activate() rather than calling
+is_rmi_available(). Are there any other callers planned? If not, could
+we drop the exported accessor?
 
-The P-SEAMLDR ABI was extended to take up to four sigstruct pages. The
-physical addresses of the three added pages follow the existing one, in
-space that was reserved. Setting the 'version' field of the structure
-to 1 tells P-SEAMLDR that the added addresses are in use.
-
-Grow sigstruct_pages_pa_list[] to four entries to match. In anticipation
-of this change, the list is already filled in a loop, so filling the
-new entries needs no new code.
-
-Use version 1 only when the sigstruct spans more than one page. Old
-P-SEAMLDRs reject version 1, so this keeps today's modules working on
-them.
-
-P-SEAMLDR enumerates its support for version 1 with a feature bit. Do
-not query it. Userspace selects the update image and is responsible
-for ensuring the module is compatible with P-SEAMLDR.
-
-Signed-off-by: Chao Gao <chao.gao@intel.com>
----
-v4:
- - Describe where the added sigstruct page addresses go in the
-   structure and what version 1 tells P-SEAMLDR
- - Mention that P-SEAMLDR enumerates version 1 with a feature bit
-
-v3:
- - Explain why sigstruct filling code is a loop already [Rick]
- - Drop the boilerplate AI usage note [Dave]
-
-v2:
- - drop macros for versions to keep the diff minimal
- - explain why the sigstruct filling code needs no change
----
- arch/x86/virt/vmx/tdx/seamldr.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/arch/x86/virt/vmx/tdx/seamldr.c b/arch/x86/virt/vmx/tdx/seamldr.c
-index 5678309624ab..497d83cc3432 100644
---- a/arch/x86/virt/vmx/tdx/seamldr.c
-+++ b/arch/x86/virt/vmx/tdx/seamldr.c
-@@ -41,7 +41,7 @@
- #define SEAMLDR_MAX_NR_MODULE_PAGES \
- 	(SEAMLDR_NR_PA_ENTRIES_FIRST_PAGE + \
- 	 (SEAMLDR_PARAMS_NR_PAGES - 1) * SEAMLDR_NR_PA_ENTRIES_CHAINED_PAGE)
--#define SEAMLDR_MAX_NR_SIG_PAGES	1
-+#define SEAMLDR_MAX_NR_SIG_PAGES	4
- 
- /*
-  * The seamldr_params "scenario" field specifies the operation mode:
-@@ -62,7 +62,7 @@ struct seamldr_params {
- 	u32	version;
- 	u32	scenario;
- 	u64	sigstruct_pages_pa_list[SEAMLDR_MAX_NR_SIG_PAGES];
--	u8	reserved[104];
-+	u8	reserved[80];
- 	u64	module_nr_pages;
- 	u64	module_pages_pa_list[SEAMLDR_NR_PA_ENTRIES_FIRST_PAGE];
- 	u64	next_pa; /* Points to chained_pages[0]. */
-@@ -207,6 +207,13 @@ static void populate_seamldr_params(struct seamldr_params *params,
- 				    const u8 *mod, u32 mod_nr_pages)
- {
- 	params->version		= 0;
-+	/*
-+	 * Use version 1 only for multi-page sigstructs, to stay
-+	 * compatible with old P-SEAMLDRs that lack version 1 support.
-+	 */
-+	if (sig_nr_pages > 1)
-+		params->version	= 1;
-+
- 	params->scenario	= SEAMLDR_SCENARIO_UPDATE;
- 	params->module_nr_pages	= mod_nr_pages;
- 
--- 
-2.52.0
-
+Thanks,
+Kohei
