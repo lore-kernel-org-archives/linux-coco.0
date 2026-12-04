@@ -1,68 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796372647;
-	b=jSGLzg/QQ9sIrjoM/rbHLuVl1vfUv/U6A2zTX5CwIfwFhRgs3ay3HSs56wkZhSnzIidf
-	 euyr6AMsH1jeJouIUtMWwGlBdNCPRdUrkw+AxclL4OpTovBEli5qZ3ZyuNYL23B8kaZke
-	 o67RiXmcPMaEfp0G0gcb2igXZ9NlLtiER7m7Y6jpqmqpEPp+GoUNH9t93y1JF/O4z2mBZ
-	 2h1OO29txFtVgSyA4erVNmIgHs8gtMcCx/TuGcEVM0hxRZvblD94YC333lMD1ynlVM4is
-	 do2M2NbDFUe81oiN92L/2lRGBxAOMrnrqVH8LSL/fArwyMUqt/KOC3+kgo0Dz1C3AFQ==
+	t=1796378237;
+	b=3BKKZnnkVD8Wk3vThJ9aeXmH4sGLZbkmDAz3IWCOSgFmEmtcjqMLVbNJ25H8DWfQPlW3
+	 wvlT8LM66Lb4CLd73G+2XXTRp6JgT5kaZQp+xE9VlfIptIzuPfonk14lUe9Byb9S236Do
+	 1uNBaXN+wMOOIE7ekAT0xW+kQP+qzrDRzTYE3x4AL/qr+HtvQcJwSAjbf5KjKZ/2NqtnI
+	 e1HxVgBiGIoSn9uTQAEtXvur9r7bYW80RYeLUr9opi+hNRW5TZIp71L/oY4nBcs/5/7wL
+	 pXWJz9XIkRt6Bv1m4BCouABhExJjzYz7i5V72GQ26KyUZqfe2PlYqzEABPSsFMZyeTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372647;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=OH/N8l4Sbw1FnAuOO1ph7BkCdKAgu8ip0aYy/L97KII=;
-	b=3MC7Zp/l644Lqo0J92AWXYuyQdjeZ+68PVBabaFHRd5aRMEoVtIOJQimfAYfY4xg8pSe
-	 /KRyUT8WdysoVuGpZaeWSkhxS2rbaHBK6xR6Mq0/xLpMGFH4FKT2Tzlx5M7j0HGjl+Fep
-	 BKn53gsWruVrbpgLlrZfpFbknd4eE7pN8i7tjwriUxqMLvf8nTpcMD7EWQaocLz92bgbr
-	 bs5B2NWytRR6UoPc1ZL6KrJNG6oqxEiH25nPTBIZO65O3otrBAZazZprQKdcHsKauN/RC
-	 yhfpNbmjGDdeH5Zl4U1vFWtqUJ96vnFaK9Fkjrx5kfQPq6rj/5qMtcrRYVvkbfgAeRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378237;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=0SdbOMPRyx8QTMw8Lhq7Hp0pzqs6ZN7w2N0rJ3xFqsk=;
+	b=ByJZ550dQSJr6VyhlukiIyHFPsRP5H0NHGOP6jJeDm7ZE+049uQqYTuwe1P3AxWE8l3T
+	 A/vnRRon1kRgAEBpxwrrK/rSt/et5kVVrPtu341V8COO9Mn+lsTogn3ZP8m1lNr3ZkC5i
+	 /XOCLInNrlUGpnRz5pWSmHRknisapsvfbE8NR+//tMAx4GzvCHEbz09swAl4XS/uAnCpb
+	 dZcRrX4n+v73CmNkkgGbT+O7OXAcL3ZFAFUFakVjeM9bWZa3YcxRms9MQetg3nx2hzdA/
+	 +p5P2OrXdkhPHl5cej2Cf/pgl3IPr7P5n1lRwrrry5560ikObdcfspcW50T++6IE/LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzfFZU1q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F122E606A33F;
-	Fri,  4 Dec 2026 08:24:06 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ft9Iz3wn;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 961AD606A32D;
+	Fri,  4 Dec 2026 09:57:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 961AD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzfFZU1q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F52A1F000C2;
-	Fri,  4 Dec 2026 08:23:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796372646;
-	bh=OH/N8l4Sbw1FnAuOO1ph7BkCdKAgu8ip0aYy/L97KII=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=ZzfFZU1q7IgV+ZNGaF4E5SqLgcvKi1LPgcD3+ewZqEju3bk+xqOkrsBCEB4Ba9uY+
-	 GjIA9ZrpWfx8fhBcBCJS/OrD35M7BnyEmFFFIEXmEQo0bqVXdW/DGkTkrKb96Lz2tH
-	 qCvHiMHPp7MpL448nQC2le7bnWCOoVaoc8GYWcS62Zzs/F47N8qWtwueBRIEGo7wjh
-	 811A7P2Wlg12dHn8fC8M7rWKUzRw6cZrLRUJY5cQbTuQUyu5C1CXEFE4RuljA1HcBK
-	 5cVfGu2mbnfp0+NtvrO6ZxRLrRVDVjhWZtb5XNOxUuN1zu2OSg7xiwngqiZhcxCQEd
-	 IrRGe1JcKY0rw==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
-	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
-	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de,
-	ksinyuk@kernel.org, rodrigo.vivi@intel.com,
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com,
-	James.Bottomley@HansenPartnership.com, aik@amd.com,
-	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
-	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
-	suzuki.poulose@arm.com, kas@kernel.org,
-	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
-	dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
-	dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 15/15] tools/ctlv: Add ctlvctl
-In-Reply-To: <20261113155515.2510194-16-jiri@resnulli.us>
-References: <20261113155515.2510194-1-jiri@resnulli.us>
- <20261113155515.2510194-16-jiri@resnulli.us>
-Date: Fri, 04 Dec 2026 13:53:52 +0530
-Message-ID: <yq5atskt1mjr.fsf@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ft9Iz3wn
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D1E5E14BF;
+	Fri,  4 Dec 2026 01:57:12 -0800 (PST)
+Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0EEE23F632;
+	Fri,  4 Dec 2026 01:57:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796378235; bh=7rqrKkZwXYBraCurzolq0opQHeZZZ1udwuKibqetmbI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Ft9Iz3wnN4ojgXW+86AdcsWtatdujlybYhkMxKwbrl6xdM0/iRNWLOnP8s33VmmNA
+	 lYSpvGeNkTh644g5Uh0kmU2VvMPKxK4ELqEiEMtk4eaOzeWEaNjK/KLaHOxdz6MPsa
+	 q1t3tAQefR9N3ZAo2WdWBOlAeIYcFhuqq54nEtwE=
+Message-ID: <9894b893-3911-4cb3-9ff5-3bcecca020ab@arm.com>
+Date: Fri, 4 Dec 2026 09:57:10 +0000
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -72,61 +53,172 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation
+To: Suzuki K Poulose <suzuki.poulose@arm.com>,
+ linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org, catalin.marinas@arm.com, will@kernel.org,
+ sudeep.holla@arm.com, maz@kernel.org, aneesh.kumar@kernel.org,
+ gshan@redhat.com, jonathan.cameron@oss.qualcomm.com, kvmarm@lists.linux.dev,
+ oupton@kernel.org, linux-coco@lists.linux.dev, alpergun@google.com,
+ sdonthineni@nvidia.com, lpieralisi@kernel.org
+References: <20261203190500.429721-1-suzuki.poulose@arm.com>
+ <20261203190500.429721-2-suzuki.poulose@arm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261203190500.429721-2-suzuki.poulose@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Jiri Pirko <jiri@resnulli.us> writes:
-
-> From: Jiri Pirko <jiri@nvidia.com>
->
-> Add a command-line client that discovers and queries any CTLV device,
-> with optional names from a specification directory.
->
-
- [ ... 182 lines skipped ... ] 
-
-> +In JSON, a blob is ``{"file": "<path>"}``, passed as ``va`` memory. An input
-> +blob holds the file. An output blob is written to the file whole, so give it
-> +the ``"length"`` the operation writes; without one it starts at a byte and
-> +grows to each ``required-length`` the operation fails with, the operation
-> +being retried. An ``inout`` blob is read from the file and written back.
+On 03/12/2026 19:05, Suzuki K Poulose wrote:
+> Right now, we configure and activate the RMM at boot. This is not ideal
+> if there are no users for it (e.g, KVM is not enabled in CCA mode with
+> kvm-arm.mode=rmm). This disables useful features, like kexec reboot and
+> hibernation. Delay the RMM activation and leave it to a user (KVM or
+> PCI TSM which may use RMM as the TSM for IDE setup). Use an rmm_mutex
+> to serialize the activation requests.
+> 
+> Suggested-by: Catalin Marinas <catalin.marinas@arm.com>
+> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> ---
+>  drivers/firmware/arm_rmm/rmi.c | 68 ++++++++++++++++++++++++++--------
+>  include/linux/arm-rmi-cmds.h   |  1 +
+>  2 files changed, 54 insertions(+), 15 deletions(-)
+> 
+> diff --git a/drivers/firmware/arm_rmm/rmi.c b/drivers/firmware/arm_rmm/rmi.c
+> index 77255a90e0a6..8e53d4ff9ade 100644
+> --- a/drivers/firmware/arm_rmm/rmi.c
+> +++ b/drivers/firmware/arm_rmm/rmi.c
+> @@ -15,9 +15,12 @@
+>  
+>  /* RMM v2.0 defines RmiFeatureRegister0 to RmiFeatureRegister4. */
+>  static unsigned long rmi_feat_reg_cache[5] __ro_after_init;
+> +static bool rmm_ready_for_activation;
+>  static bool arm64_rmm_active;
+>  static bool arm64_rmi_is_available;
+>  
+> +static DEFINE_MUTEX(rmm_mutex);
 > +
-
- [ ... 1376 lines skipped ... ] 
-
-> +/* The device does not say how much it wrote, so a file gets the whole blob. */
-> +static int blobs_save(const struct blob_files *blobs)
-> +{
-> +	unsigned int i;
-> +
-> +	for (i = 0; i < blobs->count; i++) {
-> +		const struct blob_file *blob = &blobs->files[i];
-> +		FILE *file;
-> +		int ret = 0;
-> +
-> +		if (blob->node->blob_direction == CTLV_BLOB_DIRECTION_INPUT)
-> +			continue;
-> +		file = fopen(blob->path, "we");
-> +		if (!file)
-> +			ret = -errno;
-> +		else if (fwrite(blob->data, 1, blob->len, file) != blob->len)
->
-
-Should we limit this write to the length returned by evidence-get? IIUC,
-blob->len is the output buffer capacity, while evidence-get reports the
-actual evidence length in results.length. That can be smaller than
-blob->len
-
-> +			ret = errno ? -errno : -EIO;
-> +		if (file && fclose(file) && !ret)
-> +			ret = errno ? -errno : -EIO;
-> +		if (ret) {
-> +			fprintf(stderr, "%s: %s: %s\n", prog, blob->path,
-> +				strerror(-ret));
-> +			return ret;
-> +		}
-> +	}
+>  /* is_rmm_active: Returns if the RMM is ACTIVE */
+>  bool is_rmm_active(void)
+>  {
+> @@ -804,7 +807,7 @@ static int rmi_rmm_config_set(unsigned long cfg_ptr)
+>  	return regs.a0;
+>  }
+>  
+> -static int rmi_configure(void)
+> +static int __init rmi_configure(void)
+>  {
+>  	unsigned long granule_feature;
+>  	unsigned long granule_size;
+> @@ -1081,23 +1084,10 @@ static int rmi_init_memory(void)
+>  	return register_memory_notifier(&rmi_memory_nb);
+>  }
+>  
+> -static int __init arm64_init_rmi(void)
+> +static int rmm_do_activate(void)
+>  {
+>  	int ret;
+>  
+> -	/* If we can't agree on the RMI ABI version, don't proceed further */
+> -	ret = rmi_check_version();
+> -	if (ret)
+> -		return ret;
+> -
+> -	ret = rmi_read_features();
+> -	if (ret)
+> -		return ret;
+> -
+> -	ret = rmi_configure();
+> -	if (ret)
+> -		return ret;
+> -
+>  	/* Activate the RMM */
+>  	struct rmi_sro_state *sro __free(kfree) = kmalloc_obj(*sro);
+>  	if (!sro)
+> @@ -1123,6 +1113,54 @@ static int __init arm64_init_rmi(void)
+>  	/* Mark the RMM is usable */
+>  	WRITE_ONCE(arm64_rmi_is_available, true);
+>  	pr_info("RMI configured\n");
 > +	return 0;
 > +}
 > +
+> +
+> +/*
+> + * rmm_activate - Activate the RMM if it is usable.
+> + *
+> + * Returns 0 on success. i.e., when the RMM has been activated (or is already
+> + * ACTIVE).
+> + */
+> +int rmm_activate(void)
+> +{
+> +	int ret;
+> +
+> +	guard(mutex)(&rmm_mutex);
+> +
+> +	if (!READ_ONCE(rmm_ready_for_activation))
+> +		return -ENXIO;
+> +	if (READ_ONCE(arm64_rmi_is_available))
+> +		return 0;
+> +	if (READ_ONCE(arm64_rmm_active))
+> +		return -ENXIO;
 
--aneesh
+Since we've now got the rmm_mutex, why do we need these READ_ONCE() calls?
+
+ * rmm_ready_for_activation is used only in this function and
+arm64_init_rmi() both of which hold rmm_mutex. The write also doesn't
+use WRITE_ONCE() which makes this look extra dodgy.
+
+ * The other two have some minor justification because we have the
+functions is_rmm_active()/is_rmi_available() which use READ_ONCE() and
+hence pair with WRITE_ONCE() when setting. Although AFAICT those
+WRITE_ONCE() calls are protected by rmm_mutex (they are set in the
+rmm_do_active() call below), so there's no actual need for the
+READ_ONCE() here. My preference would be to switch to the helpers rather
+than encode the READ_ONCE here.
+
+Thanks,
+Steve
+
+> +	ret = rmm_do_activate();
+> +	if (ret)
+> +		rmm_ready_for_activation = false;
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_GPL(rmm_activate);
+> +
+> +static int __init arm64_init_rmi(void)
+> +{
+> +	int ret;
+> +
+> +	guard(mutex)(&rmm_mutex);
+> +	/* If we can't agree on the RMI ABI version, don't proceed further */
+> +	ret = rmi_check_version();
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = rmi_read_features();
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = rmi_configure();
+> +	if (ret)
+> +		return ret;
+> +
+> +	rmm_ready_for_activation = true;
+>  
+>  	return 0;
+>  }
+> diff --git a/include/linux/arm-rmi-cmds.h b/include/linux/arm-rmi-cmds.h
+> index a84e50ac851c..1aa3a293af11 100644
+> --- a/include/linux/arm-rmi-cmds.h
+> +++ b/include/linux/arm-rmi-cmds.h
+> @@ -65,6 +65,7 @@ static __always_inline void rmi_smccc_invoke_once(struct arm_smccc_1_2_regs *reg
+>  	arm_smccc_1_2_smc(regs, regs);
+>  }
+>  
+> +int rmm_activate(void);
+>  unsigned long rmi_feat_reg(unsigned int index);
+>  
+>  int rmi_delegate_range(phys_addr_t phys, unsigned long size,
+
