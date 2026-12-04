@@ -1,77 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370198;
-	b=5mZzcPqEEj/AbbVn7Z0137yJ8hZQ6DRR/0MQbs1Dyx2rEdBEG4PuJe6Bft5KvTQztYAV
-	 tkK3Wd01SqV4jU6ubDzRoPAdk7n4WRoDZFhhBSuPmMRHoV8kGoR9uSNPr47dBbzKkVJzY
-	 JU7U+HEg6MXml+IiyVOF+V7w4vwLG1w6gzl6clx+OXf6GHPbrrwvUP71DQq2K2lFvKbfH
-	 +othPzdw2nwi3poVFgHafSmNb/bn2GKnnw/dffr80d0Kg5rRJxAedLElo83F2+Ixth0sv
-	 62/6rnOXuOqkFTjWMk7zOyaEdBw79pkKzz69hN7fktnZpGQGjlXA/7eoGKoDiXCJq4A==
+	t=1796371076;
+	b=3+8DBCdFuT3Ifz9/gJE1aXRZtAWHkVchBUTra7GSN/Lmvw3HjPu+cpNUb7epQcgDDWUl
+	 B+XlbLJUEQXkBX62W+YYJtBV7/WMmaS6NfRhxUMHsWekWNyHiWhmsU27DSkk6zVA2NYHF
+	 f+zXBgVDId902gBzTDon45U50VlZolqH6prCAJgi7g9JxLVLWoBV5cFDNS9NP9lwZmJq3
+	 PmE7Am6ITZXMy7+LvE5j85vR1zxxepfQh3Ye0T1rU0Oy0a8mszPzQCG1h8tJM31lgfNx3
+	 TjZzx2RxzLvZp2Yz76CoVWDN5YhOudPuol3PanTZCZQbKS71gTVSz5ApPVmSw5t5YqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370198;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=WXGs/j3pvh083/gyx6lvX9n03WR51rilr/upBlnGqNA=;
-	b=HqK3d6l1mHLAE6CXCFyOid+gZ4hxDYZJlwlnQPUk0NSfRveJl+v7h8saTBbM4wghLLSO
-	 zS2g2/Jn1GmpKOzqlkUgqbc4nRwarWb1sPPNG3CVqRmtiLm/w/b6kMxGTgy4GvM0qpnC2
-	 oN8PpNg9f49UZ5l6qOtBMpYG/xhvZ3swHJO1dgbvILj4Gm1U+500uRryU0ZO36Shvhl0s
-	 IsDNCTpAG0rLRAPXfP2Y0/X7auGP85/PAfWZxHdo2crVNL5HVmTGtbgCnpSTiCWT7pyRg
-	 5+xLpckEAsGfjnG68yX2t5pl9J2Zj3QlSToEtBAL/xMguqOlJRvd+n590WVGE9i4jQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796371076;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=s8AYbUXfY3QPFAkb2qblLzvvmciUchwvJ+sI64nPOBY=;
+	b=Ae1S2GsKm4oXZ2yRmdf2dNUzPBIUUBpRXr/A+YuL2F7Tujiq2mGqi/cWJY+8A6CrWsRZ
+	 Lc7Z7rVtZLhKdLF8pRf81N8ViBP+FGc21E11z1AU52DCoxLujXjhmaMPObX/PakdGC8Dv
+	 3g+mXix73zTQuAt1XWB7t0sAOitvWTsaZnH/MT5MKl/8X1mzgI/4rHOmNwMc0L0Z6+U5x
+	 86kBhVI9WEK31iQ8HdcMqFE/1l2xCsBZUAnNgHSzUp9PizquNMwM9l0bcbH4wjHBl0vSs
+	 IFVFeA/rfa2ujIToqFM6jD6DHMcJpWEq/+hL15B1Gw7iI6lKD4X7Xnb0XQ7DBf6rbUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SnChS1Z7;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQ3MiT+T;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BDCD606A6A9
-	for <linux-coco@lists.linux.dev>; Fri,  4 Dec 2026 07:43:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BDCD606A6A9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E8E9606A322;
+	Fri,  4 Dec 2026 07:57:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SnChS1Z7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796370198; x=1827906198;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=WXGs/j3pvh083/gyx6lvX9n03WR51rilr/upBlnGqNA=;
-  b=SnChS1Z7DTv+LFlTaxdC8u2QAydPYuTWu43yu7hOHYWs+k/cO8lbDNrl
-   RZwQGZGS4ID5w9DC0A5enVxSYxjWBMaoD8iKnNF1tAxqkqKmXpcWTI9Z/
-   xpYNFbUx5zdDM6hEYeZQyANS82UgeZZHSBiJpHacr8K6GvIraMVIfYtlF
-   An+K7XJfFfT/DaZsYpfHBfp3ofmn7cx4h+IV0D4V73xRH8mErSZ9j1DN2
-   7pxDQhfhgdB4J4SUa9ufN01Dbm6uaADYRXK55H5RKw2aGGcb8m0VIiPsM
-   kAM6eLbEFgCX2m5g+MaNjmIVyN5lLa8glI5NaxIsDLTpthk9nxVWzdUCT
-   w==;
-X-CSE-ConnectionGUID: X0w0f+oBTVe5skZMwGeHXQ==
-X-CSE-MsgGUID: b2VHrKnrSxqo5NrSjDtUZg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5393136"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5393136"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 23:43:17 -0800
-X-CSE-ConnectionGUID: 2D4d6XPYRQi1u7ou31CqgQ==
-X-CSE-MsgGUID: BmYyB845QSe4exE7mlljcg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14217562"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by orviesa001.jf.intel.com with ESMTP; 03 Dec 2026 23:43:14 -0800
-Date: Fri, 4 Dec 2026 15:32:02 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: kvm@vger.kernel.org, linux-coco@lists.linux.dev
-Cc: yilun.xu@linux.intel.com, yilun.xu@intel.com, seanjc@google.com,
-	pbonzini@redhat.com, jgg@nvidia.com, kevin.tian@intel.com,
-	rick.p.edgecombe@intel.com, linux-pci@vger.kernel.org,
-	kas@kernel.org, aneesh.kumar@kernel.org, aik@amd.com,
-	x86@kernel.org, zhenzhong.duan@intel.com, peter.fang@intel.com,
-	chao.gao@intel.com, xiaoyao.li@intel.com, jiewen.yao@intel.com,
-	elena.reshetova@intel.com
-Subject: [RFC] CoCo: Use MMIO-based protocols (instead of vmcalls) for
- guest-host talk
-Message-ID: <axJscptf4J1BxIF7@yilunxu-OptiPlex-7050>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQ3MiT+T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 259F21F000CE;
+	Fri,  4 Dec 2026 07:57:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796371076;
+	bh=s8AYbUXfY3QPFAkb2qblLzvvmciUchwvJ+sI64nPOBY=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=jQ3MiT+To5BlKEqXJAi5IpcN9WXxC3/bLh6ULQVUh4tzffCpZVxnrSxxiBlO672fM
+	 r2JTRH1n9sTeG9Xg3KQY3ZZESFm0T4meBUzF1gfv0AqTO20kr3sVKPlsjwKlNNazWj
+	 lQ9ph5zXgGUPRDikj0xIOfIhImSl7WRoPMEe21wKkLeKnAYrtbkJsUhmAzJg0vMiHr
+	 HT9c1L2bbUuEbZ5BviUqiYv55DkPpN8Hd+bWtZfFxjJ6zg9zy6jWxmjDVBidlRYAPL
+	 wPPSayENl2tVvWOmuextxFsyMAk3pzwYwqzmJ1RGQt27waqgVLJu2L2xQyGe1WhHYw
+	 V7VfcnhGCcnWg==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
+	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de,
+	ksinyuk@kernel.org, rodrigo.vivi@intel.com,
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com,
+	James.Bottomley@HansenPartnership.com, aik@amd.com,
+	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
+	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
+	suzuki.poulose@arm.com, kas@kernel.org,
+	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
+	dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance core
+In-Reply-To: <20261113160838.2512652-4-jiri@resnulli.us>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-4-jiri@resnulli.us>
+Date: Fri, 04 Dec 2026 13:27:41 +0530
+Message-ID: <yq5awlpp1nre.fsf@kernel.org>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -81,93 +72,77 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain
 
-Hi all,
+Jiri Pirko <jiri@resnulli.us> writes:
 
-This is to discuss the use of MMIO-based protocols for generic guest-host
-communication, e.g., getting a TSM report, delivering TDISP requests...
+> From: Jiri Pirko <jiri@nvidia.com>
+>
+> Add provider validation, instance registration and lifecycle management
+> for the attestation family. Each instance is a device of the attestation
+> class, with a node under /dev/attestation/, and embeds its CTLV
+> instance and node.
+>
+> The provider descriptor is one immutable evidence and MR contract; MR
+> state follows in the next patch. The core object can be compile-checked
+> here. CONFIG_ATTESTATION remains unwired until the CTLV handlers land.
+>
 
-Note this is not formal proposals that have been agreed internally, just
-to start the conversation and gather feedback.
+ [ ... 444 lines skipped ... ] 
 
+> +/**
+> + * attestation_register - Make an allocated device reachable.
+> + * @att: device from attestation_alloc()
+> + *
+> + * Return: 0, or a negative errno with @att still to be put.
+> + */
+> +int attestation_register(struct attestation_dev *att)
+> +{
+> +	int ret;
+> +
+> +	ret = attestation_registry_insert(att);
+> +	if (ret)
+> +		return ret;
+> +	ctlv_publish(&att->ctlv);
+> +	xa_lock(&attestation_instances);
+> +	__xa_set_mark(&attestation_instances, att->index, ATTESTATION_REGISTERED);
+> +	xa_unlock(&attestation_instances);
+> +
+> +	ret = ctlv_device_add(&att->node);
+> +	if (ret)
+> +		goto err_withdraw;
+> +	return 0;
+> +
+> +err_withdraw:
+> +	attestation_withdraw(att);
+> +	ctlv_unpublish(&att->ctlv);
+> +	attestation_registry_remove(att);
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_NS_GPL(attestation_register, "ATTESTATION");
+>
 
-Background & Problem
-====================
-In CoCo world, many vCPU operations are handled by VMM via firmware-based
-vmcalls(GHCI/GHCB). The scope also extends to system operations like page
-attribute conversion & system event reporting. KVM handles these requests.
+I ran into this while implementing SPDM attestation. We should keep
+ctlv->registered false until all registration steps, including
+ctlv_device_add(), have succeeded. Enabling callbacks should be the
+final step in attestation_register().
 
-Later, people tend to use this vmcall mechanism as a generic communication
-channel: guest exchanges some requests with userspace VMM/firmware on the
-channel. KVM doesn't actually handle these requests.
+Could we also avoid taking ctlv->registration_lock in ctlv_device_add()
+and ctlv_publish()? TSM drivers may call attestation_register() while
+holding their own locks. For CCA, registration holds pci_tsm_rwsem, so
+taking registration_lock here introduces this dependency:
 
-So KVM needs to interpret each vendor's vmcall opcode to find out which
-request needs to be parsed by KVM, which passes through to userspace/firmware.
-KVM also would like to define every request exiting to userspace via KVM uAPI
-instead of punting all vendor defined register states to userspace [1]. It is a
-maintenance burden that KVM doesn't act on these pass-through requests but
-needs continuous changes to relay them according to vendor SPEC.
+    pci_tsm_rwsem -> ctlv->registration_lock
 
-TSM report(Quote) are the existing ones that use vmcalls to exchange
-attestation blobs with the firmware, see SVM_VMGEXIT_(EXT)_GUEST_REQUEST for
-AMD and TDVMCALL_GET_QUOTE for Intel. Trusted I/O are the upcoming ones,
-SVM_VMGEXIT_SEV_TIO_OP for AMD [2] and TDVMCALL_TDCM for Intel [3].
+CTLV operations hold registration_lock while invoking callbacks, and
+those callbacks may need to acquire pci_tsm_rwsem, creating the reverse
+dependency.
 
-[1]: https://lore.kernel.org/kvm/Zg18ul8Q4PGQMWam@google.com/
-[2]: https://lore.kernel.org/all/20260916115159.1938195-15-aik@amd.com/
-[3]: https://lore.kernel.org/all/20260924041032.1096569-3-zhenzhong.duan@intel.com/
+I think we should preserve this lock ordering:
 
-BTW, more background for Trusted I/O requests: A guest exchanges TDISP-related
-requests/responses with the host to move an untrusted assigned device(TDI) into
-a trusted state. These requests include: TDI state transition (LOCK -> RUN ->
-UNLOCK); getting TDI attestation blobs; even some platform-specific requests,
-e.g., AMD has some requests to let the firmware verify that the MMIO/DMA mapping
-are set up as required and finally enable Trusted DMA. These Trusted I/O requests
-don't require KVM action, but need host driver (vendor TSM driver) mediation.
-For example, TDISP messages go through PCIe DOE mailbox, but the firmware can't
-control the device directly, the TSM driver relays the message.
+    ctlv->registration_lock -> pci_tsm_rwsem
 
+and avoid taking registration_lock during ctlv_publish() and
+ctlv_device_add().
 
-New Direction
-=============
-Actually KVM doesn't need to be involved.
-
-In last KVM forum, Sean mentions if we could use emulated MMIO to exit to
-userspace VMM and carry these request blobs ([1] also mentioned this approach).
-It seems we would need to define some virtual device. The guest writes the
-request into a shared buffer and triggers the VMM handler by an MMIO access.
-
-Some research has been done before, mainly leveraging the virtio-vsock. The
-main concern was that virtio is too complex, and some VMMs, guests and guest
-boot phases can't support it. So we are looking for a lightweight MMIO-based
-protocol.
-
-Some ideas:
-==========
-- Option 1:
-
- - An lightweight virtio-mmio like device, enumerated by ACPI or Device tree.
-   It supports all "guest requests" that GHCI/GHCB now has: Each vCPU can issue
-   guest requests in parallel via its shared page.
- - Concerns:
-   - The definition of the device is vague, the architectures decides which
-     requests go through it. No clear definition.
-   - To mimic the nature of vmcalls which executes on per vCPU basis. A
-     device should have per vCPU interfaces, seems weird.
-
-- Option 2:
-
- - Narrow the scope to Trusted-I/O. A virtual PCIe capability (a DVSEC) for
-   TDISP capable devices which forwards the TDISP state transition/attestation
-   request to the userspace VMM/firmware, so the scope of carried requests are
-   naturally affined to the device
- - One PCI config register receives a shared communication page (GPA).
- - Another config register for the doorbell.
-  -  Concerns:
-      - No support to other features like TSM report. Keep on using vmcall or
-     make a dedicated MMIO device for it?
-
-
-Thanks for your time.
+-aneesh
