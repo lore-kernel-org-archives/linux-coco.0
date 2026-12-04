@@ -1,106 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378463;
-	b=zAXj3bfg6VGrAPiANfUbjRksI7Rl/fMmUj6MUqgjt1T19aX7ovlNvcv1uuqV0t5n3pbT
-	 ipFXf0X8w/uogP2Gx9AlThq+oHEKbN/9umdgT2WBmZTfZe+SG0cxYrQD9T40+ggyshEr3
-	 RUmijvTYxuKjSZxh8xFhEoUmeOibm5thOM3qj4IljT7oAJtDvVVmbqvBoV8T1fR9KIBK3
-	 QWYotSxuXH528thDxNVi6msbLPobu6p7b8HdhZxl7j0n5k0bBQUG3BqrXEkalzt4BTLRC
-	 3x6j1mEeR3jbMp+w+kWJ4RBfZOH7FlyFbnH2xsS3cd4eskcqBShuLKqKId5IeAJpfWQ==
+	t=1796381832;
+	b=rJO52cQPlzmxZ1+6frDlpXC/NTjbfR1q0PH0ll4eYekBznGu6SuQHJvSieHOHc6u0a+e
+	 /EmX6/S4qvcg8CHGVZL4QOent+g+bvPvlsylRNkUvbS79bWU+DJ7qpALOhh1IIs4qFASU
+	 dXPjjJGz0WKNj7QBM56ouWdPquUVCDONlYWdYOx0GkaWSoko+FD7ke8iYuQqxzDyruYOM
+	 Nr4BpuC0gNiZxKoC0UL8uFpnQGKlYWaWAzpkH1dOZqbVigm7x07hEOiiTjrhPmFKOLLhS
+	 SEckkTMBz3A/+P+ERHnxqs15bHllJCnanRsgSuDCMhmFATIFo6KjYnynBXEFjzdKRkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378463;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=d+4yefzow9AlwLC+AUrkNApULUL1hV+o3e5WfzSNlmo=;
-	b=AteG0SnPTH8M0gwMuPaU2u4skcMud1T1gFU7NbDkSKBM46QWriCSCw9TiYjJa6uYAqN/
-	 xb0U+CecKfEF/6+mKDgQCu9hi2y07XFlLuHlS8iAVnsNah21h7ttG3lt7CHhZYeCOdUIz
-	 wsiNd5LEAGHXAAekA95rWC1EO5Ma3fjHyxPiTEz1w40rD7NWPKNog5qnCQt4tSeJMRR7N
-	 xBTZLLkoUXOpI/K30MBXF4JLjJuhO6excLIgpvC4SrDT7UsRJDfGumH3e46larjLTNIvc
-	 n57h2N2ip9WEqSzoXgF3nSu8RBSnKh2aSzA0FQes0kEn4LXpVMXgledWWUgZV1TSkwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381832;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=vhCGbLpzRyWotnCkcq+I8ObNxQq1/IBeh5Av+6Nn4Qk=;
+	b=HduWyPqpRMipeXEHStCuGTzRVGQA3dUG2F8KSR2+9HuQJZs26lpMcv3LC4Jle4ZHNjNS
+	 7jD3yWrtXSbAEfTbG5k/f0SxL+I/Rp3YnD+t4z2j6E5b87OimzhGgtemjHcdwci9psyaf
+	 tUcyNBPEy9qa+o1OxTFDhON3jzDWTodxuPP6fYkaqoK6BZ4MmRuwHb6SjeIETBlA2tqrC
+	 PDHC4f7FIQtbXE1ALHe2kQm+JgffhKSX/dapIudCYIVN1wST/rYlikJmbBXU/tAD0S87s
+	 jbL+jUlccfas82JkyWLt2Dbtvi8+16i1P8TLM/2yLmxwHLMoJO0iV5Zoii1J0Pg8XVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=tkAZNhKj;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Pg8KJJqB;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56078606A330
-	for <linux-coco@lists.linux.dev>; Fri,  4 Dec 2026 10:01:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56078606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AF81606A32D
+	for <linux-coco@lists.linux.dev>; Fri,  4 Dec 2026 10:57:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AF81606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=tkAZNhKj
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so574045f8f.1
-        for <linux-coco@lists.linux.dev>; Fri, 04 Dec 2026 02:01:03 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Pg8KJJqB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796378462; x=1796983262; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=d+4yefzow9AlwLC+AUrkNApULUL1hV+o3e5WfzSNlmo=;
-        b=tkAZNhKj0ImFXG9YABi3xc3GfhLYfSLFdTQHjfiwhDJr2fY9pkwNChH+qTvLOC51cx
-         fnxxLmryxtnXhdqN13SBVS0nE9ecfO5qHrEmDE9MkHAxPG1Oc2Xkz892/Ptzhy/cRyGY
-         7UB2tyV272JqR6xnxdBWfUXfU0liPmvPjPzjZ1t1hCMUdkUbyU0A/K0FD14zBjbRLr1s
-         7g3PqFQWVyBlH0n/R/AU8sEXV0URVwB8tlMtPiBsWEG7h0MTxxJtcWre25OeTH3XDEw9
-         yliLFn8edEBcqmhMOuBdl7s3Sw/KEjjzMZVJixbmly9yW96XyegJvq76MwJc4sSAehg/
-         8pjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796378462; x=1796983262;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d+4yefzow9AlwLC+AUrkNApULUL1hV+o3e5WfzSNlmo=;
-        b=OKErt13R2DGZMb+fQ+8RaCLM6fQF/1RgaSuJ0w6eTjnVSs4h7NZMcZRpNnsKZDjuSF
-         mVZ1XVIqUohJF7E0O3WlXEAKjZL8sWYCAvP+Eho8ESxs6EonnVcuhvWaUG3klG1yFCRS
-         YpvppxtG+PnrIQxpUEoN0IDB7L0AE3IU4mAY37ZNwDSt0UW3IpDTXUNFovFFwoqQlpFR
-         5k8BBMFl5/AoOzCNjPWFGHFYprVtGDTmI+Yc7P3cVdGC9OaMYvEMctCGX1BJkTFrGfkP
-         +X7ga9Gk0DfssNAZm13c/zY2QNHveWjAAtS3PtFdiqjhFyCyhPT133VHvF2e+PsXocDV
-         iDNg==
-X-Gm-Message-State: APuU4Z9LNmC8PeA0PHdeQxksjLFFhYIC/NUsB7ebQbH92uWCGtSzuhsJ
-	kg2rmeu4HHgpwMrUZt7SP6azJRbllAq1AB6FtQ42xrh5Fk7WEGu505XYkr/PqShJs/0=
-X-Gm-Gg: AZFdTZcpNsRbF3K1XxE47WweRte3j16R/qpntISb7v7doPvEWDqZnNdPIWOP39QMGkp
-	1sxsd3Ux4pcmBsreu7FoxkS6hj18RyyF9zpVS4k41uyte6Q9Y1SYFRCv0steMBZ/Vy5FAJSKUPL
-	OkRu/6B7kwdAWkfNu42jULEl7JYxJpwSSXM888gF2qCIgDN+tp/2/nq2bokk51D7gdFqW3Ssckv
-	NF0srUUlHKSGtzedZlcl/qk6ElDow6xGOQvTRhetz/3RGgKf7qt8iLE6GsHXj5TtUqgU283VpV2
-	62BJvmQydyeckHlsFYdGVCMDPP88aWQxRDbxdesA3/IpczGi9YaDVbdWdrJbbsW5FhGA3eZEw2T
-	xJHpM5r/opW/9GmjUd6JhO2PMOCkHwZdcIqBhsJ3Pc2zH0F3e6H82Ow6CfQNaniVqtw0boV/See
-	tykC6SrNIwSJ8EXZgJ255uuwPxZHZbePXgw7UESZZ+slp5SCu8bS9saaRsmE30lNUQwgPSuL1VH
-	0e0U6JGfef4sTzsCIOULyGTj/sWrpoOPOlOW3tryZYWyMiNlZbYNgoquL9qzR8R07d3Ew8pNxpj
-	g1nLlhR+p0C5ieHp/ruLJwOF8LdHHvjMgF7NDsU=
-X-Received: by 2002:a5d:5f04:0:b0:485:8cc8:1f5f with SMTP id ffacd0b85a97d-4d1ebd95e7amr2696600f8f.42.1796378456449;
-        Fri, 04 Dec 2026 02:00:56 -0800 (PST)
-Received: from localhost ([140.209.217.211])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41e06sm4503366f8f.24.2026.12.04.02.00.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:00:56 -0800 (PST)
-Date: Fri, 4 Dec 2026 11:00:51 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
-	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
-	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
- specification and generated files
-Message-ID: <axKOsolwxcVp0oxE@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-2-jiri@resnulli.us>
- <179573913907.519186.8407997114208887089.b4-review@b4>
- <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
- <20261130202539.GA114472@nvidia.com>
- <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796381832; x=1827917832;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=vhCGbLpzRyWotnCkcq+I8ObNxQq1/IBeh5Av+6Nn4Qk=;
+  b=Pg8KJJqBZviOesmI+CSqqq45sZjQODC/7lsxoJenPSqm3oL15Uc5fD8Q
+   SRhqaS4WHQgiExIMBqoNTRprAhK7zo2SfiMgnObPfhioyBNAyE4wrrFOd
+   +kiOf/AB6IQlRSDLzyjnLP5B8xad6sSnm7rnEbG3ptgf9Rqj76iPLnwYe
+   YwsxbScmFn9FS8QcKo1HS/eB+NuGLBoStLXTs0t5o289STmqNdCZ4v4p+
+   lEulf6cE8ghUCKgkHjW1uhEvuVyUALfyH0tUdpCfSvZyAZuz1sLeiQiWz
+   uPhJ+1Qi3EXYLg9gzf5/g2fh18bZAV80IZGK4dffGjKJEgPxqGLMVVWTn
+   g==;
+X-CSE-ConnectionGUID: f0RUQl46SWmppr5Z29c6+g==
+X-CSE-MsgGUID: o1u5gNrwQyexerSDwMIVVg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5244591"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5244591"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 02:57:11 -0800
+X-CSE-ConnectionGUID: e+8rLP+TQ5qyfzevF4RSJw==
+X-CSE-MsgGUID: GhFgbq3ZR0GGMl7RKrcB0w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="15701089"
+Received: from 984fee019967.jf.intel.com ([10.23.153.244])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 02:57:11 -0800
+From: Chao Gao <chao.gao@intel.com>
+To: x86@kernel.org,
+	linux-coco@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: yilun.xu@intel.com,
+	arjan.van.de.ven@intel.com,
+	binbin.wu@linux.intel.com,
+	Chao Gao <chao.gao@intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	"H. Peter Anvin" <hpa@zytor.com>
+Subject: [PATCH v4 0/2] TDX: P-SEAMLDR: Support large TDX modules and sigstructs
+Date: Fri,  4 Dec 2026 02:59:46 -0800
+Message-ID: <20261204105951.1811487-1-chao.gao@intel.com>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -110,44 +89,101 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+Content-Transfer-Encoding: 8bit
 
-Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
->Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
->>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
+This series lets TDX module updates handle large TDX modules and
+sigstructs.
 
-[..]
+Dave, feel free to ignore this series for now. TDX developers, please
+take a look. I would like to collect Reviewed-by tags on this version.
 
->>> >The comment should be improved to define what consitutes a 'format'. I
->>> >was advocating that the format should define enough to check the
->>> >signature and the challenge universally.
->>> >
->>> >Like Peter described the new TDX evidence as "tdx-quote-eat-cwt-1.0".
->>> >
->>> >Poking at the IETF RFCs with AI a bit I think it should be described
->>> >as "CWT EAT" in this language. The EAT RFC defines the location of the
->>> >challenge and uses the CWT packaging which defines how the signature
->>> >is placed.
->>> >
->>> >I think ARM uses this format too, IDK what AMD uses.
->>> >
->>> >The EAT itself should have information inside that describes the
->>> >"tdx-quote-1.0" idea, so we don't need it externally.
->>> 
->>> Perhaps we need 2 attributes, "evidence-packaging" and
->>> "evidence-format"? This is a bit unclear to me to be honest.
->>
->>I think for now we can just have the packaging, the "CWT EAT". It is
->>supposed to be self describing so userspace should be able to
->>understand what it is after looking inside it.
->
->Okay.
+== Changes ==
+Changes since v3:
 
-Actually, how do you know that quote-dice is "CWT EAT"? I wasn't able to
-find this anywhere. Could someone from Intel jump in and point me to
-where this is claimed? Peter?
+The biggest change is that 'struct seamldr_params' now matches the new
+ABI layout. In v3 it was one large array of module page addresses, and
+the pointers that chain the pages were written into that array wherever
+an entry fell at the end of a page. That kept the diff small, but the
+code did not show the layout. Now the structure spells it out: 495
+addresses and a pointer in the first page, then pages of 511 addresses
+and a pointer each.
+
+- Make 'struct seamldr_params' follow the ABI layout [Dave/Rick]
+- Populate module page addresses in a new helper and leave
+  populate_pa_list() untouched.
+- Add a diagram of the old and new layouts to patch 1. [Dave]
+- Describe the ABI changes in more detail in both changelogs.
+- Explain the design decisions in patch 1 and the reasons for them.
+
+v3: https://lore.kernel.org/all/20261119074925.3933804-1-chao.gao@intel.com/
+v2: https://lore.kernel.org/all/20261106132159.1551365-1-chao.gao@intel.com/
+v1: https://lore.kernel.org/kvm/20261030085304.3886520-1-chao.gao@intel.com/
+
+===
+
+This series is a follow-up to the TDX module update series. As thanks
+for merging that series, we agreed to take on the TDX metadata cleanup [1].
+With the cleanup converging, we are starting on this work and expect it
+to be merged after the cleanup.
+
+Today a TDX module binary can be at most 496 pages and its sigstruct at
+most one page. Both limits come from the P-SEAMLDR ABI.
+
+TDX modules are outgrowing them. A post-quantum signature algorithm
+pushes the sigstruct past 4KB, and new module features push the binary
+past 496 pages. The P-SEAMLDR ABI was extended for both.
+
+The kernel rejects any image over these limits. TDX modules for Diamond
+Rapids exceed them, so without this series, TDX module updates fail on
+Diamond Rapids. This series is all that is needed to make them work.
+
+The image format that userspace uploads ('struct tdx_image') is generic
+enough and needs no change.
+
+== AI Usage ==
+
+AI was used under supervision to review code and refine commit messages.
+
+== Testing ==
+
+Tested on a Diamond Rapids system. Updates with a module larger than 2MB
+and an 8KB sigstruct work, which exercises both the chained page list
+and version 1 of 'struct seamldr_params'. TDs keep running across
+updates.
+
+== P-SEAMLDR ABI changes ==
+
+The public P-SEAMLDR specification will be updated to document these
+ABI extensions. Until then, here are the changes to
+'struct seamldr_params' that this series relies on:
+
+- VERSION (offset 0) may now be 1. Version 1 support is enumerated by
+bit 8 of SEAMLDR_FEATURES0.
+
+- SIGSTRUCT_PA_1..3 (offsets 16, 24 and 32) are new. In version 1, they
+hold the addresses of the second to fourth sigstruct pages, or 0 if
+the sigstruct does not reach that page. In version 0, they must be 0.
+
+- RESERVED shrinks from 104 to 80 bytes and now starts at offset 40.
+
+- MOD_PAGES_PA_LIST (offset 128) can be chained. For a module over 495
+pages, its last entry points to a 4KB page holding up to 511 more
+addresses. Each such page uses its last entry to point to the next
+page, until all module pages are listed. Chaining support is enumerated
+by bit 11 of SEAMLDR_FEATURES0.
+
+[1]: https://lore.kernel.org/kvm/20261012094754.27702-1-chao.gao@intel.com/
 
 
-[..]
+Chao Gao (2):
+  x86/virt/seamldr: Support large TDX module binaries
+  x86/virt/seamldr: Support multiple sigstruct pages
+
+ arch/x86/virt/vmx/tdx/seamldr.c | 78 ++++++++++++++++++++++++++++++---
+ 1 file changed, 72 insertions(+), 6 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.52.0
+
