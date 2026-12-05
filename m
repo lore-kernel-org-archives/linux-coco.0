@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796431151;
-	b=wnw88Y6jDY8Y+BJAVPcD8/MJzaaRUSHX9b84BJjDpmM09L7kYDbi7lzwEWasfB+Rcils
-	 6Bb0EFPhky1ZrPEtP3B41rH0kYiDiKCrQUsZqlwE7rzRt54b1PLGCUCw2HyiM5ul9t0G6
-	 TaTljlHJXK/aJyY9UVevCJ9PCXj50FyiQ0OUBuNqyNeobJ3QSAeRqArX0myveruq+NlvU
-	 2g3zdds5eP3FBgYDoR7ZDp9cE+F4S6nMWNxSuIoRveV8QD1znKd+TYBov7l4XwGl7QHVh
-	 UadMlWfLvQCBGrbOnQx/Sa+S9t1nmUHqRMuoh9P38XHPhtlacoMNUqryJkGv1BrLBQw==
+	t=1796431152;
+	b=m52yxOS9uJe7gExoFa07WB+fPVDyHYsRVYzah/kzv01kOljYHTMWmdVZWxQsBAz+dLik
+	 oFnCXqh58tqP9z0yyViPt4n2/x53afbqvMTAkvZiDZbxIR8BnKRZSwk/sOjmxd1ltaj7h
+	 tcyGmOgeBgitjDw3fkm88JKqsaG1i6hZ8GrxWM49k5qTYOS6dDN3bbO9PFEzhMqGTHRFn
+	 YdsKAU1VQJo3VjjLVUxxwBo9ntmht6thu9L/SQJXbxNXhUlvrw/UdwULILSj1GugUWNgu
+	 AVz+c4caSA5xEnfbTWdAKqgp04p1k3JytNNUfMbSLUrBT0+U1n4tmfQC5I7yUZAUtiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796431151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796431152;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Developer-Key:X-Developer-Signature:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Zhsl8vSjHPGMpbHP/B+hBBnxaVAI4zg9NWzPStIV1bU=;
-	b=tEY+IPjtHTqg1rO3rWPnvm1ltPJLO2QtIkzB7f36ghU0LnvcjvGgSQoAdjW+JhEdNXbA
-	 8/ebY+AOne/1EUFYyZ6NRc7T2ip1EKyn22mqpep0pwle+hstjEywmNwHx2xtt/iRUIdms
-	 3cYOD4lDojIceHFs/4hp1uj1Hk13c+S5aQ4RmtIaj8IrlI4FdGX8DY3H/8OqyQpDP9Q0r
-	 7xWkqI56SaopqNqI2xqgWK4E/zlUKIqGoOlUNgXUQ2SgDAzLvwTd0ldkpEYOOF0kknlGb
-	 H4wS/xm9ZIdxLU+8jObtD6COu4wFtubQtEJnOPv5vDfjj8jJq/K+4eOOiwNd4j8NKRg==
+	bh=Cd5O6tyCwNOFOutsxU99NFlu7EEebRpzLbprMK29z5o=;
+	b=bm8WPfoOEmWIYwcJg3ZHsqWCQ9daHwIicsEY4ld1GF67vDnnM01WpBafA5aPbkCYhOLM
+	 t3zD441jaUKh0lljP9ToqFSNFgLs9WN51TygIWnd2Gkij1mK90SC+s2qYGbCMFZo9Cuas
+	 rJtXCGFNV0yWE9z8EhMiNKbwcZjX9nifOKqS8zqIucn63mI60/aRoAnECHiI190jDIN88
+	 OeP27m2SJUVa5EYMsdep6r7s2TP3UhNVzG5aTbeHtUlnof2g22dSlsXOTNVNBszXfspNz
+	 ZhOML/Fk5+pN5RfAUM0n6/l91cIeIrcSfY/VYV6SxBwzrak7gyYiEPPxWkAlTev/rYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--wyihan.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D3AxPYww;
-	arc=none smtp.remote-ip=209.85.215.200
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J4egeW7p;
+	arc=none smtp.remote-ip=209.85.214.199
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC4E8606A33B
-	for <linux-coco@lists.linux.dev>; Sat,  5 Dec 2026 00:39:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC4E8606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B72B8606A68E
+	for <linux-coco@lists.linux.dev>; Sat,  5 Dec 2026 00:39:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B72B8606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wyihan.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D3AxPYww
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce0e35f71c4so857601a12.0
-        for <linux-coco@lists.linux.dev>; Fri, 04 Dec 2026 16:39:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J4egeW7p
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f05b674e3eso14973075ad.0
+        for <linux-coco@lists.linux.dev>; Fri, 04 Dec 2026 16:39:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796431150; x=1797035950; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796431151; x=1797035951; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Zhsl8vSjHPGMpbHP/B+hBBnxaVAI4zg9NWzPStIV1bU=;
-        b=D3AxPYwwOwX5iY02Y0zMzDEL/P4+GpDc9Gs3pbMkivM15mSTl6VkAhJOMDSg3HYIHG
-         4esNM2uxPHM+rAtlqnHo3s2HoUBfNRyn3z6PIlcb4Y/IVs6SLuOmU9W1Ex5poz6ezPSe
-         PkQX+7iT81FxGHr+gHUi2VxviZWeqP8Ay+fCXisAkEGlzqp2KnST+NLxgyhT3s14bjR4
-         X4+R3ooHmqjQ2P5KRLvPsWLxtXExepSI6eDq2exrqwDWjfEMEUVuJV4uggeMiySKn7NR
-         135utq1rnHzizXElGCo5EZfJl7SmR3huPlYKRxvm8Sjqg8sKAw9CFeB7Ew4r0llRYu+U
-         QIeg==
+        bh=Cd5O6tyCwNOFOutsxU99NFlu7EEebRpzLbprMK29z5o=;
+        b=J4egeW7pM9hJ0FqEW/voXU4+kLImB6HXDeX8H/vEE7SVRuxIqwkBy8nyYvp9huzYeG
+         V+US4CZoZeMeAzg/JF3djB1WZeKavjB7pyE9JMirBfbI0g5WvjvbaNI9tvt3ihGeMVxc
+         Qeryt3BT7SVK6x4curxmr7BziiVh8lnaksAkQC8uSqiBKk8K0Bb6nI74yhpH0BBIcEBq
+         u7mt5G5KD8u/+jdjTxQ8EUqzN1ooc+qETjzhh8pRNs4vgJPRvEPAyvwAKfsatSKYghg6
+         qDwpk+cK3djJi56qG5k72xY3TfpkOywgsQc0oR1rch0z2fsQnJm/8/tk1QDDc4QP2Md6
+         k84A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796431150; x=1797035950;
+        d=1e100.net; s=20260707; t=1796431151; x=1797035951;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Zhsl8vSjHPGMpbHP/B+hBBnxaVAI4zg9NWzPStIV1bU=;
-        b=HyFYvEmcyWZJeEi7eqHeM5acxc9UIxzlv46658NwoLiyrbGRlDGyPBF6XMSqnZKEeP
-         TclZWgGDZZwsxMWJuz4yL5hhTDn/QWVcXNnebpdRjpMFQ67htCqFnBGjDgXgJHRFJLsW
-         ea4SGrVene7BghEILvqWBdIbHdmBciczSE3jdmoFVnsnCG9RRK/2TvQiozK7ByAJbj46
-         YCO2aCpbOzvLngTfAN13B7VjH1k+vQa08wchVQJI9Pab+TKyE2Qr8me4oGgKgYr8EqIn
-         RAFgEGdSz4zmaaBjS+gf7d1OmHBdqM1DTkoxlBKBaj5wdGgGxagJlteaYDh6r6ojyvEw
-         NAPg==
-X-Forwarded-Encrypted: i=1; AL+hErGXbAM4y6EZtSgoesmUmpnw2SwGvv7GTW7qAjbhc5p7BZnk0wjPJwUn3ci7nWAPkzG4icuGuuIazdyI@lists.linux.dev
-X-Gm-Message-State: APuU4Z/8s8ImU7ts+6tWAECe0oGppfSHV97eAOp2j2wm4c4emGwRiXA9
-	jolzUIv1uLZKINTVIioU0GNmY+jgr+9yi2hWvw7kw7Q0Gh07mq3Kk0NL14YKGHLnfNnpdY1RSEo
-	BcQqh8g==
-X-Received: from pgcjt20-n1.prod.google.com ([2002:a05:6a02:8b14:10b0:ce1:280e:c5f9])
- (user=wyihan job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:431e:b0:3fa:988:1ba7
- with SMTP id adf61e73a8af0-4155f009db3mr3545358637.11.1796431149993; Fri, 04
- Dec 2026 16:39:09 -0800 (PST)
-Date: Sat, 05 Dec 2026 00:36:36 +0000
+        bh=Cd5O6tyCwNOFOutsxU99NFlu7EEebRpzLbprMK29z5o=;
+        b=hjjNNweReYxLnnt8+Vb7zS6pH5uwxLKDTZLsu9sG8weoe+dB045ldbVOmLgHjP5KWD
+         /4IGhOQTtbwjCK+7P6NuaOHL1WiatPQXp2GSldCFI6aN9UKNKvU3D2WWmeFV968II9m4
+         5etSvYJE27Y5K1eAOOHs4/ApIGJFqMcv98V9FuUKR/ARuZl+0PDrOQN/HA8sj6rnGbvD
+         Zge4UWt1ZYUaxIq8R6KNhNBJNhI0bgdFEWpnI6siAMYrzu1ZtGBxZ7EVUgJPfTC5e0fp
+         OwJQ3aR0PBpTib22HpkGu9M4CVMiU35eEaMni2qA/4OFKuQaLe8+jvoOXjfBHIRd6hrl
+         vncA==
+X-Forwarded-Encrypted: i=1; AL+hErFdrVqIfXMeN1S7au/F+Z5utCv8qK22XeqjYHMAyDEQOaLkjwl5AAtsAZ/rUVHXbSVrjZhDqFyAOi94@lists.linux.dev
+X-Gm-Message-State: AB4q+uHhpVQBIVqoMTFYtxnUGYXKGbNr5vgjQ+R54Ph+d2GTAZaBt53T
+	AcI9YqgreahoKeSDPa5y30Uhy+B0tdHddgq7fE4CfUWNGEqvLhxFS83L8TIf7xZKtidumhvH0lB
+	1V0wJ9w==
+X-Received: from plrf5.prod.google.com ([2002:a17:902:ab85:b0:2f0:424a:82c6])
+ (user=wyihan job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:cec2:b0:2f0:2361:6da1
+ with SMTP id d9443c01a7336-2f1b9d19fe6mr36337345ad.0.1796431150830; Fri, 04
+ Dec 2026 16:39:10 -0800 (PST)
+Date: Sat, 05 Dec 2026 00:36:37 +0000
 In-Reply-To: <20261205-tdx-selftests-ii-v1-0-dd9f6b6fe20c@google.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
@@ -81,13 +81,13 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261205-tdx-selftests-ii-v1-0-dd9f6b6fe20c@google.com>
 X-Developer-Key: i=wyihan@google.com; a=ed25519; pk=cRi0fKzS5BMxlHyHY2pJv3w/1zcgfYKr6EYGYppdMYc=
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796431148; l=1718;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796431148; l=3083;
  i=wyihan@google.com; s=20260319; h=from:subject:message-id;
- bh=unZWjpNs55rAKnVLXCahmWf58s+CFaFQoSeOkV6hwIo=; b=dDxWIReLSg7wUB1uGfunSMR8DqGy5ICHelpuDSmbP+zPynPHL7TyFLAQ5VnuLKmhd+D5O/37B
- 1jlLiBN5/Z6CH1jbMdONSSGGzlHf69JHrFu5RCCKugHGKXEmCiwv+eC
+ bh=Qy0Tn7rGNn5s9zBqavlq1/HvLjXz7g22BublE+xiRJ8=; b=IYrR7aO7bnSeLe34Ti+LxYXcNXPHlCen2t+ezjgSLVvXe/IvwIh7LflXllqh7FkhRPGS9zcw4
+ igzRMoakk/aDM9Oan4CIAqUeT0XQHM7A25hWMnbM93VfJrY9Jq1+q3p
 X-Mailer: b4 0.14.3
-Message-ID: <20261205-tdx-selftests-ii-v1-1-dd9f6b6fe20c@google.com>
-Subject: [PATCH RFC 1/9] KVM: selftests: TDX: Add TDX_TEST() macro to tdx_vm_test
+Message-ID: <20261205-tdx-selftests-ii-v1-2-dd9f6b6fe20c@google.com>
+Subject: [PATCH RFC 2/9] KVM: selftests: TDX: Add TDX IO writes test
 From: Lisa Wang <wyihan@google.com>
 To: Ackerley Tng <ackerleytng@google.com>, Binbin Wu <binbin.wu@linux.intel.com>, 
 	Chao Gao <chao.gao@intel.com>, Chenyi Qiang <chenyi.qiang@intel.com>, 
@@ -104,61 +104,99 @@ Cc: Jeremiah McReynolds <jmcrey@google.com>, kvm@vger.kernel.org, linux-coco@lis
 	linux-kernel@vger.kernel.org, x86@kernel.org, Lisa Wang <wyihan@google.com>
 Content-Type: text/plain; charset="utf-8"
 
-Introduce a TDX_TEST() wrapper macro that creates a single-vCPU TDX VM
-with the specified guest code and frees the VM upon test completion, and
-convert verify_td_lifecycle to use it.
+From: Sagi Shahar <sagis@google.com>
 
-No functional change intended.
+The test verifies legal and illegal IO writes from the guest to the
+host.
 
+Signed-off-by: Sagi Shahar <sagis@google.com>
+Co-developed-by: Lisa Wang <wyihan@google.com>
 Signed-off-by: Lisa Wang <wyihan@google.com>
 ---
- tools/testing/selftests/kvm/x86/tdx_vm_test.c | 23 +++++++++++++++--------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+ tools/testing/selftests/kvm/include/x86/tdx/tdx.h | 12 +++++++++
+ tools/testing/selftests/kvm/x86/tdx_vm_test.c     | 33 +++++++++++++++++++++++
+ 2 files changed, 45 insertions(+)
 
+diff --git a/tools/testing/selftests/kvm/include/x86/tdx/tdx.h b/tools/testing/selftests/kvm/include/x86/tdx/tdx.h
+index 9982aaaba885..f99f4f63407a 100644
+--- a/tools/testing/selftests/kvm/include/x86/tdx/tdx.h
++++ b/tools/testing/selftests/kvm/include/x86/tdx/tdx.h
+@@ -5,12 +5,24 @@
+ #include <linux/types.h>
+ 
+ /* TDX hypercall Leaf IDs */
++#define TDVMCALL_IO				30
+ #define TDVMCALL_GET_TD_VM_CALL_INFO		0x10000
+ #define TDVMCALL_MAP_GPA			0x10001
+ #define TDVMCALL_GET_QUOTE			0x10002
+ #define TDVMCALL_REPORT_FATAL_ERROR		0x10003
+ #define TDVMCALL_SETUP_EVENT_NOTIFY_INTERRUPT	0x10004
+ 
++/* TDX hypercall Status Codes (returned in R10) */
++#define TDVMCALL_STATUS_INVALID_OPERAND		0x8000000000000000ULL
++
++/* TDX hypercall direction arguments */
++#define TDVMCALL_IO_WRITE			1
++
+ u64 __tdvmcall(u64 fn, u64 r12, u64 r13, u64 r14, u64 r15);
+ 
++static inline u64 tdx_io_write(u16 port, u32 size, u64 data)
++{
++	return __tdvmcall(TDVMCALL_IO, size, TDVMCALL_IO_WRITE, port, data);
++}
++
+ #endif /* SELFTEST_KVM_TDX_TDX_H */
 diff --git a/tools/testing/selftests/kvm/x86/tdx_vm_test.c b/tools/testing/selftests/kvm/x86/tdx_vm_test.c
-index 7cdcaf33b585..6ab8ad52bd4e 100644
+index 6ab8ad52bd4e..07bfaad422fe 100644
 --- a/tools/testing/selftests/kvm/x86/tdx_vm_test.c
 +++ b/tools/testing/selftests/kvm/x86/tdx_vm_test.c
-@@ -6,24 +6,31 @@
+@@ -3,6 +3,7 @@
+ #include "processor.h"
+ #include "kvm_util.h"
+ #include "tdx/tdx_util.h"
++#include "tdx/tdx.h"
  #include "ucall_common.h"
  #include "kselftest_harness.h"
  
-+#define TDX_TEST(test, guest_code)						\
-+static void __tdx_test_##test(struct kvm_vm *vm, struct kvm_vcpu *vcpu);	\
-+										\
-+TEST(test)									\
-+{										\
-+	struct kvm_vcpu *vcpu;							\
-+	struct kvm_vm *vm;							\
-+										\
-+	vm = vm_create_shape_with_one_vcpu(VM_SHAPE_TDX, &vcpu, guest_code);	\
-+	__tdx_test_##test(vm, vcpu);						\
-+	kvm_vm_free(vm);							\
-+}										\
-+static void __tdx_test_##test(struct kvm_vm *vm, struct kvm_vcpu *vcpu)
-+
- static void guest_code_lifecycle(void)
- {
- 	GUEST_DONE();
- }
- 
--TEST(verify_td_lifecycle)
-+TDX_TEST(verify_td_lifecycle, guest_code_lifecycle)
- {
--	struct kvm_vcpu *vcpu;
--	struct kvm_vm *vm;
- 	struct ucall uc;
- 
--	vm = vm_create_shape_with_one_vcpu(VM_SHAPE_TDX, &vcpu,
--					   guest_code_lifecycle);
--
- 	vcpu_run(vcpu);
+@@ -33,6 +34,38 @@ TDX_TEST(verify_td_lifecycle, guest_code_lifecycle)
  	TEST_ASSERT_EQ(get_ucall(vcpu, &uc), UCALL_DONE);
--
--	kvm_vm_free(vm);
  }
  
++#define TEST_IO_PORT		0x50
++#define TEST_IO_DATA_VALUE	0xABCDBABA
++
++static void guest_io_write(void)
++{
++	u64 ret;
++
++	ret = tdx_io_write(TEST_IO_PORT, sizeof(TEST_IO_DATA_VALUE),
++			   TEST_IO_DATA_VALUE);
++	GUEST_ASSERT(!ret);
++	ret = tdx_io_write(TEST_IO_PORT, 8, TEST_IO_DATA_VALUE);
++	GUEST_ASSERT_EQ(ret, TDVMCALL_STATUS_INVALID_OPERAND);
++	GUEST_DONE();
++}
++
++TDX_TEST(verify_td_io_write, guest_io_write)
++{
++	struct ucall uc;
++	u32 port_data;
++
++	vcpu_run(vcpu);
++	TEST_ASSERT_EQ(vcpu->run->exit_reason, KVM_EXIT_IO);
++	TEST_ASSERT_EQ(vcpu->run->io.port, TEST_IO_PORT);
++	TEST_ASSERT_EQ(vcpu->run->io.size, sizeof(TEST_IO_DATA_VALUE));
++	TEST_ASSERT_EQ(vcpu->run->io.direction, TDVMCALL_IO_WRITE);
++	port_data = *(u32 *)((void *)vcpu->run + vcpu->run->io.data_offset);
++	TEST_ASSERT_EQ(port_data, TEST_IO_DATA_VALUE);
++
++	vcpu_run(vcpu);
++	TEST_ASSERT_EQ(get_ucall(vcpu, &uc), UCALL_DONE);
++}
++
  int main(int argc, char **argv)
+ {
+ 	TEST_REQUIRE(is_tdx_supported());
 
 -- 
 2.56.1.915.g69d5ec7298-goog
