@@ -1,98 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453666;
-	b=Si/Ci3Y6evCiq//pY//mo2xlTGOZn/NOPHzRX3nKjDcsvudpBREg7C/dLRP8jb2zBuXW
-	 TVuUPe25xeXETF6OqOcKjXx78xa9ZfzQfc+iccEqp0r3qJ5UGUrbBREYaqgDQ3FnPggak
-	 YjNk/0JJe/nSNpbUVE5GpRqfcT9Q/ohGAMxvaxg+gwPE8R+5SSgznKA0OnA41OUX/ytzT
-	 eXvOWczg2B5zr2BpvP//gsjn7zd1kTdFTzMdsv1qf8/IjZ3hqIDQzf0FK7NgWjz0u2vpX
-	 cY6oIABZRcsQL8B6srnkIN9FDYyw0WDavoOtPmBZl2PfselAFZRsBoRSa0N+sAld2VA==
+	t=1796559579;
+	b=GkOXIjK3JsAYIYUu6oSjuzDy2/Iix6guPuh+kYCtgjkVAk1YOkZFQIdvw6nGuptvfjVe
+	 k2/HjPS0rSjX7rAue2FhxpTdEwypbs3fMAW6y6+dmEiNTN5KXM2NlCYbvflmmGakVfzyz
+	 lVRZsesfcaljjNB3zoXTTcFb+G+lKsYjfhOhAUWDVC83L66MSCq/09rp1JDdKgNawCDHN
+	 3r8YzwihIsHcNDRLwlIBn6dBuM29r32S6t3vRlmue6rAdDGslemV+kLxkLxMHwomE+kmg
+	 usmFC65UBim4gFML8RffRva3H1BO0XRaeDw/WU9mda+OOiQjLqQKZcBfQp+YF8uaHug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453666;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=+8XUU/i+aE1Dtv5N3neG63h4XIyOG7Vo9DTvrx4Y1bY=;
-	b=lOeaH8y6Ax4a4Kmo8lhDTo99y40fwqWZoijr8wYd59bHIpxpzjzTROQgY3Do7x0Zp1Uv
-	 09gPbBwJ7sgs9FVq+iQ43JBWUNTOY01qrnyJdO75KPTbJ6VZpDzti2/PAEu2RO1Gnu2hC
-	 oDX79DbFVPrr0XVsqpu2AMI2LF7FRDfeNOzEdPKU9Xd1vawTpc5FuHnebuZ2PgnyOW8jm
-	 2vBb2dEYrYFh/Y4p0sAdaCmolOenqY4NmQL9gIpiZsDWXp0DGFr32TBUbqUBlizjZgws/
-	 TuJZ3fTI34mCEB8cPmjOTb9a4ypdxJcZjvA4hKJkvb5XU6pRf+Znm8Ribv0NDCQsvsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796559579;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=bMLL0DCg9Y+GbBlPcooBX2rG6tGy+kE6d9hr/p6f23I=;
+	b=yytlUCDm0lBDnYK1YenPinUkMFU9shPQ+xgbL/zl1fB+BSH3Ps4ZpX5Q0Vy5WI459/l4
+	 ig//t+JmpuMhtN6h8odWMXBSlM7NVS/8hZIqAT2bK3FQUaa2a6PQNUhxf+AiH1fzc8dsn
+	 GcybV81j95en6bTIdbURvrbHXF+G4P6StttqA6H6M5JrjJSYISOKUwKMO86KOC0UjlCzw
+	 v5SqcAHviTXvSDf1qXmZ0L5Sa4EaB07+dhzLWgfq8qwAqLX9quFg5Ci758XRC7cUZdAHF
+	 FPQqiCm3YxmZaZQW9+R+RSht0v68P0CacltvkHo2G9cXuEXFGzDDSdWJ7rDaX0HnPyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBuoA43m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gpMA1w8R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 068C0606A322;
-	Sat,  5 Dec 2026 06:54:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74A62606A31F;
+	Sun,  6 Dec 2026 12:19:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBuoA43m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4BBA1F00A07;
-	Sat,  5 Dec 2026 06:54:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gpMA1w8R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCD371F00A07;
+	Sun,  6 Dec 2026 12:19:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796453665;
-	bh=+8XUU/i+aE1Dtv5N3neG63h4XIyOG7Vo9DTvrx4Y1bY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lBuoA43mSb1FIboHk10oXfzn8dzB7BfEvSV3VKwzffUPkIrqNMZitK+d1Nqk7FKrs
-	 p6jqSo5Zr37potoKRTbPFAgLnKXP6+nuWB93myQzqW7v1GpaccRQ4hposcHCwMIjuJ
-	 B+LHWJhO0dWQ/KQiE0NqsQ//QLgW+nHBVUuCBwlJgnNebHy9zK/dinUydRKD6BLPVH
-	 KEwiiYLoh5FQesa5GTVh/MQ4DoVlVRE/yFgzzHN77lwLCew4zfO7lBScAYccfOV0M1
-	 qJQP4IXAzVb4WslZbMM9HChEBhFTVuedpYB0wn35rOJd7yILM3xzu2b2qJbUbIbFA7
-	 X1GpKO+1Q1+Qg==
-Date: Sat, 5 Dec 2026 08:54:17 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>, Takashi Iwai <tiwai@suse.de>
-Subject: Re: [PATCH v5 00/33] driver core: Authorize device trust before
- driver binding
-Message-ID: <20261205065417.GC31440@unreal>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
- <2026120528-unsigned-carnage-fa75@gregkh>
+	s=k20260515; t=1796559579;
+	bh=bMLL0DCg9Y+GbBlPcooBX2rG6tGy+kE6d9hr/p6f23I=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=gpMA1w8R7DBPnDTKMGqNSiqKMfQOljqXav5QeVqus7POPx+Cwx6PeSBQwiSyLaIUg
+	 A6DT85PbjVREL0ivQofoB7rZ0W9EbF2DDh+H9NZUdHJxYZGiS7Zt4eivnHgDH4ud3c
+	 Eyf2j/gX7MfjNwMl280zpbjGkfeIDtTOaaq5OKLyKoxEaP0yMoFdhask4R6u69Yh/C
+	 gJFPUlEO6OxLlLztKWjhBLb1ccW0h/HqWSaipOaWo4vpNTLXa/49RiLL7J3VyAe3Rc
+	 EdfPwiPhwrssbrMFQ38Jf/5uNIYpe7qklq6jrg0OicsuCuHpLS3xiINJofb0KKyDGa
+	 FYs1K5x8Y2G5g==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
+	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
+	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
+	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
+	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
+	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
+	dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance core
+In-Reply-To: <20261204172102.GJ1074888@ziepe.ca>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-4-jiri@resnulli.us> <yq5awlpp1nre.fsf@kernel.org>
+ <20261204172102.GJ1074888@ziepe.ca>
+Date: Sun, 06 Dec 2026 17:49:25 +0530
+Message-ID: <yq5aqzfuzjn6.fsf@kernel.org>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -102,70 +73,67 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <2026120528-unsigned-carnage-fa75@gregkh>
+Content-Type: text/plain
 
-On Sat, Dec 05, 2026 at 05:34:13AM +0900, Greg Kroah-Hartman wrote:
-> On Thu, Dec 03, 2026 at 02:03:22PM +0200, Leon Romanovsky wrote:
-> > Device trust policies need to precede driver setup, including manual
-> > attachment, so userspace can authorize devices before they operate.
-> > 
-> > This series introduces device trust policy, authorization, and lifetime
-> > commitment. Authorization does not reconfigure ATS capabilities or replace
-> > IOMMU domains selected during discovery and further ATS and IOMMU integration
-> > will follow in a separate series.
-> > 
-> > The table below tries to summarize the possible kernel command line
-> > options and system behavior after that:
-> 
-> <snip>
-> 
-> As many/most of these patches (or at least the start of the series),
-> deal with USB locking issues, let me go take those patches now, through
-> the USB tree, so that you can build on top of them for later releases.
-> That way we can get this work into 7.5-rc1 and then we can go and argue
-> policy and naming and the like for the rest of the series, and you
-> aren't having to juggle USB stuff around.
-> 
-> Sound good?  I can make you a named/tagged branch for this as well
-> (which I probably should anyway...)
+Jason Gunthorpe <jgg@ziepe.ca> writes:
 
-Sounds good. I'll need a named branch so I can rebase the series and resend it
-before then. We are still at v7.4-rc5, with approximately four weeks until
-v7.5-rc1. I'm sure we'll receive comments by then.
+> On Fri, Dec 04, 2026 at 01:27:41PM +0530, Aneesh Kumar K.V wrote:
+>> Could we also avoid taking ctlv->registration_lock in ctlv_device_add()
+>> and ctlv_publish()? TSM drivers may call attestation_register() while
+>> holding their own locks. For CCA, registration holds pci_tsm_rwsem, so
+>> taking registration_lock here introduces this dependency:
+>> 
+>>     pci_tsm_rwsem -> ctlv->registration_lock
+>> 
+>> CTLV operations hold registration_lock while invoking callbacks, and
+>> those callbacks may need to acquire pci_tsm_rwsem, creating the reverse
+>> dependency.
+>> 
+>> I think we should preserve this lock ordering:
+>> 
+>>     ctlv->registration_lock -> pci_tsm_rwsem
+>> 
+>> and avoid taking registration_lock during ctlv_publish() and
+>> ctlv_device_add().
+>
+> That doesn't seem like tsm is using its locks right. Lets not create
+> another rtnl_lock :\
+>
 
-It would be great if you could take patches 1 through 20, excluding patch 19:
-      wifi: mac80211_hwsim: lock device for manual driver binding
-      Bluetooth: btusb: Fix MediaTek ISO claim locking
-      USB: Lock interfaces during manual driver binding
-      USB: serial: Register USB drivers with their owning module
-      USB: Reject claims of DT-disabled interfaces
-      USB: Reject usbfs connect requests for unregistered interfaces
-      USB: Release interface claims according to binding state
-      USB: Reject claims after interface registration failure
-      ALSA: usb-audio: Release interface claims when probe fails
-      USB: Pin modules for unregistered interface claims
-      USB: Add helpers to release unpublished interface claims
-      USB: Unwind interface claims after registration or binding failure
-      PNP: Attach card devices through the driver core
-      cdx: Propagate DMA configuration errors
-      driver core: Report deferred probes through sysfs drivers_probe
-      driver core: Add a compatibility API for manual driver attachment
-      Input: gameport - use the compatibility driver attachment API
-      Input: serio - use the compatibility driver attachment API
-      USB: Drain usbfs when a device is unregistered
 
-Note that patch 19 is excluded from this list. I’ll need to send it separately
-to trigger netdev CI, as PHY has many corner cases:
-      net: phy: Use the compatibility driver attachment API
+I have been reworking the TSM locking. The simplified scheme removes
+pci_tsm_rwsem and separates association lookup from operation state:
 
-If it helps, I can prepare a proper PR for you.
+  - pci_dev::tsm_lock protects lookup/replacement of pci_dev::tsm and
+    taking an association reference.
 
-Thanks a lot.
+  - pci_tsm::lock is a per-association mutex protecting connection and
+    session state, including disconnecting and the usage counts.
 
-> 
-> thanks,
-> 
-> greg k-h
+  - arm_rmm_pdev::lock protects the firmware PDEV state and shared
+    communication buffers.
+
+Connect still holds pci_tsm::lock while running the backend connect
+callback and registering attestation. This serializes connect against
+disconnect and operations on the newly installed association.
+Attestation registration calls attestation_register(), which in turn
+calls ctlv_device_add() and ctlv_publish().
+
+Later, SPDM start, evidence acceptance, and end run with
+ctlv::registration_lock held for read. For the CCA host, these take:
+
+    ctlv::registration_lock (read)
+      -> attestation_dev::lock
+        -> pci_tsm::lock
+          -> arm_rmm_pdev::lock
+
+pci_tsm::lock is needed here to serialize session transitions against
+disconnect. In particular, start must check the connection state and
+take a connection_users reference under that mutex.
+
+Taking registration_lock during registration would still reverse the
+lock order above:
+
+    pci_tsm::lock -> ctlv::registration_lock
+
+-aneesh
