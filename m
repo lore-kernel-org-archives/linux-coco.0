@@ -1,134 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660014;
-	b=shgDS+Ap4X0ZJ9utcDtVj2n2UiUnnIwtuDS+VwZgGML98ls+qlFDxwujg2PEveDn/K2k
-	 BXQ39qNaGU28lbNtwCiL6Nn9c+P7KopuK5Q/n6t682xrmQ+lpG/mQp44J6BESPpsks6ao
-	 Bu3LYfcGBFtyCQje7Et4HdrugN05tOeKXhM5J8V+zxwV5JiStEtukLHqxRSM8gMU4lLJV
-	 xzSHYynUJ4gr4ntbrSMt96549jX+W0zuFx1jUvLbuL0XclDS9wROcMB/dPiPoOykMqN5z
-	 wTgHR7g9GvggrIIU72KdWCoo8SKcfO1tYO6LN7ZhJ5HMkxCz1mylUEH961dn9zE6D+g==
+	t=1796660110;
+	b=XOUEt9LM+CYcTLtCedjp4RP3geObFZSbOQc4eMddZGbo1TQosKxd0raQpOf2aQnUZvdf
+	 hUDbBmc8luFYGW1KZR0FafdZvLQQwRxFzyZow8S5S3OwpUq1s4W6BfLWMu8gC9iFWnvf5
+	 hi/IyEBxigHTj/thgRUnu+13saHJxNRXIs/54mIidEWsYjtc9QjUyQFpZbNj+ibfup4kQ
+	 dN7gW4SFVG5Mqbmyj6bj+s9qQaV0uNsq4VH/l5LBN5GEf7jqPFFX3NnChik/5I7YHrcZ7
+	 1/NCK+ae074YZfRLHp6trBR8S9SAkqtY6WfaveX/hfybIlWZEvF/YAwXoFTcCQB7M7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660014;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660110;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Jnk5MC2Qr08yCliQ1KqhEKiVdANkcEBPh8h6v/kQSV8=;
-	b=fx8LrwouMvsnmucWCZh6FV8LX92VuMJ0BQDnIUKA3OaIs3u6VtdHHYaeC81HxrzeceAD
-	 +0mAc2h2BwHksIr+SVNQ9tB2Kr/QQ0h8n7oohKi7n6J0fNxz+gVZi8DCJinntkHg+X4XW
-	 CyrGPt0VVM1CZnohSe/asBGytn7RY0wrzw/blhXIinI9woOA5d08fdumoCKN4kVxxwUa3
-	 7/Z5FmW4/3hxanCX7yP2WG8wrkz8oyXgSdAXQAFv5NYPbvQmJ7Izv2EZVMwQfp8YUrkr7
-	 5xD+UvwFAIvMjh/x/7xHl+wbnmZQH9HU2YWPoede5k+5/+dT1hwSDk8EeM0FYyfz1MQ==
+	bh=jKTLCgyPVw32WoQn1Ely4IIzoY6BHGBzLDBrAmNxTH8=;
+	b=JLypTj2wRG27e/HBDwF6EYax+r/lu7WJifHXOpyzpxv7bSGAslNvaL9v5UwoCYr6djqh
+	 9RVTwe9o4/x8bcmyR1XqQEWwmgpnc84ZnC1XORgHCRbGBVVVa924sbKygFQZtGd80FW4i
+	 iZXgsfYtPfpw1bZG706dDsbAh4bOAX04Q2kYQeGhWLsQh5SKzqE7olaX+pmMDHoAS1Dku
+	 QanY9Add8+7Xnz3fyHhilBg8/ffPzMkq3jJ1OmmDq6GgQ+K1kk7Bm1Qy8jH58mGhdDL6R
+	 oo3mLPlFN+I66/ikFcGehkJgRufWc+YH5UdLsUpE1YtZI68XI+wKN2Tx4RUmu3VYEtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=ziepe.ca;
 	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=foTKaSGL;
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=hrz6kVFW;
+	arc=none smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73750606A33C
-	for <linux-coco@lists.linux.dev>; Mon,  7 Dec 2026 16:13:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73750606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E2D606A682
+	for <linux-coco@lists.linux.dev>; Mon,  7 Dec 2026 16:15:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0E2D606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=foTKaSGL
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55db674106fso32647591cf.1
-        for <linux-coco@lists.linux.dev>; Mon, 07 Dec 2026 08:13:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=hrz6kVFW
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-92110499585so32966666d6.0
+        for <linux-coco@lists.linux.dev>; Mon, 07 Dec 2026 08:15:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796660013; x=1797264813; darn=lists.linux.dev;
+        d=ziepe.ca; s=google; t=1796660109; x=1797264909; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Jnk5MC2Qr08yCliQ1KqhEKiVdANkcEBPh8h6v/kQSV8=;
-        b=foTKaSGLkh5ge+DwlHGCiAYUbZwE/6+oQh97CEPtblqR6wlW6Tg2rWeP2DYh9PWomX
-         6bk7P8MGoetF5Ec47BoRAy4DfFl7sXSHUR6R1aQpYtZrZcWpdmqbVThEc6HdbknqBHEl
-         gc4czceE+FIgulaB/7kio86lIFo1NRJP41TrXHZ3j4ANEtKnSe287cmh3WIcxarBcYaJ
-         zqSyyfqK2BbVouWcagGO7kMt459jN5RYWJVpzgtpt9P3q7+vRNqRMiz5Awx0DVlZP+gH
-         6UQrxCPdIJqolbe7MDYLg+Y/mNoAWZJqwyKFYayH/za8J57p+UokZkBjoPPem2qTwmB0
-         h1OQ==
+        bh=jKTLCgyPVw32WoQn1Ely4IIzoY6BHGBzLDBrAmNxTH8=;
+        b=hrz6kVFWndN0MkpYxDVWq0r0kKG5dwHXeQqFXoQgBY4limGJ0R+5bSZZYPAQ4pvPz4
+         8p25cGxoyRHmE2MdNSroKfoA9cc8RzHAbIBfmsxwVdjDH9UjVNjaFyBledpnrzvfXWYi
+         4RctgLFHY49kl/ZwwpshO0V8GlbqtoE59dN2jStiCNXzYMLcUq6T85erzo3mLPzM963J
+         iDY7rhEgWIFTDHoWz7blfWbbvVvDGnM6YUpkT6zDMRzEPf0YFjwun/yxTaSJzeOHLWr+
+         Njo2a/EYzVuLSZjNSPlJswC+epvKv/7PN6/bxKZlVaw2uIKZsx1v1fWQLvzUKgVVKD9P
+         XFtQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796660013; x=1797264813;
+        d=1e100.net; s=20260707; t=1796660109; x=1797264909;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Jnk5MC2Qr08yCliQ1KqhEKiVdANkcEBPh8h6v/kQSV8=;
-        b=uSuHz7rziqLpiQCjpF19TwsaWqhmQkj3AT4Jr6HRQBZy+bug42gULMhdhyPGWjL7YW
-         /nH/BtXs1d9R+fqIdDsuolG98PvoViJpIS+u2bou+q+wWDNFX5dnv3w3v48Xl0gDqLtn
-         X0dZ78ExtuECJgxbAoJwkj0wCIGMGcQ+4C14CK9FseZshQAATgHtlDrLs/1VtHSaUyLr
-         Kqh50bDjwZqZkQCikGOYIVzPGZHW0rZV6AyaNlN+mkwCCzToXnAN9puMdSbUudeYuMuF
-         2QDjsE7b005nrda5UVJQzUItMfYNEZAuwLl0h8zXgXNEUi9uNjOa1D8QdKtv8INVf2E6
-         1fcw==
-X-Forwarded-Encrypted: i=1; AL+hErG5SC4SQp5YNQOKwqB5wHS59FEym9CGfFXmUK7xLB7gqdYMh9uTuHqIv9dGQyE5d3UR77Rh0J8jv5gl@lists.linux.dev
-X-Gm-Message-State: APuU4Z/nhqVy/KEYUNuFjapQrrlN1XzLSXvRtpc+Qbxe4EvbxQ9sc2MV
-	tR62aTKtCtm17EeWypWzYvZbxU0FsLKSR9ledO0VHH6mUR+kxHGf4YpnlbnhBvJESzo=
-X-Gm-Gg: AZFdTZfRtP3Vgr7cQ/ldY7H4Y2fB6ADS3MR1Yy+FyxpMHptgM9TVRkM1F8Dwm/fecUD
-	pHeor+bAoKmY5NGgfgv0rJ/SFS//e9lCgpo9nzs0WAzgqpdHAlY44FAB3JIu9gQYIZQ2Kx4L4gj
-	q6hVs0vUtAaXCdNIQx9guipdB+qmjkqw4C2Q1INM0cgZlVaVHxPt8jEtF7pp8zw0oNXqW0BjmBd
-	mKujB+Jk2ob0Py+1DzNFUax7S0DQ7R0HLrcSJmncKXTN9OUK5ZRslmZpxqtW3PWfIS4qzD96GPO
-	OUlE0WHCbRNytrf9811LJpIhD6wGOsDkztQ2mup7qtjp2MOQSBbkJIj/HS36HWAHiFTFJO6wwGG
-	RbmKEGMZgo233Kh1AaolhJ63sEvlvfBrBJlphCJ0mveHypp+yFfkHhMpqCZfQppwhXJfuN6QJ8O
-	SP6iFjC+LlQysHaMjzSan2EwiUCYUbjisdEXkh3NfKW5xgiTUUFqG/wNjstX1bNHdrG6e+QeU3h
-	YH28F/EqIBpf55kwHw5ikgUxXnBRGvJFRyxjPfb/ra+eC4702S51/sa4nl+Mi9rk6bn1jXgAjqI
-	s5dL43u93EcR2VGjLXbm24E=
-X-Received: by 2002:ac8:5cc8:0:b0:535:22e8:2fd3 with SMTP id d75a77b69052e-55e282568a1mr199551851cf.10.1796660013195;
-        Mon, 07 Dec 2026 08:13:33 -0800 (PST)
+        bh=jKTLCgyPVw32WoQn1Ely4IIzoY6BHGBzLDBrAmNxTH8=;
+        b=L6Wg9XZGNi+dpLOlAUIU/HP2Vozq/FtydcBGLhciYBUbgNwVZSbMNMaPscvBmj80S6
+         pesIy7KR8Zwz3ifPFBYrt//2HOBcRaeWmBp2FglRbLU2hbhfGUvzv21EsBvaW+kg8QF+
+         nQFYuOlQ20kc3wm4w/VmH655CA/wajWy+aVhbAqOrqxKwI+PFAdGr91xTbUtUdGU1We3
+         8r/IsQ8KD6N/qST2WhMvGzDYcaN76iekwROs808U3xkdAdTYsew3EjGBuFCwu6XalIP5
+         fpDqPFqmS5W+a2nzR/b7eRKAn3VQO/dBIwXt+ARJBXDiKFvxbhGzlrmzUqxn44Wq5Ay8
+         Dkmw==
+X-Forwarded-Encrypted: i=1; AL+hErFPpk7chMtLm2oiu39GMs6bY8m/3dIMw5tnj1n8DwTHCsWYa6N1/UOUtPPrfKTNxrTkncdM1REGwQoy@lists.linux.dev
+X-Gm-Message-State: AB4q+uHwTbi9DLO792EQzyLjoLswiVnjg1jy5v91994YL8wk6FDRWodB
+	obRI6X3u3Sa5OnUaIGgWU1NbAHOj/+PAKcSqQvPpLulnU61vDRQwnURv6AOoequ29gSu/BMdJVn
+	O8ukg
+X-Gm-Gg: AZFdTZfuhKPdGr1V9XiNUjf/FcWedFW1HUVHS8Li9ymGtNQgRPFl34nZQWFPZzueOGs
+	ejoV0+m82QfHdAN/kSd3OR4l1k64iUOVUdJ7nXhM6EyF4/sm2ZKtoWEUxuvcqKvu9Z3LDJRg1hF
+	FWyxm7mShQgAp3793dmzCQBdxsBP4225VxU7QeM0LpBkfxxF08kntCxFAn9Op6trgkHiepGLyeo
+	idtGSJr7P29I3feURpDQ63OYQL+4jr70OwoqIGQCgWUmYieLtHdWKKnkH/Glda3LisUwOQWslP0
+	yZiTPzHfkoMlD+k4+3N6ARH7GkrDZFmf9k+jQfkTDdfoM4bi605ZGY/raNfnKG3epR37rE3Qq/d
+	2xna8qv0vmuy16EBlUtJA5Bb8rUriQEfU3dgyQR0uW/0gp0AsqDeVi6Z8MausAJA0grX547lcQ0
+	AV4Fc9TPbPcR13MBxst+SOeIE32Wp7GBgKjD9cBBi5H+v2lz8EruBpa3h+7SPpPQRSdGsXTJrmN
+	zNAx5QkggBOVvUkjGXri7Gd1BNpXwIFNwkb3tIE9OGjNNg7IJzGfUQcv1+I3secAyy21jW054Ua
+	HAUyD1UtVX8nNmdLps7+0uI=
+X-Received: by 2002:ad4:5c4d:0:b0:921:de4a:f696 with SMTP id 6a1803df08f44-921e244f227mr169254056d6.10.1796660108438;
+        Mon, 07 Dec 2026 08:15:08 -0800 (PST)
 Received: from ziepe.ca ([130.41.10.206])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e057e490sm95177576d6.20.2026.12.07.08.13.32
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05a93b2sm91707636d6.38.2026.12.07.08.15.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:13:32 -0800 (PST)
+        Mon, 07 Dec 2026 08:15:07 -0800 (PST)
 Received: from jgg by wakko with local (Exim 4.97)
 	(envelope-from <jgg@ziepe.ca>)
-	id 1xabLH-00000000Lt8-3iuL;
-	Mon, 07 Dec 2026 12:13:31 -0400
-Date: Mon, 7 Dec 2026 12:13:31 -0400
+	id 1xabMp-00000000M7u-1ILk;
+	Mon, 07 Dec 2026 12:15:07 -0400
+Date: Mon, 7 Dec 2026 12:15:07 -0400
 From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>, linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
- DMA attributes
-Message-ID: <20261207161331.GO1074888@ziepe.ca>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
- <20261202095446.2029567-16-aneesh.kumar@kernel.org>
- <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
- <20261203153644.GA1074888@ziepe.ca>
- <yq5aa4mhterq.fsf@kernel.org>
- <20261207133015.GL1074888@ziepe.ca>
- <yq5a7bhlt750.fsf@kernel.org>
+To: Jiri Pirko <jiri@resnulli.us>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>, linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
+	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
+	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
+	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
+	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
+	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
+	dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
+ support
+Message-ID: <20261207161507.GP1074888@ziepe.ca>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <axXPfQwlEwKsXy0-@kernel.org>
+ <axbYYhbOjmKKK_Ey@FV6GYCPJ69>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -140,37 +119,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <yq5a7bhlt750.fsf@kernel.org>
+In-Reply-To: <axbYYhbOjmKKK_Ey@FV6GYCPJ69>
 
-On Mon, Dec 07, 2026 at 09:28:19PM +0530, Aneesh Kumar K.V wrote:
-
-> If we replace the buddy fallback with alloc_cc_shared(), the shared
-> free path would conceptually become:
+On Mon, Dec 07, 2026 at 05:02:30PM +0100, Jiri Pirko wrote:
+> Sun, Dec 06, 2026 at 10:11:25PM +0100, jarkko@kernel.org wrote:
+> >On Fri, Nov 13, 2026 at 05:08:29PM +0100, Jiri Pirko wrote:
+> >> From: Jiri Pirko <jiri@nvidia.com>
 > 
-> 	cma = find_cma_area_for_page(dev, page);
-> 	if (cma) {
-> 		if (cc_shared_round_size(size, &size))
-> 			return;
+> [..]
 > 
-> 		if (cc_make_private(page_address(page), size))
-> 			return;
+> >- event-log: firmware TCG2 log (base spec should use a generic TCG2
+> >  name rather than 'ccel').
 > 
-> 		cma_release(cma, page, size >> PAGE_SHIFT);
-> 	} else {
-> 		free_cc_shared(page_address(page));
-> 	}
-> 
-> Here, find_cma_area_for_page() determines whether the memory was
-> allocated from a CMA area, allowing us to compute the correct size for
-> cc_make_private() before calling cma_release().
+> I renamed "ccel" format to "tcg-event-log"
 
-It should be cma_release_shared() and it should have the same API and
-do the find_cma_area_for_page() internally so you keep the same flow.
+I'm not sure this is fully best, tcg-event-log is a data format
 
-Again the overall point was to move the manipulation of the
-shared/private into the allocator functions.
+but ccel/acpi/dtrm are who created the log, and userspace does need to
+know that, I think.
 
-Hacking shared/privates into the DMA API is only because we didn't
-make proper entry points for CMA.
+Maybe tcg-event-logs is a new class and the format is the ccel ?
 
 Jason
