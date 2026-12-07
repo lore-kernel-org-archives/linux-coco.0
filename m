@@ -1,67 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655313;
-	b=OT170wk0z7Li2olDvPbdf+Yqj8yo78bESdYMu/XjksjDt+IyL3OmC02ZwJPnRlC1SM4S
-	 4+Vs7Xuczm5J6pr/h1WmnOu1xYgKjo44sDTtTIAdP8AdkWCAJBBMaRtK9NX+Oig1JfSho
-	 iIApX11BLa6lGvTLHQ6iTDQQM/VqRzhuYyomF86s/KDByD0PjITetSU9lRjp7K5aqA/b0
-	 RZ6AeJfpL0p9pFeH/0diXZNnDB/c7iMYnZ6DScMdfYzf+wC0f6V2ZV6ri18AdBTrXp6sG
-	 kx5AH8V+gMjMBhui5HElg6K5xbaEyVDLc6ytNzvsgT8ibHSUb4Y60wFp/0928pxu9EA==
+	t=1796656788;
+	b=QcvK3g/CKtnk3Ed0LTlNR7Eyrw3tkcHuOucNnHPGSthuBWUMczhA8BgMd1c095SU0fa2
+	 3BQcNDC8pYfpx8w7jnnBXYVaEbbACkdGZhqhe+mZoZrCmFkAIzxtMpRJaJLKJQypUdET5
+	 GD+Nhv/LRkfE6iGn1JwPpNnltbM+kr1koDWiWNOdw50VWR0kkbX0/o8DhbMYAddW3Csro
+	 4JaEpgTRhucvXZlYccgC43M4500wB3PHsx54pDXh2pPjOj4QQo5yerVlZbS+pWR/4T9/M
+	 qqAh5Qysni2/W6NidNrU/gB0tNupK3cuOWWUsGxfrNw+tNp1ZQDBu3Qe+6GXRuuXCyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655313;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bfd5+RCNmlhT2OplULpug3q6rl+zo8zajFCIxH4Pgw8=;
-	b=axyM/tFcuKVZVw96R6RGNP7x4hyd65Dl3OwR8D1vWM32CfYDIfnC+fwGrZyQZ4GrgN+y
-	 EGxkfQP2pB3MOw9JbC6qM5j/wy7psrn7J6jgPASmURmTtkTJWw/T24jnh9v4N5o0NJchh
-	 972Pt5qd5MWI3E8RkzmgPWaoT6ahGh5a3UGYxM4uTWYc8l8ipXWT6623pU0jERx3ymfcg
-	 rxwbiAE9QtRdz/FrfQdlnyCs4nsvpt5Cjy2Y5qjfce/RMNsfCtPYamZe3nbfjvaezJjTG
-	 lVj5FKQni2e3/+drw5c4hRexS7ATfB0cWbgGSoczYwBaROzEEN0Hsax+42UliK05+bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656788;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=dwI61Xz3VVKtwgPQWcoqlbVUvcwOZAYo5NvmmUeWwqk=;
+	b=sSrOvKC5DJMxMo41VxCgosHIz3LH+9H0/UhqOM6Nmyv9kS+3PiK+rcXbNf3KcNmfcnIz
+	 UZlPPMvRaz8u6WB8DnbFu3L9DitS5PCg3bmqqg/20jfwd+uvSSKU7woyMVTF2BA504/lb
+	 kkh58Hz6nsIpmKXAs0opyK2qS8orYnX3JEZR3e86Pngw4RxbNaWFdTU5RutBDf+SQCRKT
+	 i4NfnC9GTCt6KRj0ZUlRWiOUAGiHZ2ifVc2028guNJdmfceSSnyTrzGmqtTb9NM+CQd2M
+	 0obFP1UD8Wog1VlmKm5w7GEDeX1tsNFcpyH7seVA/wU1CBghSgsSZVyNf5TaUnWmuew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fr0Ga+X4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLRtieww;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 06D34606A6AC;
-	Mon,  7 Dec 2026 14:55:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15650606A68A
+	for <linux-coco@lists.linux.dev>; Mon,  7 Dec 2026 15:19:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fr0Ga+X4
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 02E3E1F00A1B;
-	Mon,  7 Dec 2026 14:55:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLRtieww
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B886F1F00A07;
+	Mon,  7 Dec 2026 15:19:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796655312;
-	bh=bfd5+RCNmlhT2OplULpug3q6rl+zo8zajFCIxH4Pgw8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Fr0Ga+X45c4yJEsraMMzkOSVSl2oqBd4ZCzHY+bBZQupfjT5v2aezseUeP7ubPXg6
-	 FLaUxWicYKn+r+PRzP1/MjekiMudnQLT0xNElmiDmsyedRtIYR8uqliNiaF5thGfit
-	 syhhAfQr0X+rYUxMTwGhAXazUIOzZhzzbVAh7yM9oFKL+EXEcHW9ZAXN6LMGrxp3Dr
-	 hzJ8TAGI4sYQIHn+ATFD35qgBznBdVqoTuVmzkD1op4xrPMClCPU6cbrL71sexRxGc
-	 Z3wHjJKCpbPuHRckTl+xHaUpgWHKlpmrKtVy18pFdwW5lNUVhB9zvLaIoXw87yWN8T
-	 zbdOltAKyJKKA==
-Date: Mon, 7 Dec 2026 16:55:08 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Jiri Pirko <jiri@resnulli.us>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
-	linux-doc@vger.kernel.org, jgg@ziepe.ca, david.quigley@intel.com,
-	lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com,
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com,
-	James.Bottomley@hansenpartnership.com, aik@amd.com,
-	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
-	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
-	dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
- support
-Message-ID: <axbIzMeH0MtO4SEt@kernel.org>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <axXPfQwlEwKsXy0-@kernel.org>
- <axat0UH0kEm5JNpL@FV6GYCPJ69>
+	s=k20260515; t=1796656787;
+	bh=dwI61Xz3VVKtwgPQWcoqlbVUvcwOZAYo5NvmmUeWwqk=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=MLRtieww9cBVJtMtuMI8PEtjzGqHZpq0+Hx0N448XOH0/P8ZdfAL5H9sE9l/mF5Xv
+	 rEOKrPtW4303U4gUNBqDNJ/Pzk/KiP10rQkncCkYUCWKYnd7mqZtiE/V4MIE0xjgKQ
+	 RAE5q/J3pP5ZhskoGPOIMkILepZQ7NAoZKtRbcmdfDKmxXaiERf4n8e24Dy/jZ9C3A
+	 n4UdjM9acWjjfAjYXPf5tKKTcjTL9tbvQWiNSU9dRReAsc4XckmjGZiamyE0z3JXRp
+	 xfm+QKDtAu7pxf3rXvlTy3AhEaz2dUNb/81/fh78+F0VsY+iMrcdJNXe0M2EyMAsVu
+	 2UnpnpN4FzO0g==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 1C233198005A;
+	Mon,  7 Dec 2026 10:19:45 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 10:19:45 -0500
+X-ME-Sender: <xms:js4WayrfdNbi069z7qn_r2sFhTZT7kcB_15zDvh7xgiplrt3Pn9yNA>
+    <xme:js4Wa7eUiVLHoxp0Z6EBr0v2rGVd0wAh9bO5SctCrYO1_COXKiYUgz9lYupfxgJgf
+    yhHfE_0HN75Cfo8y7rjjNMzS7FKqYo74Q1qv7vj95DQyJtEef8Lu7Bf>
+X-ME-Proxy-Cause: dmFkZTEKOZKKfMGUzRGfG+p7oNipVP5ZitXL31DcmfGtuhiRTN1hOdvO2xFIa/98MfdZqn
+    AjFVEuok0RHon4rZkzRBCXm2fX3FkSsaFrJUSzAJb1wx1W180FkXTi+1gH0Q4Mz1uDS+ik
+    aegyoHOZdmHyG+8Sjfm71rMxsUFp3y3QhrwZZV/by83LDT8jmamBdScLVdLNSHATmjemfw
+    YZF3xm/rcazm5Ddd5gWQSvZG9oX9VNHASlYZ1bQK6pHw48h9LrzqM8LonCtQk6bfOIKGeg
+    /b76nnUsFRLo2RVvPD71WQcTplgapJZzKzoECP501qd4E32EfdjrVCEdoEhndghur8FhTb
+    992akedI1afY3D3eAN+MkZIHh/zbf/pfcwrF1DOJ1fcP25hgOeCAOg4skX63kvpNWmC99H
+    LR4gcx8tsXXK2qTCeY3JMey5Bo8UDVuDkhc2CdeN8Fn86pi83gYYoMgEX+v5NRQAdJpgLv
+    EqGzOMiQTaKrs69hIi3lMFN/TE/LfbEZcb7UuUd/+rQH9Uu/ovwABrXM9j6clEEZJ6IfpE
+    OCFW2bnPLWqUvTBXP6erile0uvT6o/XumeCbhpGWv1oO25ooMxt7QKLNcijK8qTimNogCg
+    IahMrwzcGo+ijU3BS0Ly1+mzjLVonqFS0bWHcLiH3a1J6HuYtNyH6RwLmj4A
+X-ME-Proxy: <xmx:kc4Wa9Dqz0G1eL4GbeEe0fMg_movxVEI_kWVwWafNiysWWBg8QR6Jg>
+    <xmx:kc4Wa2Oz48yR3-0dW4W6AY6NMjAb73O80jTmzKA120hwvQ1jlBhONQ>
+    <xmx:kc4Wa_MFIhZg1tgi2JPYJPbZlfRhK2VffZqFDIdwvnxi_wqgmmsQCA>
+    <xmx:kc4Wayt2AdGZh3AwVaR5k4GCVyqsVyvNugKyn6dWlpnJITBmQ6IjZA>
+    <xmx:kc4Wa88RDdKjD96KGvrrPWRW8tJ3BVBtitTjQ2kS1CyzCAqvRKDTvAIy>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id ECD59F80093; Mon,  7 Dec 2026 10:19:41 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -71,96 +77,68 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axat0UH0kEm5JNpL@FV6GYCPJ69>
+Date: Mon, 07 Dec 2026 16:19:20 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+Cc: "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
+ "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H . Peter Anvin" <hpa@zytor.com>, "Mike Rapoport" <rppt@kernel.org>,
+ "Tom Lendacky" <thomas.lendacky@amd.com>,
+ "Rick Edgecombe" <rick.p.edgecombe@intel.com>,
+ "Pankaj Gupta" <pankaj.gupta@amd.com>, linux-efi@vger.kernel.org,
+ linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
+ kernel-team@meta.com, stable@vger.kernel.org
+Message-Id: <f7fdb01a-5dcc-4d60-beec-9ba4f5517ad5@app.fastmail.com>
+In-Reply-To: <awggd5bP1Yg7qgRQ@shutemov.name>
+References: <20261125173338.1250080-1-kas@kernel.org>
+ <2c075daa-978b-4efc-bb36-736909ec5ff6@app.fastmail.com>
+ <awggd5bP1Yg7qgRQ@shutemov.name>
+Subject: Re: [PATCH] x86/efi: Handle EFI_UNACCEPTED_MEMORY in do_add_efi_memmap()
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 02:16:09PM +0100, Jiri Pirko wrote:
-> Sun, Dec 06, 2026 at 10:11:25PM +0100, jarkko@kernel.org wrote:
-> >On Fri, Nov 13, 2026 at 05:08:29PM +0100, Jiri Pirko wrote:
-> >> From: Jiri Pirko <jiri@nvidia.com>
-> >> 
-> >> Linux has several attestation interfaces, each tied to one technology.
-> >> Extending a measurement takes device-specific flows for TPM, CCA, TDX
-> >> and SEV, none of them discoverable, and requesting a signed quote takes
-> >> another set, SPDM included. A new root of trust has no logical home
-> >> short of squeezing it into tsm_report and tsm_mr: tsm_report covers
-> >> reports alone, the MRs went to tsm_mr, and SPDM fits neither.
-> >
-> >Here's my initial thoughts on TPM2. I considered this additionally from
-> >SGX perspective too but that hits the wall: the trust boundary i.e.,
-> >kernel TCB is untrusted in the enclave threat model.
-> >
-> >This one possible breakdown for ctlv-attestation-tpm2.
-> >
-> >Protocol
-> >========
-> >
-> >/dev/attestation/* should be auth and policy session free and statelss
-> >meaning operations such as TPM2_Quote, TPM2_ReadPublic, TPM2_PCR_Extend
-> >but not operations such as TPM2_Create, TPM2_EvictControl an
-> >TPM2_ActivateCrendetial.
-> 
-> Agreed, that is what I had in mind for TPM2 as well.
-> 
-> >
-> >Signing
-> >=======
-> >
-> >TPM2 has no implicit quote key and EKs cannot sign (they can only bless
-> >AKs).
-> >
-> >Using pre-provisioned empty-auth persistent siging keys (i.e., AK/IAK's
-> >blessed by an EK) is what I see as the only possible option.
-> >
-> >Evidence 
-> >========
-> >
-> >Initial right of the bat specs:
-> >
-> >- signed: TPM2_Quote over active PCRs/banks, and bound to its signing
-> >  key object.
-> >- auxiliary: signing key TPM2B_PUBLIC.
-> >- event-log: firmware TCG2 log (base spec should use a generic TCG2
-> >  name rather than 'ccel').
-> >- cert-chain: EK X.509 certs from TCG NV indices.
-> >
-> >E.g., in this laptop:
-> >
-> >	$ tpm2sh memory
-> >	HANDLE     CLASS      DETAILS
-> >	01c00002   nv-index   rsa-2048:sha256
-> >	01c0000a   nv-index   ecc-nist-p256:sha256
-> >
-> >	$ tpm2sh memory 01c0000a | openssl x509 -text -noout | head
-> >	Certificate:
-> >	    Data:
-> >		Version: 3 (0x2)
-> >		Serial Number: 1298017026 (0x4d5e2b02)
-> >		Signature Algorithm: ecdsa-with-SHA256
-> >		Issuer: C=DE, O=Infineon Technologies AG, OU=OPTIGA(TM), CN=Infineon OPTIGA(TM) TPM 2.0 ECC CA 042
-> >		Validity
-> >		    Not Before: Sep 16 22:18:38 2020 GMT
-> >		    Not After : Sep 16 22:18:38 2035 GMT
-> >		Subject:
-> >
-> >The drawback: while I think certs at NV indexes are common, they are not
-> >unconditionally there. However where I've seen them being loss, is
-> >mostly gaming desktop PCs, and I see this like a data center feature for
-> >the most part. So would not think this as a show stopper either.
-> >
-> >Measurement registers
-> >=====================
-> >
-> >Expose PCRs 0 through 23 with their active hash banks, and return -EPERM
-> >when the current locality is not allowed to extend a register.
-> 
-> Did you think about NV indexes measurements (TPM2_NV_Extend and
-> TPM2_NV_Read)?
 
-Right of the bat I have to honestly say I did not properly consider
-this (dumped down my initial thoughts).
 
-Let me think about it properly, I will get back on this.
+On Thu, 26 Nov 2026, at 13:06, Kiryl Shutsemau (Meta) wrote:
+> On Thu, Nov 26, 2026 at 12:29:30PM +0100, Ard Biesheuvel wrote:
+>> 
+>> 
+>> On Wed, 25 Nov 2026, at 18:33, Kiryl Shutsemau (Meta) wrote:
+>> > The EFI stub reports unaccepted memory to the kernel as E820 RAM.
+>> > do_add_efi_memmap() has no case for EFI_UNACCEPTED_MEMORY and adds the
+>> > same range again as E820_TYPE_RESERVED. e820__update_table() resolves
+>> > the overlap in favour of the reserved type, so the kernel never uses
+>> > the range.
+>> >
+>> > do_add_efi_memmap() runs when soft reservation is enabled and the
+>> > firmware marks any conventional memory EFI_MEMORY_SP; that takes no
+>> > command-line option. It also runs with the add_efi_memmap boot
+>> > parameter. A TDX or SEV-SNP guest booted either way loses the memory the
+>> > firmware left unaccepted, and it does not show up in MemTotal.
+>> >
+>> > Add unaccepted memory as RAM, as the stub does. Without
+>> > CONFIG_UNACCEPTED_MEMORY the kernel cannot accept it, so keep it
+>> > reserved there.
+>> >
+>> > Fixes: 745e3ed85f71 ("efi/libstub: Implement support for unaccepted memory")
+>> > Reported-by: Mike Rapoport <rppt@kernel.org>
+>> > Cc: stable@vger.kernel.org
+>> > Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+>> > ---
+>> > Build-tested only, with and without CONFIG_UNACCEPTED_MEMORY.
+>> >
+>> >  arch/x86/platform/efi/efi.c | 6 ++++++
+>> >  1 file changed, 6 insertions(+)
+>> >
+>> 
+>> Reviewed-by: Ard Biesheuvel <ardb@kernel.org>
+>> 
+>> I can take this via efi/urgent if desired.
+>
+> It is not urgent on my part. It can wait the next merge window, unless
+> someone else needs it now.
+>
 
-Br, Jarkko
+I've queued this up for v7.5
