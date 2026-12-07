@@ -1,106 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653061;
-	b=pwmJgKCkNrq4kks0pvG6gcO5o+XcAsuabjdo1PPkM6nJjQ0IV+JnMdHILwN8ES/G1ynO
-	 IL3IccRBfxVPFaZyM76bA+4KLLfeV/pTrjhfInA+tAkZyPD4HYFeNDa6nVwn+hI3obZsP
-	 MvcurQy+h1uSvgDNHeAVgW5/ZH2LIptIOxbf4blxt1N0qzWxpEcql2KpO50DN/y4UPPfu
-	 PlI8JyA+VAWwKHolMehaqRPu69y1XBU5Bqr+ZQoYfToeWMXl5hTXWoLC2Lj+NP8QYDu/W
-	 3x4iMsA6/kt2dex/ums+k66SKP4ALgCVQOvzBXszuaCxTcb9Ni0JoRYAz/OD59xX29Q==
+	t=1796655313;
+	b=OT170wk0z7Li2olDvPbdf+Yqj8yo78bESdYMu/XjksjDt+IyL3OmC02ZwJPnRlC1SM4S
+	 4+Vs7Xuczm5J6pr/h1WmnOu1xYgKjo44sDTtTIAdP8AdkWCAJBBMaRtK9NX+Oig1JfSho
+	 iIApX11BLa6lGvTLHQ6iTDQQM/VqRzhuYyomF86s/KDByD0PjITetSU9lRjp7K5aqA/b0
+	 RZ6AeJfpL0p9pFeH/0diXZNnDB/c7iMYnZ6DScMdfYzf+wC0f6V2ZV6ri18AdBTrXp6sG
+	 kx5AH8V+gMjMBhui5HElg6K5xbaEyVDLc6ytNzvsgT8ibHSUb4Y60wFp/0928pxu9EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653061;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=blhfMUrQBNnknd2F9SndGylvYTCayhkavaXuehRTAi4=;
-	b=gcYPxOPofuDlsSaWwI/Q21ARcXSHZfd283iUc6D6o8TNGc12S5OACIfeH+QbeTL8aHZ3
-	 eYzGRzyXUc6cSe632oPI0xyToXQD8Z2uEC/CUUONgprm5Wey4Xh4B/ntfao4hKlVx3toP
-	 5OKgM5wL+Jnep5BB9i5a9YaNDMsLQxjLvYXmY7zkuqH7WJSo/FO6UkM/GhsvAi2em4pDS
-	 0vNVWJjZt4W6qQAbnsDG6rvEWq+hAy4sHyKFMCYIIoC8nPevTNRi8ZSeFHAETYmhgyyCN
-	 7x1mbsYA8ivxVQ4hM/64araXeVcTUBrQwZ+fw5wpd6/J43GGVAr34cK8ZG7uvl0Jp6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655313;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bfd5+RCNmlhT2OplULpug3q6rl+zo8zajFCIxH4Pgw8=;
+	b=axyM/tFcuKVZVw96R6RGNP7x4hyd65Dl3OwR8D1vWM32CfYDIfnC+fwGrZyQZ4GrgN+y
+	 EGxkfQP2pB3MOw9JbC6qM5j/wy7psrn7J6jgPASmURmTtkTJWw/T24jnh9v4N5o0NJchh
+	 972Pt5qd5MWI3E8RkzmgPWaoT6ahGh5a3UGYxM4uTWYc8l8ipXWT6623pU0jERx3ymfcg
+	 rxwbiAE9QtRdz/FrfQdlnyCs4nsvpt5Cjy2Y5qjfce/RMNsfCtPYamZe3nbfjvaezJjTG
+	 lVj5FKQni2e3/+drw5c4hRexS7ATfB0cWbgGSoczYwBaROzEEN0Hsax+42UliK05+bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=QfxGn2jZ;
-	arc=none smtp.remote-ip=209.85.167.51
-Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fr0Ga+X4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53CF7606A333
-	for <linux-coco@lists.linux.dev>; Mon,  7 Dec 2026 14:17:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53CF7606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 06D34606A6AC;
+	Mon,  7 Dec 2026 14:55:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=QfxGn2jZ
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c39f13dde3so672304e87.1
-        for <linux-coco@lists.linux.dev>; Mon, 07 Dec 2026 06:17:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796653059; x=1797257859; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=blhfMUrQBNnknd2F9SndGylvYTCayhkavaXuehRTAi4=;
-        b=QfxGn2jZE9oC4BggIm7Pr/NHz0dkiZlS0UMH3ysYvcXHyM42l1Ir92ldZlbTk62u10
-         NfQ3/8Z16baSKe6DVqGHh/x5BkdYEVQqWO73uzVr5HE+3+0QHBY5Ys4DPXZrAVlB87sp
-         FMATEQxvRjHbB44pHcSmCuWtKWkO2CR/2UCkK7g+I4esAfPkEZ0KsgxjcJzUgKE7o6KE
-         NUS+fdiSq3TfpEvFnp6ICFsUg9RiEv3rArZZxo7jh75pagfVTpLm/OjuPjnESQ6oV5/N
-         WN1mzcREurAmkfEDPH+Ci/pBLVMQpeVBTGmRYY4j+b04b+9uucEKSg+eGZQkJChek0O1
-         siRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796653059; x=1797257859;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=blhfMUrQBNnknd2F9SndGylvYTCayhkavaXuehRTAi4=;
-        b=VBM/YVtilPRK2YXiyP5Ktz5R/iaXvrdxfy4k75iWmThrdcHULXn6oEXHk1d0/1s33M
-         YaHVfC/e0iGI2GCiuFZyGh28NaDjAtWvAn3HGDiBUEQ+bIoTZvamw3s3hBhLl6Jk10BP
-         3KMUVWKGQBvjjPnNc65UJURfeXcynlYGvG+tj9yyMhcrTuBGfvfcciokexXjcKDRjUXd
-         u/TjIvMrvxicYHaz/8fa7U/+UG9nlJsMYx+fDnyX98u5nhdhgJSzt6/iuZIkZHL/xDMM
-         aFuO8uQMKuJ3udjnjoy5NKlpo0JHl8q/PBEoLqdyEXNRGWWZcgH6jYMbTo5P/otQzPNj
-         wOIA==
-X-Gm-Message-State: AB4q+uE2pli/nnjBKHHbzzHjUIzy/Ytijn+BRk/uiKXcWke38E17b2tc
-	KUOgBP3uSmo1mHjAXyb+SvuD50pfPL/SQrtoXbnd5lX0ytK3f5J3FIDKCNyMiE8/uhM=
-X-Gm-Gg: AZFdTZcjgk1sNgvH57xC3YIBZyW0bjqoeEwxIrU8I46UFq1qd3HaD7Facxa3tiOiLmy
-	xs0pm3U2p5HWc2FkCRDKBA8u2xhbYXlubv7VioJ19OIeaO605MAj/u4sJRbpJXGfTMKTs9Td57R
-	mjTylJZ06aMKBYx+TT/IFvKODxsM9Z4XvDzMrdqsPpRqzIFBomjNJmehY+GPOje8Of+A6u7AMfp
-	0uIPCGX5b6oXcN5nY44toyXREgDS8IY61h4m5p0vihZPMJ6lICpeDTZou0u2hq7ZcAWUk2/ybV+
-	jUW0KZ/lcwyOrTge37r+1njo6NvM6gNiYgjKm4luy4KoDp/yZPC/yFI8QRcEWWaujO8BZO8CTnW
-	274pKGRqhfqh9lkO0M3xqB4PQ1ppFkdatS3rrgOOt9hExb3HSmqx693nrAQdXYZagYfHR815lrR
-	+SZPqwLSM5RwjYYXycySyOrU0FRAM7ApXJ4edEmqvqzK6ZtTTcjiU9khWveueBp+A/ItTOtJmtl
-	Gkirw9hmY4nMGgpLdwR+h9VFoEL3ZMtZLEeQb01PCblHk8IZk4sYTtvmi0rQUAzbLPAvQyBT7ii
-	zXQreKXtM25rofoMFpYVzgr5q3zaL7Kdr3O4
-X-Received: by 2002:ac2:4bc4:0:b0:5bf:f39f:cfc1 with SMTP id 2adb3069b0e04-5c386188d30mr2750844e87.31.1796653059255;
-        Mon, 07 Dec 2026 06:17:39 -0800 (PST)
-Received: from localhost ([208.127.45.21])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037deb97sm37233281fa.35.2026.12.07.06.17.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:17:38 -0800 (PST)
-Date: Mon, 7 Dec 2026 15:17:33 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
-	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
-	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
- specification and generated files
-Message-ID: <axa9Zw07B2rlh06m@FV6GYCPJ69>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fr0Ga+X4
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 02E3E1F00A1B;
+	Mon,  7 Dec 2026 14:55:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796655312;
+	bh=bfd5+RCNmlhT2OplULpug3q6rl+zo8zajFCIxH4Pgw8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Fr0Ga+X45c4yJEsraMMzkOSVSl2oqBd4ZCzHY+bBZQupfjT5v2aezseUeP7ubPXg6
+	 FLaUxWicYKn+r+PRzP1/MjekiMudnQLT0xNElmiDmsyedRtIYR8uqliNiaF5thGfit
+	 syhhAfQr0X+rYUxMTwGhAXazUIOzZhzzbVAh7yM9oFKL+EXEcHW9ZAXN6LMGrxp3Dr
+	 hzJ8TAGI4sYQIHn+ATFD35qgBznBdVqoTuVmzkD1op4xrPMClCPU6cbrL71sexRxGc
+	 Z3wHjJKCpbPuHRckTl+xHaUpgWHKlpmrKtVy18pFdwW5lNUVhB9zvLaIoXw87yWN8T
+	 zbdOltAKyJKKA==
+Date: Mon, 7 Dec 2026 16:55:08 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Jiri Pirko <jiri@resnulli.us>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
+	linux-doc@vger.kernel.org, jgg@ziepe.ca, david.quigley@intel.com,
+	lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com,
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com,
+	James.Bottomley@hansenpartnership.com, aik@amd.com,
+	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
+	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
+ support
+Message-ID: <axbIzMeH0MtO4SEt@kernel.org>
 References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-2-jiri@resnulli.us>
- <179573913907.519186.8407997114208887089.b4-review@b4>
- <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
- <20261130202539.GA114472@nvidia.com>
- <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+ <axXPfQwlEwKsXy0-@kernel.org>
+ <axat0UH0kEm5JNpL@FV6GYCPJ69>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -112,64 +73,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+In-Reply-To: <axat0UH0kEm5JNpL@FV6GYCPJ69>
 
-Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
->Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
->>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
->>> >> +  # A layout of an evidence object that one vendor defines, given by the
->>> >> +  # device's family.
->>> >> +  evidence-vendor-format: extension
->>> >
->>> >I find this 'standard' 'vendor' distinction confusing. Is this an
->>> >artifact of the compilation process?
->>> >
->>> >This would be more usable if there was one enum but both this yaml and
->>> >the driver yaml can contribute values to it. If we made an 'extendable
->>> >enum' then the values could be full 64 bit ID numbers with the tree
->>> >coding so that the extension works the same way as a op and record?
->>> >
->>> >Though I'm a bit nervous about what happens if something in a driver
->>> >turns into a standard. It would be nice to be able to make the
->>> >driver's ID promoted to a global ID without changing the ID. That
->>> >sounds like something the generator could learn to do later I guess.
->>> 
->>> I see your point. Bit if we have 64bit enum value what included the
->>> family id, we still have per-family namespace of enum values. Hard to
->>> "promote to global id". We would have to have one range of enum values,
->>> some of which would be driver, some global. How exactly you see this
->>> happening?
->>
->>I would just do the dumb simple thing, if we put something in a driver
->>and realise later it was really global, then have some syntax like
->>
->>  xx:
->>    - new_global = 0x1212342345
->
->Ugh, hate this... Will try to figure something else up.
+On Mon, Dec 07, 2026 at 02:16:09PM +0100, Jiri Pirko wrote:
+> Sun, Dec 06, 2026 at 10:11:25PM +0100, jarkko@kernel.org wrote:
+> >On Fri, Nov 13, 2026 at 05:08:29PM +0100, Jiri Pirko wrote:
+> >> From: Jiri Pirko <jiri@nvidia.com>
+> >> 
+> >> Linux has several attestation interfaces, each tied to one technology.
+> >> Extending a measurement takes device-specific flows for TPM, CCA, TDX
+> >> and SEV, none of them discoverable, and requesting a signed quote takes
+> >> another set, SPDM included. A new root of trust has no logical home
+> >> short of squeezing it into tsm_report and tsm_mr: tsm_report covers
+> >> reports alone, the MRs went to tsm_mr, and SPDM fits neither.
+> >
+> >Here's my initial thoughts on TPM2. I considered this additionally from
+> >SGX perspective too but that hits the wall: the trust boundary i.e.,
+> >kernel TCB is untrusted in the enclave threat model.
+> >
+> >This one possible breakdown for ctlv-attestation-tpm2.
+> >
+> >Protocol
+> >========
+> >
+> >/dev/attestation/* should be auth and policy session free and statelss
+> >meaning operations such as TPM2_Quote, TPM2_ReadPublic, TPM2_PCR_Extend
+> >but not operations such as TPM2_Create, TPM2_EvictControl an
+> >TPM2_ActivateCrendetial.
+> 
+> Agreed, that is what I had in mind for TPM2 as well.
+> 
+> >
+> >Signing
+> >=======
+> >
+> >TPM2 has no implicit quote key and EKs cannot sign (they can only bless
+> >AKs).
+> >
+> >Using pre-provisioned empty-auth persistent siging keys (i.e., AK/IAK's
+> >blessed by an EK) is what I see as the only possible option.
+> >
+> >Evidence 
+> >========
+> >
+> >Initial right of the bat specs:
+> >
+> >- signed: TPM2_Quote over active PCRs/banks, and bound to its signing
+> >  key object.
+> >- auxiliary: signing key TPM2B_PUBLIC.
+> >- event-log: firmware TCG2 log (base spec should use a generic TCG2
+> >  name rather than 'ccel').
+> >- cert-chain: EK X.509 certs from TCG NV indices.
+> >
+> >E.g., in this laptop:
+> >
+> >	$ tpm2sh memory
+> >	HANDLE     CLASS      DETAILS
+> >	01c00002   nv-index   rsa-2048:sha256
+> >	01c0000a   nv-index   ecc-nist-p256:sha256
+> >
+> >	$ tpm2sh memory 01c0000a | openssl x509 -text -noout | head
+> >	Certificate:
+> >	    Data:
+> >		Version: 3 (0x2)
+> >		Serial Number: 1298017026 (0x4d5e2b02)
+> >		Signature Algorithm: ecdsa-with-SHA256
+> >		Issuer: C=DE, O=Infineon Technologies AG, OU=OPTIGA(TM), CN=Infineon OPTIGA(TM) TPM 2.0 ECC CA 042
+> >		Validity
+> >		    Not Before: Sep 16 22:18:38 2020 GMT
+> >		    Not After : Sep 16 22:18:38 2035 GMT
+> >		Subject:
+> >
+> >The drawback: while I think certs at NV indexes are common, they are not
+> >unconditionally there. However where I've seen them being loss, is
+> >mostly gaming desktop PCs, and I see this like a data center feature for
+> >the most part. So would not think this as a show stopper either.
+> >
+> >Measurement registers
+> >=====================
+> >
+> >Expose PCRs 0 through 23 with their active hash banks, and return -EPERM
+> >when the current locality is not allowed to extend a register.
+> 
+> Did you think about NV indexes measurements (TPM2_NV_Extend and
+> TPM2_NV_Read)?
 
-I was thinking about this:
+Right of the bat I have to honestly say I did not properly consider
+this (dumped down my initial thoughts).
 
-Say we have extendable enum values, where child adds values prefixed by
-it's family prefix. It is a bit confusing to see such in userspace, as
-the parent values do not have any prefix. So should we add the family id
-prefixes to *all* enum values according to where it is defined?
+Let me think about it properly, I will get back on this.
 
-Also, regarding promotion. How likely is that some vendor-specific thing
-(format, etc) is going to get promoted to something "generic"? I would
-rather think that instead something new will replace it.
-
-I think that 2 fields, evidence-format and evidence-vendor-format give
-to the user very clear distinction about what it reads:
-1) evidence-format X -> generic format
-2) evidence-vendor-format A -> vendor/provider specific format
-In unlikely scenario that vendor format A is going to be promoted to
-something generic, X is going to be introduced and both evidence-format
-and evidence-vendor-format can be passed alongside each other? That
-would maintain backwards compatibility.
-
-I would rather like to avoid oddities like mixed enums and promotion.
-
-Makes sense?
-
-[..]
+Br, Jarkko
