@@ -1,102 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.139.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631110;
-	b=CURELx1u6qXJRD2f7jIFYaxtyCXT9AgJ7WFW8OpeGjWgY+XJpXAc7qKiZnp7EqamyHni
-	 fZfogAT4uE2LGTHHXEjsIqOp8O25ToEMPLVmdZi1ZBuc/Q28MP+sqOSLblI3lvni58HR1
-	 MX45l8g/Qa21ySElAkmOY78b/QkuiW6Fqj+nz4bqGwKCrwkG6Kc3jcrZ9HsX7OiWyE0z+
-	 2neUc+/Ds3vUQ9BU+H8R/Lh670BOpCS6LjLrJkB7p8b4inY8jH5O1dQA4LNXtuwE0+V/6
-	 U2ZTxIshMrWJC++aFQ2sHwooEEba9CHy7jr2Wf+VCj+YpD7qY3WnYp/qpyvrxOnsX8A==
+	t=1796632665;
+	b=IFubSkvrHtGxIYSqIWRNBPheakdpzFaehV6ASfRs7CNR/s3owO9/bVsVm8VMXP0VGbo1
+	 aWWGEp1Ez/IdtuIEv+mYncXzmv7q5lRtoWusW4xPl3d5G7zWEiIXJIYrll2nha670FxXf
+	 4trd/x4QlupHAA7t7+1SH/SLvQX5p7vDZz2x3NaQ1sXdLpM3oZIADFzwVhQpMdMjfWFV7
+	 XAnEhJ6d06GBaetFUUExXzKbwC7cMxWpO1YRxR6zON5CGp9UH2npT4xpQR0Krv9TyPhdI
+	 6GUKUfjO1C6AytPGoFBs4t+vYyJpx89xv96mLu0i9E86zZ9bgW3V7e32DSdXmla9ZTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631110;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oOsvBrmoAGs3maZ3OmFRr1/7bZ8UqiT65mhLFPcmkwA=;
-	b=BzIviersCPp0mnMTWW0q4Y7Ysg5qrOTAnDvCek69+XAKpRNzlmzfU5nGPlV+cpkEO3CU
-	 iDpj5kd+wHERSFSV6gkBYtlrnlm/XYjhcMoszRS8TgvE4i0QY0vxwP2/yTn9QCBteNhaT
-	 Sm1MOEGpKpST3251tQPSS84hUuntnFLBkH05clVzvf4ePJ5OtkRcyEk9jsvTeQGGqZJWT
-	 QNVt26+aKOECGoTx6xtMoazBrTZTn3LeYuwbuttsGv379u3aQy2VrQZfJspiwj68aDno1
-	 2hr3DFWj4Sisc2Eyarmlvj0WNOPXdajdfIscbeQ/nm6eJChLCA0zD+pKyIelirbqMRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632665;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=t/Y4T5YBUwNpbFJyPWBCLAHzlVsDNoHKkCF3kkj7xQ0=;
+	b=ElukvfFzdFcgJN3MJDRlYukMcj9wAYQsTaV2uxizFW8wsOYG/uoTKl5cWJDJWpEgnINQ
+	 m2AVko5fAzeH+Wo3Q7RAO3zVZuV4dNcPomILkOEDPKEZiyYo1Nn9JPpKk+aD7s/LizcuT
+	 1Y/4gMDQ7X5hw74mC3BhvnwmLVTPZDrRgFO/9waytuvkUXSXg2NP84L9nVgZvz5Csc2gi
+	 WYhwBUoD7ZBDN73i/39Ap197XPkcjs7B9pR+JkxFaQAsSqeDUPAW4hhbRnqkYWP0q3ard
+	 DRW7iX5aPl40amU131CKKwDEGgpsyJypYKxFLrc+yhGGX8DomOx+VMu+qvkGRR3h9Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/+z8NW/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=UubWCpaB;
+	arc=none smtp.remote-ip=68.232.139.130
+Received: from esa5.hc1455-7.c3s2.iphmx.com (esa5.hc1455-7.c3s2.iphmx.com [68.232.139.130])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A989C606A31D;
-	Mon,  7 Dec 2026 08:11:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A766606A330;
+	Mon,  7 Dec 2026 08:37:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A766606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/+z8NW/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36A181F00936;
-	Mon,  7 Dec 2026 08:11:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796631110;
-	bh=oOsvBrmoAGs3maZ3OmFRr1/7bZ8UqiT65mhLFPcmkwA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=L/+z8NW/M9hffgUttC+RLdhAaLXfov6SkD3Qd9LYZpOyVBCpbJ3+VtLJz2fJMYY7S
-	 43qTFn45ODCKAr8QIFd1HrygqpVKv0xz2NY1mJFhDJPRIdJihsGEXDazhxVVje3D9b
-	 fFFDnO1QRU2NQaF91Vas1KG6x1K4uYs43IqPD9sZU0Nm7o278WGGENlfIfWgvI0D07
-	 EP9iGhKZgo26mP+sfC7hsmJYjtW5h3gKE7QhmiCiHh7YJ2f6NriJuGtwTwVBGYz7Fd
-	 zQMhYiF0NhOPABlLkQDwsIeXha2rjmO1HJoUYpdz1KX7OQFRM7sWoALAqT1n+A/VH8
-	 3bl/LQytvynlw==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xaTp3-00000007AyE-3rlt;
-	Mon, 07 Dec 2026 09:11:45 +0100
-Date: Mon, 7 Dec 2026 09:11:45 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v5 04/33] USB: serial: Register USB drivers with their
- owning module
-Message-ID: <axZqQY8bMV_-exyY@hovoldconsulting.com>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
- <20261203-device-trust-core-v5-4-485cc6eddd46@nvidia.com>
+	dkim=pass (2048-bit key, unprotected) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=UubWCpaB
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1796632664; x=1828168664;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=BLJHLYGNxwp+S5P4gNONcClfhpRGuy7s1o7YTgjnvHg=;
+  b=UubWCpaBr7ozq17RA2G+nv+8uecDnw8hDoxZ49IC4zA4RpW9E+MFLH3d
+   E2msWGuNYND0kOWZmn9UB4xL1Y1nyHgL900wbMGhXPJqKIK0VVfUn9bqg
+   Fmvu+61D/tW0FRnHn2j6mfE+M81e9j8uOfYPRcdYCvFA1DfM5mNDjwR+X
+   zPws+CUay7vSkDgVkg80Dd9j2QZX+oVl2REUrl/CYrwHGEIx2utqAmFjc
+   iFfDo+axc1+v8qAwky6dAi5VyENpRGcEu4nUtTNCH8gLw9RO6Hw1DQ4Jw
+   ebFXHd2wvdronxZmFYhvHQRPYaj/GKdcMUowo79CKLahHWXGufLXYBd3+
+   g==;
+X-CSE-ConnectionGUID: 61YmjvTzSFW9a4wmq8E2Pw==
+X-CSE-MsgGUID: 7/M3MFm6RCqzomTq98q3tg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="262700901"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794841200"; 
+   d="scan'208";a="262700901"
+Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
+  by esa5.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 17:37:36 +0900
+Received: from az2uksmgm1.o.css.fujitsu.com (unknown [10.151.22.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id DD4B91002B98;
+	Mon,  7 Dec 2026 08:37:35 +0000 (UTC)
+Received: from az2nlsmom1.o.css.fujitsu.com (unknown [10.150.26.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2uksmgm1.o.css.fujitsu.com (Postfix) with ESMTPS id 8D75A8D65FB;
+	Mon,  7 Dec 2026 08:37:35 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.9.119.68])
+	by az2nlsmom1.o.css.fujitsu.com (Postfix) with SMTP id 1A4E282B553;
+	Mon,  7 Dec 2026 08:37:26 +0000 (UTC)
+Date: Mon, 7 Dec 2026 17:37:24 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
+	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
+	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
+	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
+	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
+	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>
+Subject: Re: [PATCH v6 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory
+Message-ID: <axZqlVJi7peWdzhs@FCCLS0092175.localdomain>
+References: <20261204115725.45272-1-steven.price@arm.com>
+ <20261204115725.45272-11-steven.price@arm.com>
+ <axLa231LNq3xPN1Z@FCCLS0092175.localdomain>
+ <43120ed4-55de-459d-b860-7e57ac0c3fd5@arm.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -106,63 +98,93 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261203-device-trust-core-v5-4-485cc6eddd46@nvidia.com>
+In-Reply-To: <43120ed4-55de-459d-b860-7e57ac0c3fd5@arm.com>
 
-On Thu, Dec 03, 2026 at 02:03:26PM +0200, Leon Romanovsky wrote:
-> From: Leon Romanovsky <leonro@nvidia.com>
+On 12/04 16:27, Steven Price wrote:
+> [...]
+> >> Realm faults may need to create RTTs, including when updating a
+> >> mapping after a permission fault. Take the write side of mmu_lock
+> >> and top up the MMU cache for these faults. Do not pre-fault Realm
+> >> memory.
+> > 
+> > Hello Steve,
+> > 
+> > Not a review comment, but just a question for clarification.
+> > 
+> > My understanding is that this series and the following ones aim to
+> > provide basic CCA/KVM functionality, leaving out optional features for
+> > the initial upstream support.
+> > 
+> > I've been looking into supporting pre-faulting for CCA/KVM in the
+> > future, and I'm not aware of any architectural blockers.
+> > 
+> > Are you aware of any potential blockers or limitations that might
+> > prevent us from supporting pre-faulting in the future, or is it simply
+> > being left out for now as an *optional* feature, as I assume?
 > 
-> The USB-serial core allocates each USB driver on behalf of its serial
-> module, which deregisters and frees it during module exit. Registering
-> through usb_register() instead identifies the USB-serial core as its
-> owner, so a module reference does not retain the driver's allocation.
+> (I assume you mean stage-2 pre-faulting - i.e. populating the guest's
+> IPA-to-PA translations with KVM_PRE_FAULT_MEMORY, pre-faulting the
+> guest_memfd itself isn't specific to CCA.)
 
-The change itself is fine (and restores the original intent) but there's
-no mention of this patch in the change log and not clear from this
-commit message why you want to fix it now (e.g. as nothing takes a
-module reference until later in this series).
+Yes, exactly. Sorry for the ambiguity.
 
-Note that this will also affect the async_probe module parameter which
-will now control both the USB driver and the USB serial driver.
-
-Also it seems most of the findings in this series are LLM-assisted but I
-couldn't find any mention of how you used LLMs or links to Sashiko
-reports etc.
-
-> Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
-> Keep the module name separate from the USB driver name so built-in drivers
-> also link to the correct module.
 > 
-> Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
-> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
-> ---
->  drivers/usb/serial/usb-serial.c | 4 +++-
->  include/linux/usb/serial.h      | 4 +++-
->  2 files changed, 6 insertions(+), 2 deletions(-)
+> There's nothing architectural preventing pre-faulting. The host is free
+> to proactively map the protected memory into the guest before the first
+> fault.
+
+Thanks for the clarification.
+
 > 
-> diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
-> index 4a19621f08ba..ccbd0875339a 100644
-> --- a/drivers/usb/serial/usb-serial.c
-> +++ b/drivers/usb/serial/usb-serial.c
-> @@ -1513,6 +1513,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
->   * @serial_drivers: NULL-terminated array of pointers to drivers to be registered
->   * @owner: owning module
->   * @name: name of the usb_driver for this set of @serial_drivers
-> + * @mod_name: name of the module containing the serial drivers
->   * @id_table: list of all devices this @serial_drivers set binds to
->   *
->   * Registers all the drivers in the @serial_drivers array, and dynamically
-> @@ -1520,6 +1521,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
->   */
->  int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
->  				  struct module *owner, const char *name,
-> +				  const char *mod_name,
+> My reasons for leaving it out now are:
+> 
+>  * It's obviously an "optional" feature - and I'm trying to focus on
+> getting enough support to boot a guest before looking at more features.
+> 
+>  * As a feature it could hide bugs - faulting is the more complex path,
+> so I've wanted to focus testing on that path rather than the pre-fault
+> path which is naturally less racy.
+> 
+>  * It's a performance feature and I'm currently doing most of my testing
+> on a model. So I've no way of meaningfully telling whether it's actually
+> useful in reality. Although my suspicion is that it could turn out to be
+> important.
 
-Please keep owner and mod_name together here.
+I agree with all the reasons above.
 
->  				  const struct usb_device_id *id_table)
->  {
->  	int rc;
+> 
+> Note that KVM_PRE_FAULT_MEMORY is a VCPU ioctl, but the RMI API executes
+> it on the realm descriptor - so I'm not sure how much benefit there
+> would be to running multiple in parallel.
 
-Johan
+Yes, pre-faulting itself might not provide much benefit. However, I
+think we could batch realm_map_ipa() calls for contiguous IPA ranges
+when implementing pre-faulting, which could improve performance. (Of
+course I understand that this is obviously an *optional* feature.)
+
+> 
+> My assumption is that KVM_PRE_FAULT_MEMORY would be treated as a "first
+> VCPU run" and would trigger the realm setup (kvm_activate_realm()), but
+> that's certainly an area of uAPI that needs nailing down.
+
+Yes, that's exactly my concern. Currently, Realm activation and the
+first vCPU run are tightly coupled, leaving no opportunity to pre-fault
+memory after activation but before the first vCPU run. I think we may
+need to decouple them to support pre-faulting.
+
+One possible approach would be to provide an explicit Realm activation
+uAPI, allowing VMMs to perform pre-faulting before the first vCPU run.
+This might offer more flexibility.
+
+> 
+> Let me know if you do come up with an implementation - hopefully it
+> won't be too long before we move on past the basic functionality.
+
+Sure, I'd like to continue exploring this feature.
+
+Thanks for the clarification and detailed explanation!
+
+Thanks,
+Kohei
