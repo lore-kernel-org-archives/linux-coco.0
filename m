@@ -1,99 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649388;
-	b=Kq8mlmo7ysSJGdhi5EauMn8e0ncWaBHi8ce7KJFrr4zVGuiNGFlVeMRm3+sUKTe2WaWt
-	 1HLk3Tcd4oJd/RcisWwz17/u8R4ocfwCq36MdRlFXoblc1Onunik0K+BVbXuY2/FxwgP8
-	 ifPWIVXBcvP67NzhUaAKO+QlAYCgxGxvtN98aRI4xZHAxXnwVLJIEP11gOMzV+UM//7LJ
-	 Y41b6istWWs70Z1yVK28lKuUVxiw6X1zh8LgodrGxMyHbl68JbQQZqKpHllqcTcPGuSQy
-	 AFy0wAHMS6Ltd4GOQt0QeN/A/zO8YFWLMypGxwdCtLlFBUReQ1RvkZuS443TUdR75EA==
+	t=1796650219;
+	b=Cb7bReYF00cvdgjJMNIUs2mOxB6BaL21hyd2CY2N02LUtH4jwas5qvHKUSNB3p8JaxwM
+	 r1kABQtNHHXYxleFy6GaBf8YyiltKHn+E+zZlf1pPYojoQAKl3s5WVc3FRXwSLDVlJtNq
+	 Mki5cILG3IwOgl4lvfkZTsMvX6csiQ2o7tLbOCBiuBVJWNatDc0S2k+Kb9ZFiVIzMPB4C
+	 ZhstAAQ/XggS4DrvLqqyUa/f6PPnDgduMVL4ddkRVpaaBctG0D1FDhYPDjh9aWXTseXb2
+	 P6DZpTjsV55G362AxTW96EvTfApxJcli1PgVcNiRf/F+yP73EHFjvQgfJj7hV1VUC2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650219;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=yz2AIXbaXHV76ST4KcrvCQDksloRlfvK23Wb0L1oRaI=;
-	b=jHSVMBo56FiryOMalzozaN9+/Q91wZAXXKoNXjzN9PBBj67sbX9RBFJXjxoCbPLeElau
-	 gIuBBzK/7+FawAI4rl0rigiuknsLgOEd1RCWpo6g3w+4fKxMq94XCl/qo9XmT3cfgdwWp
-	 uWH7o0Gpjo4vs3JR5xN9XEXTAE/6wl4eLMA13PuaTYWbKPmvX1BEUdF6mkNTgKjWCob5M
-	 FsrFmIK25DyiAB4+Tj8GvTi/uM0ij9RY8jkcZAkoTVCLnIyqHPGkZMALg8ahGsNMYXVWe
-	 V3gqtZbv7lepcRJuNYumIBQdNl3H2ofPZ9KMu5S/2T3T24lfmCM0Gdu9XavxFvUVBbw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=M/hlJiJ91XSG1aWQOmtkSTYQ+bFHtcotCAWPnuD6mv8=;
+	b=gf0QHE7OGcf4RiXNpJKKNLFlUek5W74MMjRGJJFDIqMIN3Y4cJD5mRzIybfnLJswvlHe
+	 RsYjifTKVxmoyXPUz3xyoi1wr5pgxnuIqvNwCrK1E+2govu3CJwIJ0WVG+iTQF9elZ6X6
+	 NvAU0lqfd/b54Cv1eI+mNU15jP7pPsrnn8urvRRpm7Z9lvOPC7qb13E+dsSa4V7qFth6p
+	 PDh+8Nr3WbzwwCFmcyV1liLggsDFZMLXy7w7G8dQNfYJzzXNBmz+Jul2NX+h+hh21420i
+	 24+iVeJPxdF6hjeD48qLJpgyxd/iIUf6WxpYTvDcC1wC1nNsXCT6JeyPCWeCcHdyGjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	arc=none smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=WeoIMCNt;
+	arc=none smtp.remote-ip=209.85.219.52
+Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2B9D606A321
-	for <linux-coco@lists.linux.dev>; Mon,  7 Dec 2026 13:16:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2B9D606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c3a343c47bso440112e87.1
-        for <linux-coco@lists.linux.dev>; Mon, 07 Dec 2026 05:16:17 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A3E9606A31D
+	for <linux-coco@lists.linux.dev>; Mon,  7 Dec 2026 13:30:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A3E9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=WeoIMCNt
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-92110499585so31209996d6.0
+        for <linux-coco@lists.linux.dev>; Mon, 07 Dec 2026 05:30:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796649376; x=1797254176; darn=lists.linux.dev;
+        d=ziepe.ca; s=google; t=1796650217; x=1797255017; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=yz2AIXbaXHV76ST4KcrvCQDksloRlfvK23Wb0L1oRaI=;
-        b=d6iS6TSghbPl0CNdKxfkA99caK3+LCf04bt8vgY8YB3B89htwdwgIVEEXn81oXFkjq
-         XMurP6ZxPkjBBfJr3SPEYeo7PgjJUliTOaqGMtWtwUzYglZAxd/VtvDpp3Q2UDY2LFqu
-         4PdJZxtFnAOjPFJWpuqpKTC8mpKZmxxJmG7Qc5Pagr+q/A8j8z/Sz42q6O88/Cn1dXDe
-         JI0d8U9tZepoG0mGQ0ChczquWk6qWXPpHCfpCPHq0lV755B+A5KwJMMEOx9TvK5WlPi1
-         Ttj+gHXuTvhGvMgIqL+aqTNVGWnYu7VVAdKs0I/7/CoHGer33FwwrTmdfRDtZoM6oWQy
-         rARQ==
+        bh=M/hlJiJ91XSG1aWQOmtkSTYQ+bFHtcotCAWPnuD6mv8=;
+        b=WeoIMCNtrXGdSp0BINYf2XD1+6a132wMs8OZ5GnlVruc4Fal+lzqMQq8GihQogpme+
+         VmWyHPXjE07u/ygplYZILz+VMpyUBcf1LkNIHuQjBL9i/PO9+rhgIfVvD6gZRVUYkU+t
+         lFJsiJFaVJ+R3OzrlOfVAmNSy1lrwXvX2ZfbCAykOXP63kFApm42NQNh0zMHiVxnbMz+
+         xj8jdYvU8sPGDlhg2fdMTOuQIkx8uyBFDYAcB8QFFLlBjEn25/LPJtEkJ0CUvhloHy8M
+         b/6eW9nz5ad33PjPV0mG2HWwQ5oKecaTF3qFGl5yYa6pmwBawsNLWZE2H3N1f2wTdaB4
+         +Xew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796649376; x=1797254176;
+        d=1e100.net; s=20260707; t=1796650217; x=1797255017;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yz2AIXbaXHV76ST4KcrvCQDksloRlfvK23Wb0L1oRaI=;
-        b=NAXAxjRsn84Gok3Ju+4m1c9X14Lkd+K51ErSJxqISXh76E1lVbZxnIM/SVIMoXMQjK
-         EU7veR4qXsVVIwOXWoP7SHajV3IjV+3TEYY6dTc256xLXY0S9rNOJ870y2KudW0kuUEQ
-         1hnls3+l0shmKCKUwlReWnbdYFS/V0pEm/UprW6j3VfQTGEuMpTsjyQXbM8khZlNClcv
-         HaBms9igfMwSSEWa/YcF0kVXRfhnXZLwY8ZeMbrf6EC7Q24AjR3YWhmncZW06tcooRtC
-         HUImSTfiIXNW9ZmQ08TMn/bMOJAC0ADLfiRhlOLfsSJRH3cQlv3irCug59m2R+LEQHXD
-         wRrA==
-X-Gm-Message-State: AB4q+uHknEnN1hDk4LLHmeE0OH4zHIQTpIcR5FWZx+r01wPCFQ0U1cVc
-	Ra95OFcpe3Yx3cKCfWkcZceM/QiorKClpevFpk1QtNTvWOBHj7/0DBbvVLisqXeB6fs=
-X-Gm-Gg: AZFdTZf4DXIFvpb0++RlemRWYetLvs6Nx8WfGdGwKMIJbDM4KvGSHa3yMjF0zsIdArL
-	nSULBqEalv6kneYzcAC3stAxgS1ZDmv7cRU2Jg5IdR4BqvuzlAYx1dgMecbvh+MNfigKyflDxqt
-	uoWI9IAAcPrrJ/TnhhRsA07AwpMIygrmc1GFK9uwog1V+OvG7gMXQsKhoFHEPWBGrNJ0+qedOWx
-	Gzor1XUEQGLyNxgy+D5LDy7q9Yse7h7QKkF2Ht5uBM6zjZGYJruUpXh7AUzE+gM5+wL/X/82lTx
-	7WtgJIgZx/749u3/EB4XYQ+m7ZDx8ejn5A/+9XTcaGRYjbLdDI9rq/pwkvTFybSNxh0kFBjidyC
-	lHDtwT2LWu8v1uD9xs7KpBjqsvyw1i8qSr2o/+rMUBaryry9E+muT/LkX8Jc250y8cHv0NVIQsM
-	aL0C/7+ig9v01YZfzL5GNpFS8uxy+5U5fUsV8TW+K6uhzABT9uX8VLH60o4wPqcjmzHJOAjpuOO
-	oEatZOaVlB+U7BxulF1N8JtUvOYbNSeiEuQe0LG6OdkykqZrh+O1jAjmuEf2mkViwwmuSPJVYFp
-	j4nTZ69pZQqx3wdyML8qFsGpB9WWdDZKseAE
-X-Received: by 2002:a05:6512:1243:b0:5c3:2502:b4e0 with SMTP id 2adb3069b0e04-5c3861d729amr2566458e87.59.1796649375851;
-        Mon, 07 Dec 2026 05:16:15 -0800 (PST)
-Received: from localhost ([208.127.45.21])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c393ac6e14sm1655905e87.77.2026.12.07.05.16.13
+        bh=M/hlJiJ91XSG1aWQOmtkSTYQ+bFHtcotCAWPnuD6mv8=;
+        b=LxlyMDkDPw6x9PcoOnSQsBRGhFzkDDdiMqxbsTrF5mOEBm16VRE7ZW3LZMYXfkKzwa
+         QYOIKaNu6zz2r3b6xRevnxvw/XXXQiQdxncO2YhK31gYIa+TrKkzIAjgbA63hzfojx9f
+         0haF/lwg7EMGFgE0bXvyfrw8FYG13Iac29ScHwnWwhuuf+eAngQHqSFjHUNt+5Y6zRdP
+         qUyZ1B0aqV33j66n8iNgpW6/lT4dxhpfqJG3m83GF6ps8YWgFlZo9y1/wF2BME7dNnt/
+         YGax6OuUYMlMExz2cNmvSLZ2AUyMEfh3XaiDWgaU3taBUeIQwceR7cu0o/BF0U53uO5e
+         gPWg==
+X-Forwarded-Encrypted: i=1; AL+hErEEd+lnS+OOkpq8nVKdZvGjoEp5yKUNw7U46Z7GqKmCJ+7NTStEwqb7dzjHRvciGKl6Vmi6Tl9sB2A4@lists.linux.dev
+X-Gm-Message-State: AB4q+uEGsuPshuAxpZSl46RUddC36nKjv0Vs4uIQDuFJR390kA9TNRIm
+	bxAGfbRUBN6PJxXa/xDLJMGRfoA6fdix0pQSihiD/PhfCOmUI7BkwVRj8TFEoOQ3hbU=
+X-Gm-Gg: AZFdTZdRK2eZHKqMFsI1zkpOtUhdza4Yg0GGPxFe/JnXDO05k7UftH5Zj5Y134EQMq7
+	T1pFL60+PEpRnW9AX8AOxD3bFPTHtGNs4cgZY7KvgNj/mHErOh1vICI/korpFp77FvTd8AgJaFz
+	suRWwu+f7UBQhpYbFFcqc7s2P/vu25ocL6JO70iHEHug88Bj0Hgo7f3rUsDrbTFepnMjwjBvGjs
+	2qU06Ijw4TTjrQ6/4/xeS8OVQ9oL0SclaKmhtWtAc6aI2acJ/3k+UUShyA2FWUDYS8eesKAaDJg
+	/I1bA0o2skJxN8xFGd32YvaG0rbYW+Uyddajl6lS4i77/axivwduZxT2oDFJtWRIwDIVcPQFwOt
+	ffRRiHE5v7+Q7YqRBk+oJdYG8DCDCW7UfiKtRoVfSBFI3CgtWPNenAjOUFw0KJccjkzP2a2R6sK
+	hE7iUNjghdXtFhwooYns26uh0mxETid7MZ++t9RwI2UQySolr+svrUnB+hjzDiwiNzhrJBeauT0
+	UvkB9wyIdNqKO5KjTCP7LK9gc59PbH6vF9QiJX6pgU9aDiuwGY1kMpqFF3ylegWzVMXFAZSYF1T
+	1SJLqv1/n+4Sz0agMI3lBMsM5EJan8FT/IlvRbjxS/VMT1yWxnSMc2QcPX+TWN8ff++lO1/oIqF
+	wKrBW9b/C
+X-Received: by 2002:a05:6214:2507:b0:921:2e36:b781 with SMTP id 6a1803df08f44-921e244fc90mr159079856d6.16.1796650217258;
+        Mon, 07 Dec 2026 05:30:17 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05b8282sm90185036d6.45.2026.12.07.05.30.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:16:15 -0800 (PST)
-Date: Mon, 7 Dec 2026 14:16:09 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
-	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
- support
-Message-ID: <axat0UH0kEm5JNpL@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <axXPfQwlEwKsXy0-@kernel.org>
+        Mon, 07 Dec 2026 05:30:16 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xaYnH-0000000HYyF-3VCd;
+	Mon, 07 Dec 2026 09:30:15 -0400
+Date: Mon, 7 Dec 2026 09:30:15 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>, linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
+ DMA attributes
+Message-ID: <20261207133015.GL1074888@ziepe.ca>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
+ <20261202095446.2029567-16-aneesh.kumar@kernel.org>
+ <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+ <20261203153644.GA1074888@ziepe.ca>
+ <yq5aa4mhterq.fsf@kernel.org>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -105,100 +139,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axXPfQwlEwKsXy0-@kernel.org>
+In-Reply-To: <yq5aa4mhterq.fsf@kernel.org>
 
-Sun, Dec 06, 2026 at 10:11:25PM +0100, jarkko@kernel.org wrote:
->On Fri, Nov 13, 2026 at 05:08:29PM +0100, Jiri Pirko wrote:
->> From: Jiri Pirko <jiri@nvidia.com>
->> 
->> Linux has several attestation interfaces, each tied to one technology.
->> Extending a measurement takes device-specific flows for TPM, CCA, TDX
->> and SEV, none of them discoverable, and requesting a signed quote takes
->> another set, SPDM included. A new root of trust has no logical home
->> short of squeezing it into tsm_report and tsm_mr: tsm_report covers
->> reports alone, the MRs went to tsm_mr, and SPDM fits neither.
->
->Here's my initial thoughts on TPM2. I considered this additionally from
->SGX perspective too but that hits the wall: the trust boundary i.e.,
->kernel TCB is untrusted in the enclave threat model.
->
->This one possible breakdown for ctlv-attestation-tpm2.
->
->Protocol
->========
->
->/dev/attestation/* should be auth and policy session free and statelss
->meaning operations such as TPM2_Quote, TPM2_ReadPublic, TPM2_PCR_Extend
->but not operations such as TPM2_Create, TPM2_EvictControl an
->TPM2_ActivateCrendetial.
+On Mon, Dec 07, 2026 at 06:43:29PM +0530, Aneesh Kumar K.V wrote:
+> > This helper is quite close to what __dma_direct_alloc_pages() does, so
+> > perhaps there is some room for further sharing in this twisty maze of
+> > allocator paths we have :\
+> 
+> I can make that switch for the atomic pools. Backing memory successfully
+> added to a pool is never released, so we only need to remember whether
+> it came from CMA or alloc_cc_shared() locally, for pool expansion failure
+> cleanup.
+> 
+> For dma_direct_alloc(), the allocations are freed later. On release, CMA
+> backing needs its size rounded to the sharing granule, restored to
+> private state, and released to CMA. Buddy backing from alloc_cc_shared()
+> needs free_cc_shared(), which restores and releases the entire
+> allocation.
+> 
+> Even if we open-code free_cc_shared(), the backing sizes can differ. CMA
+> rounds to the sharing granule, while alloc_cc_shared() rounds further to
+> a power-of-two number of pages for the compound allocation.
 
-Agreed, that is what I had in mind for TPM2 as well.
+Just like the normal allocator this should all be hidden inside CMA's
+API and not leak out.
 
->
->Signing
->=======
->
->TPM2 has no implicit quote key and EKs cannot sign (they can only bless
->AKs).
->
->Using pre-provisioned empty-auth persistent siging keys (i.e., AK/IAK's
->blessed by an EK) is what I see as the only possible option.
->
->Evidence 
->========
->
->Initial right of the bat specs:
->
->- signed: TPM2_Quote over active PCRs/banks, and bound to its signing
->  key object.
->- auxiliary: signing key TPM2B_PUBLIC.
->- event-log: firmware TCG2 log (base spec should use a generic TCG2
->  name rather than 'ccel').
->- cert-chain: EK X.509 certs from TCG NV indices.
->
->E.g., in this laptop:
->
->	$ tpm2sh memory
->	HANDLE     CLASS      DETAILS
->	01c00002   nv-index   rsa-2048:sha256
->	01c0000a   nv-index   ecc-nist-p256:sha256
->
->	$ tpm2sh memory 01c0000a | openssl x509 -text -noout | head
->	Certificate:
->	    Data:
->		Version: 3 (0x2)
->		Serial Number: 1298017026 (0x4d5e2b02)
->		Signature Algorithm: ecdsa-with-SHA256
->		Issuer: C=DE, O=Infineon Technologies AG, OU=OPTIGA(TM), CN=Infineon OPTIGA(TM) TPM 2.0 ECC CA 042
->		Validity
->		    Not Before: Sep 16 22:18:38 2020 GMT
->		    Not After : Sep 16 22:18:38 2035 GMT
->		Subject:
->
->The drawback: while I think certs at NV indexes are common, they are not
->unconditionally there. However where I've seen them being loss, is
->mostly gaming desktop PCs, and I see this like a data center feature for
->the most part. So would not think this as a show stopper either.
->
->Measurement registers
->=====================
->
->Expose PCRs 0 through 23 with their active hash banks, and return -EPERM
->when the current locality is not allowed to extend a register.
+Since the CMA free takes a size it should also be able to compute the
+matching rounding that the alloc did.
 
-Did you think about NV indexes measurements (TPM2_NV_Extend and
-TPM2_NV_Read)?
+> To use the same size when making either allocation private, we would
+> also need to round CMA allocations to that power-of-two size. Otherwise,
+> we still need to distinguish CMA from buddy backing before freeing it.
 
+? We already have dedicated free paths from CMA, you need just to
+trigger a CC free in all these case.
 
->
->Open questions
->==============
->
->device-get assumes the list of evidence objects is fixed for the
->lifetime of the device, whereas user space may make an attestation key
->persistent with TPM2_EvictControl after boot.
->
->Should a provider be able to update its evidence objects dynamically?
-
-Yeah, this is changed in my working tree now. RFCv3 will have this
-dynamic.
+Jason
