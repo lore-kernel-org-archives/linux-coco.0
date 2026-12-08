@@ -1,99 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.61
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796690829;
-	b=cqAK/H54GuFXahDR/0v2B6wU7tToSBibuaofZmyID3nsZfNmkDbpFnvUonkGwGG4wH4H
-	 Wj/iYrbqqEBpB9BQw08HTeLn5AG7QwaB2dk4G2bYO5e/KJ2HArs0aAPSn3VDoEnrJEHKk
-	 10fFlQI8wIAhFeLwXPYr9JrD5kdprjIZHh4J8rYck0nVTArEdctZqYWlwr/RUooTJlqyp
-	 UguDdwFRu7sCZB2KwD3S1fM8fbqitfs3firGeLmDrvWpqxoJsb6lIJ23eDq4ZBysYuroC
-	 w44Uai6CQlAYwvfiGRcq8qMGUBcGnllYh5SaLBz76lffEjCLykpHCIwKoqL84uAjqUg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690829;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=LIRK02oMPgGwp2BJE5cXXziJwHSCjY8VnpWYml7eFwo=;
-	b=5JM5QDSX9gSmQ8OoJrq4QI310qSqJiksAfrCKvymynjc/2MltKTm5bPC7OwVIFq/gDja
-	 1VQgD9PQyY/5g92duRFgkVv5vPbm8I0xnoMG69BoQbasmYv5YX72frUZWpuOmgg91/WYS
-	 IcRAQhKxYDw9FDHSnxyU9u2N3JACmXeglmIHJ7ITe9Sh9iiyQ0j5dwNGZZEsdDcGcXdR4
-	 1UUbhz4zaUrcQplr7uzAZ4MPPZ/F/LtY6642WJ2UeVd9B8j1xlYLzloGjx3rR+Y/wzghe
-	 mnz7qz5nL5eTHrq4cip2lQO3Wkfj/QxM2nN+YBL4goUp6FWd90FMm8pSkvbSsdFwj2g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JtnYXiSg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.61
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013061.outbound.protection.outlook.com [40.93.196.61])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796691301;
+	b=3SYpwSuGRrk1RFTYgUdbevI7ijt8XKgSAhjoX1/E/idDLpqnCLvTmaccdR0nZUUwsjyt
+	 kLIkMto0RF1pK6eYl9CTctTG9n7M7Wv5hU8Q5WnBe8/xZdYF6gMA5guxaMf7jJ/qFUL4T
+	 D5s1fvXjwWpI6XXu9pe7vX4ZkYeN4O38jUeI1TIMd9Fb29Sh04wUuBTwGaUSQxSGdrdkG
+	 4Gq3H3OSKd8xYSpnr+9JkZoflfLtS/er4Z8yCZ+/EXdmYdeTv8bcF9pa/nwRtyXocjVZe
+	 tKDQMOY1YpjXMHdarIixme3eBXEhynoKMgbttp+HgsoxwHiD7KcHw1ybYtDGf5tJSew==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691301;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=7c9ucp4LfdcSbbtzpDiPnOdTTywsm7b4HnjA6p4mBVI=;
+	b=0/ucL1X3EKKxiTGbuqm3bb8LFnBzVjbL1X8lUJju7/vcPu/pMo5bm71pnwXIFyja5yQA
+	 WxPjJDoFQRF5VXysuzB2In4+WsH9DWb0ivgYrS0G9Qan7glI+fOLhq0h3d8ghn9WV269q
+	 asdWJr7NBJ3RJZIcxJVm9W6Ssw5oUTGiItnrDLiDnG/8Qv4liR3SVwKeNmzCBw1ZmBtRK
+	 yaJ+8rfIlmQ75WJ8aigsmLzYsCjRB97kibfsIBT901BcqifJQb7ilgj+17sw+V09EUp8D
+	 8P9r6y3JzDIUtnhsEISp00OwAFEpPVDOHbKXPEF/N+X6swms/7sH6OY1DncxEtsidZA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=EeuK5kwT;
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 526F2606A680
-	for <linux-coco@lists.linux.dev>; Tue,  8 Dec 2026 00:47:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 526F2606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87850606A31D
+	for <linux-coco@lists.linux.dev>; Tue,  8 Dec 2026 00:55:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87850606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JtnYXiSg
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TxUiowpbzJJkNpRoE+V079gWK5WLa9RURIObp1XMGJX7kdPzWhjh5yxWDEKmIolYyaoRz8iP4q/5KTE2/GUq5AqRoySGij3DzqZIs8J/0dqBC6CMZfxfr7t7N0veF9WnG2fjqjoJzdXX2HnU+Aswffllr7VWoO4f226/byfM5wkKRBmZPvmOJjiAuzlwIDvDYtlKM/6hh462H8Y3Bko7CJPYdSo+GWEyd3yfWfVJ31XkKPy/SF2LUG9HXPcCjGKwyTN7GY1l1KVl0zIk7lzi01LSc6VqerIofqGIl0Qh0Ynn1wFnGOr2h4Sp90bkOeZswBINoBKQgwMulmtr8mkFIA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LIRK02oMPgGwp2BJE5cXXziJwHSCjY8VnpWYml7eFwo=;
- b=Gk5MQkyD9kPBRbXZAP8kG7GNmpxcnu2l3C3rW7xBLX2umPR4Ve4Icjsn2QHGNLMmjDKbCokqc3bbJpcc9MIEFVC8mNtK9u3FiZN5lwY+lp+k/GRw9x6PyqNfAquyeeoQ6RSDUCLEuQxUOfxD72KmsrgOYaQSMgGxiiElT2rIHIzLBryOjw2nd0ZQ3Fmjiv8EJ4onsob+mTNsxIBL2WTpn+F4gO4Bo1Ebe1yXEFndaM8RVcyW6NOqC5/Z3NtGCR12/p3UDfskslTBHDt2nccCEJP7xOB6O8L0EX50YMLFCqMpw7TC7OzPLRLTuewNtjzy19gotE2knyboBGyzYKPAjQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LIRK02oMPgGwp2BJE5cXXziJwHSCjY8VnpWYml7eFwo=;
- b=JtnYXiSgmUR77I/HRdc5vyiY6SnVbeJcq0ENUAING7YTbyC2dZG3dfK8UOQrFH9nbSAVVSBVNQaZk00LFzl2/idOW0QZwKD6o/KXxs90uc69WfPOBsxNUJtDMGUm1gQoR4zpr+H3ey95YE2mppsgj50I5sKOX6Zi3tc5tgHdtRKv5rU+6BjZjfkIoOa6aDwWZz73LluejQVjhFa8uuouRFnNHoprkA1i+4LK2CGWmlvRODoKNrRg5L6mXw7NUJxP4eaWJ51wAL4hxK/g6QFQy3fhwt6s0aGJWkBAUJUum08IhvWl5kzccarNdMM14yzuizWrvz7YKryA3bl1W4yWbg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by CH3PR12MB8512.namprd12.prod.outlook.com
- (2603:10b6:610:158::19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 00:47:01 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 00:47:01 +0000
-Date: Mon, 7 Dec 2026 20:47:00 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Alexey Kardashevskiy <aik@amd.com>
-Cc: Xu Yilun <yilun.xu@linux.intel.com>, kvm@vger.kernel.org,
-	linux-coco@lists.linux.dev, yilun.xu@intel.com, seanjc@google.com,
-	pbonzini@redhat.com, kevin.tian@intel.com,
-	rick.p.edgecombe@intel.com, linux-pci@vger.kernel.org,
-	kas@kernel.org, aneesh.kumar@kernel.org, x86@kernel.org,
-	zhenzhong.duan@intel.com, peter.fang@intel.com, chao.gao@intel.com,
-	xiaoyao.li@intel.com, jiewen.yao@intel.com,
-	elena.reshetova@intel.com
-Subject: Re: [RFC] CoCo: Use MMIO-based protocols (instead of vmcalls) for
- guest-host talk
-Message-ID: <20261208004700.GA139675@nvidia.com>
-References: <axJscptf4J1BxIF7@yilunxu-OptiPlex-7050>
- <9d8ad324-7119-4f11-8199-b6cc99650432@amd.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9d8ad324-7119-4f11-8199-b6cc99650432@amd.com>
-X-ClientProxiedBy: YT4PR01CA0458.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:d6::11) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=EeuK5kwT
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-9495d543b91so249148685a.0
+        for <linux-coco@lists.linux.dev>; Mon, 07 Dec 2026 16:55:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796691299; x=1797296099; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7c9ucp4LfdcSbbtzpDiPnOdTTywsm7b4HnjA6p4mBVI=;
+        b=EeuK5kwTdTcm6FVlg+MNpOgtrYEPGvuUsTKMXJQYJPiR6aA+eFVKF0fxPECtQntCUN
+         ItcLtmnGTsVp8mfUxyRvcptgi8bXA0znuOPIhTcFGeLW3truXyJJNAP+cym22McRQwPM
+         YqeAfvu5tlzMaD6DxUurFyAKxPUmiHynIWHI0xg/Tnmjcj/j8dfGu+af/YhY3n406IS3
+         Pye+dCBa5us36nysejslq/uwRTApciltvvD157o5tAyQc1KGn78Rxbo9FC3dbXfAJsNg
+         nqyFVZ4WoBI/HuDjF1/SgVivHFzuG7PNwYrUH+2DsoMJplQecWH5vKNSETmcX+5cEK+a
+         A34w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796691299; x=1797296099;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7c9ucp4LfdcSbbtzpDiPnOdTTywsm7b4HnjA6p4mBVI=;
+        b=0haXgGpCI1zRhPpjPfON0ZGdkLYBPW1dPZ5lz+0yA7w88fx2xzO7I+LVnQfv7h7FU2
+         PAv4WzNQvhJ12StX5mJy1MMVXwXecMqXgxz6DSUMKxVjy4D1Oqb8hlbMY8Lb4j3TbWOn
+         2YvkU/c7rFNGTWkZDJKX5ga8IWok1wWVEYQkmt3Itsl9ebuV7EJ7kg13TBmj28tMovqQ
+         0YI4D0VzuOHGcCLZdF9g/fuy3TGvSE8APuQaPCmBXY8MlUduqWA6h2MNPPGkXYLci6v2
+         h3d8g2v9Jy2EEEp4hk17znu74hu+dFBrV+Kn/FOLJ/u9kIJ/zqjaAUVWAksGUSEUe09a
+         k8nQ==
+X-Forwarded-Encrypted: i=1; AL+hErFVv7yyjguqxcD6Ahkq0LuK5uVYHxlHuVy8apilYiJmuZEHCOXinSbZVN9lYrPNLyYn84iX2y5wueNe@lists.linux.dev
+X-Gm-Message-State: APuU4Z/NuHhxB8IM5hUTzo/6iO4QT0Ku5U3vLUkrZKKHSNP8A7c38lSI
+	TsF9nJGxgsw9mCSWbyr6MGk7kzE+KBmbjKg7rQRddH3HKx9tW0AmBnzVrupDgq7yW8U=
+X-Gm-Gg: AZFdTZeOcYuFshNLEbPzSmUSZaeq/igz/jJVecKgRtZJZlgywV5jaJt3lJkc/tDWUZE
+	w/cVAe+DrK2uF6ujnXChMMXoDtDCAq7rux/l1TDx76FMbZY0tnRivYY16Sl5AVsfLG1qCS0YoLU
+	C5glPRTRpgeFzq3P/0iHq89gYHsZyBPrh1KwBTNmJVrcD6/mSDQk06JFUGqzGMqmTA3daKB271y
+	ou5U2BdxmIvFjhdvfGqIOLGWApBgynS7861t1ZlJBg1fTezd3/aak3xHjoQympm6EeX4Zxramal
+	Pc7xY9coaurJ/s0efI+Vd46FFWriG7EEPwE3wbV87C5pj/+bknfcZNfo6xOonHTYDolIcpgRlmH
+	oA3Cwn/eS9GTlDbWSauPNuF4BdTK8Q31pjShiCNREklDBPG/4v7/Jv2neLg0rd7Kt7L7Hbsxokp
+	TbFKZ5MjweV5ve62kFhQe84OVsR7JLaHf7pJeA30Nqd0rIiwPRDY0rcnGYwya3GYRmszNHkyche
+	Gfa4jpHanRrRZJGEfKc+Sq4zrYuWKCU5tzy3AaRdib+3T7+9+53BXArVuU64mzLyy1v9/+CU0B+
+	wEGX5ZY63cl7ZgjOyI0xgYt+9DINx90odTgNVdK1+4cjQjFrGpZMtvLykFMHTM6NOjurD6jIH9f
+	+iIbfyxu9iVBBKboyyu64i1DptoYOTA==
+X-Received: by 2002:a05:620a:448a:b0:94a:a94:44f7 with SMTP id af79cd13be357-94a827926c2mr1883846685a.20.1796691299324;
+        Mon, 07 Dec 2026 16:54:59 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f4f04c7sm1048143485a.31.2026.12.07.16.54.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 16:54:58 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xajTu-00000001k64-0Baw;
+	Mon, 07 Dec 2026 20:54:58 -0400
+Date: Mon, 7 Dec 2026 20:54:58 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
+	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
+	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
+	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
+	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
+	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
+	dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance
+ core
+Message-ID: <20261208005458.GR1074888@ziepe.ca>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-4-jiri@resnulli.us>
+ <yq5awlpp1nre.fsf@kernel.org>
+ <20261204172102.GJ1074888@ziepe.ca>
+ <yq5aqzfuzjn6.fsf@kernel.org>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -103,81 +119,77 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|CH3PR12MB8512:EE_
-X-MS-Office365-Filtering-Correlation-Id: d7513fb7-0ce6-424f-02bd-08df54c4c597
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|7416014|376014|1800799024|18002099003|22082099003|10067099003|56012099006|261026121527099003|261022075727099003|261021121427099003|261021135927099003|261102123227099003|4143699003|11063799006|5023799004|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	sM2cupAlngDaudjUqH6koGJNtcjXWE1qqD+ivKmzZbs97Yg6CqbU3H7/hv1y/opCnmGhNSLx1ZOfI8uo8Fq6pqkPuNaEl5oZrZhtpQrY0MI2wu3oVMAnNLrvZg0fItztu94Mo74JfxupoLANoXA1H2rGwFYTUjjD8VO606uzroI5kAN1QvyiiCTuUWQPkKexeyFoQOKdoi7PzlcQ2GSS8td+P3unbgMp1zprlZJLmT6bOcXNRA4oPGCZKJQdXtQK79q5CinNF0O3MaXqYFO4r5YUq4YLc1HTNYrFNNquHfx3IhwI28QF1xjBxQciTK9y+s+V9rLkFA/Sx2O2ARoUkKOlra7dYX1NyVnxJ5UQKDWgSFPYl7b95WQcnn+vQ4u+Yf/u/fffcnUlELrNMm8OEbim89puYiEoPKnyZeJQBTbtElyfWoSyX/fl+m3yKIXxMvzbvrDvGqir3UGkQ34Ytp6zcTW0+yJsGSsFTfUrx2QCNkGOfQS3pcPaWH6YZxfI+vNCHrMyUGIIXmsXUQJ7YaUZKnWrxbft3nJhS2t29mHC9/3nfFCzhfNAwYMN3HSxeZEPlQpLNOWKx/gWOyJ1hGw8L4BZaTPV6K/GdWhiET/Zq9i3yNFZtkmtWZOJBzQKnUvD3FX2rTOxnSh4/CBeXX4mTFZqLq/JMaRBP7ngSaU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(7416014)(376014)(1800799024)(18002099003)(22082099003)(10067099003)(56012099006)(261026121527099003)(261022075727099003)(261021121427099003)(261021135927099003)(261102123227099003)(4143699003)(11063799006)(5023799004)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?697iMWfwgHL0rZZw03lSa78pTxlRF3vxfMGJ1rw6pXT2fXlHrT+FvwiNSd/p?=
- =?us-ascii?Q?3FjGi6jgEi3GpFwrFByXr+GuT4WFg4+Rn2Gw+Sfp03PxYbIjIc70DhbLIFXz?=
- =?us-ascii?Q?VeyR0TlaNJWPH4Im7xXaMYeuElsr+LWLCBaP/CReMb9sIS5OJj7wquN3XorA?=
- =?us-ascii?Q?n2VV4a5Xl/mFV+IDv+nPMeT/ix+GsjxNA/gaw+v3fx9J6JYr0TsxtUKxd2Qn?=
- =?us-ascii?Q?aquauTgPTT0B/Am/CITU8Lbp18YZmtyTSA0Q0Eef2zPasON5P2bZPXUKspbE?=
- =?us-ascii?Q?I94Z3zAndMRiUaQPZ1r2Trbl9osSPYP4OP511vB0bQP5OwCDZ2OC+ELhtQBg?=
- =?us-ascii?Q?6Xzoi5ps4eP+Rr7Q9QbaTrKQaUf62LWF5+Ms8pO3oImbyG80fivOCQQB70Zp?=
- =?us-ascii?Q?Lj5Iu8NWZYZ3JKJiJE72MpJ529zSxJedWCfr8XKEIs/HFT/2qO06IJjTwAei?=
- =?us-ascii?Q?Lu95/AM+23tZfl/wVQKtEk0rW6NM812suRkiy4b12uxAD9Ak+6Fn3EbKRZUM?=
- =?us-ascii?Q?lY9tBAywVhzk3tzg/4tpwspcbEZn7inhWuTVP5e7EpIeQGtgqBBo3Di5LfJ9?=
- =?us-ascii?Q?JSJzC1oQk6+00aS7mTSnHMmNYY+atMBcI48F/G7hnvnq7b8wcSz/Iujvr9/H?=
- =?us-ascii?Q?E9c6bgIe8V0fgRGqTdhkLsxdzO7Yz+NPQplTmr957aNZvL+55sjeAQI5LcJz?=
- =?us-ascii?Q?m0F9Qiwq3OGoVUdtGudBb7Kxmfyr+SRgDeyV3IH6Gm64Eq0QQLAGjDIh90Wh?=
- =?us-ascii?Q?YXqyhrXFRCckNqUGoReRHw+E/7d6uH44MD717dxXHKu/jVp6SlXsvZ/ucTgJ?=
- =?us-ascii?Q?lz1J/RFDd1u2HJa+TkK5Yeo/3v6TAKGQNZrypY0H3IJs7VHCYLJ7m+uIGm0I?=
- =?us-ascii?Q?bz58x79oLzxOfoJAMv/8rr86KPmfMKSTqBVWQKlCxBFuxVPf5aNG0ZwqZwXd?=
- =?us-ascii?Q?xl4k7gomydIKIIrjy6/w0Kz7BEvNcDo2RCT0JiGFPmElTn8HbXMIoQ3UD9ed?=
- =?us-ascii?Q?KVLbYYpGkQHqH4NYND0Xc8EQK3RtpsIhJQwBBOlSMM3fg41tqbDR5u7QlZNO?=
- =?us-ascii?Q?ArHBcaYvXrqRvrR/fLqg4vz9D8vPEAVKYo8yX7V8i1dy+dWyVg1g0J33v9Ge?=
- =?us-ascii?Q?Sc+BWLIjO0TxOb4qxEr5CM4BkthKN0mXC0oHFE+KAoeX9kMCDnLyt/H7KZDS?=
- =?us-ascii?Q?TH2/iDm9wmThqQExPG+zEedg9awFPtOufZeTl2RKjlBc7Es2hP1z1JVnKDTD?=
- =?us-ascii?Q?wrpI/XjbCfXLOiwtwtQHg0fkS2poDS8BEZc8mYHiGIHvVeeeS9IvvjV3wb+d?=
- =?us-ascii?Q?jHZ+SGcMOBKLeW1TQx4RJVI2NPFZzXnZE1U0PrEy+wjkjByPykIWxO9NHfsW?=
- =?us-ascii?Q?CL41NfwjL7O8ubxgHkaqWWdtEVYthdJBFru5QRMUI/dw7b4S3nqPAvr83J5h?=
- =?us-ascii?Q?2B2zw5zLYArIDNfJfkl9scVTo0zi25YYO0K4bQ4KM+lfOiydGhDM2yVmDNzt?=
- =?us-ascii?Q?4MqgYQszKfMpv9NpoI5ksumu8oUgbu5eMrqdOV31upejMbAgQv72wc3i/x4y?=
- =?us-ascii?Q?oYsCXGkEaBggq67Ol4xa5p4IPAZf8psKfE8bTnr8wloDH9hZRwzMONTaST2h?=
- =?us-ascii?Q?qYlhmKNO2wNl+RrHIO5NgSXi9RHeHFFKNHgfr+iRkcBOklxsB9i1XNgbDqm7?=
- =?us-ascii?Q?9nC6xYtAlLuHjK8SrDMv0yvuSTBhtT3/7sfcl1ZbmGthyBAl?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d7513fb7-0ce6-424f-02bd-08df54c4c597
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:47:01.6166
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: xE7D5TivVmnErmC6bTKqVmYHmBflwoWadNo9AZhCrvs2cNONM2z6Y1Pbs1XBhd7A
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8512
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <yq5aqzfuzjn6.fsf@kernel.org>
 
-On Tue, Dec 08, 2026 at 11:34:27AM +1100, Alexey Kardashevskiy wrote:
-
-> > - Option 2:
-> > 
-> >   - Narrow the scope to Trusted-I/O. A virtual PCIe capability (a DVSEC) for
-> >     TDISP capable devices which forwards the TDISP state transition/attestation
-> >     request to the userspace VMM/firmware, so the scope of carried requests are
-> >     naturally affined to the device
-> >   - One PCI config register receives a shared communication page (GPA).
-> >   - Another config register for the doorbell.
-> >    -  Concerns:
-> >        - No support to other features like TSM report. Keep on using vmcall or
-> >       make a dedicated MMIO device for it?
+On Sun, Dec 06, 2026 at 05:49:25PM +0530, Aneesh Kumar K.V wrote:
+> Jason Gunthorpe <jgg@ziepe.ca> writes:
 > 
-> This will need to be standardized in the PCIe spec to not clash with
-> upcoming capabilities though. May be QEMU could simulate some DOE
-> objects...
+> > On Fri, Dec 04, 2026 at 01:27:41PM +0530, Aneesh Kumar K.V wrote:
+> >> Could we also avoid taking ctlv->registration_lock in ctlv_device_add()
+> >> and ctlv_publish()? TSM drivers may call attestation_register() while
+> >> holding their own locks. For CCA, registration holds pci_tsm_rwsem, so
+> >> taking registration_lock here introduces this dependency:
+> >> 
+> >>     pci_tsm_rwsem -> ctlv->registration_lock
+> >> 
+> >> CTLV operations hold registration_lock while invoking callbacks, and
+> >> those callbacks may need to acquire pci_tsm_rwsem, creating the reverse
+> >> dependency.
+> >> 
+> >> I think we should preserve this lock ordering:
+> >> 
+> >>     ctlv->registration_lock -> pci_tsm_rwsem
+> >> 
+> >> and avoid taking registration_lock during ctlv_publish() and
+> >> ctlv_device_add().
+> >
+> > That doesn't seem like tsm is using its locks right. Lets not create
+> > another rtnl_lock :\
+> >
+> 
+> 
+> I have been reworking the TSM locking. The simplified scheme removes
+> pci_tsm_rwsem and separates association lookup from operation state:
+> 
+>   - pci_dev::tsm_lock protects lookup/replacement of pci_dev::tsm and
+>     taking an association reference.
+> 
+>   - pci_tsm::lock is a per-association mutex protecting connection and
+>     session state, including disconnecting and the usage counts.
+> 
+>   - arm_rmm_pdev::lock protects the firmware PDEV state and shared
+>     communication buffers.
+> 
+> Connect still holds pci_tsm::lock while running the backend connect
+> callback and registering attestation. This serializes connect against
+> disconnect and operations on the newly installed association.
+> Attestation registration calls attestation_register(), which in turn
+> calls ctlv_device_add() and ctlv_publish().
+> 
+> Later, SPDM start, evidence acceptance, and end run with
+> ctlv::registration_lock held for read. For the CCA host, these take:
+> 
+>     ctlv::registration_lock (read)
+>       -> attestation_dev::lock
+>         -> pci_tsm::lock
+>           -> arm_rmm_pdev::lock
+> 
+> pci_tsm::lock is needed here to serialize session transitions against
+> disconnect. In particular, start must check the connection state and
+> take a connection_users reference under that mutex.
 
-Having qemu insert things into the config space is difficult. We have
-this issue with PASID and it was never really solved satisfactorily.
+This seems like it is duplicating the attestation_dev lock? Why do you
+need another lock?
 
-I don't recommend doing something like this.
+The SPDM session is owned by attestation, not by tsm.
+
+If you disconnect, eg remove the tsm then you remove attestation and
+its locks will ensure it is done right.
+
+If you want to defer creating, or destroy the RMM's pdev then that
+should be alock inside armm_rmm_pdev's memory which is only allocated
+once when creating the attestation driver.
 
 Jason
