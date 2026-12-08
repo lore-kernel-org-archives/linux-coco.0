@@ -1,99 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747083;
-	b=eSIOLrozbkOlFhnKJp+BZETUWKhOrBpm355tTsZgFPaEYvxEek9b80FRKVKmFQ9XQmqL
-	 BjS/+ZFvIu9+NZOCWC1riahM1TPav+fIPANnwcrwSmpUQTEQPn8LZREjvQhdKw3NF0TCy
-	 zYy4B4IvFcXqLYRZ8IPY4ibsJLUtC1beQVZSuNXNHamxiKRhIYicXEnBiFRfNa0OQHSFt
-	 AX2IaotgWQa40iCjEdkQ7MXqXnt63IIIPzhG7SpaVmXmjIYepV2NfbKWo2QrqkQP3TzRQ
-	 UWNVcvZ6D7nnLcUusoPLPuXMCzWWWH/ORJpkwY6AKoN/ku9Sq/idoW8mYGmpqZWCJmw==
+	t=1796749406;
+	b=Qh7VtK4DPHHMlzpg/UgE+0L3emxAcOEq5KsyFBavZUirRo0i9TU4Ma6+Kkt8p155baA6
+	 xWS/lPr4vt+fi8zSd3t3IyfEiuEw19zDweL6x13OzqmNkioB6B2r/j5r1AF7p7PXONhAJ
+	 VJLagkt+9+Q9D7cKEs9z6+dPEhjAR1/1qhH2WOXKPLzl3zpkHnEVopn9tMA3TKT6t29Pf
+	 u0Nvbj69kiH3dxg9Eu9jEr670QB9nzfwDoGAPyBVvCCeHiMx4BqJPGIGXEx1cKjH1YCSx
+	 d0vlMRra+U9NaZCIN9eZa3Yd9mAy/rkbCdCYq6m1YAJOwGc33LaRajjxWk9nK0WBSAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747083;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749406;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=PRw9jLt29n0Qnwcw73rme+bUIycEj55zAQLHl9APzn8=;
-	b=xHTY4ZQndlj0PqkssJ+BtxCMfgMF+sYm7R2/27t7XKU+EF1Wf4dyf7hDRCo0uorupMQq
-	 qfmVmjPWBo9dPI1chH8PTnDnedE0y22z06IVx0D/wYruXgALya+H6Msmb4CsAzFZJdRfW
-	 TdOqWdTFr3tvmIe8ZAc0HPrI4PscSmpw2PF14Br3wAh1Jpi1Mr1gqreXNx5TGWbrcdblj
-	 MqicbXWYfqGi69ZUT3HqMB3qtanTQIopFiFmaU8y/J1yhVfzNPfmj00XxtkhahePNp6Rc
-	 gJDkkzpMjLMF97nRv+116yaaigZiWYUle4lEuWvi1VXFskFyJ/5HcDnGr7shZifKe/w==
+	bh=ydkqRcAPswTGBdHl+Um7qT98hBw0mN5G/vOaqlG3bbM=;
+	b=LwsF2w76avPY3L8AvK0d/klFK3bAjWhiL/BTO1FuoECAX5lmeqT9jKXO20h71/04mG+x
+	 MNJuFZHLDgZY+wugiv/nCKh4y1yDK7Z9c7Z7rFk6gBvRI6kfiOu16oYR3pVGa1J6DyyTd
+	 NZS3acwdNxBaiilPSxC5AvJjxvUTtNdFNh/mU/CT4qGRfrx2pZqxkYftmPxI8o55x/Moh
+	 QrqlfhXVKtGLOUkib2VN9rBFM+pwhjuJyaGBf5bkWrRaWb06xLvIrCYLCF04hgPbORUO6
+	 CzhOWHdnI02EMLDNGZ9/53bFM76VGvWbNKvGblAlvUXfAkeDeAwq/ae+9JFlePRpHsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cBvSZOqH;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oBGDK4uw;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BD4C606A330
-	for <linux-coco@lists.linux.dev>; Tue,  8 Dec 2026 16:24:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BD4C606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CA7C606A31D
+	for <linux-coco@lists.linux.dev>; Tue,  8 Dec 2026 17:03:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CA7C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cBvSZOqH
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-15ea896ddc8so6173960c88.0
-        for <linux-coco@lists.linux.dev>; Tue, 08 Dec 2026 08:24:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oBGDK4uw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796747082; x=1797351882; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PRw9jLt29n0Qnwcw73rme+bUIycEj55zAQLHl9APzn8=;
-        b=cBvSZOqH1kToXRhtBgjzPszJr963fUbK9+6oWSpsEJtJa6t+zUpajnyWEGgJb0XhGA
-         XCNsDLf0dDRgGWOyl1dMOoOBXZ1Ane+nI3B769xYgaD7J217Wap4qT6/nEJEdvoi0V7C
-         MnJDWFH293b+PKRR5oSjUQwCPll3JAyskXnnj1frO0e2LCt18OKv6ho8YqrFmwK6SQeT
-         fYeRSjrbAQb+zktZngaPXKJiCJZfbjW53OrUryAZm3iBDONCMH2TIAcZKF+FV5CJOHxz
-         zGbZg8HbaPpdze/rhTJVAWStSyraAo/nXTQpruEeetwNucnVCRiIDexAFxnCup5y+py9
-         MVfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747082; x=1797351882;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PRw9jLt29n0Qnwcw73rme+bUIycEj55zAQLHl9APzn8=;
-        b=oCb7w7Y+t+RUN7TSdOof6XLwdSTGWzGm42D+DrwiVeUJ5O20GCK2CYVlQ0Ymh9r1iP
-         pSso8W75SR6PJ6InBA06+HFrqtquI30lT8YKc+LXjTciP5k4XZW2tJSKfsDJ4VvCXcXO
-         BSm0aYWJe/wmoUJG2oO72VQ1oGR10ThIoN0J9WLgf0nMjA6qjKpvQGOrOM43UjU8YRKU
-         +aG1jaI/3AQFh94Bv55njDUkjqiYXMlI0+iwH/IY3AsnPRY3y83IqPCp0NOWJZB9NL8n
-         drk21RNbM0WyugiOBNr3N2dwmv2l5cgNUlgY+lzG0bxjsX7zZnDIYtoR+LCQRVYCFqVv
-         Kc3Q==
-X-Forwarded-Encrypted: i=1; AL+hErEoR4sOJ/F4Tp0Pv1KKN42fnRWVmuCbwDDX7B9DOm03uT1lkexJXkVkhxyFfKdFIxiOnevzoh2LB1tX@lists.linux.dev
-X-Gm-Message-State: APuU4Z+Dvdie+zMo7iKjXF6ypeY0/9eLr3KT2FJl89V5FEVW19CytnKy
-	yoDXhQVbXdy+cesFHTs2W8UsiDND5bDU/PT0/S6gUnCjKyHejyKsIxV/
-X-Gm-Gg: AZFdTZdl/otKT+Kr7e5GlAeHUomL7zYjantv1lvI+4Dg0lNvc2BUXKJPi2BnYTLNVR9
-	dnOsMFtwD7AaZFRi6UVWTtuAGB/iWFEF84PDmGGrd/JM3q+080GS/jvnSwCrxTEK/TeYD33okos
-	S7CgOeiFdOqJDBbkVfj0OaDqtAIMETM4MCsSY++GP/CPXa1YkPEiDAYvYU9B3piQPdrKOiyYO8x
-	KX9HR7RBlDg1u2+X3Kte3w8wMCrJbAmRy291ptgQgI/gllSI7GlPh8UOqF0itN5eKOWPa288kSX
-	vOMWuuWurIAO+2tpWtavki+WHfPQHUaq2ZV1+rI+pjbKLXD8LuZpwmdliISWhnr2nUue6YOXf0y
-	q7lmWJehCVDyhK8r7N8gFfDYPJ26nEM+lOPjtsnKFGLjd0broMnRW4fODAUWDleFIYNVZpvHnFx
-	sx9sio+hZBFSKsURBvJmEWPVIolPmlSJIMM5a0fC5NfeksRY7iJ5EsIUW1IJJitZhlfpE6wBCbj
-	6Bf0GifoNOndqOyS04AMXiuSFV109TrXUWf26Mv4lobQ0D519Rl1AK+Tqi8RHUJSVH0EAD4sR+U
-	JtzI4WSXbLgf2NtlrwKuZ2lB6+4NjQ==
-X-Received: by 2002:a05:701a:845d:10b0:15e:6541:3099 with SMTP id a92af1059eb24-1b5d70c485fmr15852335c88.7.1796747082143;
-        Tue, 08 Dec 2026 08:24:42 -0800 (PST)
-Received: from appleA3448 ([192.220.16.113])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875221a4a3sm55284674eec.24.2026.12.08.08.24.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:24:41 -0800 (PST)
-From: Yuhan Ren <kh05ifr4nd98@gmail.com>
-To: Paolo Bonzini <pbonzini@redhat.com>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org
-Cc: "H. Peter Anvin" <hpa@zytor.com>,
-	Sean Christopherson <seanjc@google.com>,
-	kvm@vger.kernel.org,
-	linux-coco@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] x86/kvmclock: Leak pages on set_memory_decrypted() failure
-Date: Tue,  8 Dec 2026 11:24:36 -0500
-Message-ID: <20261208162436.76514-1-kh05ifr4nd98@gmail.com>
-X-Mailer: git-send-email 2.56.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796749406; x=1828285406;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=ydkqRcAPswTGBdHl+Um7qT98hBw0mN5G/vOaqlG3bbM=;
+  b=oBGDK4uwSQc1w/m5MF3cJnKQ0oW3kULN9so6H2BQb4/GyKPgQ5+LjnAp
+   BQkZ4MVLpL0BBXeUrKtNcZjcMZmSuY9z1gRWc/beZJ1L9b7O0VQB2SWcf
+   9mFbCC0O4T0TViq2yy6HG7wsA/azsOqFfWGZiCGvkSkrIxCRKW41CK+a0
+   ixugSHPBDIwmHac1cALPwvbLocP6t9d8fhM4/WfSClKMQa4Rg7mWNTcpl
+   E/+fkhJNesEmqOoJo7dt6MFI1XJ2X/F3TDYeZMDTIyQzbulwXgnkLe6z5
+   fwTcX1KfKrjK1lXC+c+RNLs0FO0Ggdq85lpxHzsK0fr9bEt1fsxrLr5Z3
+   A==;
+X-CSE-ConnectionGUID: x0sUTgCYQLOB9pS5HWl3ng==
+X-CSE-MsgGUID: Xxvbeay/QOucu1P/a93I2w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5809284"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5809284"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:03:22 -0800
+X-CSE-ConnectionGUID: m1qBl+B2T+W49GM1k7OrOw==
+X-CSE-MsgGUID: SvgkPexsQquRG5nuS7Sokg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15430163"
+Received: from smithj1-mobl2.amr.corp.intel.com (HELO [10.125.108.178]) ([10.125.108.178])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:03:20 -0800
+Message-ID: <89eaee7b-fb6f-4166-b1cc-b207ccc67911@intel.com>
+Date: Tue, 8 Dec 2026 09:03:19 -0800
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -103,56 +73,97 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/8] x86/virt/tdx: Add interface to generate a Quote
+To: Peter Fang <peter.fang@intel.com>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe
+ <rick.p.edgecombe@intel.com>, Sean Christopherson <seanjc@google.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
+ linux-kernel@vger.kernel.org, linux-coco@lists.linux.dev,
+ kvm@vger.kernel.org, Xu Yilun <yilun.xu@linux.intel.com>,
+ Jason Gunthorpe <jgg@nvidia.com>,
+ Tony Lindgren <tony.lindgren@linux.intel.com>, Chao Gao
+ <chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>,
+ Binbin Wu <binbin.wu@linux.intel.com>, Sohil Mehta <sohil.mehta@intel.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Kishen Maloor <kishen.maloor@intel.com>,
+ Nikolay Borisov <nik.borisov@suse.com>,
+ Elena Reshetova <elena.reshetova@intel.com>
+References: <20261204182022.324230-1-peter.fang@intel.com>
+ <20261204182022.324230-2-peter.fang@intel.com>
+ <59e339fc-c9b9-41a3-a03e-24e3f4a35482@intel.com> <axZg1Kzy4lbiryju@intel.com>
+ <bb58fb0a-d6b3-4d14-9d58-4650a61f5c14@intel.com> <axfmfc0bYsdhLA-8@intel.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <axfmfc0bYsdhLA-8@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-In kvmclock_init_mem() (reached when num_possible_cpus() > 64), if
-set_memory_decrypted() fails on the allocated hvclock_mem pages in a
-confidential guest, the error path calls __free_pages(p, order).
+On 12/8/26 03:14, Peter Fang wrote:
+> I tried several patterns (including a while loop
 
-When set_memory_decrypted() fails partway through or after modifying
-page attributes (for example, when TDX MapGPA fails in
-enc_status_change_finish() after the direct map has already been
-marked shared, or when SEV-SNP page state conversion fails), the
-pages may be left in an indeterminate, unvalidated, or shared state.
-Returning them to the buddy allocator risks exposing subsequent private
-allocations to the host or causing page-validation faults.
+This is where the LLMs can help, when your imagination fails you. Try a
+prompt like this:
 
-Leak the pages instead of calling __free_pages(), matching other
-set_memory_decrypted() callers such as alloc_quote_buf() in tdx-guest.
+	Show me a refactoring of tdx_quote_generate() that adds helpers,
+	reduces indentation, and makes it more readable.
 
-Fixes: 6a1cac56f41f ("x86/kvm: Use __bss_decrypted attribute in shared variables")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuhan Ren <kh05ifr4nd98@gmail.com>
----
-Changes in v2:
-- Resend via git send-email so the Fixes: tag is not line-wrapped.
+Or even:
 
-Verified against mainline commit 36727e33dc6a ("myri10ge: fix arm64 build
-error"). Verified by code inspection; not live-reproduced on a >64 vCPU
-confidential guest.
+	Will the x86 tip reviewers like this code?
 
-Found during AI-assisted code review; root cause and fix were manually
-verified.
 
- arch/x86/kernel/kvmclock.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+which results in:
 
-diff --git a/arch/x86/kernel/kvmclock.c b/arch/x86/kernel/kvmclock.c
-index cb3d0ca1fa22..8e68128076a8 100644
---- a/arch/x86/kernel/kvmclock.c
-+++ b/arch/x86/kernel/kvmclock.c
-@@ -251,7 +251,11 @@ static void __init kvmclock_init_mem(void)
- 		r = set_memory_decrypted((unsigned long) hvclock_mem,
- 					 1UL << order);
- 		if (r) {
--			__free_pages(p, order);
-+			/*
-+			 * A failed decryption transition can leave the pages
-+			 * in an indeterminate or shared state. Leak them
-+			 * instead of returning them to the buddy allocator.
-+			 */
- 			hvclock_mem = NULL;
- 			pr_warn("kvmclock: set_memory_decrypted() failed. Disabling\n");
- 			return;
--- 
-2.56.1
+	promising design, insufficiently obvious implementation.
+	Simplify the list construction/destruction and document the
+	caller contract before sending another version.
+
+
+*PLEASE* try to use the LLMs for good and not just evil.
