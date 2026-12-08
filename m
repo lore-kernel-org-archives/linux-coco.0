@@ -1,68 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796713330;
-	b=nAXr3V7+ZiWCH/od4dRCZMY10uWNiIQrkc71oNYZeN611WW+X+sMULBR3vq01A6FgQZ4
-	 PO6WKu+ZARGAWQO/zyn/9eMXL6729Y3llaYQhk48afpvvys2z/E54TZtNryncfcQ8VG5y
-	 cUvIazvOybMqRxxdXUazYYoKhwSIdEQu1l4g6ZSObLeDUXfm/kMPkXtrsCR1vQoWAAZhc
-	 HHXabyFly0UaEEWrbsnaE3oR0TgAtKBMt25ovIXisotCjH85+mporkHBUbdB0QkjpuaY7
-	 NbfMlEyrVu66hPLCG0ZrfKxe+XceBpA7Z8zYeUl0yV0LeVJjR/DcPbdDiw91YXfwXuw==
+	t=1796716407;
+	b=JHTvXG7IPNi832Joni6aEC1T/P5TUblefNa7XgKRtEmO+jZVdmMsrqB4z99hbvdXxeib
+	 iJZKUMGUanQJICPRPkrMENYiLXapRYMAS+9oBIrtn4Bb+/B/UjA2/wiReboi6I+JSgCNy
+	 iYKLTsNAHPINI6gZKl2xsyu/uUbkMnrZP1mrhDfTIYoxgW6RuM0RTjsnZTvGI8LF2PT9s
+	 egLL3biQM9rxuvFmP/CHO8UkwU7Rt1CR40bIM4RPbHlWxJZAXTJUMiUIzgaZa9MmTHDsp
+	 GCEHt6qxA+eDcy9rn0I9bYStvxLVekvQn/RUxL1CkRBB9EAISTpUlcOoR7Aa1cWAO3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713330;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796716407;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=R6Q7bIVKbzBGU3tQIAlroxzFIZ58kHPpjAejZTj/Ruc=;
-	b=B+AFuvsCjq5X9lBYT/jPu10q33DlN4+eC85D5uGAf1VALkFbT04XRXqGmLUL301udS+S
-	 VUpLL5XhnjvyEpuhHMVJk+fAdc+ftC6izpAQoQcUdnG8Eck5sFiNOUZhGOTXV/ympZPoh
-	 rux+OV2n/0jKrsEv+Usk1OS3Gt6G7qf4v/8Y+5LBOeeJ5uRaeXEikhX79HJ+NJxjiW8d0
-	 +H73l3rVzkVXlF5vtgzZC/dATsF+XxNpbxvywgdAmw5hLw+yg9db6uWd7TfwHxLhG7lFG
-	 QzV204h3WwR+t8qS3Fnd9GtTfoGvU3TF0rXG82H9wgrPXdPPdob+LzI5pmK7YG84cjg==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Eoy3GlGqaRiyT86H5+LEGtJxyZhloiEamwWgZawPBdk=;
+	b=3wpXGxf8RNJvKJEhOJ22eIHaHQCwHsijScQiDp3Vo1/KneVE1Rv4wV172YRGn23aaKgl
+	 w4gvmnzWoaxDynmd4c+nCyc99qDQ01LJNLndwRzsTvMbriql1GH5H3C1enq2O8zo8b6P/
+	 PBbQj3EO/VeCix//XXPhsjlgCK9qbrtelz2umhbpwEJLa96R/w0ltp8Rpd2bGkXXocncG
+	 8imB4rjrZtfWFun3O9ui5PKBronHvGs+UvRxoeh+NnfAbZwHSlmAO76O8/VoicCuzKvv4
+	 5pFMI9KOxTPzSjlAUUc8mb3y438jpElJSjTpRyH7ro+/1+4eauBtOyoShdKXQ7gY/bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="cpMRNOg/";
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JLWcle5h;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCAAF606A31D
-	for <linux-coco@lists.linux.dev>; Tue,  8 Dec 2026 07:02:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCAAF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4091606A31D
+	for <linux-coco@lists.linux.dev>; Tue,  8 Dec 2026 07:53:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4091606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cpMRNOg/
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JLWcle5h
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796713330; x=1828249330;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=R6Q7bIVKbzBGU3tQIAlroxzFIZ58kHPpjAejZTj/Ruc=;
-  b=cpMRNOg/pITqW+m8NwCF0Af75Bsd3Z+md28YqIZv72ZspcMyg4XdpTUr
-   EUDLVVN8Q5oHLA/f/eKWfOcK1SlxcVo9OCpisPINmyV9S3d/JjmZdsiK2
-   cNb7EgoScmbufXpXu8ck5uoyKCkYGzI1xNgSez3B0V6vTd5R+okJO/A9E
-   5cGvolsMtdmf+bC2WqaS5Mr+zFovEaOpfNDzS7LEbtG6cEblDPnEY14+u
-   SPnk7GfvPMUCwOxG/aX/1TBlzSkH6IVODsQGJ4eJwHiwFgEkrZlidPGNJ
-   stpRIG2UHme6n6U+SDo8qSN+rbENgR5FafoRy04PIw6cf6Z8QGqqfEsI8
-   A==;
-X-CSE-ConnectionGUID: BXYsVZ8VQ5WnsVN1fAi9FQ==
-X-CSE-MsgGUID: VCMV3t4rQ6aBTbOgPwlRUg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5666184"
+  t=1796716406; x=1828252406;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Eoy3GlGqaRiyT86H5+LEGtJxyZhloiEamwWgZawPBdk=;
+  b=JLWcle5hdy22YN+K8cmpspQ1La1W/XzA0AeJpOTbtdkmTtSPJhpkHwdg
+   E5Nr7mDrwmuIgBK+s4HrxdDMAiJ4eitcQGVEyxWGJ7s3qrHm9HD6gAV9v
+   j4yt/qtixot3gpxAyvkbIYh7ckmdaJOSMHYFGSCGShQ6AR8g2fGovGmLK
+   SIAG1RRgWIaHS0UAqr43GHQCHCtBvQtu1AH6ipMQlM3p2EqxZ3L/5V1SP
+   tuyW5IE/sQjWnPomRMFrhpb4U9dhKwlNdfG52GcKe+LSQ7kgu+a8aDigS
+   8LwF40Fdlx2a4huiHtmSq8rZqS8RO1ts+uKYdzpqVZYlJSqj4pzDXUJco
+   g==;
+X-CSE-ConnectionGUID: RA+YZ3TtSaKf8JZuCvdb7g==
+X-CSE-MsgGUID: /A6fqQg9QWK9ErZVzYif8g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5561621"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5666184"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:02:09 -0800
-X-CSE-ConnectionGUID: 38+AwZMfT+WSB7QUD9W1Vw==
-X-CSE-MsgGUID: oix1H2ScSXK5Nzr+nRoU8A==
+   d="scan'208";a="5561621"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:53:26 -0800
+X-CSE-ConnectionGUID: PWOCz25XRFecQoabtThzBg==
+X-CSE-MsgGUID: bFE3oAaqQQayVPtQFtRvhw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14918769"
-Received: from unknown (HELO [10.238.0.101]) ([10.238.0.101])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:02:04 -0800
-Message-ID: <ab006501-2991-4eef-b7ca-6c7ca30ff1e2@intel.com>
-Date: Tue, 8 Dec 2026 15:02:02 +0800
+   d="scan'208";a="15301508"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by fmviesa006.fm.intel.com with ESMTP; 07 Dec 2026 23:53:21 -0800
+Date: Tue, 8 Dec 2026 15:41:35 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: Peter Fang <peter.fang@intel.com>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org,
+	linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Tony Lindgren <tony.lindgren@linux.intel.com>,
+	Chao Gao <chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>,
+	Binbin Wu <binbin.wu@linux.intel.com>,
+	Sohil Mehta <sohil.mehta@intel.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Kishen Maloor <kishen.maloor@intel.com>,
+	Nikolay Borisov <nik.borisov@suse.com>,
+	Elena Reshetova <elena.reshetova@intel.com>
+Subject: Re: [PATCH v3 2/8] x86/virt/tdx: Add interface to check quoting
+ capabilities
+Message-ID: <axe0r5ICpmAG9ILA@yilunxu-OptiPlex-7050>
+References: <20261204182022.324230-1-peter.fang@intel.com>
+ <20261204182022.324230-3-peter.fang@intel.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -72,92 +96,112 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 00/15] PCI/TSM: coco/tdx-guest: Implement TDX-Connect
- PCIe TDISP (phase2)
-To: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "Duan, Zhenzhong" <zhenzhong.duan@intel.com>, "x86@kernel.org"
- <x86@kernel.org>
-Cc: "Hansen, Dave" <dave.hansen@intel.com>,
- "dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
- "kas@kernel.org" <kas@kernel.org>, "seanjc@google.com" <seanjc@google.com>,
- "mingo@redhat.com" <mingo@redhat.com>, "Peng, Chao P"
- <chao.p.peng@intel.com>, "pbonzini@redhat.com" <pbonzini@redhat.com>,
- "Tian, Kevin" <kevin.tian@intel.com>, "jgg@nvidia.com" <jgg@nvidia.com>,
- "aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
- "Verma, Vishal L" <vishal.l.verma@intel.com>, "hpa@zytor.com"
- <hpa@zytor.com>, "tglx@kernel.org" <tglx@kernel.org>,
- "nicolinc@nvidia.com" <nicolinc@nvidia.com>, "bp@alien8.de" <bp@alien8.de>,
- "Gao, Chao" <chao.gao@intel.com>, "aik@amd.com" <aik@amd.com>,
- "yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>
-References: <20260924041032.1096569-1-zhenzhong.duan@intel.com>
- <de1262f3-4097-4aa0-bcee-0dad05ec5538@intel.com>
- <8acf514600526e3a2b0af151b0fa8a7b7a779c81.camel@intel.com>
- <5b6837a8-f8bc-4e7f-8419-01853eecd531@intel.com>
- <244d504ddfefd2c2bfc17da62f71685dc8b4205c.camel@intel.com>
- <b87c690b-9be1-475a-a63a-eb0d7825d794@intel.com>
- <60b6b60059c2027752d416243eeafad6955215dc.camel@intel.com>
-Content-Language: en-US
-From: Xiaoyao Li <xiaoyao.li@intel.com>
-In-Reply-To: <60b6b60059c2027752d416243eeafad6955215dc.camel@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204182022.324230-3-peter.fang@intel.com>
 
-On 12/1/2026 6:00 AM, Edgecombe, Rick P wrote:
->>> In the past discussion on private memory accept, someone made the point that
->>> re- accepting memory should be fixed in the caller because it could be a
->>> weakness used to attack the guest. If the kernel is confused, the host could
->>> zero memory for the guest as part of some attack, or the new caller of
->>> accept could be surprised by un-zeroed memory. This came up when the memory
->>> hot replug bug that was eventually fixed in qemu partly to avoid allowing
->>> survival of re-accepting memory in the guest. (and caught by the already
->>> accepted error code). We discussed if the guest could handle the error by
->>> simply re-zeroing the memory after a double accept. But then the debate was
->>> whether this would cover up bugs.
->>>
->>> I think a similar case could be made for MMIO, which is probably the purpose
->>> of this error? 
->> Re-accept of memory has the effect to reset the memory content 0. But re-
->> accept of MMIO doesn't do any harm, as I see it.
-> Re-accept normal memory error could then just zero the memory on re-accept. I
-> raised this as a possibility, but there were security concerns IIRC. Either the
-> first user or second gets surprised with the host in control.
+> +/*
+> + * Read the TDX module's quoting capabilities.
+> + */
+> +bool tdx_quoting_enabled(u32 *max_quote_size, u16 *num_sessions,
+> +			 u16 *num_threads)
+
+Is the function wierd? The name reads like a supported or not query, but
+it does "Read the TDX module's quoting capabilities".
+
+And why we need this helper, can't the user just call
+get_tdx_sys_info_quote()?
+
+> +{
+> +	struct tdx_sys_info_quote sysinfo_quote;
+> +	int ret;
+> +
+> +	/* All usable add-on features are enabled at TDX init. */
+> +	if (!(get_tdx_usable_addon_features0() & TDX_FEATURES0_QUOTE))
+> +		return false;
+
+IIUC you want to know if quote is enabled, but previously we use
+
+  tdx_supports_dynamic_pamt()
+  tdx_supports_runtime_update()
+
+A difference is that quote is an add-on feature that needs to be
+explicitly enabled. But now we enable all add-on features that kernel &
+the module both support, then the following pattern still works:
+
+  static inline bool tdx_supports_quote(const struct tdx_sys_info *sysinfo)
+  {
+	return sysinfo->features.tdx_features0 & TDX_FEATURES0_QUOTE;
+  }
+
+My preference is, we don't introduce more concepts to TDX feature
+drivers, e.g. supported and enabled, supported but disabled, ...
+
+And if you want to mutual exclusion with DPAMT:
+
+  static inline bool tdx_supports_quote(const struct tdx_sys_info *sysinfo)
+  {
+	if (tdx_supports_dynamic_pamt())
+		return false;
+
+        return sysinfo->features.tdx_features0 & TDX_FEATURES0_QUOTE;
+  }
+
+Thanks.
+
+> +
+> +	ret = get_tdx_sys_info_quote(&sysinfo_quote);
+> +	if (ret)
+> +		return false;
+> +
+> +	*max_quote_size = sysinfo_quote.max_quote_size;
+> +	*num_sessions = sysinfo_quote.num_sessions;
+> +	*num_threads = sysinfo_quote.num_threads;
+> +
+> +	return true;
+> +}
+> +EXPORT_SYMBOL_FOR_KVM(tdx_quoting_enabled);
+> +
+>  static u64 tdx_quote_get(struct tdx_td *td, u16 session_id,
+>  			 struct page *report_page, u64 report_size,
+>  			 u64 *quote_hpa_list, u64 quote_buf_size,
+> diff --git a/arch/x86/virt/vmx/tdx/tdx_global_metadata.c b/arch/x86/virt/vmx/tdx/tdx_global_metadata.c
+> index 9ab4d021017f9..1acac59a50345 100644
+> --- a/arch/x86/virt/vmx/tdx/tdx_global_metadata.c
+> +++ b/arch/x86/virt/vmx/tdx/tdx_global_metadata.c
+> @@ -139,6 +139,32 @@ static __init int get_tdx_sys_info_ext(struct tdx_sys_info_ext *sysinfo_ext)
+>  	return 0;
+>  }
+>  
+> +static int get_tdx_sys_info_quote(struct tdx_sys_info_quote *sysinfo_quote)
+> +{
+> +	int ret;
+> +	u64 val;
+> +
+> +	ret = read_sys_metadata_field(0x2300000200000002, &val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	sysinfo_quote->max_quote_size = val;
+> +
+> +	ret = read_sys_metadata_field(0x2300000100000005, &val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	sysinfo_quote->num_sessions = val;
+> +
+> +	ret = read_sys_metadata_field(0x2300000100000006, &val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	sysinfo_quote->num_threads = val;
+> +
+> +	return 0;
+> +}
+> +
+>  static __init int get_tdx_sys_info(struct tdx_sys_info *sysinfo)
+>  {
+>  	int ret = 0;
+> -- 
+> 2.53.0
 > 
->>> The guest could get confused about which MMIO address is mapped at a
->>> particular GPA?
->> I'm not sure. Guest doesn't care the mapping between MMIO and GPA. The TSM and
->> secure firmware will help validate that the host VMM has mapped the GPA to the
->> correct MMIO resource of the corresponding haredware device.  And MMIO cannot
->> be converted between shared/private back and forth runtime. During the
->> lifetime, guest kernel only needs to accept the private MMIO once after the
->> device is locked and accepted.
-> We would need the host to not be able to zap the MMIO PTE and map something else
-> there.
-
-It looks we cannot prevent host from doing this. But if host does do it, the new
-mapping is not accepted and it will cause ept violation to host I think. This
-won't bypass the guest.
-
-Let's continue the discussion.
-
-I think the original problem is TDX Connect ABI lists TDX_PAGE_ALREADY_ACCEPTED
-as one of the possible return code for TDG.TDI.MMIO.ACCEPT, which conflicts with
-the statement "If the page is already MMIO_MAPPED, skip the page". And from the
-reading of the src code of TDX module, TDX_PAGE_ALREADY_ACCEPTED is actually
-returned for the case where guest is accepting a 4K MMIO page while the page is
-already mapped at higher level. Considering current TDX Connect architecture
-only supports 4K MMIO mapping and such "accepting 4K while mapped at 2M" case
-cannot happen, I think my proposal to remove the TDX_PAGE_ALREADY_ACCEPTED error
-code for such impossible case sounds reasonable. Does anyone disagree on it?
-
-Then I think you are concerning another topic, which is should TDX module return
-TDX_PAGE_ALREADY_ACCEPTED when guest accepts a 4K MMIO page while the page is
-already accepted instead of TDX module skips it internally.
-
-IMO, there is no implication like zeroing the content for memory accept,
-re-accepting a MMIO page has no security concern. Guest will just treat
-TDX_PAGE_ALREADY_ACCEPTED error code for MMIO as success and continue to the
-next page. This is just 'guest skip' vs 'TDX module skip'. I think by making TDX
-module skip, we can have simpler guest code.
