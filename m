@@ -1,99 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796743369;
-	b=PL4TKOy4RRjmsNMFteWft+nDicjD5n5uvBnptDFpNKnLOR0kRQ2RsHmqyWxc/r48uN6X
-	 dwhAMSQtBqi5vBt8lhDnJwYHAhGC3r2wmOF6rMDfr75RVKOOkVmA6hSldquKM0pXoUpKN
-	 vfcSDQZKHruNa+6eyoXSmL2or3ZGFqqXOqYjs1YL0xbIli21lzuw93xaO02LrGNEYg8jB
-	 tn+7nLmeuzuTLBdiJuvYntFAfAYiWr0K9aOecDB8x/u/14jkQPMFibHHhKBAYLQY1rcgA
-	 hfsSm91wZ533UgzY4HF4GZxVfVZVfbaqa2hXv+qpJMwhhn4K2p517nMy0eShSdLp40A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743369;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796744413;
+	b=B/Qa3QppTcrP4O2vlJs2FQdVMVkCSjbnpMfhIZ1mrNifFpMHokbBBGhwnbS4XbCuItcU
+	 7GWf7x2alXZvkPtJwiLawmPtBFIT7XXSBEnbLIWziSFyeRc1pYNq1ixdF+Hl4Yvp4KJH0
+	 kvyFDE7qIjKpbvCCRkI9HO8Sx6BAxp4TaRBS6pk+f2pU/WL9oaZR68nYe2nlEDT7RK369
+	 kYSmJhgfG/jW6Pui/OYl+E+wfW24qK+YAd0qivbmEq5pKIrakF1WARQ3e1m+pwftTq2IA
+	 yaj1rNJgBcnPFg1nTmWuwzj13VfUCUlybjXagmflQPlT5dGopLC6Ncm11Gzg8W2zxxw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744413;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=BcdQHnsU1XckZzu7u6KcEp1QZ4PjvWr3G6HVXjncEPk=;
-	b=FjS43PjDhG+IptvH2x9lquXX+BFaiHoZerPFL9lfO6YTggrSlM5teRBul5sD18JMZL37
-	 F1qAn6mUfemOrd7C8kNSWkYJ0BA0LQGY238Ts2dxL+dZgjPrlLP/s2tmkkzykJ6O/evI/
-	 LPpu9fmh1i7r9+rpWdCsvVYh28y+o6wubB1tFyocsM6NzyWk5r8dZpVWxa/O83bGHoG7N
-	 tp9+QWD+Ti/vv+DSGl9YQrEumSZ3f/Jt7DE+Ip2ctMgcZ70d3UcN40rRrScN21u8cgfO2
-	 ZKlV3E0/AiMvJzlH0kLxbQODHmeCuAPdQ1D6fTMTRSxnnS57fMzV6JsnwcdRrfga3iw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PnLPvt9j;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.49
-Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=1Ar2hAYt+foQdNqwQpQhmnB1N6uAN+3ykRnRI0qLoDk=;
+	b=K3lZOMZbXpjPXCmQETxrxe7P9DakLBFBvv4XD/RvUfmXMkP6pddWuih9vGykpChmS+Hv
+	 uQ9eXAw3vVUJIPgS5lSPnekFV9cEUauDn+magjFHJfD5LCpsmYQ4eG0m16RpBQlLOvLKJ
+	 nwAo/opOoYBvljcMqgLxPw+lFUH6gubNY0EOottPhgVaSgzn9nNxPHXUEVYP/ZmXFT7k1
+	 WJb3dopqVmNhYYcxLHMNSvnWOq7l3AVfh1iplDZKMu4JxnzreTSqPI41Qd2H0jwOuBD3B
+	 FsYRU/tcIsH3iIdiPLGUWIOHzKhLLIvEVLIqZRFXqYLUDvcQ6IHlYxbDUmQyYbH1nog==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=CqkiWjto;
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E1E4606A68E
-	for <linux-coco@lists.linux.dev>; Tue,  8 Dec 2026 15:22:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E1E4606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4354F606A330
+	for <linux-coco@lists.linux.dev>; Tue,  8 Dec 2026 15:40:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4354F606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PnLPvt9j
-Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-862df509ccbso2810932a34.2
-        for <linux-coco@lists.linux.dev>; Tue, 08 Dec 2026 07:22:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796743368; cv=none;
-        d=google.com; s=arc-20260327;
-        b=J/+r99Vg/3FkaQkk5YsH7eWE8hQivkmljo5Yz/W7OC4RmARSuo7lT07y7WjXsbzLWB
-         LEDKW8HU3MWHbdCfDo2ucN1urQU2yUSg3fXyQ1Igpuy4DIL/5kc4BpzpazKssD0+Gwui
-         1NE12TNqVoC58kF5TXKdVwJ96znec2pOLNnoNhgirw8ALjtLId7iP57VFLNKyUrnDK6F
-         t5taTEDbevQdDj41rXKcvKM1USWuQjNMgic+hQQqgORc1/6HNe/1j3fziaT/1o1Z//gF
-         mD5MG2hamDv7zZUWmotrmt/jWRxHL7XOeFclIY8W6yShHpWGAuIGb/4KzHj9POjXEY91
-         bGNg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=BcdQHnsU1XckZzu7u6KcEp1QZ4PjvWr3G6HVXjncEPk=;
-        fh=tj98HAhdnmca5SV15QxefVoyFBoV8IfzGjPbV3/ru8w=;
-        b=qiz5yhL7o38ZlwhBt38R5YNNdPTeWV8iYlbaxFLT5M1OHnZg1Uf1cf7mWXaUevH5hH
-         hKvaE+gnJD4+gUH8GogM3etaskBo1+DtvdvDYg0T8QUoY1IrSbNUo4/BITz5myxNBrGe
-         RvqqrBZaq/ai2EVA4o6joxBDuAH2ym9mtfD1kDNXyJ77/GhMsE1dkOpnq7axnUm94yWa
-         xH/OkK1tjgbRwIWkHz4uBxuP56J1J63mpougBZvIQvXeyBEOvxTSZVTk5UVbClbEljAq
-         E5dRPpAdpIwpmqZ3eM0KPJen3TnieeQBXpiMcp3jEw7m5qpR4SAqT26EOBfzk4Zfrrrz
-         fb/A==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=CqkiWjto
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55d360ca878so35478631cf.2
+        for <linux-coco@lists.linux.dev>; Tue, 08 Dec 2026 07:40:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796743368; x=1797348168; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BcdQHnsU1XckZzu7u6KcEp1QZ4PjvWr3G6HVXjncEPk=;
-        b=PnLPvt9jCxHPryWXhvo5ockGBsgn5ci1PN2jN0dYNo9sdjFQ0bE60hBXcNtX26xJJJ
-         uMT55xYwzpkpXJwiu/rEMMGyXaHRcFDcAGSV+YJtjWpicCvaqLuO0iBugz0NZ1OSipzY
-         RP1BXSqtuG6FGMG984yjQ4iN8t/1FqB09v+YEoOzcYjFY58naMbIPn3bj+yaaSYnDqpR
-         7Isof5Iwz9aWNfSQlqLBpVASk3sVWFuSNw5+xhZ+8aUesf/iIHv4tqobCmN5tb4hnV6o
-         qep1KWRm7rVXMgrLOe613JpBST5kBFPipeUU6NjxokV0ldH3Kd5EZ8UEDVQSb2LbAz++
-         Vkhg==
+        d=ziepe.ca; s=google; t=1796744412; x=1797349212; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1Ar2hAYt+foQdNqwQpQhmnB1N6uAN+3ykRnRI0qLoDk=;
+        b=CqkiWjtorH2T7LKGcgoG5c+LKmNS0hjRTZtmJFXMoRvBlBCAVZ/Y3g/X9vaMZ4Dy9S
+         YYx+UUrNKrTTRt9mreiweGW0fN3ldoIvJfTJWk0gDBXVwZkh2fYHSY110tSa6Sadpy+/
+         3TPTy7qWpYDCfBh6xyaXDdQMaVzyQ56xIHdtwBFwq3BipkEDvj+wBfTJVBMA/CYGP1cC
+         9UXeO4bxP6OplQg3CUMZZYUNh+4e1wmgmO9qIc2zm0HtkQIpOpYnnNDQlA2v10NJdauS
+         tmUoyja5PFt2Gz7Ei7sNwNQuQsW4rPTbYlp4ZpDc0TpOwkb6hsRTMBNvqpXT/jGvXktM
+         ZP1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796743368; x=1797348168;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=BcdQHnsU1XckZzu7u6KcEp1QZ4PjvWr3G6HVXjncEPk=;
-        b=OYZw+qx9PqMiFpGCN0WEIhh3Itsd+uJcS1TNDDYqzdI3V6aqt8bTbFz5xoh7uLXYsB
-         KyuzepJ1qwI+cMmkilhikfRnuwo2q9xGqzmcI4sNo/alg9q13v99b38o1nCmFMkByXVp
-         ncPphPO7oW1heH2rqShAHR8aLz2VCJ+TC1aiWO0h1sE89eDkTztp+2V/8atUxwNaZZL8
-         Jlxm2yodEbtVGdUf86c1RMynnUKca93uapxtShMKDZC4AsAxQJCUIj++nXnb27tJo+G8
-         E2g34eo48402mM3zsojxx3Vi1kotrtWQ5mdVNVXlqIfxdtwOsZrTGjawSQtnqK1sj/Y1
-         FMcw==
-X-Forwarded-Encrypted: i=1; AL+hErHg2xPridtHRcvFsXmvkkTg7/S2Y/jkKoTwNvxHA88YqON4eoWk9tvcTNnjPxTZYf2MJLO4wuBGMODP@lists.linux.dev
-X-Gm-Message-State: APuU4Z/z+ASquslaT9Hxif/3AlUVe/N6tGuxdlofThODaXJF++XyR56h
-	4R4eoJklG7PlAOFZPwXtbfJaMAD5h/h+dSJyBBE0oG2csN+ZdfoiXbYwFV+hDEOhENX6qRIVapJ
-	KxOEVPgaNJzTyD+C5CkkKQEIYW/6524c=
-X-Gm-Gg: AZFdTZd7EgiAfWWh78TSOUCkzUuoffn6KM3c1hi1hRxWkaYy6ClJvnlkWR+tVQOoHMo
-	54+GKcFEcpZ5zssth1PTEeErLzJDLvzYBvd5mw79wIExJvIr8qjMW1C58VD5yFM5CV2+39h6UdW
-	E6Vl5kdWgqLp2xZol7F0Pw73CHPJaKY3BsFkHkBdiuyt3yQBfmIZd2nTj6OlrSPysm9cwVCZci+
-	VWr5Yx6HPfUDwa8Nk1CW2V4BQPxo8LoAi4CXh6eAS5HhFLc8F3vrHC7mwTACsHTxX/r2xfvF5Ma
-	iI5Lmer6D+J6jgZdOIs3cIQhCHeymhma1cJ9WlPPP0ufb+sqKHtWHP1OD2CZGrULAAx/chiwnmM
-	kW6uOw79qLS8YlD9jA2C12at9Kj2rnURudNfmqQ==
-X-Received: by 2002:a05:6820:f029:b0:71a:e7ba:8aef with SMTP id
- 006d021491bc7-71bf1ad5ce7mr11294966eaf.13.1796743368096; Tue, 08 Dec 2026
- 07:22:48 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 8 Dec 2026 07:22:47 -0800
+        d=1e100.net; s=20260707; t=1796744412; x=1797349212;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1Ar2hAYt+foQdNqwQpQhmnB1N6uAN+3ykRnRI0qLoDk=;
+        b=TZVs+Oa79qC4RVticd4sYc8yffvaAHWeBPb+k3pVTkpV5HdnVIMLGZDJMm4WsJ/X0A
+         nfrwHxiOOzBcJ9V+npIAJrBTHbGUBoogZjve1Gye4G08uxR+b1jHIJxwkACOt72yAFC3
+         qj3BWXXZFkG+Hf9PfAx0K9rDjaCSRUZjqL/ndqJNbFe1qj6yImXjg6YjB7x2kQclEfVu
+         /COV9crEwnXTTx1Juj9MkGCoC+mO5qBP1dN1QuD7BnqjgOQl/zrW7cIejReoUrINcRfX
+         wIKIrtQvSA0OkEOSz5oK3sjYUSnssGTwAsO1bZes5/KCmXCumT1gt1z75bW0m83fkREb
+         OXcQ==
+X-Forwarded-Encrypted: i=1; AL+hErFRzG3Rul9o033STDoBc1f93dJatFHh6nRBzq8pRlXLhTg4K76ph/NhYfuMAbUqAXyXpZTCOr308K5b@lists.linux.dev
+X-Gm-Message-State: APuU4Z/e1NVe0Cb63cFx5WbHdP7lpInqpQCf+Wak4/4bT+UoATzWl/zK
+	L/O/tVR0A/J0XRXA9+UwxV2XcPD51dgpooQqz9Lj6e5ge/3E7IRNeTuqoou82kyjHYI=
+X-Gm-Gg: AZFdTZdUMWZ8giKLdNZY7SKSaHNzTYLp5aRT1CZ/WnMUWj2xh2wi33ORHWpX4HOR5mw
+	5PsUx3LdP0LR7paLND9pFahmWcBwX7kXUxgjlFBpJYDiXCcYzkSeqMvVN0WiYQOXBg8qxxEDzwy
+	MItYRrPj9n/Le/6KDBAnxrW0+4Elm/GG8FkiqMj932LRXcDmPgRzcEfBgJQC8kZA+o4G1eyMhbt
+	08DoSH1af+Pq4D39wecPJ28kg1xUWfiqlYwpCT6yrBW8NENEsQillcqiQJ0EbnnFP2ZpT093k1w
+	wEgesP7ke6HI/+JH6ZkZE7lHfr0B4OwSs2TvfqCRtqVeoaLuu4HXCsNKB5tTjTGyXsdbBRcZj8D
+	edXKy/q04Bwc4OIFTXsVP68EPb57VgPYN38yxIJH740Osly/+qmRJqPFSCuA3BKiuFYN90PMi1a
+	45pnrTmqQcqX99ySprw58BjORqOFKZr6ejgpT6UZj++/h0SNub0p+FQ6eXEeSD3hNxNOtGKOOmA
+	Nkuf20gcpwMFRcx5B6L6AF8/TJYZwxPba2Qp31lhSc8Xa+42NSY19AK9AuEjM0Nj/SZv6AbuBYw
+	2H4CfXFM10SkAOhpyaeDj8hvT/DCdj1FG6GdNZpJKuV2B5YWtngCU8ErjACKm5UzbqfEPostYSO
+	VCoyJkvKR
+X-Received: by 2002:a05:622a:2506:b0:536:65fb:fff5 with SMTP id d75a77b69052e-55e38da0144mr191589291cf.60.1796744412284;
+        Tue, 08 Dec 2026 07:40:12 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e36649c3csm117285241cf.14.2026.12.08.07.40.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 07:40:11 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xaxIY-00000003wrN-2PzF;
+	Tue, 08 Dec 2026 11:40:10 -0400
+Date: Tue, 8 Dec 2026 11:40:10 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: "Reshetova, Elena" <elena.reshetova@intel.com>
+Cc: Alexey Kardashevskiy <aik@amd.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"patches@lists.linux.dev" <patches@lists.linux.dev>
+Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
+ guest-assigned devices
+Message-ID: <20261208154010.GY1074888@ziepe.ca>
+References: <yq5ao6bd9tb5.fsf@kernel.org>
+ <DS4PPFA84FA90FCA130DC05201B99F39CE9E74E2@DS4PPFA84FA90FC.namprd11.prod.outlook.com>
+ <20261201133245.GE1856591@ziepe.ca>
+ <0a5cd563-bcc3-49df-aca5-9f0765990a45@amd.com>
+ <20261207135024.GN1074888@ziepe.ca>
+ <IA0PR11MB8302F3D11CD443B517AD8A4EE7562@IA0PR11MB8302.namprd11.prod.outlook.com>
+ <20261208134037.GW1074888@ziepe.ca>
+ <IA0PR11MB8302692E1DBE7F9A92462622E7562@IA0PR11MB8302.namprd11.prod.outlook.com>
+ <20261208141330.GX1074888@ziepe.ca>
+ <IA0PR11MB83027C97E2AC18BCE0201BD1E7562@IA0PR11MB8302.namprd11.prod.outlook.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -103,64 +127,26 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: Yuhan Ren <kh05ifr4nd98@gmail.com>
-Date: Tue, 8 Dec 2026 07:22:47 -0800
-X-Gm-Features: Aa3M54oapcuLFP1hkycHgcZ9NrxKlGAQDNoqvyr6slKLtvCLDS7p2r__wDO3OWY
-Message-ID: <CAOFUVe4kXDaM7AMXxDjJ7D-iurMm2yz2W3YHaiHJ8nfNgHQWnw@mail.gmail.com>
-Subject: [PATCH] x86/kvmclock: Leak pages on set_memory_decrypted() failure
-To: Paolo Bonzini <pbonzini@redhat.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org
-Cc: "H. Peter Anvin" <hpa@zytor.com>, Sean Christopherson <seanjc@google.com>, kvm@vger.kernel.org, 
-	linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <IA0PR11MB83027C97E2AC18BCE0201BD1E7562@IA0PR11MB8302.namprd11.prod.outlook.com>
 
-In kvmclock_init_mem() (reached when num_possible_cpus() > 64), if
-set_memory_decrypted() fails on the allocated hvclock_mem pages in a
-confidential guest, the error path calls __free_pages(p, order).
+On Tue, Dec 08, 2026 at 03:14:43PM +0000, Reshetova, Elena wrote:
 
-When set_memory_decrypted() fails partway through or after modifying
-page attributes (for example, when TDX MapGPA fails in
-enc_status_change_finish() after the direct map has already been
-marked shared, or when SEV-SNP page state conversion fails), the
-pages may be left in an indeterminate, unvalidated, or shared state.
-Returning them to the buddy allocator risks exposing subsequent private
-allocations to the host or causing page-validation faults.
+> Guest can indicate to TSM directly when it requests a measurement
+> collection, i.e. for example by inputting a nonce per TDI, aka
+> TDG.TDI.WR.
+> 
+> Again, I think we are in agreement on what should happen and what
+> properties it should have. I just dont want to rely on host/KVM to
+> orchestrate this and complicate that part of code.
 
-Leak the pages instead of calling __free_pages(), matching other
-set_memory_decrypted() callers such as alloc_quote_buf() in tdx-guest.
+I'm not really understanding this flow.
 
-Fixes: 6a1cac56f41f ("x86/kvm: Use __bss_decrypted attribute in shared
-variables")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuhan Ren <kh05ifr4nd98@gmail.com>
----
-Verified against mainline commit 36727e33dc6a ("myri10ge: fix arm64 build
-error"). Verified by code inspection; not live-reproduced on a >64 vCPU
-confidential guest.
+At the end of the day the host needs *two* different ways to trigger
+collection.
 
-Found during AI-assisted code review; root cause and fix were manually
-verified.
+The nonce isn't really the important part, the nonce is fine to flow
+through the host.
 
- arch/x86/kernel/kvmclock.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/arch/x86/kernel/kvmclock.c b/arch/x86/kernel/kvmclock.c
-index cb3d0ca1fa22..8e68128076a8 100644
---- a/arch/x86/kernel/kvmclock.c
-+++ b/arch/x86/kernel/kvmclock.c
-@@ -251,7 +251,11 @@ static void __init kvmclock_init_mem(void)
- 		r = set_memory_decrypted((unsigned long) hvclock_mem,
- 					 1UL << order);
- 		if (r) {
--			__free_pages(p, order);
-+			/*
-+			 * A failed decryption transition can leave the pages
-+			 * in an indeterminate or shared state. Leak them
-+			 * instead of returning them to the buddy allocator.
-+			 */
- 			hvclock_mem = NULL;
- 			pr_warn("kvmclock: set_memory_decrypted() failed. Disabling\n");
- 			return;
--- 
-2.56.1
+Jason
