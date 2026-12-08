@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796711342;
-	b=DcO4vuiMO0tR1GT/ogwdmrutc6TS71b+1Uvs/IjnqOz06ZC1IzKaUKmgJA31JlL/ysup
-	 +2yq40xkRGm4pdfEoh8ebt/zRrHCywk8BML0ts1tWlzJvXmljrUr1zBQIG2dL2X1C2DgS
-	 u3oVOV6xVZoGoxrZd8rSSzFi4bQXRj5ptTTCuhv7Ahal55W8Vgryj1AukEK01v556Nlt2
-	 QoHmtTXRfg5xPgBbDy8WMS1loZ0wgCIdu4rmJtxVh0YA/MSozz15/Tl9wye0fgSjIooRO
-	 Dgmvfu1HNKxybybTjIiJ1cfc68ymHluMlPYIXrbHJQuFrI+F66ZKkMMhe8tXpUqZL3A==
+	t=1796713330;
+	b=nAXr3V7+ZiWCH/od4dRCZMY10uWNiIQrkc71oNYZeN611WW+X+sMULBR3vq01A6FgQZ4
+	 PO6WKu+ZARGAWQO/zyn/9eMXL6729Y3llaYQhk48afpvvys2z/E54TZtNryncfcQ8VG5y
+	 cUvIazvOybMqRxxdXUazYYoKhwSIdEQu1l4g6ZSObLeDUXfm/kMPkXtrsCR1vQoWAAZhc
+	 HHXabyFly0UaEEWrbsnaE3oR0TgAtKBMt25ovIXisotCjH85+mporkHBUbdB0QkjpuaY7
+	 NbfMlEyrVu66hPLCG0ZrfKxe+XceBpA7Z8zYeUl0yV0LeVJjR/DcPbdDiw91YXfwXuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796711342;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713330;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=EO7HrGAmcTJZ/lCldioS0MVvaATAHbe+nTHJbRk3rvg=;
-	b=E3HaLYQGFlDU8ZgHNrkF+gJYEvThfx6rbG1tb46ND4+5jNjY1IhYESxmDZa7WG7kpNca
-	 h+hvTUNfyElKMtmkjYqceBBHlkq5I9X0+vZc/1q/NPS66JqxWCJ9W2OVCqVKxavEzwKTD
-	 UhzhGAxB++jaHdDCS9L+jDIjgzRuP6yQA77OQyPFw41fO69zgaaytusRZMutKwB+qOmi8
-	 HHGdUCbTWAAI9qOX1yRGsRZOLJ9IdgCjPOfJOJqWgzP9yw+XD2udoV1gEC53mSaKr6bLE
-	 w+QoPa80xH8cmPt+Uz5xdV7RVpX3vjWM1+5tR9IxMWR27uSdQpP0DyquLWZgRMaNOMw==
+	bh=R6Q7bIVKbzBGU3tQIAlroxzFIZ58kHPpjAejZTj/Ruc=;
+	b=B+AFuvsCjq5X9lBYT/jPu10q33DlN4+eC85D5uGAf1VALkFbT04XRXqGmLUL301udS+S
+	 VUpLL5XhnjvyEpuhHMVJk+fAdc+ftC6izpAQoQcUdnG8Eck5sFiNOUZhGOTXV/ympZPoh
+	 rux+OV2n/0jKrsEv+Usk1OS3Gt6G7qf4v/8Y+5LBOeeJ5uRaeXEikhX79HJ+NJxjiW8d0
+	 +H73l3rVzkVXlF5vtgzZC/dATsF+XxNpbxvywgdAmw5hLw+yg9db6uWd7TfwHxLhG7lFG
+	 QzV204h3WwR+t8qS3Fnd9GtTfoGvU3TF0rXG82H9wgrPXdPPdob+LzI5pmK7YG84cjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CZovBT68;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="cpMRNOg/";
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51A5F606A32F
-	for <linux-coco@lists.linux.dev>; Tue,  8 Dec 2026 06:29:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51A5F606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCAAF606A31D
+	for <linux-coco@lists.linux.dev>; Tue,  8 Dec 2026 07:02:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCAAF606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CZovBT68
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cpMRNOg/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796711342; x=1828247342;
+  t=1796713330; x=1828249330;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=EO7HrGAmcTJZ/lCldioS0MVvaATAHbe+nTHJbRk3rvg=;
-  b=CZovBT68GX40NKvNVo5dNWs/PMVWzNdinYnFr8DZjGiiAPoSpkx+TcLs
-   VquKgQU8ze+yM5lHqzcWm/tU727MXXlTAq6jrEgmHKpmu1uk/EpHKFcmd
-   gweV/4+wGdqOZ0ZxJ67kNoXSAsmjXVAmpgwxybOgIpvxNNxPM8Ic79uQ3
-   XDO0kxKNQePr7XlKycEbGkwpmcxj1WYa8K19Hqlop8sebEOjGy0xBMtuT
-   /XZirMSWi5ZKFKD2+xbzh9OmXBaIP46bZlLEYTF3WvvL2eAhxUajSpZcU
-   0sdmaCA9Rb9tlAFWlCkFoAQD/AvWv7xvI/NTmbTgrgw+Fx2MCHyoA4gYc
-   Q==;
-X-CSE-ConnectionGUID: zIFaWD+tTtKO6wvPrGCACA==
-X-CSE-MsgGUID: BLLSXU9URgiSJBnlslcIXg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5545940"
+  bh=R6Q7bIVKbzBGU3tQIAlroxzFIZ58kHPpjAejZTj/Ruc=;
+  b=cpMRNOg/pITqW+m8NwCF0Af75Bsd3Z+md28YqIZv72ZspcMyg4XdpTUr
+   EUDLVVN8Q5oHLA/f/eKWfOcK1SlxcVo9OCpisPINmyV9S3d/JjmZdsiK2
+   cNb7EgoScmbufXpXu8ck5uoyKCkYGzI1xNgSez3B0V6vTd5R+okJO/A9E
+   5cGvolsMtdmf+bC2WqaS5Mr+zFovEaOpfNDzS7LEbtG6cEblDPnEY14+u
+   SPnk7GfvPMUCwOxG/aX/1TBlzSkH6IVODsQGJ4eJwHiwFgEkrZlidPGNJ
+   stpRIG2UHme6n6U+SDo8qSN+rbENgR5FafoRy04PIw6cf6Z8QGqqfEsI8
+   A==;
+X-CSE-ConnectionGUID: BXYsVZ8VQ5WnsVN1fAi9FQ==
+X-CSE-MsgGUID: VCMV3t4rQ6aBTbOgPwlRUg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5666184"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5545940"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 22:29:01 -0800
-X-CSE-ConnectionGUID: KzPbBm+/S8CQIjYVmo09kw==
-X-CSE-MsgGUID: JlRG+dZHTPCyG3UfCU47Jg==
+   d="scan'208";a="5666184"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:02:09 -0800
+X-CSE-ConnectionGUID: 38+AwZMfT+WSB7QUD9W1Vw==
+X-CSE-MsgGUID: oix1H2ScSXK5Nzr+nRoU8A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15492409"
+   d="scan'208";a="14918769"
 Received: from unknown (HELO [10.238.0.101]) ([10.238.0.101])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 22:28:53 -0800
-Message-ID: <494288bc-2f54-4094-8076-ed94fefa3968@intel.com>
-Date: Tue, 8 Dec 2026 14:28:50 +0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:02:04 -0800
+Message-ID: <ab006501-2991-4eef-b7ca-6c7ca30ff1e2@intel.com>
+Date: Tue, 8 Dec 2026 15:02:02 +0800
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -75,100 +75,89 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [RFC PATCH 00/15] PCI/TSM: coco/tdx-guest: Implement TDX-Connect
  PCIe TDISP (phase2)
-To: Xu Yilun <yilun.xu@linux.intel.com>
-Cc: "Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
- "x86@kernel.org" <x86@kernel.org>,
+To: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
  "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
  "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "Duan, Zhenzhong" <zhenzhong.duan@intel.com>, "x86@kernel.org"
+ <x86@kernel.org>
+Cc: "Hansen, Dave" <dave.hansen@intel.com>,
  "dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
- "tglx@kernel.org" <tglx@kernel.org>, "mingo@redhat.com" <mingo@redhat.com>,
- "bp@alien8.de" <bp@alien8.de>, "hpa@zytor.com" <hpa@zytor.com>,
- "Hansen, Dave" <dave.hansen@intel.com>, "kas@kernel.org" <kas@kernel.org>,
- "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "jgg@nvidia.com" <jgg@nvidia.com>, "nicolinc@nvidia.com"
- <nicolinc@nvidia.com>, "aik@amd.com" <aik@amd.com>,
+ "kas@kernel.org" <kas@kernel.org>, "seanjc@google.com" <seanjc@google.com>,
+ "mingo@redhat.com" <mingo@redhat.com>, "Peng, Chao P"
+ <chao.p.peng@intel.com>, "pbonzini@redhat.com" <pbonzini@redhat.com>,
+ "Tian, Kevin" <kevin.tian@intel.com>, "jgg@nvidia.com" <jgg@nvidia.com>,
  "aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
- "seanjc@google.com" <seanjc@google.com>,
- "pbonzini@redhat.com" <pbonzini@redhat.com>, "Gao, Chao"
- <chao.gao@intel.com>, "Verma, Vishal L" <vishal.l.verma@intel.com>,
- "Tian, Kevin" <kevin.tian@intel.com>, "Peng, Chao P" <chao.p.peng@intel.com>
+ "Verma, Vishal L" <vishal.l.verma@intel.com>, "hpa@zytor.com"
+ <hpa@zytor.com>, "tglx@kernel.org" <tglx@kernel.org>,
+ "nicolinc@nvidia.com" <nicolinc@nvidia.com>, "bp@alien8.de" <bp@alien8.de>,
+ "Gao, Chao" <chao.gao@intel.com>, "aik@amd.com" <aik@amd.com>,
+ "yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>
 References: <20260924041032.1096569-1-zhenzhong.duan@intel.com>
  <de1262f3-4097-4aa0-bcee-0dad05ec5538@intel.com>
- <IA3PR11MB9136465096B2B1D5152C1E1C92422@IA3PR11MB9136.namprd11.prod.outlook.com>
- <f8102f9d-118a-4255-a332-11aabd47b7fe@intel.com>
- <aw1U5ujSeVQr0XbJ@yilunxu-OptiPlex-7050>
+ <8acf514600526e3a2b0af151b0fa8a7b7a779c81.camel@intel.com>
+ <5b6837a8-f8bc-4e7f-8419-01853eecd531@intel.com>
+ <244d504ddfefd2c2bfc17da62f71685dc8b4205c.camel@intel.com>
+ <b87c690b-9be1-475a-a63a-eb0d7825d794@intel.com>
+ <60b6b60059c2027752d416243eeafad6955215dc.camel@intel.com>
 Content-Language: en-US
 From: Xiaoyao Li <xiaoyao.li@intel.com>
-In-Reply-To: <aw1U5ujSeVQr0XbJ@yilunxu-OptiPlex-7050>
+In-Reply-To: <60b6b60059c2027752d416243eeafad6955215dc.camel@intel.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 11/30/2026 6:50 PM, Xu Yilun wrote:
-> On Thu, Nov 26, 2026 at 04:15:03PM +0800, Xiaoyao Li wrote:
->> On 11/26/2026 11:11 AM, Duan, Zhenzhong wrote:
->>>> 3. TDG.TDI.MMIO.ACCEPT requires TDI to be in the ASSIGNED/ACCEPTED/RUN
->>>> state.
->>>>   After TDI is bound by host via TDH.TDI.BIND, the state is BOUND. It
->>>> requires
->>>>   guest to call TDG.TDI.RD read the TDI_GET_BIND_SESSION_ID, which changes
->>>> TDI
->>>>   from BOUND state to ASSIGNED.
->>>>
->>>>   This is a hard dependency for TDG.TDI.MMIO.ACCEPT not to fail and it's
->>>> not
->>>>   mentioned in patch 12 where the call to read TDI_GET_BIND_SESSION_ID is
->>>>   added.
->>>>
->>>>   The SESSION_ID is used to ensure the host doesn't bind a new TDI after
->>>>   guest attests the TDI without guest's awareness because the SESSION_ID
->>>> is
->>>>   verified in the following TDG.TDI.START. And making the read of
->>>>   TDI_GET_BIND_SESSION_ID to change the state machine of TDI from BOUND to
->>>>   ASSIGNED, make it mandatory for the implementation.
->>>>
->>>>   But it doesn't make sense to assign additional semantic to a metadata
->>>> reading
->>>>   behavior in a specific phase. Instead, we want to propose introducing a
->>>> new
->>>>   dedicated TDG call, e.g., TDG.TDI.LOCK, which needs to be called by the
->>>> guest
->>>>   to lock the TDI after it's bound by the host, and it returns
->>>>   TDI_GET_BIND_SESSION_ID on success.
->>> What TDG.TDI.LOCK locks? 
->>> Or is it essentially a renaming of TDG.TDI.RD(TDI_GET_BIND_SESSION_ID)
->>> to make the state transition(BOUND -> ASSIGNED) explicit?
->> It's not a rename of TDG.TDI.RD(TDI_GET_BIND_SESSION_ID), but a replacement of
->> the semantic of transitioning the TDI from BOUND to ASSIGNED.
-> I have concern that we need to explicitly expose TDX module internal
-> state to the guest, though without the proposal the internal state can
-> still impact the guest if it doesn't do attestation as expected: The
-> evidence hash verification fails if TDG.TDI.RD(TDI_GET_BIND_SESSION_ID)
-> is not executed.
+On 12/1/2026 6:00 AM, Edgecombe, Rick P wrote:
+>>> In the past discussion on private memory accept, someone made the point that
+>>> re- accepting memory should be fixed in the caller because it could be a
+>>> weakness used to attack the guest. If the kernel is confused, the host could
+>>> zero memory for the guest as part of some attack, or the new caller of
+>>> accept could be surprised by un-zeroed memory. This came up when the memory
+>>> hot replug bug that was eventually fixed in qemu partly to avoid allowing
+>>> survival of re-accepting memory in the guest. (and caught by the already
+>>> accepted error code). We discussed if the guest could handle the error by
+>>> simply re-zeroing the memory after a double accept. But then the debate was
+>>> whether this would cover up bugs.
+>>>
+>>> I think a similar case could be made for MMIO, which is probably the purpose
+>>> of this error? 
+>> Re-accept of memory has the effect to reset the memory content 0. But re-
+>> accept of MMIO doesn't do any harm, as I see it.
+> Re-accept normal memory error could then just zero the memory on re-accept. I
+> raised this as a possibility, but there were security concerns IIRC. Either the
+> first user or second gets surprised with the host in control.
 > 
-> To the guest, the correct way is to get the bind session id (like an epoch)
-> first, then retrieve evidences. Otherwise, the guest can't tell if the
-> host unbinds & rebinds the TDI during/after attestation and finally accepts
-> a different TDI from what is attested. So the internal state doesn't
-> impact the happy path and the guest can pretent it doesn't exists.
-> 
-> But now we want explicit the BOUND to ASSIGNED state, I have to wonder
-> if the ASSIGNED state is really necessary. The TDX module uses it to
-> ensure that the evidence matches the bind session, but I don't see it
-> fully reaches the goal. It prevents rebind before attestation, but it
-> can't prevent rebind during/after attestation. And it doesn't have to,
-> the final TDH.TDI.START catches all the rebind attempt.
-> 
-> So could we just drop the ASSIGNED state, a sane guest knows what to do
-> to prevent attack. It can also choose to be lazy to do no attestation
-> and just accept, the TDX module can't prevent that.
+>>> The guest could get confused about which MMIO address is mapped at a
+>>> particular GPA?
+>> I'm not sure. Guest doesn't care the mapping between MMIO and GPA. The TSM and
+>> secure firmware will help validate that the host VMM has mapped the GPA to the
+>> correct MMIO resource of the corresponding haredware device.  And MMIO cannot
+>> be converted between shared/private back and forth runtime. During the
+>> lifetime, guest kernel only needs to accept the private MMIO once after the
+>> device is locked and accepted.
+> We would need the host to not be able to zap the MMIO PTE and map something else
+> there.
 
-Drop the ASSIGNED state sounds good to me. This provides more flexibility to
-software implementation.
+It looks we cannot prevent host from doing this. But if host does do it, the new
+mapping is not accepted and it will cause ept violation to host I think. This
+won't bypass the guest.
 
-So the new proposal is, drop the ASSIGNED state of TDI and
-TDG.TDI.RD(GET_BIND_SESSION_ID) on longer advances the state machine but only
-returns the BIND SESSION ID. And it is guest's responsibility to read BIND
-SESSION ID as early as possible (or before the attestation), to catch the case
-where host VMM rebind a new TDI after previous attestation.
+Let's continue the discussion.
 
-If no objection, I will take this proposal to internal TDX module team.
+I think the original problem is TDX Connect ABI lists TDX_PAGE_ALREADY_ACCEPTED
+as one of the possible return code for TDG.TDI.MMIO.ACCEPT, which conflicts with
+the statement "If the page is already MMIO_MAPPED, skip the page". And from the
+reading of the src code of TDX module, TDX_PAGE_ALREADY_ACCEPTED is actually
+returned for the case where guest is accepting a 4K MMIO page while the page is
+already mapped at higher level. Considering current TDX Connect architecture
+only supports 4K MMIO mapping and such "accepting 4K while mapped at 2M" case
+cannot happen, I think my proposal to remove the TDX_PAGE_ALREADY_ACCEPTED error
+code for such impossible case sounds reasonable. Does anyone disagree on it?
+
+Then I think you are concerning another topic, which is should TDX module return
+TDX_PAGE_ALREADY_ACCEPTED when guest accepts a 4K MMIO page while the page is
+already accepted instead of TDX module skips it internally.
+
+IMO, there is no implication like zeroing the content for memory accept,
+re-accepting a MMIO page has no security concern. Guest will just treat
+TDX_PAGE_ALREADY_ACCEPTED error code for MMIO as success and continue to the
+next page. This is just 'guest skip' vs 'TDX module skip'. I think by making TDX
+module skip, we can have simpler guest code.
