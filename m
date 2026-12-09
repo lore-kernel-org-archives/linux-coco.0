@@ -1,99 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796828540;
-	b=TWTlhmBAsU4OSM+CXlT57sImGDc+lWLRKz+c4e2m0CJDw02+UgNcW3h8dXKxGjIq7P7J
-	 hv/nmXPA+KSV8GfLweD49NPZhBJdV3uPqrXr+KnzhsUWFaN43l18xesnoHBZIbQrbYLdE
-	 4T3PDzRmLjLPWHfZ0hXohPiqs22c149JgX1PUt4/Rs1ZEejPqOaiYZzYvZ8kWJh+5OcHz
-	 tUI2dR7n/FT+j2xJukF7+0YuxIZMO77oYMtHBgskS4/FpHSxXeihsnMWBlq5NvuEOOSXz
-	 Q8D1/M547gYMwBbHwkG/RNC8zzJ1npV0sPMdEbbndrwyzFtYzqQMXEyXN8UzyArlVmA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828540;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=MYsFCjFGNWt6VnN2292JG+pnjqt6hS8aJwDcorVShBI=;
-	b=wjSACYrQOK4XAj+PggxYGuWddVEc/O6OGfbALkLxJEYjq7OpoPpq/eTGHmLxKeHb4GqD
-	 StYwGUiIjL8ipEBvmfDvk4DUEwq6JIS2Ol3LODFm67tNHGNh7tFSeQOAsDX3PcuqHIM6+
-	 RieFY8uHJR9PF6vy3H/1LXHwvKeTzgQJr6peZ7Kg5BBZxkKN7NHFuMrtlubIZO3z2KtmQ
-	 zDCWVSkxcY0OvyHNhDGpQ3lhsL+6ft0FuzWwO2PwSa/cx8+SpfI8TDhQ3+p7exgdD1JUe
-	 FZ6iG7LwO7WYnYJbzn0Cmhdr1CNkOu1ke6gVOlSLFC8yRUkE5eqtrYf26qFHNrroZcQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mUl+wGCH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C382606A31D
-	for <linux-coco@lists.linux.dev>; Wed,  9 Dec 2026 15:02:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C382606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796828879;
+	b=IvwjYNERDHsG74stY1y0N7tXsRot8kwONhagqHMoeafmGcQ2T3AdLMG6rNwPH62t+E+D
+	 u+fhCHQTBg/Y0wIMNWYaQmqkJsLtKKSZlVC8FixR5/Zl1ttOy0Il2bB2XInFDyK5YyyD4
+	 yx7BGcGZZ9pMygGQT3lhvliySXdClilCM6v8Kah9gX7mOkWWiUvQVIYh1Y2AhGfkRyETL
+	 iQu+P2MQWD0Hct4j047E7NnQjAFk24N+kZ4PY9Kq24fY+/qK8Jim7mMZmFSPu3DCz3fw9
+	 ylkh/NTMY0eUOzCuLnudUMOPuhn2dAdEKvltjThQfwnk7GMtS6u9Am86T7SuLaKc5rg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828879;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=9F4+yIIpwFAxSJXxEI5+1tqG4DBhF4MVUunoxRfBQMM=;
+	b=LKLDVF6Kk/obPdnXFUaHhbyu8vXpsNqudCzhj0+b/Eisjtyw0/WT2J6jSB8vhj9X2BTH
+	 eQLTENAg3ge9s9BC0THe+TgLrHuHdv65dK8dDEWlM2P/YnjxvaAlcGSQuXiw8uR9uf+sv
+	 pqishYAuBPvcw/eLFecl3StYZrJorGs7PAponEcmnKA6YzUpjLFJier92CQ8GUeWGkefK
+	 n6+lmwt5vp5r45mn0RQJGUv8dZimoDhMQLcdTYABL/Y8CCFs6X0kvOZtPcxXsvaN0PVzi
+	 yCAFXzAd6V6jX+M9y/p/gEF/hRKIACallbqIhiHH/bTFSDbKvj5FIsGj1Jdf08m4COg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=MDUdlSZD;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DED73606A31D;
+	Wed,  9 Dec 2026 15:07:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DED73606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mUl+wGCH
-Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67be4f2f4d4so1240449d50.2
-        for <linux-coco@lists.linux.dev>; Wed, 09 Dec 2026 07:02:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796828539; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AKycs2XAs409U3zr9ccNgHBYVfLND/N85/zFS0dn1iXpZv58b2ymfTTFiMN/5+Iqfx
-         K6z1ifNLWMzDbT7WfPkI0RNaagZmR3eRocB4JDJsl/XnQQZ7N3t6LPDsdranduP/c/fz
-         L/EOXQ/veqkCY1umEGz5S7PsXl6S0f3HtGPkOBhRErz+6hDueO4gb9HmnOReGfghLkVT
-         caed0nBXxW642vE0BBHYmEhKg90fdlHx/cn+1O574S+8lpdzv+GPyudkuKu4QG0wMylc
-         fbsY3G3WiWVbsW50OjjdQN4Hm/MTCk5gjPZtG919QbaV6UAHINVGzf4vZdXJhI33jW2U
-         C0AQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=MYsFCjFGNWt6VnN2292JG+pnjqt6hS8aJwDcorVShBI=;
-        fh=mfH6UrtgAWUlYfrS9fZnXMZau047Mn71+T7giRJTBOM=;
-        b=SjhpEdQMBoNFVjNXdl7hl+Z5sy95J32HTeTpcBw7m6I/XcL7gdvkpjcIeI+MamDffa
-         4+BPosy8zb8Cd8o5PzY/9hRDNcJPvZhKDVLhvlVVDL6iIjVd60NGDs8XSqkF93oxyomK
-         vLTZDwYne38fquLNlSlrcv8tKi2BDUDVnbUhCV9/hUgDBO1YYEgQz0cy5feUQ/jY2zp6
-         Bw/fJVFtCJnquEN6oGyFEFJuem3vtvIlBCV9zbaBJjkjbGVsGOV9Nh+GsBx9LJ0K9Tn+
-         iPcyaVI2ZDRggAUI37ujzOJfB3w3FVaTVxccapbsgigPMO/P6cv3BzeGeVGStXE6gKNN
-         Bl8Q==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796828539; x=1797433339; darn=lists.linux.dev;
-        h=content-type:to:subject:message-id:date:mime-version:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=MYsFCjFGNWt6VnN2292JG+pnjqt6hS8aJwDcorVShBI=;
-        b=mUl+wGCH+HI7LC6KtEQvvKi+8Fyo0891Yp2WgcRCT02xIh6HTWYCkcNgksaqOKQHTR
-         vA4z0W0kAKQ6oyhp9Nsh5fCs7d9Y/FD2EZuAojpErRmjY+jHo3AK2lu4LfJZwwWGOw4a
-         t48YBrLD2eS46JluCQDNHM39Og1Oa2IHRnnYNNJTyTezHoWYElqXgbEy8KCoRQMxAPdw
-         8qnlv1cW7UpF9RznC8DuO5IZ65rdcdMxgH2tEbg4lJwrFl9bgP9xzRIX02oXm8/H76rs
-         Jb6xI+0oiYK08k4yUZA90Gkh6aD6J+ujMBR6C0OURXPqRYa7DgEdcgO35x8hHZkkW0H1
-         Qhow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796828539; x=1797433339;
-        h=content-type:to:subject:message-id:date:mime-version:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MYsFCjFGNWt6VnN2292JG+pnjqt6hS8aJwDcorVShBI=;
-        b=AfoFYM5KM68Bcm+68m8NzoYw0ps9CncbMu112XTtInxgsLoRj8x/igyxl6MhGcTgMZ
-         qiVT1+GgoKbKfJwHhhKdkSZ9gGw4aF5Wonngi7rzgYlVkn6cyi14VVQMnOEqiArre3Sl
-         dTSA/Ug86lB9OgjH8p/600i7QlCEK29tmc46gy7aQYblLa+e1AyohjxfSp95lqMg329f
-         vlohvge1eMXOEF51270Cmkk1QKPKdpTJxbm9VGUWPRaYS8ws4+TOnCQM68WY24rJAzHZ
-         ccxhjTH6AO2xYQ/5vJIy1O0e4hoTKDcqpkQFc/GiZ68BHv0uvX4z4SROh7vKTW+Eiq4F
-         bSjw==
-X-Gm-Message-State: APuU4Z9XyJnj4h1n5zWYsb/0+otq6tcr3oahfUbUUyporXK5byPveudH
-	DDJxxdrBQZXL1CF/EA+nShnRH64CABDD3WGlzeO6ZmaUCuuTFrYL9pK45PjeI5OPldSRM0KQgEl
-	uA2NUX/ojW0JnkzqdrUpwZF+BJYQw+90mqeKoOjKS2PVDp1t+niZgchMV4rQ=
-X-Gm-Gg: AZFdTZdHwWWLLpldIoSzDQX0tu0PlbREH3LvGlxVSZv97TzzNcUsvx91jTRSdtnu5Cc
-	M/bhnFVR7Lo/AFsW58bgG6RS88isQf2ZnG2akW625nP53VgWd8Uhly0E9pVL+HLkbwT1ex2jvFx
-	C9FBQ9FbKTV4R17lrP8donm77Pi/lXrrTPGXdV3znkd9No4LflhYIVwsWbJSp+DCdf2FS18mCci
-	wyFBXQj3W6rioe3RtdQlqyN98K9zs2yrxkaRxA+UWLZK0Qh3wpbOz/nkwrrixfHMU2sXGHlwsM+
-	uSCBHO9mbNN9y2+tteuZEmF49CEp5/ebm/91bA8d/5EWctEeZK7Va6djfKS1Amr0mlgc9lLNyWg
-	8+CW9tNRZKsgkWc9lIsv2t0W8ta7J1MxtmKKpTnSrAEpfVMyL8k2STFeKRZRTb4e+k4oW8/4YNk
-	cUQsA/g+GL8aAB
-X-Received: by 2002:a05:690e:a43:b0:679:c916:46eb with SMTP id
- 956f58d0204a3-6802da59071mr1119692d50.20.1796828536367; Wed, 09 Dec 2026
- 07:02:16 -0800 (PST)
-Received: from 176938342045 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 9 Dec 2026 07:02:15 -0800
-From: Ackerley Tng <ackerleytng@google.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=MDUdlSZD
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2E80A1476;
+	Wed,  9 Dec 2026 07:07:55 -0800 (PST)
+Received: from [10.57.33.5] (unknown [10.57.33.5])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 73AEC3F632;
+	Wed,  9 Dec 2026 07:07:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796828877; bh=o0hLW0iO9apsiZ6St156hbRX8IJ8tl4bbtNUY/OjhRw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=MDUdlSZDn6kKjwUz+fYqkFcaTyx0zjyLxJNPEjNp2rUqkMMc9x99QriLkKktnwU0m
+	 3jNg8pWUwqIQ+M8BcyS4Pbhe7N2RshwobX4qT3qc6yUJfj1jV7xPPwaWSEeAh738ox
+	 60qtifWOfFF5Ef7PVfHy90QYxsfMZFpANe0cIRvE=
+Message-ID: <3db5d272-6f63-4dc5-a449-6ec53e2635e0@arm.com>
+Date: Wed, 9 Dec 2026 15:07:50 +0000
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -103,43 +53,430 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 9 Dec 2026 07:02:15 -0800
-X-Gm-Features: Aa3M54oRHapg-kl_Z5rkjLJjzJgMbsB3dPhGoI2u53ra6IkT--kLdQ5-afPa9rE
-Message-ID: <CAEvNRgHb0iGkL+AYEfmdSc6BmUND0M0DTwUjNPxQFnu07SWZEg@mail.gmail.com>
-Subject: [Invitation] bi-weekly guest_memfd upstream call on 2026-12-10 (2h earlier!)
-To: linux-coco@lists.linux.dev, linux-mm@kvack.org, kvm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 05/11] KVM: arm64: CCA: Add Realm RTT mapping and
+ invalidation helpers
+To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+ <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
+ Alexandru Elisei <alexandru.elisei@arm.com>,
+ Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
+ linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>
+References: <20261204115725.45272-1-steven.price@arm.com>
+ <20261204115725.45272-6-steven.price@arm.com>
+ <20261207103822.000047da@oss.qualcomm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261207103822.000047da@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi,
+On 07/12/2026 18:38, Jonathan Cameron wrote:
+> On Fri,  4 Dec 2026 11:57:12 +0000
+> Steven Price <steven.price@arm.com> wrote:
+> 
+>> Add the RMI RTT creation and unmap helpers needed by CCA Realm stage-2
+>> memory operations. REC exit handling and guest requested RIPAS changes
+>> follow in the vCPU series.
+>>
+>> Signed-off-by: Steven Price <steven.price@arm.com>
+> 
+> A few code style suggestions inline.  It's in a pretty good state, but if
+> you are respinning anyway, then some of these would give ever so slightly
+> easier to read code.
+> 
+> With or without it is good enough I think.
+> 
+> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-Our next guest_memfd upstream call is scheduled for tomorrow, Thursday,
-2026-12-10.
-
-Please note that tomorrow's call will be *2 hours earlier* than the
-usual slot:
-
- - 6:00 - 7:00 AM PST (Portland, GMT-08:00)
- - 3:00 - 4:00 PM CET (Munich, GMT+01:00)
- - 10:00 - 11:00 PM CST (China, GMT+08:00)
-
-On our agenda:
-
- - Plan for TDX huge pages (Yan Zhao from Intel)
-
-We'll be using the following Google Meet:
-https://meet.google.com/wxp-wtju-jzw
-
-The meeting notes can be found at [1], where we also link recordings and
-collect current guest_memfd upstream proposals. If you want a Google
-calendar invitation that also covers all future meetings, just write me
-or David a mail.
-
-To put something to discuss onto the agenda, reply to this mail or add
-them to the "Topics/questions for next meeting(s)" section in the
-meeting notes as a comment.
-
-[1] https://docs.google.com/document/d/1M6766BzdY1Lhk7LiR5IqVR8B8mG3cr-cxTxOrAosPOk/edit?usp=sharing
+Thanks for the suggestions, I think I agree with most of them.
 
 Thanks,
+Steve
 
-Ackerley
+> 
+>>
+>> ---
+>> Changes since v5:
+>> - Move RTT destruction into the following patch so creation and
+>>   invalidation helpers precede teardown. Allow private unmap to top up
+>>   its cache after dropping mmu_lock, then retry the RTT walk.
+>>
+>> Changes since v4:
+>> - Drop RTT folding during unmap.
+>> - Avoid cache topups during shared unmap; use atomic RTT splits and
+>>   fall back to unmapping the whole block if a split fails.
+>>
+>> Changes since v3:
+>> - Use the VTCR-derived Realm start level for RTT operations.
+>>
+>> Changes since v2:
+>> - Use a local MMU cache during notifier invalidation, handle
+>>   failed RTT splits, and validate RMI levels and cache state.
+>>
+>> Changes since v1:
+>> - Rework RTT creation and folding around missing or existing RTTs.
+>>   Use a shared RMI block-size helper and handle alignment, partial
+>>   progress and errors in range operations.
+>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>> index 6a8bff1d8d46..ee16f5364b9a 100644
+>> --- a/arch/arm64/kvm/rmi.c
+>> +++ b/arch/arm64/kvm/rmi.c
+> 
+> 
+>> +
+>> +static int realm_create_rtt_levels(struct realm *realm,
+>> +				   unsigned long ipa,
+>> +				   int level,
+>> +				   int max_level,
+>> +				   struct kvm_mmu_memory_cache *mc)
+> 
+> This code is a little random on argument wrapping. Might be worth deciding
+> on a style and sticking to it a little more closely.
+> Trivial though so up to you whether to bother.
+> 
+>> +{
+>> +	long ret = 0;
+>> +	phys_addr_t rtt = PHYS_ADDR_MAX;
+>> +
+>> +	while (level++ < max_level) {
+>> +		if (rtt == PHYS_ADDR_MAX)
+>> +			rtt = alloc_rtt(mc);
+>> +		if (rtt == PHYS_ADDR_MAX)
+>> +			return -ENOMEM;
+>> +
+>> +		ret = realm_rtt_create(realm, ipa, level, rtt);
+>> +		if (ret < 0)
+>> +			break;
+>> +
+>> +		if (RMI_RESULT_STATUS(ret) == RMI_ERROR_RTT &&
+>> +		    RMI_RESULT_DATA_LEVEL(ret) == level - 1) {
+>> +			/* The RTT already exists, reuse the granule at the next level. */
+>> +			ret = 0;
+> 
+> I'd be tempted to do this slightly differently to avoid the 'I'm fine reset the error code'
+> that is going on here. With an extra return code variable for the one that is
+> a long rather than an int.
+> 
+> 		result = realm_rtt_create(realm, ipa, level, rtt);
+> 		if (result < 0) {
+> 			ret = result;
+> 			break;
+> 		}
+> 
+> 		if (RMI_RESULT_STATUS(ret) == RMI_ERROR_RTT &&
+> 		    RMI_RESULT_DATA_LEVEL(ret) == level - 1) {
+> 			/* The RTT already exists, reuse the granule at the next level. */
+> 			continue;
+> 		}
+> 
+> 		
+> 
+> 		
+>> +			continue;
+>> +		}
+>> +
+>> +		if (ret) {
+>> +			WARN(1, "Failed to create RTT at level %d: %ld\n",
+>> +			     level, ret);
+>> +			ret = -ENXIO;
+>> +			break;
+>> +		}
+>> +		rtt = PHYS_ADDR_MAX;
+>> +	}
+>> +
+>> +	if (rtt != PHYS_ADDR_MAX)
+>> +		free_rtt(rtt);
+>> +
+>> +	return ret;
+>> +}
+>> +
+>> +static int realm_unmap_cache_topup(struct kvm *kvm,
+>> +				   struct kvm_mmu_memory_cache *mc,
+>> +				   unsigned int needed, bool *lock_dropped)
+>> +{
+>> +	int ret;
+>> +
+>> +	*lock_dropped = false;
+> 
+> Why not set that in the if?   Maybe this code gets modified later and
+> this makes more sense, but right now it seems like confining it
+> to path where we return with it set to this would be cleaner.
+> 
+>> +	if (kvm_mmu_memory_cache_nr_free_objects(mc) >= needed)
+>> +		return 0;
+>> +
+>> +	lockdep_assert_held_write(&kvm->mmu_lock);
+>> +	write_unlock(&kvm->mmu_lock);
+>> +	ret = __kvm_mmu_topup_memory_cache(mc, KVM_PGTABLE_LAST_LEVEL, needed);
+>> +	write_lock(&kvm->mmu_lock);
+>> +
+>> +	*lock_dropped = true;
+>> +	return ret;
+>> +}
+>> +
+>> +static void realm_unmap_shared_range(struct kvm *kvm,
+>> +				     unsigned long start,
+>> +				     unsigned long end,
+>> +				     bool may_block,
+>> +				     struct kvm_mmu_memory_cache *mc)
+>> +{
+>> +	struct realm *realm = &kvm->arch.realm;
+>> +	unsigned long rd = realm->rd_phys;
+>> +	unsigned long next_addr, addr;
+>> +	unsigned long shared_bit = BIT(realm->ia_bits - 1);
+>> +
+>> +	if (start >= end)
+>> +		return;
+>> +
+>> +	/*
+>> +	 * Callers may pass either an IPA range or its shared alias. Add the
+>> +	 * shared bit only for the former. Use addition so an exclusive end at
+>> +	 * shared_bit advances to the end of the IPA space.
+>> +	 */
+>> +	if (start < shared_bit) {
+>> +		start += shared_bit;
+>> +		end += shared_bit;
+>> +	}
+>> +
+>> +	for (addr = start; addr < end; addr = next_addr) {
+>> +		long ret;
+>> +
+>> +		ret = rmi_rtt_unprot_unmap(rd, addr, end, RMI_ADDR_TYPE_NONE,
+> 
+> Similar comment on rd not adding much to the one below.
+> 
+>> +					   0, &next_addr, NULL, NULL);
+>> +		if (WARN_ON(ret < 0))
+>> +			return;
+>> +
+>> +		switch (RMI_RESULT_STATUS(ret)) {
+>> +		case RMI_SUCCESS:
+>> +			break;
+>> +		case RMI_ERROR_RTT: {
+>> +			int err_level = RMI_RESULT_DATA_LEVEL(ret);
+>> +			int level = find_map_level(realm, addr, end);
+>> +
+>> +			if (WARN_ON(err_level < realm->start_level ||
+>> +				    err_level > KVM_PGTABLE_LAST_LEVEL))
+>> +				return;
+>> +
+>> +			if (err_level >= level) {
+>> +				/* Nothing present, so skip */
+>> +				next_addr = ALIGN(addr + 1,
+>> +						  kvm_granule_size(err_level));
+>> +				break;
+>> +			}
+>> +
+>> +			ret = realm_create_rtt_levels(realm, addr, err_level,
+>> +						      level, mc);
+>> +			if (!ret) {
+> 
+> Possibly similar comment to below, though in this case what is good and what
+> is bad is less obvious. I'd still keep to handling the function call failed
+> out of line pattern though.
+> 
+>> +				/* Retry with the RTT levels in place. */
+>> +				next_addr = addr;
+>> +				break;
+>> +			}
+>> +			WARN_ON(ret != -ENOMEM);
+>> +
+>> +			/* Splitting failed; unmap the entire existing block. */
+>> +			next_addr = ALIGN_DOWN(addr, kvm_granule_size(err_level));
+>> +			end = max(end, next_addr + kvm_granule_size(err_level));
+>> +			break;
+>> +		}
+>> +		default:
+>> +			WARN_ON(1);
+>> +			return;
+>> +		}
+>> +
+>> +		if (may_block)
+>> +			cond_resched_rwlock_write(&kvm->mmu_lock);
+>> +	}
+>> +}
+>> +
+>> +static void realm_unmap_private_range(struct kvm *kvm,
+>> +				      unsigned long start,
+>> +				      unsigned long end,
+>> +				      bool may_block,
+>> +				      struct kvm_mmu_memory_cache *mc)
+>> +{
+>> +	struct realm *realm = &kvm->arch.realm;
+>> +	unsigned long rd = realm->rd_phys;
+>> +	unsigned long next_addr, addr;
+>> +	bool try_topup = may_block;
+>> +	long ret;
+>> +
+>> +	for (addr = start; addr < end; addr = next_addr) {
+> 
+> Given kernel is starting to move with the times you could do
+> 
+> 	for (unsigned long addr = start; addr < end; addr = next_addr) {
+> 
+> to make the loop variable scope explicit.
+> Doesn't buy you that much in this particular case so up to you.
+> 
+>> +		unsigned long out_range;
+>> +		unsigned long flags = RMI_ADDR_TYPE_SINGLE;
+>> +		/* TODO: Optimise using RMI_ADDR_TYPE_LIST */
+>> +
+>> +		ret = rmi_rtt_data_unmap(rd, addr, end, flags, 0,
+>> +					 &next_addr, &out_range, NULL);
+> Maybe it changes in later patches, but if not I'd do
+> 
+> 		ret = rmi_rtt_data_unmap(realm->rd_phys, addr, end, flags, 0,
+> 
+> as the local variable rd isn't adding much.  Not important though.
+> 
+>> +		if (WARN_ON(ret < 0))
+>> +			return;
+>> +
+>> +		switch (RMI_RESULT_STATUS(ret)) {
+>> +		case RMI_SUCCESS:
+>> +			ret = undelegate_range_desc(out_range);
+>> +			if (WARN_ON(ret))
+>> +				return;
+>> +			break;
+>> +		case RMI_ERROR_RTT: {
+>> +			int err_level = RMI_RESULT_DATA_LEVEL(ret);
+>> +			int level = find_map_level(realm, addr, end);
+>> +
+>> +			if (WARN_ON(err_level < realm->start_level ||
+>> +				    err_level > KVM_PGTABLE_LAST_LEVEL))
+>> +				return;
+>> +
+>> +			if (err_level >= level) {
+>> +				/* Nothing present, so skip this RTT entry. */
+>> +				next_addr = ALIGN(addr + 1,
+>> +						  kvm_granule_size(err_level));
+> 
+> It is new code, if the relevant maintainers aren't fussy I'd go a bit longer to
+> have code like this on one line.  Trivial though so up to you.
+> 
+>> +				break;
+>> +			}
+>> +
+>> +			if (try_topup) {
+>> +				bool lock_dropped;
+>> +
+>> +				if (realm_unmap_cache_topup(kvm, mc,
+>> +							    level - err_level,
+>> +							    &lock_dropped))
+>> +					try_topup = false;
+>> +				if (lock_dropped) {
+>> +					/* Retry the RTT walk with mmu_lock held. */
+>> +					next_addr = addr;
+>> +					break;
+>> +				}
+>> +			}
+>> +
+>> +			ret = realm_create_rtt_levels(realm, addr, err_level,
+>> +						      level, mc);
+>> +			if (!ret) {
+> 
+> Whilst I can see you did this for line length, I'd have just gone long and kept
+> the good path inline and bad path out of line. Mixing if (ret) and if (!ret)
+> adds some to the review complexity a tiny bit.
+> 
+> 			if (ret) {
+> 				/* A failed split cannot leave the backing pages mapped. */
+> 				KVM_BUG_ON(1, kvm);
+> 				next_addr = ALIGN_DOWN(addr, kvm_granule_size(err_level));
+> 				end = max(end, next_addr + kvm_granule_size(err_level));
+> 				break;
+> 			}
+> 
+> 			next_addr = addr;
+> 			break;
+> 
+>> +				next_addr = addr;
+>> +				break;
+>> +			}
+>> +
+>> +			/* A failed split cannot leave the backing pages mapped. */
+>> +			KVM_BUG_ON(1, kvm);
+>> +			next_addr = ALIGN_DOWN(addr, kvm_granule_size(err_level));
+>> +			end = max(end, next_addr + kvm_granule_size(err_level));
+>> +			break;
+>> +		}
+>> +		default:
+>> +			WARN_ON(1);
+>> +			return;
+>> +		}
+>> +
+>> +		if (may_block)
+>> +			cond_resched_rwlock_write(&kvm->mmu_lock);
+>> +	}
+>> +}
+> 
+>> diff --git a/drivers/firmware/arm_rmm/rmi.c b/drivers/firmware/arm_rmm/rmi.c
+>> index 77255a90e0a6..a9f42c9a4f79 100644
+>> --- a/drivers/firmware/arm_rmm/rmi.c
+>> +++ b/drivers/firmware/arm_rmm/rmi.c
+>> @@ -11,7 +11,6 @@
+>>  #include <linux/slab.h>
+>>  
+>>  #include <asm/memory.h>
+>> -#include <asm/pgtable-hwdef.h>
+>>  
+>>  /* RMM v2.0 defines RmiFeatureRegister0 to RmiFeatureRegister4. */
+>>  static unsigned long rmi_feat_reg_cache[5] __ro_after_init;
+>> @@ -183,15 +182,6 @@ int rmi_free_delegated_page(phys_addr_t phys)
+>>  }
+>>  EXPORT_SYMBOL_GPL(rmi_free_delegated_page);
+>>  
+>> -/*
+>> - * Convert the RmiAddrBlockSize to actual size. This is used in RmiDonateReq
+>> - * and RmiAddrRangeDesc*.
+>> - */
+>> -static unsigned long rmi_addr_block_size_to_bytes(unsigned long block_size_fld)
+>> -{
+>> -	return BIT(ARM64_HW_PGTABLE_LEVEL_SHIFT(3 - block_size_fld));
+>> -}
+> 
+> I suppose it doesn't matter that much as it's small but I'd have
+> preferred code move in a separate patch from more substantial changes.
+> I know not everyone agrees with that approach to splitting patches though
+> and its not my bit of the tree to be fussy about this!
+> 
+>> -
+>>  /*
+>>   * free_addr_range: Free memory described by the address range entry, which may
+>>   *		    be partially consumed by RMM.
+>> diff --git a/include/linux/arm-rmi-cmds.h b/include/linux/arm-rmi-cmds.h
+>> index a84e50ac851c..1a885f1017df 100644
+>> --- a/include/linux/arm-rmi-cmds.h
+>> +++ b/include/linux/arm-rmi-cmds.h
+>> @@ -13,8 +13,16 @@
+>>  #include <linux/string.h>
+>>  #include <linux/types.h>
+>>  
+>> +#include <asm/pgtable-hwdef.h>
+>> +
+>>  #define RMI_MAX_ADDR_LIST	256
+>>  
+>> +/* Convert the block size used by RmiDonateReq and RmiAddrRangeDesc. */
+>> +static inline unsigned long rmi_addr_block_size_to_bytes(unsigned long block_size)
+>> +{
+>> +	return BIT(ARM64_HW_PGTABLE_LEVEL_SHIFT(3 - block_size));
+>> +}
+>> +
+>>  struct rmi_sro_state {
+>>  	struct arm_smccc_1_2_regs regs;
+>>  	int addr_count;
+> 
+
