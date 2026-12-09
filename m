@@ -1,103 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826635;
-	b=JQDxf6cmyEv5PbiCK2bvvmu6tt+FIQYFS0E2ZVHqqFgVxUJlRA2q0bjUkPqgCI5MOxt9
-	 ngUu5JQ8lYcUM6XvewaHwLS14KwEmr0q/fW3ZSoZxDK+SL29auX1VtnzXSjBxm5zGc/LL
-	 sgAfni0JBocbv+fWDBU7qkY0oqRx4kwvphl7qoLCCu+tuYn2US7zejLiGbuEPaOKWPJut
-	 wnoGb8iUO4eo4rluCBwWQCqV4KClKMijycmKc1DOjIyUIhIDIa8P/6kXmZGLdiM7GSfX7
-	 8TxtWr6EX/KGnMzzWFeUqkzDgEXhQMA5UTqAM6xPb9jDHWR9INQfrUt+nAHm/4Bv3Nw==
+	t=1796826933;
+	b=gKAAL9ipjhnTbnjaKVdKNBpnOViKmZV57SzL62YwNDveszEqqguquSvHjLzETrqAM7b3
+	 GqmYuV0Kxsq9McmZZIuMyDWY/VtJCg5hiN7iNv8mk3eB5hjGPm4AZWshc+y7c3ft+kLgR
+	 3mFfN5k8UdOGApUmJ+KNQk068YrU+HuvKjaxsHVAZabwOLajiltlwatbs1Br9rPNcFaTi
+	 hBPeqF9jgKh4MoSgrOKomOKCjC3o0KpWuyP4yw/p98js30UeW9pOHfz4qf2yyN3w95kNs
+	 j8fknpHO5EYhZgab+c2sVyg+AkRGGFQXl00weEVud/I1VlJ52PAalXPwtFJb+vufgwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826635;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826933;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=FA4u8t0ksrRm78SY34Y63bc9Rk9IGR8gYYm16wfGNqw=;
-	b=PHlXjCNe6UQ6fsGnZf+MyjxdpQ/FcpHFQ2mwpsEWG79w4yVWxBLUm9AEOq8nZUAIK2Lc
-	 HrxxBtdVzFEVmOaJlUxaTDmjZJlOqYiJT6VITQSr6O/xpDj6tAFHr59kC/Qep/5ekQ0Em
-	 zuechSsyTv9X1o8Q5rHIazPsMcmHKfFwFZMOPPEfVEINXghGIgH4DPu9jHewY9+SKuhvA
-	 oockhdxSA3wBYXlsGxI8M0PHZDFBvJMGtqOVEs0xHIEn7DFJi1xvA94UdZirvuNOyT3ss
-	 BhidL4tKGrycysU+xSneEpOIPI/UErYRckFEKJUrx4kJuBu/zo0nlQY6l6g2+f5LhCQ==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UFmObGychn1l0AFZjhOmgPQ/Aw46m8MUotzL2m7fSjI=;
+	b=ov8pSYc1FvC2eZqhTYxoLPGud7e3O8T0B8AiLl7w8T/bAgquWLd6AdzElLtoy0bYsgiC
+	 0AKeWjLLg0X9Ck03q47pcUDCmcA/nx+9qIcpMm8Mqn1LqJA58Cp1+XS7xRiFEA0NTvpsU
+	 rg3+oiaWV8wnpv0RIKCHfPwK2QkHoQie078A1/pXd6k3xTL9ga+qKIwbR3mMGs83fJ4LD
+	 f1cR2MNEzt1MVR5BZpASxJmPXOvBUT4INScrzIArzLLc2wnPHRs7iwJu+81ktP9c82rxM
+	 z/pE7OF/sSO3P/OsAi9w3CHV0YD+jgrtPximktmfKS9GkZoPXReaHEdxFkOAxuEwFOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EzjUC15u;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=XgEj8CsQ;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B34606A31D
-	for <linux-coco@lists.linux.dev>; Wed,  9 Dec 2026 14:30:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6B34606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98974606A32F
+	for <linux-coco@lists.linux.dev>; Wed,  9 Dec 2026 14:35:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98974606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EzjUC15u
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so1413478c88.1
-        for <linux-coco@lists.linux.dev>; Wed, 09 Dec 2026 06:30:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=XgEj8CsQ
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so840156f8f.1
+        for <linux-coco@lists.linux.dev>; Wed, 09 Dec 2026 06:35:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796826634; x=1797431434; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FA4u8t0ksrRm78SY34Y63bc9Rk9IGR8gYYm16wfGNqw=;
-        b=EzjUC15uYo2ftUBUbuMD/vYpAJAh8w4xcEDQJhrghMafa29l5zzTN+w46/4tYYSVda
-         M+5D6+RSQjQqqb+jYntPxXhZIj8NT70CVNGqIilQGFNmY18bvvTZF5FAqP07CnvGu0u/
-         nEEilycWDwhYRYJDyRtAMqdjFq95J8BTC/m6CEYJy9Y8DKYDsEyE1M2bj7b6CTY2NPHo
-         1rtZff5R66kxM1xXUfZyqP3OplBN9zFgT2NIjlU0hJjI0zjpc5nWQ/PAt1fBp+y2kDsU
-         KdtYBmgsSIZyw0GMnnlbpMyeNUosSztGHEYJ5BSWccGnmQT6A8CJupP7RlKVpcIkJ3di
-         uGIg==
+        d=suse.com; s=google; t=1796826931; x=1797431731; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+         :content-language:from:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=UFmObGychn1l0AFZjhOmgPQ/Aw46m8MUotzL2m7fSjI=;
+        b=XgEj8CsQK9RNyZdwxTpcYRJaEvC8eYaF8ml4HkeH1FbVCNnT5S7NkAYUPXsBUQqSxg
+         TNHsDlvt0MSPwGfjvKx5LjoUylWMZ3mUFqcGVAFFXWvaPMpMW7ILVN0g7neOtHUokSIy
+         dhDZ7SBdnpuck9izLJv9/rbeTS4VdSROXsgt2jgvdqH0qTWvPpCWlQ30L20JIdZenLd+
+         QoFkGrOg57LWMh6FgzoAdvuoHY59xecZKTY33j5AKJs3FbQYlNysN+3wijzAbO53IRi7
+         aFrwGV5bJqiaGlxVFMonGgi5tlmrIRTXKF+MjMI97T/ssyMvC6eLAo2M5uvuZjMf3QUI
+         aHjw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796826634; x=1797431434;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FA4u8t0ksrRm78SY34Y63bc9Rk9IGR8gYYm16wfGNqw=;
-        b=iWrOlTErOec9kA1/u/8pLW/e19qMcciweQGUkLc4sCCb+fuM+AbowolwfSo1M10I58
-         5HF8EDKzXj8Xv3Lk1Tc/59bhqiqLZf84Zc7r97iTYIA/IodhhOvlVYV8AChqdljRUgx/
-         fTH5nigwmu9tq/3iR9h4458NDxRD1S/Ce5ktK6X4NSBnqj6PU/twvQX4q6wYONYlRb9b
-         3X1jwbOK5EKPZ+rbV9vzQ15pQQrYbPiF+uULSS2dHH4Bc4rMz/IanK9rP/U9PQ6pWE/A
-         4WT56fR60IjP2us/nqX7m4apCu9xcN0CIVU0xqiI7qOtTSP++LQVy7Lebf+HYk+6JbCZ
-         TD7A==
-X-Forwarded-Encrypted: i=1; AL+hErF2Lw9I0V0StgN/j6dfqRd9Do9sz2Li3wYvf+xUukwJmzVELip7mIW3D2ad420T/vPlTFhbNZ87IrvG@lists.linux.dev
-X-Gm-Message-State: AB4q+uF18ViPtWtspk/SWCTFDZLCrlX2jn3H+OGCnZSyayhsrMeOKX4f
-	l947c93/hZOcnd8y+Fpbzpd1LJuQg9OV386polt0FL/2NqJA+6JKg6zi
-X-Gm-Gg: AZFdTZdldWLUF7WNQU9JeyQfGeS4YxUnGUV6PGQuEJ90f5ZKkjDYlkKhfnJAlDdz1YC
-	06ybVqyLrudyCA0MFe6beXwnK3lahMXsOFgwGUfZUC0WAuDXF1t1U3CB/EchKcv/e2BGLV1TCLq
-	Z7xE2JQWSZlwOcaEV7U7ZfKtEPZ5U2moXh9qR0OIZ9KlBgRZheGRUE3TVo5DJ2UKkNoRoTK1vsr
-	WPsD7QzaWov1cbklGiA6/4ezXxO3ceThnpWQAIXw1FQ8ZENqMqybyDJCa33mMqHq2ZPPxDb0hx9
-	mM0cwMf1bF/cPsbvqx5ZErV5VuMUze6iPv+N/xBqmm4XwVjZ/HIP/vIN+nfGfmgvli+PfQDkOfR
-	utFZVFchKYEU9QjuotDRe0aNEqfRGQLNrh8opNbx64Ek3JNKw4OcopS9tnI5k9RD/FQH8mCZ+bD
-	Hd5ykBhshQhRjhs7zrjriloNPnFWSSfWc1LmxtCddOR0fwFRFEWs7ShQlF7UdR/aTIgauFeMiff
-	EQVTzRLk2qHpfOLU0KKV0LZs59SpvqVfEJK/ZCMTupBt0Ug1HLPsVDP4HDFmRkq1BRvxNhJIqbD
-	KtpSdNgA7NDl2T5y3Yd1ZoWu8v06xB+QOYy1G1qzMEhZ+ihoL7M=
-X-Received: by 2002:a05:693c:40c2:b0:387:43db:4d5 with SMTP id 5a478bee46e88-389bc42d827mr3168409eec.2.1796826633582;
-        Wed, 09 Dec 2026 06:30:33 -0800 (PST)
-Received: from appleA3448 ([192.220.16.113])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef98e94sm8410160eec.20.2026.12.09.06.30.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:30:33 -0800 (PST)
-From: Yuhan Ren <kh05ifr4nd98@gmail.com>
-X-Google-Original-From: Yuhan Ren <Kh05ifr4nD98@gmail.com>
-To: Vitaly Kuznetsov <vkuznets@redhat.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Sean Christopherson <seanjc@google.com>,
-	x86@kernel.org,
-	kvm@vger.kernel.org,
-	linux-coco@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] x86/kvmclock: Leak pages on set_memory_decrypted() failure
-Date: Wed,  9 Dec 2026 09:30:28 -0500
-Message-ID: <20261209143028.98307-1-Kh05ifr4nD98@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <kup8q1y1wqu.fsf@vkuznets-thinkpadx1carbongen12.rmtcz.csb>
-References: <20261208162436.76514-1-kh05ifr4nd98@gmail.com> <kup8q1y1wqu.fsf@vkuznets-thinkpadx1carbongen12.rmtcz.csb>
+        d=1e100.net; s=20260707; t=1796826931; x=1797431731;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+         :content-language:from:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=UFmObGychn1l0AFZjhOmgPQ/Aw46m8MUotzL2m7fSjI=;
+        b=C0vm53cEPSovpcNiRdOxuxbM0kKdt+OFY/ZoRtID3VrS9GU1SNO3L5kTmqbNSK9M3N
+         +OivKpNqS3nb510PAvESpuIlO2FavbPMf6JdszoVRqFwhXw4Z2uiHYJcKPu8QAw03a9e
+         uQ5Dg9N3QQp4HPbYa2/mo5+3jOrB97XMjphJuxo+4YBRojyxBPw8nZ2W5zYn/T9MXUA0
+         WeO2zLZbTdxv+Poqd8hTBVNdGyGRMCmzsV/9gRcBeAcBARicf4x127s8i/R8qETWXUKW
+         UNOUIilL7aAf7SkLipxpxPw+d1fg1QGaG1E7RwRC8XLCY3/dnAifQC0PrguEs9MSEfoh
+         BGbQ==
+X-Forwarded-Encrypted: i=1; AL+hErGHd61k/sQ064IIlEUHz2wFIUg2TY13+rImoIxfQtE7Yn00KW7tFSkIZXggSBl3ZMAVX7PnDha/kXh3@lists.linux.dev
+X-Gm-Message-State: AB4q+uEaxaSnNq5mQ9RzayCA6p9UUiJuqNDH3yJ83K3JmdrerjiKFVa5
+	x2GcWn9o0/v969eZbIe3YcfzMZEiPla+I9AtJzmQ8cC2a6G5lXESrpgoXaK64EAuBAE=
+X-Gm-Gg: AZFdTZfWJEPzdPBjvcXGGO5YSmng+04hOJAwuzD3sKnQbUS/0QYPHGzm82GAE2FKkhv
+	7gIQYx+Q5y6rGDRvIMdomIIN7ysOYBntNRPoa9NbR3+AbXg1bQn9PILS9fdpGMoeLRj4xdL3HvS
+	zeIWWwA/5O/NKyrz1n3qmvPNzq2/GsH9hJCYkbHrA6pVR7M81zSejjGSpUEsMr+/YXpY03h99PC
+	lYCtEGBsi6mnXS+l4H+933LSOWeVw/TgNnveCe5/7g2d5dGJM51cXUs0iuAdusClbBxzv2ycyKY
+	60QCvrWgUXVlTOQvdtnyxadjrc7evjGp7oIcM72buM4qeW9J9xY5ZlBcLxAhl6qRCJdRZfq+wdM
+	GFSJC8xbkklLMEZjXuCkd9VCyNfQfA1sBeIxYLnxwPWTGVVU19Peo+BOgiMWFDlRWH1uQMam2/g
+	IMDpRoKBVzA6sedks8gmTO4esQyjS9d7KkmFq6q+roTlnMZPmUeh+KaeApj030jCEDnjq2E1Dw9
+	Nmo2LoVZmMOLx/tMYAJWiUNReJZ43oCQgLg7En3zoEEuXjp4lID1sVh4xVlgK54EnkQfkKIt7Tr
+	KmGLW6l48dWWC5SZcqp+LJe5ceDhOFNKHkVvNMC3nY13RaXzXB6n
+X-Received: by 2002:a5d:584d:0:b0:4b6:28a0:2b2c with SMTP id ffacd0b85a97d-4e047fecdb6mr5405768f8f.21.1796826930883;
+        Wed, 09 Dec 2026 06:35:30 -0800 (PST)
+Received: from [192.168.0.20] (nborisov.ddns.nbis.net. [85.187.216.251])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e028671555sm6329526f8f.25.2026.12.09.06.35.29
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 06:35:30 -0800 (PST)
+Message-ID: <4278bd1e-53b5-4acb-8c49-b6788f7696ea@suse.com>
+Date: Wed, 9 Dec 2026 16:35:28 +0200
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -107,27 +92,229 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/8] x86/virt/tdx: Add interface to generate a Quote
+To: Peter Fang <peter.fang@intel.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org,
+ linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+ Xu Yilun <yilun.xu@linux.intel.com>, Jason Gunthorpe <jgg@nvidia.com>,
+ Tony Lindgren <tony.lindgren@linux.intel.com>, Chao Gao
+ <chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>,
+ Binbin Wu <binbin.wu@linux.intel.com>, Sohil Mehta <sohil.mehta@intel.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Kishen Maloor <kishen.maloor@intel.com>,
+ Elena Reshetova <elena.reshetova@intel.com>
+References: <20261204182022.324230-1-peter.fang@intel.com>
+ <20261204182022.324230-2-peter.fang@intel.com>
+From: Nikolay Borisov <nik.borisov@suse.com>
+Content-Language: en-US
+Autocrypt: addr=nik.borisov@suse.com; keydata=
+ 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
+In-Reply-To: <20261204182022.324230-2-peter.fang@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-From: Yuhan Ren <kh05ifr4nd98@gmail.com>
 
-On Wed, Dec 09, 2026 at 01:09:29PM +0100, Vitaly Kuznetsov wrote:
-> Another idea here is to do the same thing alloc_dma_pages() does: try
-> encrypting pages back and then only leak them if encryption
-> fails. (Maybe we can have an API which does this combo?)
 
-Thanks for the review. I did confirm this live on v7.4-rc6 in a TDX 1.5
-guest (possible_cpus=65, failing the kvmclock MapGPA with EINVAL):
-unpatched hands the still-shared page back to buddy where SLAB picks it
-up, and the patch keeps it out of circulation.
+On 4.12.26 г. 20:18 ч., Peter Fang wrote:
+> During TDX attestation, the TDX guest asks the host for a signed,
+> verifiable report (a "Quote"). With the quoting extension, the TDX
+> module generates the Quote and returns it in host pages.
+> 
+> Provide an interface for it. The SEAMCALL (TDH.QUOTE.GET) takes the host
+> pages in a custom linked list format. Each node is a page-sized array
+> holding the physical addresses of these pages. The last entry in a node
+> is the 'next' pointer. See [1] for details.
+> 
+> Each Quote request needs its own session in the TDX module. Only a
+> limited number of sessions are available. Let KVM manage the sessions by
+> assigning a session ID and a Quote buffer to each request. This avoids
+> resource sharing between these requests.
+> 
+> [1] Intel TDX Module ABI specification, Section "Physical Memory
+>      Management Types"
+> 
+> Signed-off-by: Peter Fang <peter.fang@intel.com>
+> ---
+> v3:
+>   - Redesign the interface. Drop the global Quote buffer and its mutex,
+>     and let KVM pass in the Quote buffer pages. [Sean, Dave, Rick, Tony]
+>   - Use kmalloc() for the linked list nodes, plus cleanups. [Nikolay]
+>   - Take a session ID so KVM can generate Quotes concurrently.
+>   - Drop DEFAULT_QUOTE_ID and use [63:32] = 0 for the default quote type.
+> ---
+>   arch/x86/include/asm/tdx.h  |  4 ++
+>   arch/x86/virt/vmx/tdx/tdx.c | 96 +++++++++++++++++++++++++++++++++++++
+>   arch/x86/virt/vmx/tdx/tdx.h |  1 +
+>   3 files changed, 101 insertions(+)
+> 
+> diff --git a/arch/x86/include/asm/tdx.h b/arch/x86/include/asm/tdx.h
+> index 89e7628796b00..22946d910a6f2 100644
+> --- a/arch/x86/include/asm/tdx.h
+> +++ b/arch/x86/include/asm/tdx.h
+> @@ -202,6 +202,10 @@ u64 tdh_mem_page_remove(struct tdx_td *td, u64 gpa, enum pg_level level, u64 *ex
+>   u64 tdh_phymem_cache_wb(bool resume);
+>   u64 tdh_phymem_page_wbinvd_tdr(struct tdx_td *td);
+>   u64 tdh_phymem_page_wbinvd_hkid(u64 hkid, kvm_pfn_t pfn);
+> +int tdx_quote_generate(struct tdx_td *td, u16 session_id,
+> +		       struct page *report_page, u64 report_size,
+> +		       struct page **quote_pages, u64 quote_buf_size,
+> +		       u64 *quote_size, u64 *seamcall_err);
+>   #else
+>   static inline void tdx_init(void) { }
+>   static inline u32 tdx_get_nr_guest_keyids(void) { return 0; }
+> diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
+> index dbe17a136dced..39f280190b73d 100644
+> --- a/arch/x86/virt/vmx/tdx/tdx.c
+> +++ b/arch/x86/virt/vmx/tdx/tdx.c
+> @@ -2529,6 +2529,102 @@ void tdx_free_control_page(struct page *page)
+>   }
+>   EXPORT_SYMBOL_FOR_KVM(tdx_free_control_page);
+>   
+> +static u64 tdx_quote_get(struct tdx_td *td, u16 session_id,
+> +			 struct page *report_page, u64 report_size,
+> +			 u64 *quote_hpa_list, u64 quote_buf_size,
+> +			 u64 *quote_size)
+> +{
+> +	struct tdx_module_args args = {
+> +		.rcx = tdx_tdr_pa(td),
+> +		/* RDX[63:32] == 0 means the TDX module picks the quote type. */
+> +		.rdx = session_id,
+> +		.r8 = page_to_phys(report_page),
+> +		.r9 = report_size,
+> +		.r10 = __pa(quote_hpa_list),
+> +		.r11 = quote_buf_size,
+> +	};
+> +	u64 r;
+> +
+> +	do {
+> +		r = seamcall_ret(TDH_QUOTE_GET, &args);
+> +	} while (r == TDX_INTERRUPTED_RESUMABLE);
+> +
+> +	*quote_size = args.rcx;
+> +
+> +	return r;
+> +}
+> +
+> +#define HPAS_PER_NODE			(PAGE_SIZE / sizeof(u64))
+> +
+> +/*
+> + * Convert a local report to a remotely verifiable quote. The caller
+> + * allocates a free session ID.
+> + *
+> + * Returns 0 on success, -ENOMEM on allocation failure, or -EIO if the
+> + * SEAMCALL fails, with the TDX module's error code in seamcall_err.
+> + */
+> +int tdx_quote_generate(struct tdx_td *td, u16 session_id,
+> +		       struct page *report_page, u64 report_size,
+> +		       struct page **quote_pages, u64 quote_buf_size,
+> +		       u64 *quote_size, u64 *seamcall_err)
+> +{
+> +	int num_quote_pages, num_nodes, ret = 0;
+> +	u64 *node_head, *node_entry;
+> +	u64 r;
+> +
+> +	/*
+> +	 * Pass the quote buffer to the TDX module as an HPA linked list. Each
+> +	 * node holds 4KB page HPAs and the last entry points to the next node.
+> +	 */
+> +	node_head = kmalloc(PAGE_SIZE, GFP_KERNEL);
+> +	if (!node_head)
+> +		return -ENOMEM;
+> +
+> +	node_entry = node_head;
+> +	num_quote_pages = PFN_UP(quote_buf_size);
+> +	num_nodes = 1;
+> +
+> +	/* Populate the linked list. Allocate new nodes as needed. */
+> +	for (int i = 0, pages = 0; pages < num_quote_pages;
+> +	     i = (i + 1) % HPAS_PER_NODE) {
+> +		if (i == HPAS_PER_NODE - 1) {
+> +			u64 *new_node = kmalloc(PAGE_SIZE, GFP_KERNEL);
+> +
+> +			if (!new_node) {
+> +				ret = -ENOMEM;
+> +				goto out_free_nodes;
+> +			}
+> +
+> +			/* Write the 'next' pointer. */
+> +			node_entry[i] = __pa(new_node);
+> +			node_entry = new_node;
+> +			num_nodes++;
+> +			continue;
+> +		}
+> +
+> +		node_entry[i] = page_to_phys(quote_pages[pages]);
+> +		pages++;
+> +	}
 
-I tried the alloc_dma_pages() retry-encrypt idea on the same TDX boot
-too -- set_memory_encrypted() does flip the PTE back, though tdx.c's
-nr_shared ends up off by one (32767 vs 32768 shared PTEs) because
-tdx_enc_status_change_finish() skips the add on decrypt failure but
-still subtracts on re-encrypt. A shared helper would want that sorted
-out first, so keeping the one-shot __init kvmclock path as a plain leak
-seems cleaner, at least for now.
+How about this:
 
-Regards,
-Yuhan
+     14         for (int i = 0, slot = 0; i < num_quote_pages; i++, slot++) {
+     13                 if (slot == HPAS_PER_NODE - 1) {
+     12                         // current node is finished, init a new one
+     11                         u64 *new_node = kmalloc(size: PAGE_SIZE, flags: GFP_KERNEL);
+     10
+      9                         if (!new_node) {
+      8                                 ret = -ENOMEM;
+      7                                 goto out_free_nodes;
+      6                         }
+      5
+      4                         /* Write the 'next' pointer. */
+      3                         node_entry[slot] = __pa(new_node);
+      2                         node_entry = new_node;
+      1                         num_nodes++;
+   2627                         slot = 0;
+      1                 }
+      2
+      3                 node_entry[slot] = page_to_phys(quote_pages[i]);
+      4         }
+
+
+<snip>
