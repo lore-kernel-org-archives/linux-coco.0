@@ -1,136 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828314;
-	b=JZasP2nZAdihCKIKmztSVKbwna0jOpuSMpYPpe91yJiouK48uimixv3KK879htue6ycw
-	 25+yclbM967ut0Vuf2vn+1N86xxl/uINerNBUyxhtRrva64F+YL4I8xfdujVYmozJiOJ/
-	 XxrH5YMuEKWj12xWV+vA9ja/WO9LXGIahBb3mzg/EB3gqMXbGIkGqA6+Mivzb2F4RASAp
-	 H9AvuQOYpl7BjfnTObcBZm6j8ojRgDKg2SEza926hXF/t9+/TL1p18k3gK4Q/PYfvNgeA
-	 d6c8HLkpde3p0tU+XssbNYE2Y/cOEpUSzcq+tqikJ3guIIqhmmJC4LgTdQF09JTQUOw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828314;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796828540;
+	b=TWTlhmBAsU4OSM+CXlT57sImGDc+lWLRKz+c4e2m0CJDw02+UgNcW3h8dXKxGjIq7P7J
+	 hv/nmXPA+KSV8GfLweD49NPZhBJdV3uPqrXr+KnzhsUWFaN43l18xesnoHBZIbQrbYLdE
+	 4T3PDzRmLjLPWHfZ0hXohPiqs22c149JgX1PUt4/Rs1ZEejPqOaiYZzYvZ8kWJh+5OcHz
+	 tUI2dR7n/FT+j2xJukF7+0YuxIZMO77oYMtHBgskS4/FpHSxXeihsnMWBlq5NvuEOOSXz
+	 Q8D1/M547gYMwBbHwkG/RNC8zzJ1npV0sPMdEbbndrwyzFtYzqQMXEyXN8UzyArlVmA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828540;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=HyqPFwc4IyArcClY6B0RvuBT8BqueGxSomdofZOzs88=;
-	b=eJ4cJddWhMjUSCS7U6JcYjXZ8nfAS39WlS+tzJ9IGfBM5j88aeD09n2/QoFCvIgxS2TW
-	 hhjERDE6AlDg1q4eUdIYEYeXAZl3Tf5XkhnHTxO/HxuoK0I2kizX7YsjqSDZL7lFvVnbA
-	 xUeziUwtI+ByO8TuH9h1eTja1b/OiubYTx4KJZmSLhdzy6HmHYNTGP/D41eoe3uyJv81V
-	 p3Sb1YPOYQRunb6FpRxlQ6mcBw0qpcMQURRiG7+oXdm0foe6dm55DjgIj1gNPRuUSgcNx
-	 vf36ISLsh3h+IChZlevDyhwpY3CGaab9VHVTzxMBLCpcMzcuzfwabA8SML/5HOBqmUw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=cDcQs+d4;
-	arc=none smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=MYsFCjFGNWt6VnN2292JG+pnjqt6hS8aJwDcorVShBI=;
+	b=wjSACYrQOK4XAj+PggxYGuWddVEc/O6OGfbALkLxJEYjq7OpoPpq/eTGHmLxKeHb4GqD
+	 StYwGUiIjL8ipEBvmfDvk4DUEwq6JIS2Ol3LODFm67tNHGNh7tFSeQOAsDX3PcuqHIM6+
+	 RieFY8uHJR9PF6vy3H/1LXHwvKeTzgQJr6peZ7Kg5BBZxkKN7NHFuMrtlubIZO3z2KtmQ
+	 zDCWVSkxcY0OvyHNhDGpQ3lhsL+6ft0FuzWwO2PwSa/cx8+SpfI8TDhQ3+p7exgdD1JUe
+	 FZ6iG7LwO7WYnYJbzn0Cmhdr1CNkOu1ke6gVOlSLFC8yRUkE5eqtrYf26qFHNrroZcQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mUl+wGCH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06D23606A334
-	for <linux-coco@lists.linux.dev>; Wed,  9 Dec 2026 14:58:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06D23606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C382606A31D
+	for <linux-coco@lists.linux.dev>; Wed,  9 Dec 2026 15:02:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C382606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=cDcQs+d4
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94961bfe1a0so75913985a.3
-        for <linux-coco@lists.linux.dev>; Wed, 09 Dec 2026 06:58:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mUl+wGCH
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67be4f2f4d4so1240449d50.2
+        for <linux-coco@lists.linux.dev>; Wed, 09 Dec 2026 07:02:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796828539; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AKycs2XAs409U3zr9ccNgHBYVfLND/N85/zFS0dn1iXpZv58b2ymfTTFiMN/5+Iqfx
+         K6z1ifNLWMzDbT7WfPkI0RNaagZmR3eRocB4JDJsl/XnQQZ7N3t6LPDsdranduP/c/fz
+         L/EOXQ/veqkCY1umEGz5S7PsXl6S0f3HtGPkOBhRErz+6hDueO4gb9HmnOReGfghLkVT
+         caed0nBXxW642vE0BBHYmEhKg90fdlHx/cn+1O574S+8lpdzv+GPyudkuKu4QG0wMylc
+         fbsY3G3WiWVbsW50OjjdQN4Hm/MTCk5gjPZtG919QbaV6UAHINVGzf4vZdXJhI33jW2U
+         C0AQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=MYsFCjFGNWt6VnN2292JG+pnjqt6hS8aJwDcorVShBI=;
+        fh=mfH6UrtgAWUlYfrS9fZnXMZau047Mn71+T7giRJTBOM=;
+        b=SjhpEdQMBoNFVjNXdl7hl+Z5sy95J32HTeTpcBw7m6I/XcL7gdvkpjcIeI+MamDffa
+         4+BPosy8zb8Cd8o5PzY/9hRDNcJPvZhKDVLhvlVVDL6iIjVd60NGDs8XSqkF93oxyomK
+         vLTZDwYne38fquLNlSlrcv8tKi2BDUDVnbUhCV9/hUgDBO1YYEgQz0cy5feUQ/jY2zp6
+         Bw/fJVFtCJnquEN6oGyFEFJuem3vtvIlBCV9zbaBJjkjbGVsGOV9Nh+GsBx9LJ0K9Tn+
+         iPcyaVI2ZDRggAUI37ujzOJfB3w3FVaTVxccapbsgigPMO/P6cv3BzeGeVGStXE6gKNN
+         Bl8Q==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796828313; x=1797433113; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HyqPFwc4IyArcClY6B0RvuBT8BqueGxSomdofZOzs88=;
-        b=cDcQs+d4qFFVVqf0N/hhNaQWxN1+BnodlUtrmenD6C7wgLuyFYgI7DUvRsgTZIQNjk
-         ubpQdl/jUJsTAOjI/0CFBu24sCcMVPtRALuZrC12Wif5Ea8/JY+RhJmfjA9n4YqRlhJW
-         tF3Gx2WG/3W27OQEqCHa+MVBMqmbJSLXBXkHg7Kmzo5RUmyc/f4uJTTnYd+6VLsltWI0
-         VQCLFUuo0+DjZVDqMSI8ughqSFzGD6RNxX+xCquYhQ6oQoUYzx4DSdClR5Q1pvp9lxsW
-         hRlBcRvHYnJ7HeaPpBNQocnH8O6wnYEkhKmJmMWXuizxrXhwuZtEM2xLdg2WZSeWUDPb
-         MeoA==
+        d=google.com; s=20260707; t=1796828539; x=1797433339; darn=lists.linux.dev;
+        h=content-type:to:subject:message-id:date:mime-version:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=MYsFCjFGNWt6VnN2292JG+pnjqt6hS8aJwDcorVShBI=;
+        b=mUl+wGCH+HI7LC6KtEQvvKi+8Fyo0891Yp2WgcRCT02xIh6HTWYCkcNgksaqOKQHTR
+         vA4z0W0kAKQ6oyhp9Nsh5fCs7d9Y/FD2EZuAojpErRmjY+jHo3AK2lu4LfJZwwWGOw4a
+         t48YBrLD2eS46JluCQDNHM39Og1Oa2IHRnnYNNJTyTezHoWYElqXgbEy8KCoRQMxAPdw
+         8qnlv1cW7UpF9RznC8DuO5IZ65rdcdMxgH2tEbg4lJwrFl9bgP9xzRIX02oXm8/H76rs
+         Jb6xI+0oiYK08k4yUZA90Gkh6aD6J+ujMBR6C0OURXPqRYa7DgEdcgO35x8hHZkkW0H1
+         Qhow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796828313; x=1797433113;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796828539; x=1797433339;
+        h=content-type:to:subject:message-id:date:mime-version:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HyqPFwc4IyArcClY6B0RvuBT8BqueGxSomdofZOzs88=;
-        b=NTS20g2vTujWqL4dZfJYuIAGASDMjfm1K8H8J8hA6/kyX5pOArq6jflkXQgCGOg66c
-         WbNwxVyQphrdDhrO8ZBqHjiykDGNpBGnXg/muwo+hanuj5wbeMORymp9dmVLZEG+/fGF
-         4ycvpCh1etU5JNvgctiKl6cLxnjS8Ib1LTowfsPtBom8dcVQP4a1koTTHv2n2x5CprFw
-         v/EaqekEtro2U6OpbmDEZMdl6omgo25lYrPOVj8oiVCuwBn7HErsZc7BHsXYJ3AjFVop
-         x49hrCGHpYqf1OMj9SyGB7jzwKx4Mo8psotMp9X53KP6Xl5jcDYBCUns1F7C8tDR8UBa
-         75sA==
-X-Forwarded-Encrypted: i=1; AL+hErHyCvXt1+a0hsEGhkrqZ8uDp4OL3zSG0vgRsEOBUYSqqSWJ6aCB9VqVM8qrhTaqv0cLNW/hrXIGOn3O@lists.linux.dev
-X-Gm-Message-State: APuU4Z9WhSZH3EflKJglGlrVARBPUHGksvYBtrhb6BIKb5Q/pl1BhBNX
-	lKTKuSU6kH8iKNfChDNjH7wPJXNCmYmqdkayjhuiZlcvNT34PTIxztWsKpl+2jN+gug=
-X-Gm-Gg: AZFdTZeq6RjZP6W12XPoPVIE14oYHffzBzV5ut14fIJscYwdFkug0fq+Ekzm5SqmZ1B
-	E85LtcGWW5D+Num/abEi1ddkRd8WV29Au93LE1cuGlKaSB8CZKurU/LLd2DpBhGZ/y9vIG2PlMK
-	uHZjToWBjybkQF+aFcO/BUivlarmFwXM1Z4AZwlu5xVQajrWIwDryYZjRVoWHZJbZyrcbwRlAIe
-	8KSM65XpOcbSNwPJkVAoz/7Ez71Or7PIhAtSQAOfpd4+tYLbjntlQ4EN5Jq14uP7U7MUNEt6Rgw
-	4QFlrvvAxgc8LdOGU0qiDkLCVvzD12uWPzzuSQJz7WZO36qJ5QFkqii4Ult49ZuJYUH73pv6Miv
-	zIaXF67D3QcmiVVOMHi2TQesfaa6ktpScEF+Bgd6/TWSJidy8h4l1pyagrt75QrEV919dMCZOEj
-	lU160MNNaeqaoh/nxg0PNLaZ6dbmfhLQ3jT2YuVvnKws+JEYI3MdpQo3Z7a/5mgIaSs0xlNQ2i1
-	G/3egisTidPyBdPSzrHrETMHqUfuq4Hd9B8/FreOwxE/nfg4KI2OkN3gbLF+CI5E/GbKCaZRwmo
-	+ZiR+CSCoMTk1zSjBL0zAM/cBlvwnfF2LDuQpHB6noB4uOy/qfYhNeZgo9z1rjjz0SVogG9CNSQ
-	h83NaGgcA3Pm4YJ84P0XQ/lq0bTEZog==
-X-Received: by 2002:a05:620a:2950:b0:939:2d77:d6a8 with SMTP id af79cd13be357-94ac2f0dbc2mr491639185a.34.1796828312805;
-        Wed, 09 Dec 2026 06:58:32 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac4472c79sm196551385a.35.2026.12.09.06.58.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:58:32 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xbJ7n-000000077Vf-278w;
-	Wed, 09 Dec 2026 10:58:31 -0400
-Date: Wed, 9 Dec 2026 10:58:31 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Tian, Kevin" <kevin.tian@intel.com>
-Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	Alex Williamson <alex@shazbot.org>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Samuel Ortiz <sameo@rivosinc.com>,
-	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
-	Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>,
-	Lu Baolu <baolu.lu@linux.intel.com>
-Subject: Re: [PATCH v10 08/18] iommufd: Add a vDEVICE operation ioctl
- framework
-Message-ID: <20261209145831.GE1074888@ziepe.ca>
-References: <20261125081121.379481-9-aneesh.kumar@kernel.org>
- <SA2PR11MB4844600B28BE9E496F1AE3038C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
- <yq5a1p7y4w3k.fsf@kernel.org>
- <CO1PR11MB48352BF9E5D80789C08B345F8C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
- <20261203160113.GF1074888@ziepe.ca>
- <CO1PR11MB483538DA67A1F219CE2024508C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
- <20261204180444.GK1074888@ziepe.ca>
- <CO1PR11MB4835DF264E9146331CC14A738C572@CO1PR11MB4835.namprd11.prod.outlook.com>
- <20261208010423.GS1074888@ziepe.ca>
- <CO1PR11MB483522F605052D97829C26E98C552@CO1PR11MB4835.namprd11.prod.outlook.com>
+        bh=MYsFCjFGNWt6VnN2292JG+pnjqt6hS8aJwDcorVShBI=;
+        b=AfoFYM5KM68Bcm+68m8NzoYw0ps9CncbMu112XTtInxgsLoRj8x/igyxl6MhGcTgMZ
+         qiVT1+GgoKbKfJwHhhKdkSZ9gGw4aF5Wonngi7rzgYlVkn6cyi14VVQMnOEqiArre3Sl
+         dTSA/Ug86lB9OgjH8p/600i7QlCEK29tmc46gy7aQYblLa+e1AyohjxfSp95lqMg329f
+         vlohvge1eMXOEF51270Cmkk1QKPKdpTJxbm9VGUWPRaYS8ws4+TOnCQM68WY24rJAzHZ
+         ccxhjTH6AO2xYQ/5vJIy1O0e4hoTKDcqpkQFc/GiZ68BHv0uvX4z4SROh7vKTW+Eiq4F
+         bSjw==
+X-Gm-Message-State: APuU4Z9XyJnj4h1n5zWYsb/0+otq6tcr3oahfUbUUyporXK5byPveudH
+	DDJxxdrBQZXL1CF/EA+nShnRH64CABDD3WGlzeO6ZmaUCuuTFrYL9pK45PjeI5OPldSRM0KQgEl
+	uA2NUX/ojW0JnkzqdrUpwZF+BJYQw+90mqeKoOjKS2PVDp1t+niZgchMV4rQ=
+X-Gm-Gg: AZFdTZdHwWWLLpldIoSzDQX0tu0PlbREH3LvGlxVSZv97TzzNcUsvx91jTRSdtnu5Cc
+	M/bhnFVR7Lo/AFsW58bgG6RS88isQf2ZnG2akW625nP53VgWd8Uhly0E9pVL+HLkbwT1ex2jvFx
+	C9FBQ9FbKTV4R17lrP8donm77Pi/lXrrTPGXdV3znkd9No4LflhYIVwsWbJSp+DCdf2FS18mCci
+	wyFBXQj3W6rioe3RtdQlqyN98K9zs2yrxkaRxA+UWLZK0Qh3wpbOz/nkwrrixfHMU2sXGHlwsM+
+	uSCBHO9mbNN9y2+tteuZEmF49CEp5/ebm/91bA8d/5EWctEeZK7Va6djfKS1Amr0mlgc9lLNyWg
+	8+CW9tNRZKsgkWc9lIsv2t0W8ta7J1MxtmKKpTnSrAEpfVMyL8k2STFeKRZRTb4e+k4oW8/4YNk
+	cUQsA/g+GL8aAB
+X-Received: by 2002:a05:690e:a43:b0:679:c916:46eb with SMTP id
+ 956f58d0204a3-6802da59071mr1119692d50.20.1796828536367; Wed, 09 Dec 2026
+ 07:02:16 -0800 (PST)
+Received: from 176938342045 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 9 Dec 2026 07:02:15 -0800
+From: Ackerley Tng <ackerleytng@google.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -140,23 +103,43 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CO1PR11MB483522F605052D97829C26E98C552@CO1PR11MB4835.namprd11.prod.outlook.com>
+Date: Wed, 9 Dec 2026 07:02:15 -0800
+X-Gm-Features: Aa3M54oRHapg-kl_Z5rkjLJjzJgMbsB3dPhGoI2u53ra6IkT--kLdQ5-afPa9rE
+Message-ID: <CAEvNRgHb0iGkL+AYEfmdSc6BmUND0M0DTwUjNPxQFnu07SWZEg@mail.gmail.com>
+Subject: [Invitation] bi-weekly guest_memfd upstream call on 2026-12-10 (2h earlier!)
+To: linux-coco@lists.linux.dev, linux-mm@kvack.org, kvm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 09, 2026 at 05:21:12AM +0000, Tian, Kevin wrote:
+Hi,
 
-> oh this is about the host side. I wonder whether host pci core etc. should
-> be aware of the LOCKED state to prevent inadvertent (not buggy) changes
-> to any locked state as such attempt will move the device to ERROR. there
-> are so many locked PCI config fields which may be touched in various
-> places. I'm not sure it's reliable to rely on the admin to remember not
-> doing any operation involving those paths. Having the core to reject
-> such attempts would be more failsafe.
+Our next guest_memfd upstream call is scheduled for tomorrow, Thursday,
+2026-12-10.
 
-Yeah, maybe it would be a nice to have.
+Please note that tomorrow's call will be *2 hours earlier* than the
+usual slot:
 
-I'm not entirely sure how the host will track the locked/run/error
-state yet either so we have to see
+ - 6:00 - 7:00 AM PST (Portland, GMT-08:00)
+ - 3:00 - 4:00 PM CET (Munich, GMT+01:00)
+ - 10:00 - 11:00 PM CST (China, GMT+08:00)
 
-Jason
+On our agenda:
+
+ - Plan for TDX huge pages (Yan Zhao from Intel)
+
+We'll be using the following Google Meet:
+https://meet.google.com/wxp-wtju-jzw
+
+The meeting notes can be found at [1], where we also link recordings and
+collect current guest_memfd upstream proposals. If you want a Google
+calendar invitation that also covers all future meetings, just write me
+or David a mail.
+
+To put something to discuss onto the agenda, reply to this mail or add
+them to the "Topics/questions for next meeting(s)" section in the
+meeting notes as a comment.
+
+[1] https://docs.google.com/document/d/1M6766BzdY1Lhk7LiR5IqVR8B8mG3cr-cxTxOrAosPOk/edit?usp=sharing
+
+Thanks,
+
+Ackerley
