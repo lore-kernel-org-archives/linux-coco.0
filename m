@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.14
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796795842;
-	b=is9e4Zb2KiKIKmuhS8bOL/WbLmYlBdXvtkCeevXTpiDG0fOP2iryY+K1NRPsX37ChGvR
-	 HfSySSzCcAob6sPGNVSJFAEUhGYk4tT4nlUVWxrdNmI4tkz7pnt3JJmotGMCV/ZwJcXOB
-	 tRVtEnmR+rA/a6ZQw2SccHJrtZHMacBs9IYKoS65esZhKPsUf6asDa4BYVj9r8TTU5fOu
-	 02ugSiusmR5or3SI2v9J1rdpKMS94m3w3ivy2W6pzDy4HTSlk+Lyc/kJc53XlliIue2W9
-	 5/9ZpPs4pJ79/ukldNW9OZGoD8VKm01zOsHjAcmPcgbb/+fjdbbUdf9Q4gH7HNfOrDw==
+	t=1796795845;
+	b=EJdRCBOyqi+wAI2hY7BKp/S3OST9QW9XfzaOjXWB2gOEmEbMMsgxGrE/cVBtfuAi2skv
+	 By7ViaIhNG90ZGyjA6GWzo1obrKz8WEwEpWyHyoc1L35Ro0wVHu01NChJpf43oRWhod8N
+	 e+/XmtD/bAArX+aJT9KkHKuS6n7rlwMGEJyohkxl9kPGQKMahhnd2bFU9hdr7k+Ajxxod
+	 BerP9QTNtTN/K9VXyDNgjcAXfNHLPT2uQP/KigFeHuEvQAG5skAXhEXCvuYtmdR/pIjDe
+	 PTiRROR54sfX4shhFuGywowHBh0LoGTwy/a5iG5q69wXjeatlVU6TdCuqIBnypdlklA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795845;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=J61hnruEG3pBiSkWQVUEMvQhSABmWxfvGnMpfZLNe4Y=;
-	b=L+JfcQbq8qNCGMtn8hacc4cMiECFvfq2NkCa679TV6pgaIJb/LAoZcE5VcYNcPt1OSPc
-	 DDbEe36jDuLdR2J/vwgah/BFPbk4sd2DZqxsQ5gn6CoKhxEZsufcWC2ViNzS3WUGCDQJj
-	 WE95ILx6ULgNIMCF4540+vtiotsLPztx+APKppCUelAuhYqU3Uxe5RzA3cQ8D60EYmNFP
-	 DWvdbQvfLi88AK/fH4b0WNr2i7L9TvUEDD4SPq7Nb0yZ2i8+OHxuSXaOTkc24KCJmqMqt
-	 VLRAN/PArKEL/0M3hl5lJ/IBHgvzAp/fKmRS0XA9EK2chzOXlV7LxQji1MYKophxTAA==
+	bh=dCPFx2jTD7+QwbtNsPOesTNiAzrtOf3wis2SchVrkaM=;
+	b=4/ateZ0eWwJ1YSHMTcHMoLM8cwnLsfAOJKYFaFoYWTiMk5GPON81LGjIt2OMtHC+MePj
+	 T6ryN7353rb+d/ZdLgSYBCGN+cGXpNcwBDfLaI21dHOCNbRyR8TsgP95LUWrlHMkbdhXF
+	 KwY2aWtGbU6JIrLS4RnSBp5a8s3bmtMQcpS4G5RI8F4cG3bSyP5RxPpDHkhEqxtSX77p3
+	 p19WJ6OlwYQu+SH3DTlDACmT8qkFiRsTugqXaWrNh3bRsv7Q197SKqnRUI0EViB6OcuZw
+	 sO37PhKSOJkhiQxQ2td32nrPlc5fYwdGN1uNRfBryQ+r7oW2gyEiKdvE/xVxeFeY9Kw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DS5S2yAi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.14
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012014.outbound.protection.outlook.com [40.107.200.14])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=oNPX8Gb+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.13
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012013.outbound.protection.outlook.com [40.107.209.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83574606A339
-	for <linux-coco@lists.linux.dev>; Wed,  9 Dec 2026 05:57:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83574606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 886BF606A320
+	for <linux-coco@lists.linux.dev>; Wed,  9 Dec 2026 05:57:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 886BF606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DS5S2yAi
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=oNPX8Gb+
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KQPYE2qoqclTDbCm2Ua7RXA09LQBiw7T9cGmJ6EiiSZ4BAUZTVRptk/TQwcv8wZss4pdViHVktGIG9lr80cN7YIIbQkOnx4aNU76kgOzUEh4MUQc7BnmG71TxjrI1EE2OWQ3o/RrPgq4NmE2lALe4osTDpJz4gnaMU86lAMeh++ozq4XEwFjDpnG4CnxOzgaexMf4eE1FVwu9aluWgtXpuHrgtL2fANvnZJyv4y+R7oFxNLS3fG11og3ZP33qCRduLLpbpImnFpnJpdbeKM4uZPsX9kgRxIPMnh+T69dJxokcSTvCfzyt9A4oY3ba4O1Pn9j7/NMlw160XaQkVP4SA==
+ b=fV7w/lGS0TZrgSSCacgntVJUXm8PcfemIKTsLayhaFKtNLYG/E9M6/xMqJUM8lGp4qwUJhsYfMOYYiitfaRAshMM7MSgxQ8OYTg1iBUJ6XMY5lEd3YXY04pVXd7bRhA4nhbFIfnJU/MODhvxprkt1LkCNugOoIzehwy+jKtuIQcHZePCnhwMtjca3EAdPgNQq7yJVeUuVUgOrAlOke53k9Wyr82XpBUCGsJhW2lQEZJRZswtvzyoBC+lBkb9BHc4913W5U12RIQAREXqhs2M+Qf6QK9O2N7VOEdOnJNzXAz5yFTErPsvLmWF16SeqqUTXAz72cxvwafxMoByt1vz7w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=J61hnruEG3pBiSkWQVUEMvQhSABmWxfvGnMpfZLNe4Y=;
- b=Ooeul4ODESCqplGkFCy1nU2W21Yl5ziqzlYvZjG/IMGAYGY7wkLwa+thO9LkndOnaWF8Ke7DkPisAi+YTi+xavqvc3Vt8GKs5xGkaNf/kyVLyVRot26rs3CJGugru53+YKiMsRyIHMOsXRKaE2mNF5Vgr8efQUGxwiCYXZl/5Jtmtn5VwI9EQPZJt2r5gGsfy7eKRiHyhW4sYhoWfRJG0LZ9oGi/LGjaOVdOSz3I0pCcPLQoC5IKsfBBZM2QQaoNFf+eWJGwZcGClrFGxMieqxulvWxzdt6ECA6ukgI+467Iy94N5U/mcTF4HxvQ//3H80FgVZgM/gm8vx4fSJy/xQ==
+ bh=dCPFx2jTD7+QwbtNsPOesTNiAzrtOf3wis2SchVrkaM=;
+ b=Aj9H5HlJy5j90PSVSZpXLogB8Q4xZGLs5ppQQ/EC/0OLbk+hf7Pr1sQq62i58bertyogJuHeP5dDtvWwKO5Xly/Uj40o6of4RH0ItHIS+fEwhvx61RvJsv2WC3liMJ2pr3LIEJtT7LwV6iyqvwKI208ovOODXNFbllaIpbQ3a0edr0ag1Y2Qm0N3OtYH2o974ApfUzWAwo7tAkdLhWUhCJFjcedLz1Z8By+ubB0+Uo05M3fErhJh5prnxGStV7eKOiG0q6PyU8ybgS0tCkRdIAeXSBcPXQhuuG0JQKCZW44Vl7ykafEQOSWvntxtsLOWEK2Fw9igbO9cb1h0Oqx1nQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=alien8.de smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=J61hnruEG3pBiSkWQVUEMvQhSABmWxfvGnMpfZLNe4Y=;
- b=DS5S2yAi0mzLEUyEYG6GDMlSD06xXs8TBr3moIW9UztQY5ygLfmn98xgwig2vcHgtDKoeQBSrCDW8aYZE1EuFSfX2iDZs1nywBFGoqWnk+CZe1T/q9lyLQDYJ2qn73i99wN7tcmFOfxaEc5KA3LYmqKm0VLj+ZdhY7D5LePNW78=
-Received: from BYAPR05CA0012.namprd05.prod.outlook.com (2603:10b6:a03:74::24)
- by BL4PR12MB9506.namprd12.prod.outlook.com (2603:10b6:208:590::12) with
+ bh=dCPFx2jTD7+QwbtNsPOesTNiAzrtOf3wis2SchVrkaM=;
+ b=oNPX8Gb+PWauh6rb5TbNLC5v+qekt0sGDRKfAifFZiCk+SJua8PycEizUtHfKpnPmVbWNbtffLVoWuJZmN9x1rtsXdVh32urGjJKbvY+7Jqm4foO5oxvw0wqwO+d1lfAED3a2nqs0MVma+BZ2LIUhVvy66jZdpgw7pl/w0E8N18=
+Received: from BYAPR05CA0019.namprd05.prod.outlook.com (2603:10b6:a03:74::22)
+ by MW4PR12MB6976.namprd12.prod.outlook.com (2603:10b6:303:20a::21) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 05:57:14 +0000
+ 2026 05:57:19 +0000
 Received: from CO1PEPF00018866.namprd03.prod.outlook.com
- (2603:10b6:a03:74:cafe::13) by BYAPR05CA0012.outlook.office365.com
- (2603:10b6:a03:74::24) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.0 via Frontend Transport; Wed, 9
- Dec 2026 05:57:12 +0000
+ (2603:10b6:a03:74:cafe::87) by BYAPR05CA0019.outlook.office365.com
+ (2603:10b6:a03:74::22) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
+ Dec 2026 05:57:18 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -82,20 +82,20 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb07.amd.com (165.204.84.17) by
  CO1PEPF00018866.mail.protection.outlook.com (10.167.249.150) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 05:57:11 +0000
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 05:57:18 +0000
 Received: from gomati.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 23:57:06 -0600
+ 2026 23:57:13 -0600
 From: Nikunj A Dadhania <nikunj@amd.com>
 To: <bp@alien8.de>
 CC: <ashish.kalra@amd.com>, <dave.hansen@linux.intel.com>, <hpa@zytor.com>,
 	<joro@8bytes.org>, <kh05ifr4nd98@gmail.com>, <linux-coco@lists.linux.dev>,
 	<linux-kernel@vger.kernel.org>, <mingo@redhat.com>, <nikunj@amd.com>,
 	<tglx@kernel.org>, <thomas.lendacky@amd.com>, <x86@kernel.org>
-Subject: [PATCH 1/3] x86/sev: Fix partial-register writes for 8-bit and 16-bit port I/O
-Date: Wed, 9 Dec 2026 05:56:14 +0000
-Message-ID: <20261209055616.84011-2-nikunj@amd.com>
+Subject: [PATCH 3/3] selftests/x86: Add a test for the port I/O instructions
+Date: Wed, 9 Dec 2026 05:56:16 +0000
+Message-ID: <20261209055616.84011-4-nikunj@amd.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209055616.84011-1-nikunj@amd.com>
 References: <20261209043248.GGaxjZ8EjX_Z2wtNyw@fat_crate.local>
@@ -115,86 +115,290 @@ X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PEPF00018866:EE_|BL4PR12MB9506:EE_
-X-MS-Office365-Filtering-Correlation-Id: 484539e2-996f-4c25-2607-08df55b944a0
+X-MS-TrafficTypeDiagnostic: CO1PEPF00018866:EE_|MW4PR12MB6976:EE_
+X-MS-Office365-Filtering-Correlation-Id: ba8f128d-3422-46de-b2f3-08df55b948cd
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|7416014|82310400026|376014|18002099003|22082099003|56012099006|261021121427099003|10067099003|261022075727099003|261021123027099003|261026121527099003|261009223027099003|261102123227099003|11063799006|4143699003|3023799007;
+	BCL:0;ARA:13230040|1800799024|36860700016|82310400026|376014|7416014|23010399003|22082099003|18002099003|10067099003|261102123227099003|56012099006|261026121527099003|261022115727099003|261022075727099003|261026140227099003|261022105027099003|261028144727099003|261009223027099003|261021121427099003|261021123027099003|11063799006|4143699003|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	Anq6a44r+F3qeLdByWHZa5pQWqlPHyYaPi4AIZBgps66S96tM0grajecTX+qFbPdHu9ahCYkINunI3IT90rwt+/i00MVwOhK88KFmSVzQ+rgPta45lxC0mA3iZPXSx3B9EPZ3APFsSzqLeZyNqmq4OHM4G6xFd/a7d/XJTygAkvyKMmy89F2n1cciKtNRP1L0c4sDit3vslraCNc4LGMCJ3cOoHNRihp+Nu/oQHIRQBedTR4aEVpphx9ZAiWfz2+WWx/hH+D2I4vdm49rnJHUDDZXR+QUVCpJoeYlLWiFR6SfAEA7X4GvCxQKPyKwadbd7rKTsqrEd+orNM00c9beF3m1S7HLAHi/aswitnpMj7pridZUvqZbIx7hmF+XEIYApYC05yOgYdryttsy8HMXdaN7xRnvWNaArlyD8sHl1P40Tmn8ChsHxGoht6YypkGFeby38zquefBjD+mqVdT7fbjWFI8Cnq39i0rFOkkPenynusB4Vx0/qV3pT92yzGM9UnESrq1xUM0zJinIJnb50qXjMmQck0mizpdMJK61ojuEpoxigfphGU+TSJ8K716XxGN2+rr4BNeQzAB5P9y/Rn1WmJx4vnSmZ46u9evb+dVBwqV4O/vgaIMnr4Bh0hde0lOQgPUqv0ydqWG2Mu/5CLY64NVVbIEjGCMdYmehQQJ+FT3RTAEvf9XPfyuWpT6
+	6ZR2VcJ7Oina/wyFAbpsKKLaS1djF4E+yQIWL6xgn6yfFsxe6Yk1GD8rPE8U47uz1ZNKJ5tC8DLYu5Wu6p8VogUJjXYarcCqV1jd+oBRhoDZVl8Qja8Cca6xMNtDQ4VK7aBq8+Mg3aJZnxgG2AZV6Yue3fpsk7UnJhv5JXwdoNbk+jFnBF2Iq/h4zlSJ5+3z6n6ZAf58SDdbvjXQw51TNNjeNv+4w0Cf7D1fGAtX3qO0pbvbjdkxc9B7VHczeEGbg7diaq/C42Ux9h5CUoGtQaiNlso9ac2Atm5F7DXwVd3HWS5J9vnghsdqy2cYp0K8wycs9714KOC8wNI9er9ccqSkQhF1d7Rai3CbfZsDxhDI3rEsTDkgXKKuSzxW+f8slq0L/9rAxl/0EvrfBLcq4f4EVJNTSxnzaz1vq9rll7j7F6/whAIffta5coWrBErLSXfAWlP8Nu7V+U36pial5dqQ5yoX9D+9wnrWxRAliiSwtKMk4VtWnoCYlKXHYpjQppYcwXPfiKy1PqVCXFJ/QUgucHw1IQ9mXEHTfMJO5iCC1cSgGmhO7JLp23r3i0SHygqn4m/bZplEPsRcsoRcbgP+lft8O24ET9ZUbLBAlf2Wv4hqnHgztAqTTS5d3I9IoJ6L33/JamLb1eZznUdiOL9FS+FXZtg9t2Uk4UbYx0GkcRulrXgojMPamAGtz0En8a6trK7bZtZPPm4GGgVKmQ==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(7416014)(82310400026)(376014)(18002099003)(22082099003)(56012099006)(261021121427099003)(10067099003)(261022075727099003)(261021123027099003)(261026121527099003)(261009223027099003)(261102123227099003)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(82310400026)(376014)(7416014)(23010399003)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261026121527099003)(261022115727099003)(261022075727099003)(261026140227099003)(261022105027099003)(261028144727099003)(261009223027099003)(261021121427099003)(261021123027099003)(11063799006)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	utXToRXKU7bTHVffbtna59bVZpnA4OLqHgae9luf+7okfZCkFxPwFlnpfogK1RewGNzDZNRe8l/cOHl/+Fcq1ScRsSeY3nTP+Lc2bMg2HV/v1lu93uqSrPp/DaCKpUjSNw/7cN0GHGac9u6r2BrBuDqBn3i5HqMTKSVTB/9ayj64Q0pqT7tUBvVEp58+0tzN9zKIokALAQYb+2tALtsaQtfoip/3cuSjkZLs9+Uu86M0EAcqgJ+jRLX+iKaY6dBj/ECFn37VanO99iq9lKzPd7GyptLS1+KwiJ+L77sqV/Nf5xwgAuk0nC/vkRupsoX6UoYMaREDtYTwf/wsIn3Jlmq1LVzq4bKR2nb1a4j6i1QEKgcMLur4MihkrEDabq6RppkhyJ1XNorQYVcGwH0nc4rwWs9s0wqVrbEFAKejeXKzc2Mr8J8YSMx+MYjVhWOs
+	ldraLQrU4fyWkS5fSAlWJ2qDNYQUsCEbsC0Sy6bT+hynbD89jRSoNzdwC8rZxpT7RDvcEczFOz3Ikzvv7jJR5mdPmcSrl0VaP8mdVB/0UZ+YWQ8+lXtg9Y5rWF/31YHVZ+KU1awW/UX/3vKudIT2u5dvNRAGcFY3AK1zkgFMlY4Y369W7Ho1Ogaevz3cSX/0LH+Vew5bajbgnS1IAIUJyhpME9bqX86zdKFomJCk5oJR9y6mmmmZT/tprd8qYgHrnEs51nagqi0J19UUZIa1lGq9rwir3cA2bAM4Mak43TvMZkqmPp60eQLbexeP0HDNZFLtLOeYIyZmOXfbECsQ+mTOdY/Xj6sczHyoSU82ksafosxJBjKhc4CG98QcbNm+AgvNAMd85BgD6HjpZt3dULKXh1i6VnpC55eXq4zpv1WrG3APbhYGFj7xe6r0F1F+
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 05:57:11.7200
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 05:57:18.7815
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 484539e2-996f-4c25-2607-08df55b944a0
+X-MS-Exchange-CrossTenant-Network-Message-Id: ba8f128d-3422-46de-b2f3-08df55b948cd
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
 	CO1PEPF00018866.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL4PR12MB9506
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB6976
 
-According to x86 architecture rules, 8-bit and 16-bit operations leave
-the upper bits of the destination register untouched. The current
-implementation of vc_handle_ioio() assigns the masked result to the
-whole register, which clears the upper 56 or 48 bits of RAX when an
-8-bit or 16-bit port IN instruction is emulated.
+Test the architectural behavior of the string I/O instructions and of
+IN from user space. The test does these checks:
 
-Use insn_assign_reg() to write the result back into RAX with proper
-partial-register-write semantics: 1- and 2-byte forms leave the upper
-bits untouched, the 4-byte form zero-extends to the full register.
+  - INS and OUTS without a REP prefix transfer one element. RCX is a
+    count only with a REP prefix, so these instructions ignore RCX and
+    do not change it.
 
-vc-shared.c is also built into the decompressor, so include
-<asm/insn-eval.h> there and drop the static qualifier from the
-insn_get_seg_base() stub to match the declaration in that header.
+  - INS and OUTS with a REP prefix transfer RCX elements and set RCX to
+    zero. One of the counts is large, so that an emulator can have to
+    do the instruction in parts.
 
-Fixes: 25189d08e516 ("x86/sev-es: Add support for handling IOIO exceptions")
+  - An 8-bit or 16-bit IN keeps the upper bits of RAX. A 32-bit IN
+    zero-extends the result.
+
+In confidential computing guests, the guest kernel emulates port I/O,
+and the emulation must give the same result as the CPU. Commit
+941370fc93cc ("x86/tdx: Fix zero-extension for 32-bit port I/O")
+corrected a bug of this type for TDX. The ioperm and iopl tests do only
+OUTB.
+
+The test reads ports 0x80 to 0x83 and writes only port 0x80. It skips
+if ioperm() fails.
+
 Signed-off-by: Nikunj A Dadhania <nikunj@amd.com>
 ---
- arch/x86/boot/compressed/sev-handle-vc.c | 3 ++-
- arch/x86/coco/sev/vc-shared.c            | 2 +-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ tools/testing/selftests/x86/Makefile      |   2 +-
+ tools/testing/selftests/x86/ioport_insn.c | 210 ++++++++++++++++++++++
+ 2 files changed, 211 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/x86/ioport_insn.c
 
-diff --git a/arch/x86/boot/compressed/sev-handle-vc.c b/arch/x86/boot/compressed/sev-handle-vc.c
-index 030001b465541..86756cb742419 100644
---- a/arch/x86/boot/compressed/sev-handle-vc.c
-+++ b/arch/x86/boot/compressed/sev-handle-vc.c
-@@ -7,6 +7,7 @@
- #include <linux/kernel.h>
- #include <linux/string.h>
- #include <asm/insn.h>
-+#include <asm/insn-eval.h>
- #include <asm/pgtable_types.h>
- #include <asm/ptrace.h>
- #include <asm/sev.h>
-@@ -60,7 +61,7 @@ extern void sev_insn_decode_init(void) __alias(inat_init_tables);
-  * Only a dummy for insn_get_seg_base() - Early boot-code is 64bit only and
-  * doesn't use segments.
-  */
--static unsigned long insn_get_seg_base(struct pt_regs *regs, int seg_reg_idx)
-+unsigned long insn_get_seg_base(struct pt_regs *regs, int seg_reg_idx)
- {
- 	return 0UL;
- }
-diff --git a/arch/x86/coco/sev/vc-shared.c b/arch/x86/coco/sev/vc-shared.c
-index 58b2f985d546d..eeea8698db681 100644
---- a/arch/x86/coco/sev/vc-shared.c
-+++ b/arch/x86/coco/sev/vc-shared.c
-@@ -406,7 +406,7 @@ static enum es_result vc_handle_ioio(struct ghcb *ghcb, struct es_em_ctxt *ctxt)
- 		if (exit_info_1 & IOIO_TYPE_IN) {
- 			if (!ghcb_rax_is_valid(ghcb))
- 				return ES_VMM_ERROR;
--			regs->ax = lower_bits(ghcb->save.rax, bits);
-+			insn_assign_reg(&regs->ax, ghcb->save.rax, bits / 8);
- 		}
- 	}
+diff --git a/tools/testing/selftests/x86/Makefile b/tools/testing/selftests/x86/Makefile
+index 7565d2cf6a3c9..6413f50c281ef 100644
+--- a/tools/testing/selftests/x86/Makefile
++++ b/tools/testing/selftests/x86/Makefile
+@@ -11,7 +11,7 @@ CAN_BUILD_X86_64 := $(shell ./check_cc.sh "$(CC)" trivial_64bit_program.c)
+ CAN_BUILD_WITH_NOPIE := $(shell ./check_cc.sh "$(CC)" trivial_program.c -no-pie)
  
+ TARGETS_C_BOTHBITS := single_step_syscall sysret_ss_attrs syscall_nt test_mremap_vdso \
+-			check_initial_reg_state sigreturn iopl ioperm \
++			check_initial_reg_state sigreturn iopl ioperm ioport_insn \
+ 			test_vsyscall mov_ss_trap sigtrap_loop \
+ 			syscall_arg_fault fsgsbase_restore sigaltstack int_signal
+ TARGETS_C_BOTHBITS += nx_stack
+diff --git a/tools/testing/selftests/x86/ioport_insn.c b/tools/testing/selftests/x86/ioport_insn.c
+new file mode 100644
+index 0000000000000..3a9cb2671018a
+--- /dev/null
++++ b/tools/testing/selftests/x86/ioport_insn.c
+@@ -0,0 +1,210 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * ioport_insn.c - Test the port I/O instructions from user space
++ *
++ * Check the architectural behavior of the string I/O instructions with and
++ * without a REP prefix, and of the partial register write done by IN.
++ *
++ * The behavior is the same on bare metal and in a guest. Some guests emulate
++ * these instructions in the kernel, and the emulation must give the same
++ * result.
++ */
++
++#define _GNU_SOURCE
++#include <err.h>
++#include <stdio.h>
++#include <signal.h>
++#include <setjmp.h>
++#include <stdlib.h>
++#include <string.h>
++#include <errno.h>
++#include <unistd.h>
++#include <stdbool.h>
++#include <sys/io.h>
++#include <sys/mman.h>
++
++#include "helpers.h"
++
++/* The POST code port. A read or a write has no side effect. */
++#define PORT		0x80
++#define NR_PORTS	4
++
++#define BUF_SIZE	8192
++#define FILL		0x5a
++
++/* Large enough that an emulator can have to do the instruction in parts. */
++#define REP_COUNT_LARGE	5000
++
++static int nerrs;
++
++static jmp_buf jmpbuf;
++
++static unsigned char *buf;
++
++static void sigsegv(int sig, siginfo_t *si, void *ctx_void)
++{
++	siglongjmp(jmpbuf, 1);
++}
++
++static bool do_outs(bool rep, unsigned long *si, unsigned long *cx)
++{
++	sethandler(SIGSEGV, sigsegv, SA_RESETHAND);
++	if (sigsetjmp(jmpbuf, 1) != 0)
++		return false;
++
++	if (rep)
++		asm volatile ("rep outsb"
++			      : "+S" (*si), "+c" (*cx) : "d" (PORT) : "memory");
++	else
++		asm volatile ("outsb"
++			      : "+S" (*si), "+c" (*cx) : "d" (PORT) : "memory");
++
++	clearhandler(SIGSEGV);
++	return true;
++}
++
++static bool do_ins(bool rep, unsigned long *di, unsigned long *cx)
++{
++	sethandler(SIGSEGV, sigsegv, SA_RESETHAND);
++	if (sigsetjmp(jmpbuf, 1) != 0)
++		return false;
++
++	if (rep)
++		asm volatile ("rep insb"
++			      : "+D" (*di), "+c" (*cx) : "d" (PORT) : "memory");
++	else
++		asm volatile ("insb"
++			      : "+D" (*di), "+c" (*cx) : "d" (PORT) : "memory");
++
++	clearhandler(SIGSEGV);
++	return true;
++}
++
++/*
++ * Without a REP prefix the instruction transfers one element and ignores
++ * RCX. With a REP prefix it transfers RCX elements and leaves RCX at zero.
++ */
++static void test_string(bool in, bool rep, unsigned long count)
++{
++	unsigned long exp_adv = rep ? count : 1;
++	unsigned long exp_cx = rep ? 0 : count;
++	unsigned long ptr = (unsigned long)buf;
++	const char *insn = in ? "INSB" : "OUTSB";
++	const char *prefix = rep ? "REP " : "";
++	unsigned long cx = count;
++	unsigned long adv, i;
++	bool ok;
++
++	printf("[RUN]\t%s%s with RCX = %lu\n", prefix, insn, count);
++
++	memset(buf, FILL, BUF_SIZE);
++
++	ok = in ? do_ins(rep, &ptr, &cx) : do_outs(rep, &ptr, &cx);
++	if (!ok) {
++		printf("[FAIL]\t%s%s faulted\n", prefix, insn);
++		nerrs++;
++		return;
++	}
++
++	adv = ptr - (unsigned long)buf;
++	if (adv != exp_adv || cx != exp_cx) {
++		printf("[FAIL]\t%s%s: pointer advanced by %lu (expected %lu)",
++		       prefix, insn, adv, exp_adv);
++		printf(", RCX = %lu (expected %lu)\n", cx, exp_cx);
++		nerrs++;
++		return;
++	}
++
++	/* INS must not write more than the elements it transferred. */
++	for (i = exp_adv; in && i < BUF_SIZE; i++) {
++		if (buf[i] != FILL) {
++			printf("[FAIL]\t%s%s wrote to offset %lu\n",
++			       prefix, insn, i);
++			nerrs++;
++			return;
++		}
++	}
++
++	printf("[OK]\t%s%s: pointer advanced by %lu, RCX = %lu\n",
++	       prefix, insn, adv, cx);
++}
++
++/*
++ * An 8-bit or 16-bit IN keeps the upper bits of RAX. A 32-bit IN zero-extends
++ * the result into the full register.
++ */
++static void test_in(int size)
++{
++	const unsigned long init = (unsigned long)0x1122334455667788ULL;
++	unsigned long ax = init;
++	unsigned long keep;
++
++	printf("[RUN]\t%d-bit IN\n", size * 8);
++
++	switch (size) {
++	case 1:
++		asm volatile ("inb %%dx, %%al" : "+a" (ax) : "d" (PORT));
++		keep = ~0xffUL;
++		break;
++	case 2:
++		asm volatile ("inw %%dx, %%ax" : "+a" (ax) : "d" (PORT));
++		keep = ~0xffffUL;
++		break;
++	default:
++		asm volatile ("inl %%dx, %%eax" : "+a" (ax) : "d" (PORT));
++		keep = 0;
++		break;
++	}
++
++	if (keep && (ax & keep) != (init & keep)) {
++		printf("[FAIL]\t%d-bit IN changed the upper bits: RAX = 0x%lx (was 0x%lx)\n",
++		       size * 8, ax, init);
++		nerrs++;
++		return;
++	}
++
++	if (!keep && (ax & ~0xffffffffUL)) {
++		printf("[FAIL]\t32-bit IN did not zero-extend: RAX = 0x%lx\n", ax);
++		nerrs++;
++		return;
++	}
++
++	printf("[OK]\t%d-bit IN: RAX = 0x%lx\n", size * 8, ax);
++}
++
++int main(void)
++{
++	long page_size = sysconf(_SC_PAGESIZE);
++
++	if (ioperm(PORT, NR_PORTS, 1) != 0) {
++		printf("[SKIP]\tioperm(0x%x, %d, 1) failed (%d) -- try running as root\n",
++		       PORT, NR_PORTS, errno);
++		return KSFT_SKIP;
++	}
++
++	/*
++	 * Put an inaccessible page after the buffer. A string instruction
++	 * that does not stop then takes a fault and does not damage other
++	 * memory.
++	 */
++	buf = mmap(NULL, BUF_SIZE + page_size, PROT_READ | PROT_WRITE,
++		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	if (buf == MAP_FAILED)
++		err(1, "mmap");
++	if (mprotect(buf + BUF_SIZE, page_size, PROT_NONE) != 0)
++		err(1, "mprotect");
++
++	test_string(false, false, 5);
++	test_string(true, false, 5);
++
++	test_string(false, true, 5);
++	test_string(true, true, 5);
++	test_string(false, true, REP_COUNT_LARGE);
++	test_string(true, true, REP_COUNT_LARGE);
++
++	test_in(1);
++	test_in(2);
++	test_in(4);
++
++	return nerrs ? 1 : 0;
++}
 -- 
 2.53.0
 
