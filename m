@@ -1,132 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829899;
-	b=uFdC1BLRGXKo3FiZY3B3IdRC4IXljI/Ed4K9GJIKQyZ7JjIEl2MRw5oC+bxFDTmOwG63
-	 hFFlZBHykSP/4+w+edi8w1xoYHIxZCGa7qPgJBRZK8RyHhISB5VH1cJlRMQ7KxUS4AQ83
-	 8JB5pCyMCTjWnG/vXRHA+H93IsPtdubl4aOspcHB/m9L014G+ZKEwpcskxDRgGv6HYNl7
-	 HytAOBqDeJWzAXDRzOytC8woQQ0eX8uQwT9+Io7htbtjOdx7DWdTlYhVj1UbRFTRCdR0b
-	 HN4jdSkDHSgwEUi3o/WfhldsrtDi0aaaeYtiJ25uTQly2R+AQIh5/RtUpADsgA0CMxA==
+	t=1796830079;
+	b=G1xuQvQcouVXzJBZpOnsmpJInP5a295DLY1WM7TE+Jj7PNv1jxq1+ICWc7XEEyMFmGb2
+	 E9uO2I1QfJwpQvwizLJckgGB57S/CF+TFQQsK0qT5DpvPhjYZzqFXm6M58rv2HWDgZEs2
+	 OVQHIGElN2cb2tJ6+r1Xz6PgBCIeOeMgpsV9CxvxbHkF8Hr5SzNnssK3uFpmDvibwlVni
+	 oAmwdkszpuDAfDFVlZidno+PCpbO2Q3UKlEK1w4G8Rq9Mx1Ngd1lj7W1Mrasev2JF6y0s
+	 VQen27h6kMy8LLCYLXkzqPRbXWWRdmTe0SDYC9mqDgj1iu16PA66WXvcuQtRm3ly0+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829899;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=yAF/7HfoK3FRIdQro44RFk6Kt52szgU5hmXkHazntXA=;
-	b=xhmrMaxSaZb6qBp9YQsF8UDkR8FQFP7yhFxdIeVZRsYaRFEDnMp7SfN88Imgd9G87jqi
-	 7z0w8OUtcQb3/k0cl3EtrHlEYN/pAgZi1CHcVr9yBZtAgv/wYhumvyO0YO3pCnT2XuG34
-	 QOv7rUayJXztUsoJLaTlJ4ISkT6Y/23+/mlngotQFTccBJsk27pktgL9GICVEvsuQPHi4
-	 7RzMH64/jIyO8rQvR8Ja6Ms9tOSGbh5G9TztCADuWv6zD4rFhUj6WChpn5d0XyK5K3d6A
-	 QAFsrNOG3kETwN9vKTsjjcpR+/gBDqpy7yMFLndxJcpfHuLKFPRisUEnFxVE2aQVJvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830079;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=yeT5DmrRBHnHzcMUirJzyfnMFSqTb+CUNh9SMK18a/4=;
+	b=EZsCtJXHn8WKO5LWTz0zfyxjdJe2E3J2T8sKBv9J7Xi8fN8RjW7KRW1nRaTnw4fBU49e
+	 0xwmtdGeOFlsWDL7VPlJx+BYfC4BkT+tY5BtvWgaJzGt68hTHdttJ0V1Cyv0X84eQId/+
+	 TvujwcecFNeleX2+cuSsXHtUpAWPDCzMDZZQQMBrwImi9kJ3IERzcoL27YsQBH8NIutCU
+	 m8ZIL79DTFtWmD5fEOd5RaYxf7aA4ypFU/ABsYtOx7CsNOWHc7sfAXDBevlIB4MBSv5cr
+	 Ok+ubsBML++hgPH3cKbue2qaBZ7yVu4kCXe8l4j6LLaeOWoF0qUMOrgtdDgkHlOH+Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=pLkBSuBL;
-	arc=none smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3393C606A688
-	for <linux-coco@lists.linux.dev>; Wed,  9 Dec 2026 15:24:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3393C606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AR5teQ5I;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98BB9606A684;
+	Wed,  9 Dec 2026 15:27:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98BB9606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=pLkBSuBL
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94961ed97bcso130454785a.1
-        for <linux-coco@lists.linux.dev>; Wed, 09 Dec 2026 07:24:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796829898; x=1797434698; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yAF/7HfoK3FRIdQro44RFk6Kt52szgU5hmXkHazntXA=;
-        b=pLkBSuBLyNclzeyhQ37ydUn4UR0rPYuVsxr3ejSSilhA8NEMlwbRUZmelEMeHiNaFQ
-         hrINd5iPbVQXsplvuIcQxCoLg/EFF0hDttc+v6xyzj6vPVv9c27DSsZDXGryT3RlxVkD
-         zBWx00pgMMeq7zReeF9Ak4n4iZDkj9QiYuP7i76vCK8N2K5l+S62Oekzx9qe+hK0PMHJ
-         tZTI/PWmtJ04zrRfg47yLKMDprNn2jVATCr7pzLzibA9Dlol7mbSMaTuXwWCvHEqEYqv
-         v8eLOMTahtNHkdmaXKOcgETVVIZJBTFZj1exysUPjDdJqkhrQwJGmsZlR41HIar9P6zL
-         3nFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796829898; x=1797434698;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yAF/7HfoK3FRIdQro44RFk6Kt52szgU5hmXkHazntXA=;
-        b=qX2r6HnOCNBJfRM5raAl6hs4247+pLBNGaNOwms+spwYrO+beE8OzilxbTP2Rvw2Mi
-         XhO6YQ3PazwjVAXRMz6kbGsgwD6f4O5wBvGsEuktxFhFtYWvbIrhEA3zB+QWnupV6pg7
-         IV2K0De67ba9pKkYlgxL4+HaiIv1go71ZPx4SXRBQdoG2j2uIDc92kTVSMFi5xkOMQK/
-         K9rlLzIyGhhmXuxwFhZFn+EJDhQzax9VKGpu3zvoJWkj2O8uNWTygmy2wHAFMx+tQirK
-         A1D+Epz8WaxuYmIxVUUVxoMJbdBZA3jVmxXvvcmhWVD+b8ZKs7wDFlAOWUdP8hbm3SxH
-         X43Q==
-X-Forwarded-Encrypted: i=1; AL+hErHz2gEeZZsJc9p9foiE9fSp6O5SEdcLSpYo99SQQVgYwBbQkmZfPuou1QRLQ+MG5Nqy8q16gn3Utpwq@lists.linux.dev
-X-Gm-Message-State: APuU4Z883AzYSmjjuwWuJ+TRgFLmMlPlEIV0SazeIT5R3ZM38PwTMdCm
-	JbyOdW0p0RDUsENqk92ZfkqmlEgb204hwQop/+O9/0xGxT9/7DqVY2+sfMSwDgCrlyg=
-X-Gm-Gg: AZFdTZduAN3gPWKRxqZntZq58moK+E1PCPAjkWOP1WlKhr1zC00mne0sg6JEkN0SRYm
-	cLeMQ3HoI2z6Dqd+TPyDG2coWSzTQ30RuMkl2iBk6NTGc7rgBXA86mCwmpN7aldoKZg++hOKai8
-	pSyRhAOUtfjjY9yAQknsvdankr3lYRlN3zF41LQ8yNrMGQq6Vqj0DS85JUUfbE3Y6/ZdFCVvfhr
-	LGQ1Z4P85iH/DdkqPhnkivVbbK+6kL5QM1wQLd7RiBoocAE1PGnXlEgsDZzUYk9mCs9Ob918tCC
-	/2gHnNsGBBnDivPcYYYZUL7xrI+NBLg7IOUXVucxf8z3+fNhBwMEOeYJiikJUEJy3vbHdI3kMnq
-	LExtkFcbPTnSGXspWhc99O80ScuJXI7xASHDVeCSi+whHvx6kBbiZRcOAolUnUm0fmC+lKrx1eh
-	m2QLYQYShti9jcBigarBZYlo6SRokosuLc0LJW0L374LRGSKUXe+2paKFhyTefMr1oiE/hAa8Kh
-	8/tFPxSbAKwU6Ad8+XA7EoUtH/CM6Q8bWP9bEb726PRklgOvzdJ/GVKuJb0eQzxP59zgJZt+dEH
-	GuvzaEr7gfyEN7Z9XqCDgsWeUGq+ze/rGpTvl0y+ok0bR/ke2VGvjtyzQGnHN4nfFQSSgKObk07
-	qIN8ZbAp9
-X-Received: by 2002:a05:620a:29cf:b0:94a:889:5a33 with SMTP id af79cd13be357-94ac2d3e5a0mr563016385a.30.1796829898111;
-        Wed, 09 Dec 2026 07:24:58 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac44773a5sm200873285a.40.2026.12.09.07.24.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 07:24:57 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xbJXN-00000007B3C-02dA;
-	Wed, 09 Dec 2026 11:24:57 -0400
-Date: Wed, 9 Dec 2026 11:24:56 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Tian, Kevin" <kevin.tian@intel.com>
-Cc: Jacob Pan <jacob.pan@linux.microsoft.com>,
-	"Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	Alex Williamson <alex@shazbot.org>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Samuel Ortiz <sameo@rivosinc.com>,
-	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
-	Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>
-Subject: Re: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU
- backing with a tag
-Message-ID: <20261209152456.GF1074888@ziepe.ca>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-15-aneesh.kumar@kernel.org>
- <CO1PR11MB4835458425AAF082CFFBAFF68C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
- <20261203155422.GE1074888@ziepe.ca>
- <CO1PR11MB4835B828576D75D3BB1E62CA8C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
- <20261204162855.00002cfc@linux.microsoft.com>
- <CO1PR11MB4835C3DEAC79712FD58A09958C572@CO1PR11MB4835.namprd11.prod.outlook.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AR5teQ5I
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 02DE2143D;
+	Wed,  9 Dec 2026 07:27:55 -0800 (PST)
+Received: from [10.57.33.5] (unknown [10.57.33.5])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 064AB3F632;
+	Wed,  9 Dec 2026 07:27:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796830077; bh=ZpZ7sqt1tQRzdr5FkzL2p0fJKkA+sju1xZIaL+JGSjA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=AR5teQ5IoMfGpj0XuuXobqFcDhOhFiPOMZI7tTlWD38a7wBBiRDxs8KQzz+ydK8j3
+	 P6ULzUfi18IbVxyAuBGEqHEr3f2zA5k+Qpu2C9U1C8Nm6Pnh6yssnYjI9s/hvTnhyc
+	 /xh7DOQn9ZGWUXKGKkTZH9gl9Ct1CyBTROIf9fU0=
+Message-ID: <bcec7c73-cd16-460a-96ec-240c3165f3af@arm.com>
+Date: Wed, 9 Dec 2026 15:27:50 +0000
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -136,42 +53,221 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CO1PR11MB4835C3DEAC79712FD58A09958C572@CO1PR11MB4835.namprd11.prod.outlook.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 06/11] KVM: arm64: CCA: Destroy RTTs
+To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+ <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
+ Alexandru Elisei <alexandru.elisei@arm.com>,
+ Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
+ linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>
+References: <20261204115725.45272-1-steven.price@arm.com>
+ <20261204115725.45272-7-steven.price@arm.com>
+ <20261207110358.00003dbf@oss.qualcomm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261207110358.00003dbf@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 05:49:14AM +0000, Tian, Kevin wrote:
-> > I think mshv/pkvm use case of viommu may present a subtle exception
-> > here.
-> > 
-> > In case of attaching device to a VM with hypervisor owned S2, it is mshv
-> > or pkvm that owns the pIOMMU, so host IOMMUFD has no visibility into the
-> > mapping of 1:1 mapping. As we discussed earlier [1], we could fish the
-> > viommu ops from partition vm file. viommu is per VM[2]. So in this case,
-> > the iommu_dev is synthetic, does not represent a physical slice of the
-> > hw iommu.
-> > 
-> > I think this restriction "device->iommu_dev == viommu->iommu_dev" still
-> > works for mshv but just wanted to see if there are things I missed.
+On 07/12/2026 19:03, Jonathan Cameron wrote:
+> On Fri,  4 Dec 2026 11:57:13 +0000
+> Steven Price <steven.price@arm.com> wrote:
 > 
-> yeah mshv could still fake a per-vm iommu_dev to ease it. I guess having
-> a valid iommu_dev pointer may be helpful in other cases, but no concrete
-> example now...
+>> The RMM owns the stage 2 page tables for a realm, and KVM must request
+>> that the RMM creates/destroys entries as necessary. The physical pages
+>> to store the page tables are delegated to the realm as required, and can
+>> be undelegated when no longer used.
+>>
+>> Creating new RTTs is the easy part, destroying them is a little more
+>> tricky. The result of realm_rtt_destroy() can be used to effectively
+>> walk the tree and destroy the entries (undelegating pages that were
+>> given to the realm).
+>>
+>> REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. Unmap
+>> the protected IPA half, then use REALM_TERMINATE to move the Realm to
+>> ZOMBIE. Destroy non-root RTTs before destroying the RD. Unprotected
+>> entries are not live and need no explicit unmap. Undelegate the root
+>> RTTs only after the RD has gone away.
+>>
+>> Signed-off-by: Steven Price <steven.price@arm.com>
+>>
+> 
+> One of the corner cases below took more reasoning out than I think
+> it needs to.  Maybe for that unaligned last chunk an early exit
+> would be better than iterating off the end and relying on the final
+> call being a noop.
+> 
+> More than possible I'm missing something though!
+> 
+>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>> index ee16f5364b9a..f176ea9184d7 100644
+>> --- a/arch/arm64/kvm/rmi.c
+>> +++ b/arch/arm64/kvm/rmi.c
+> 
+>> +
+>>  static int realm_create_rtt_levels(struct realm *realm,
+>>  				   unsigned long ipa,
+>>  				   int level,
+>> @@ -143,6 +167,125 @@ static int realm_create_rtt_levels(struct realm *realm,
+>>  	return ret;
+>>  }
+>>  
+>> +static int realm_destroy_rtt_level(struct realm *realm, int level,
+>> +				   unsigned long start, unsigned long end)
+>> +{
+>> +	ssize_t map_size;
+>> +	unsigned long addr, next_addr;
+>> +
+>> +	if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
+>> +		return -EINVAL;
+>> +
+>> +	map_size = kvm_granule_size(level - 1);
+>> +	if (WARN_ON(!IS_ALIGNED(start, map_size)))
+>> +		return -EINVAL;
+>> +
+>> +	for (addr = start; addr < end; addr = next_addr) {
+> 
+> As previous up to you but you could do
+> 
+> 	for (unsigned long addr = start;
 
-There is HW where mshv cannot hide the per-iommu differences. Unless
-you fully give up on guest command queue.
+Ack.
 
-So you need *some* way to create viommu objects linked to specific HW
-resources that encompass specific sets of struct devices.
+>> +		phys_addr_t rtt_granule;
+>> +		long ret;
+>> +		unsigned long align_addr = ALIGN(addr, map_size);
+>> +
+>> +		next_addr = ALIGN(addr + 1, map_size);
+>> +
+>> +		if (next_addr > end || align_addr != addr) {
+>> +			/*
+>> +			 * The target range is smaller than what this level
+>> +			 * covers, recurse deeper.
+>> +			 */
+>> +			ret = realm_destroy_rtt_level(realm,
+>> +						      level + 1,
+>> +						      addr,
+>> +						      min(next_addr, end));
+>> +			if (ret)
+>> +				return ret;
+>> +			continue;
+> 
+> I'm a little confused by this path. If next_addr > end is the reason we entered
+> here we destroy the next level, then when we continue here we set
+> addr = next_addr and there for come here again but this time addr is past end
+> as well which seems odd. Maybe if this is that end (rather than the start of
+> the loop where align_addr != addr applies) a break is appropriate?
+> 
+> I assume is functionally fine as is because that extra realm_destroy_rtt_level()
+> call will just be a noop.
 
-And userspace has to discover this so it can create the right
-groupings.
+If next_addr > end then "continue" will process the 'for' iteration
+expression (addr = next_addr) and then test (addr < end) which will be
+false, so 'continue' is effectively the same as 'break'.
 
-You are probably right that a fake iommu driver per grouping is the
-right way forward for a future mshv.
+So there's no extra realm_destroy_rtt_level() call. But this is perhaps
+not especially obvious - so I can put in an explicit:
 
-TSM has the same general issue, but it should be able to use the
-physical iommu as guidance for the grouping, and userspace already has
-visibility into this.
+	if (next_addr >= end)
+		break;
 
-Jason
+>> +		}
+>> +
+>> +		ret = realm_rtt_destroy(realm, addr, level,
+>> +					&rtt_granule, &next_addr);
+>> +		if (ret < 0)
+>> +			return ret;
+>> +
+>> +		switch (RMI_RESULT_STATUS(ret)) {
+>> +		case RMI_SUCCESS:
+>> +			free_rtt(rtt_granule);
+>> +			break;
+>> +		case RMI_ERROR_RTT:
+>> +			if (next_addr > addr) {
+>> +				/* Missing RTT, skip */
+>> +				break;
+>> +			}
+>> +			/*
+>> +			 * We destroy the RTT range for the full IPA
+> 
+> wrap to 80 chars.
+
+Ack
+
+>> +			 * space, after everything is unmapped. Also we
+>> +			 * descend down only if we cannot destroy a
+>> +			 * top level RTT. Thus RMM must be able to walk
+>> +			 * to the requested level. e.g., a block mapping
+>> +			 * exists at L1 or L2.
+>> +			 */
+>> +			if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
+>> +				return -EBUSY;
+>> +			if (WARN_ON(level == KVM_PGTABLE_LAST_LEVEL))
+>> +				return -EBUSY;
+>> +
+>> +			/*
+>> +			 * The table has active entries in it, recurse deeper
+>> +			 * and destroy the RTTs.
+>> +			 */
+>> +			next_addr = ALIGN(addr + 1, map_size);
+>> +			ret = realm_destroy_rtt_level(realm,
+>> +						      level + 1,
+>> +						      addr,
+>> +						      next_addr);
+> 
+> wrap to 80 chars.
+
+Ack
+
+>> +			if (ret)
+>> +				return ret;
+>> +			/*
+>> +			 * Now that the child RTTs are destroyed,
+>> +			 * retry at this level.
+>> +			 */
+>> +			next_addr = addr;
+>> +			break;
+>> +		default:
+>> +			WARN_ON(1);
+>> +			return -ENXIO;
+>> +		}
+>> +	}
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +static int realm_destroy_rtts(struct kvm *kvm)
+>> +{
+>> +	struct realm *realm = &kvm->arch.realm;
+>> +	unsigned int ia_bits = realm->ia_bits;
+>> +
+>> +	lockdep_assert_held(&kvm->arch.config_lock);
+>> +	if (WARN_ON_ONCE(!realm->stage2_unmapped))
+>> +		return -EINVAL;
+>> +
+>> +	/* Root RTTs remain until after the RD has been destroyed. */
+>> +	return realm_destroy_rtt_level(realm, realm->start_level + 1,
+>> +				       0, 1UL << ia_bits);
+> 
+> You've used BIT() for this elsewhere. Why a bare shift for this one?
+
+I think I must have missed it when switching over to BIT() a few
+revisions ago - thanks for spotting.
+
+Thanks,
+Steve
+
+
