@@ -1,92 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821233;
-	b=V2IZ7oxZaT4M3VMFe84Jw6MqsdNf7uOtfERuo5Rxyv80WEwEZJsX+xKb0dsL8vVo7ivc
-	 IhQZaLL9tJlxtGAjFOJe7cB/ruH/934Vyu1kkrTslEcGsGMk2i1Z4UXaLSTaE/Y3u4gdB
-	 gIEKV0kqvYAYQNjvnr2YJSn/AMmEZ0MLVM7PvuotlSviq4sgxlUZaVOlghNF8uVzV79dZ
-	 y6EIwlpN8Sx3093GJ7GlWNyRWKUUxvI9p3wxl6bKMEf9o+Bxzs5tUQYMw/VUOToCWkCFd
-	 bGBfcbJ0TmuJ8hDEUos5lou2k6sVnIEW66a80zBzq9hzGX2/WhAsAUcYob/eeKieDDQ==
+	t=1796822323;
+	b=n0nLwuFu9c7dbeIiMwzBI8bu82uz1XCj1o+1NrQ5ScIqGG2afSCiQkn2zm4zO4GoR3ys
+	 GS3Q+1/ZXdTXqJmCrsmGv4UaLao2gCurJxwzvIOC5yOdk5ArGBGHl1LfPOsqiAbWY3agL
+	 rSkfI63NbjTdc8s3BU+eRhkXWH0p9Oeieeixp+Cp18CxnohCIrEwreZJ5fTGQxdA7WgEn
+	 9XddnlOgv+24vKywPB3CN2BtQy8h+ZM1i2t9IEqvC8BUVVI4wX8G+CmE08hSPr/2WNrgz
+	 r8PQlqyRXsOSC/aJT5Jy8vh+T9Bor1pvtuX79xc7HwyD+QOjrq0wsOdwTxCzMYW9UhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821233;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822323;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=tp2RjHFncoxeaBPV8pA4QHHRMRYK8kT5VB3/advIrb4=;
-	b=LfGMcVF+NIP3F4Vgx8qMoOrfcoUg0a1JaAkXL3HgJLYyet41svX1wAMaYQo9dGXOLZmE
-	 wfQLpIZe1my/r0bN1XAo/GKkcg1MBLk3tJapkFIGYhUM+PZ26Ewk7UUNhqadIbSct+xhR
-	 qmaRaSeQroVFbh7DYmw72V8RgO7e8J8l6AFVdArNV4yajA+giRUzvs7lNPo4h3s+o5mPQ
-	 QI7cbtIsk2/ECO+ifJ2IWcd4fw/aA2RgkLaLwubnUTjYII+vsfENgZG9qp6Y87bJMGgaJ
-	 Q6UzcSD263wOZmhAld/10uYl3UpCD+K4us4H8TBFEfUB0UMEJkEtaDNZeJEWAst2nGw==
+	bh=rb8UILeh1b0MBajY9wSvk0e33PsUbJjVvIFuS5+ZYF4=;
+	b=T8XN7Gk6zI3c/Gq/LJ1xJPSnMyyTdPAfx2ptv8VN66S8dJUCFWbK7PIpD310tZ3+fcw7
+	 ERBsmh5p2J5s9tuqCbexDaa3IYWWkpiFwCRhn28GLuon6/FUteCnELxEhXM1hogl7GR9Z
+	 fOvF52IV/suVMzBxA3JGmAUuVNbC8Chb5auAJ/7rOglk/CkcTYfMCkI72K/X8bcqd6yTd
+	 xHymySa4t9z2wJnDFxbLpWxp+vZaZY2kAkY6fVJkIR68fsHNxq9Q8Y+x36wUQuI3zKAbz
+	 SnpaalAciGbmKJUJ82gQrv8+c4GPTJe6yDE0SImbFZ/IFoUxdmJRzBaJHOnDjElOy7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=ziepe.ca;
 	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=CJuIPh5A;
-	arc=none smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=bH9fgcBT;
+	arc=none smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6391606A33E
-	for <linux-coco@lists.linux.dev>; Wed,  9 Dec 2026 13:00:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6391606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3511606A330
+	for <linux-coco@lists.linux.dev>; Wed,  9 Dec 2026 13:18:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3511606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=CJuIPh5A
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-55e297d7a51so4960191cf.0
-        for <linux-coco@lists.linux.dev>; Wed, 09 Dec 2026 05:00:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=bH9fgcBT
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-55ade1de0b4so8671061cf.3
+        for <linux-coco@lists.linux.dev>; Wed, 09 Dec 2026 05:18:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796821226; x=1797426026; darn=lists.linux.dev;
+        d=ziepe.ca; s=google; t=1796822322; x=1797427122; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=tp2RjHFncoxeaBPV8pA4QHHRMRYK8kT5VB3/advIrb4=;
-        b=CJuIPh5AcYOGEKbFDFfEyer9WyrkPTLtBSbyKcwPAxNwuIhabAW7ycKh4xG8b4yeqF
-         fxR8quzI7s7qfDtJ1s1zX+v4OYE09suwYLxbswofA8FXa0jxFhmtkMhayKWNXMmgXHmb
-         CYXKxyrK1dVQ050WVD+W5GHb7EYWjGSqmW3rTv44qDtxCsXQDjHEnOf/S3ugNhlmtzk2
-         v2Z6tF6aaAxuKozHNhJk8OxtvSL9tOJOj6HaYeuiLrtLVIOmNFGtGIDGvfV9UJq9DeAX
-         FEPui8agoioIj+s1YnyweQLTJDYhLcRfUVSzbH0EDYccDlDVQqNx5YHk58XkrUFyQKjT
-         L8yw==
+        bh=rb8UILeh1b0MBajY9wSvk0e33PsUbJjVvIFuS5+ZYF4=;
+        b=bH9fgcBT6sM7PyBypBKOKQfe4zso8ngKVqtxpB83Om+HMJk3+pMbMNR3WvHb6PPz1W
+         j8eM/7FiPzZnIfQIx88AN7xDUwlkTwuz3zeetPP1CJm/fuhUXU0QR4Q3uNjwtlULMBAq
+         v3J/O7udj+qUIGyiEk9RZdgzCNKAnFnk5M19YNfcDJkDDkyOcIacMd/6446bNugXOp17
+         /19pki0wfCed2bJPh2V99DxJ6hTTrx0Gwb64mkfNx5SyP8XLqIioBO9pUJI0qGYs8xYV
+         +OZ8WlMAqF4P2qdbdXCtiVDDiFSv66MZRIwMCLYra5ASxIxcgMiB2N/vPbxR6ULBeIRf
+         6FPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796821226; x=1797426026;
+        d=1e100.net; s=20260707; t=1796822322; x=1797427122;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tp2RjHFncoxeaBPV8pA4QHHRMRYK8kT5VB3/advIrb4=;
-        b=sKxbqAzAv41I8xucPgB/8UX0FIMTlZSEIVXlRyFSd7NyPqNG3QkHXC+amwjxQaGvcz
-         0fvY6hQsz57WB3Z3HYP+NNXqdURLuqWHzTjYmwm7FEianE2N2dIdeOmziDSRLd6XOr7a
-         wi82diNQhJHimo5dWMcg0JGUSZfxnYhN67SMS6WGelpe/7zN4kPws8QfUuWX4z9iygsG
-         pkcZo7eMx2i0L5fffDBeSaevtTCjwKKuUXKHC4V+XktEyQo8qdp8bSw66j+eDeRfuA2N
-         sAFZJXsLbWEnitpYDuO842f4yS5yTK5pjHMN4Qrx/eLuyfnJIEQ5AS20t6I2jyOnxQh0
-         V/8g==
-X-Forwarded-Encrypted: i=1; AL+hErHRXnIqCbjVHthG1+uz9TErpzHwy1TSsQF5MbR4Runo4ZFaCGRsW+lQzXAyRI5ntkZ/iBMxfe2PmBiY@lists.linux.dev
-X-Gm-Message-State: AB4q+uFWjHeNjuFsbKrpYlbPMMUIVab5gGoaeZh3okgH37VXsN5dEACQ
-	DHLKcVYebb65nJh8V8Q4vwbTjx8AemnQE83wVv44SzrSKGANrebrH8M3w3TyW4F/Xzg=
-X-Gm-Gg: AZFdTZdQ9wr8CSc3mvVTJLacm2AT0HlS9vAa8n2P5T57pKYxnJCKPTv965C3p1JGtwV
-	6nujjQJp7o7W7ikKO4uPpEJPIEgyevWGaf2xZHzCbQfnNM5me8D8FvfkrS5wjq4FdZUk6t2PVFG
-	tgIOmjKVh23aCjM9AMITqJjpnW8o06Dm0SYUHVGFzB4z3QLX/y1LrMrdN5YIvvN14pkcblBvd8r
-	kfOXIJGNWT5SmtJRGFflQu404Zq/AsqAhfLwBXmQEVyF7+UbEbv3szRobFdhISY+5Yl6T1R9SDi
-	P1C01DAyGt/utdz2W+4lSiDdyjytuoe6L+gwErAnMHzLqAPrpMG4s6DItEzdmeKuetdMLrxcMK5
-	UC2JgEP2LBVZ60JCaiyTl5TJqwIul2RF2C7Qh4UdeJZ6Z+vSoJN/7zSDxVcZLeI/BzDxidBrF44
-	iMnlXrr8rfbpeOVFyOjlpwDWdaQlohGK5gjQECN8qASQa1Wqqk2hTP2479KBvSmLhKcZWQA99yg
-	UfC2G2sfLChqrMVWKV8ZyiotzOWZsWrwLs6eeivlQsJyDQLXtEXdktUn2LSWs5sfy+9NjuXsGD0
-	dOG0/8T4+gedcg/4L1tLQ8B5dIy5nWjJ9gBZ7zUDmcmG/Ve9B49zUihbNbfvf7o8UUqrag==
-X-Received: by 2002:a05:622a:1f0e:b0:55d:36a7:81c2 with SMTP id d75a77b69052e-55e7d8cac11mr41223371cf.5.1796821226447;
-        Wed, 09 Dec 2026 05:00:26 -0800 (PST)
+        bh=rb8UILeh1b0MBajY9wSvk0e33PsUbJjVvIFuS5+ZYF4=;
+        b=wcescKBrWdf7YdMYVxBN/IJBKgkW6Kw6164RJgM0QtHdF0zHcP6TNd4SGGYHh5IMZk
+         CWx48pLjgHNAbVV3aR+yIdyP/oZ+WY/VxeE2BY+OHIQzPwi+ocZpg++NAql0IFASaHa1
+         rnMf2v50lALwevxtRLwpqqvIZ0uJRMqwBc7IRW8UgggUCN3oqKLqr8TC00vYHR6MbF2B
+         rE5OquTk7mbVl1lw26jSby6NPL/Wvti7we6/qHtd8uCNSuGsNMIuOWguo5D+lEU46oK5
+         AyGlVbp7s+Q3beIXnQGgS+N+TmXLg8A92dWmbr4M6WEzHkDBVR07tEBLilxCo1yBzhGg
+         1ghw==
+X-Forwarded-Encrypted: i=1; AL+hErFgAng5LshC2ibxb2F4hKQpkyr0kzG4a0KRU1bVlFmP6CJZ+Zvyr5Mq+QqePgSXIzK8QMhnrwxHWbSn@lists.linux.dev
+X-Gm-Message-State: APuU4Z849zyjsyD+ud4oBDPZEgRtWtdOOsk0xZrHNFoF1GVMAyrkgEnI
+	L3L3g3wKwQmtVCgtf/datIlvb6LU4mRAcg6bbUoT5z8FY3VFvl4NN1f7OqVSmr/G5Co=
+X-Gm-Gg: AZFdTZeskB7JX5t/S0MHe+KhqzrbrWQFzdtELL9GHN+iaq7PA0B8TwwllI7UlavhjvC
+	HoVwqIuFl1B0Dvk15f+xWyBtIE1nqhvMlTMM9ZJWrJoLaFrUA6Muml3U7//2L1jbh8C/GKkj/JV
+	XSKYEQweSsBE+Cw7a0JGDrdMk7wQv3QCWGqeJLPLi8a+R1lEjtA3+jpMQDKlG8dkosiIR314Css
+	u5G89g7V/JFWH9tmHi9w9NqzpAdN+iemtLCtE5FpQwqj4YMpP6xpB2rfqRDDfx56HJV+DpdYxMj
+	917j3Zfnmq4HBvss1U4YUJwE7JIH4N8N/Vi86ZVbSL+gjgaFliggY7sGSeX1TAj4W54OkcAsiyT
+	Hktvevw1CLzlyoyzWPaiktyTqje57B+1fWuu4RD2slZG2nPgWlX6iYpZR37Q8v2Eo/rj8lnWO4n
+	uC+1z6mdKFLnfAT7avqq7kUBVAXv6j9bllxleZNJjUQcka8KZhmsUMCczOvNeBIH+nVD1vVoqWi
+	vl7LtqshVVWqgOZK3d633o10zgLdKP8/CXEpqPQNxVg2CSo1ilV2A81q9+Rkq8NNvsJSoYg3XOg
+	rZHruD7WN2BNQGwGwPpUWN2f7oE/EwJnZu1iGztxH9arbRwS5uiBMGn1pMKXdr6muS8mS1oblEr
+	iqN9UBk9a19d85VVD5xowH9tfJP/vsg==
+X-Received: by 2002:a05:622a:1ba8:b0:535:a5fc:3b53 with SMTP id d75a77b69052e-55e7da69de7mr33750231cf.63.1796822321786;
+        Wed, 09 Dec 2026 05:18:41 -0800 (PST)
 Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c469b40sm20824201cf.18.2026.12.09.05.00.25
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c230ea4sm21376181cf.2.2026.12.09.05.18.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 05:00:25 -0800 (PST)
+        Wed, 09 Dec 2026 05:18:40 -0800 (PST)
 Received: from jgg by wakko with local (Exim 4.97)
 	(envelope-from <jgg@ziepe.ca>)
-	id 1xbHHV-00000006qeA-0A7J;
-	Wed, 09 Dec 2026 09:00:25 -0400
-Date: Wed, 9 Dec 2026 09:00:25 -0400
+	id 1xbHZA-00000006sxT-0HI2;
+	Wed, 09 Dec 2026 09:18:40 -0400
+Date: Wed, 9 Dec 2026 09:18:40 -0400
 From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Alexey Kardashevskiy <aik@amd.com>
-Cc: "Reshetova, Elena" <elena.reshetova@intel.com>,
+To: "Reshetova, Elena" <elena.reshetova@intel.com>
+Cc: Alexey Kardashevskiy <aik@amd.com>,
 	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
 	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
 	Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
@@ -106,17 +107,17 @@ Cc: "Reshetova, Elena" <elena.reshetova@intel.com>,
 	"patches@lists.linux.dev" <patches@lists.linux.dev>
 Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
  guest-assigned devices
-Message-ID: <20261209130025.GB1074888@ziepe.ca>
-References: <20261123083337.2731019-9-aneesh.kumar@kernel.org>
- <20261123152738.GF179082@ziepe.ca>
- <yq5ao6bd9tb5.fsf@kernel.org>
- <DS4PPFA84FA90FCA130DC05201B99F39CE9E74E2@DS4PPFA84FA90FC.namprd11.prod.outlook.com>
- <20261201133245.GE1856591@ziepe.ca>
+Message-ID: <20261209131840.GC1074888@ziepe.ca>
+References: <20261201133245.GE1856591@ziepe.ca>
  <0a5cd563-bcc3-49df-aca5-9f0765990a45@amd.com>
  <20261207135024.GN1074888@ziepe.ca>
- <fb363146-6261-4c1c-86cc-37cc41e209df@amd.com>
- <20261208133412.GV1074888@ziepe.ca>
- <8ee00526-4c45-40aa-9b36-c3282d4bcc6d@amd.com>
+ <IA0PR11MB8302F3D11CD443B517AD8A4EE7562@IA0PR11MB8302.namprd11.prod.outlook.com>
+ <20261208134037.GW1074888@ziepe.ca>
+ <IA0PR11MB8302692E1DBE7F9A92462622E7562@IA0PR11MB8302.namprd11.prod.outlook.com>
+ <20261208141330.GX1074888@ziepe.ca>
+ <IA0PR11MB83027C97E2AC18BCE0201BD1E7562@IA0PR11MB8302.namprd11.prod.outlook.com>
+ <20261208154010.GY1074888@ziepe.ca>
+ <IA0PR11MB83029DC1FE5F3035779FFB83E7552@IA0PR11MB8302.namprd11.prod.outlook.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -128,39 +129,99 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <8ee00526-4c45-40aa-9b36-c3282d4bcc6d@amd.com>
+In-Reply-To: <IA0PR11MB83029DC1FE5F3035779FFB83E7552@IA0PR11MB8302.namprd11.prod.outlook.com>
 
-On Wed, Dec 09, 2026 at 11:35:18AM +1100, Alexey Kardashevskiy wrote:
-> > It is not multiple devices, nor is it locking "in flight" it is you
-> > cannot disturb the VM's context from the host.
-> > 
-> > The host cannot fetch measurements while a VM is running if that fetch
-> > will cause the VM state to be mutated. Very simple statement.
+On Wed, Dec 09, 2026 at 10:57:36AM +0000, Reshetova, Elena wrote:
 > 
-> I get the statement. And the state is "digests". What I miss is how
-> the host can mutate the state to corrupt the guest. I am missing
-> some assumptions here or I badly misunderstand the specs.
+> > On Tue, Dec 08, 2026 at 03:14:43PM +0000, Reshetova, Elena wrote:
+> > 
+> > > Guest can indicate to TSM directly when it requests a measurement
+> > > collection, i.e. for example by inputting a nonce per TDI, aka
+> > > TDG.TDI.WR.
+> > >
+> > > Again, I think we are in agreement on what should happen and what
+> > > properties it should have. I just dont want to rely on host/KVM to
+> > > orchestrate this and complicate that part of code.
+> > 
+> > I'm not really understanding this flow.
+> 
+> I will share complete flows a bit later when I got them settled internally. 
+> 
+> > 
+> > At the end of the day the host needs *two* different ways to trigger
+> > collection.
+> 
+> Yes, host will have a way to trigger collection for itself and on behalf 
+> of a guest. And these will be independent collections not affecting
+> state of each other. 
+> 
+> There are two main options to do this:
+> 
+> 1. Require host to indicate to TSM what this particular collection is for
+> (host or guest) and potentially for what guest VM. 
+> Based on this info, TSM knows what digest to refresh, etc. 
+> 
+> 2. Do not require host to indicate this. Assume any collection is
+> for the host unless there is a secure indicator that it is from a
+> guest. Guest can provide this indication to TSM securely.
+> 
+> I am saying I am trying to do option 2 here. 
 
-Guest triggers a collection
-Host triggers a collection
-Guest read digests
+I don't know how you can build a "Secure indicator". :(
 
-Guest finds digest == host collection, fails. Guest is now corrupted
-and may panic because it looks like the hypervisor is attacking it.
+> There is also interesting angle here wrt to guest collection (Alexey
+> also captured it in his last email). Guests can ask for measurements
+> any time with guest provided nonces and should get from TSM a digest
+> covering it. Now TSM has two options:
+> 
+> 1. Provide measurements per device
+> (what Alexey explained happens for AMD)
+> A digest is kept per device, so any subsequent measurement collection
+> from any guest on this device will update a digest.
+> So, digest reflects latest measurement done on this device by any guest.
+> This option is simpler to implement on FW, but would require some
+> orchestration to ensure that guests dont DoS each other on this
+> intentionally or unintentionally.
 
-> The guest's TIO_MSG_TDI_INFO goes via the host anyway, the host sees
-> the guest's nonce. The host sees the nonce from the guest and
-> figures out that it is not the nonce which it used for the last
-> measurements fetch (for another guest or for itself) from the PF via
-> the PSP. So the host fetches the measurements again, with the guest
-> nonce, this operation updates the digests in the PSP and the
-> TIO_MSG_TDI_INFO response.
+??
 
-No way, the device is free to change its measurements on every fetch,
-you can't guarentee the digests will match like this.
+The storage of the guest digest must be 1:1 with a guest vdevice. That
+is not optional. Just like we can't have hosts corrupt digests for
+guests, you can't have guests corrupt digests for other guests.
 
-You must block host measurements once the guest can view the digests,
-or provide an API for the host to do a collection without updating the
-digests.
+I would expect that every guest vdevice is 1:1 with a host pdevice,
+why wouldn't that be true?
+
+If you are thinking SRIOV, then even the TDISP interface report is
+unique per-VF and cannot be digested into a single PF pdevice. Let
+alone the per-VF SPDM option.
+
+I think you broadly have two choices, you create a unique pdevice for
+every function, including VFS, then these are 1:1 to the
+vdevice. Where the digest is stored doesn't matter
+
+Or you create pdevices only for SPDM responders, ie PFs and VFs
+implementing DOE, and then vdevices are N:1 sometimes. In this case
+you must store it on the vdevice. However, N:1 seems problematic for
+the "tsm provided nonce" option, you pretty much need digest storage
+per function to implement that.
+
+> 2. Provide measurements per TDI
+> (this is where I am currently looking/investigating)
+> A digest in this case would be kept per TDI, allowing
+> different guests request independently and concurrently
+> device measurements. Digest in this case reflects latest
+> measurements on this device requested for a particular guest.
+> This option is harder to implement on FW, but it feels it
+> puts less restriction on SW layer above since we dont have
+> to worry about different guests requesting measurements
+> at the same time.
+
+It is OK, but again see above about "tsm provided nonce". If you
+expect a collection to happen before the vdevice is created then you
+can't store it on the vdevice.
+
+I still haven't got a complete explanation for what that customer
+wants out of "tsm provided nonce" so IDK.
 
 Jason
