@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898875;
-	b=XjsYsFUgV4tHhrExePv+NqQX6B+TyuXZErEKLbKiFEp7rceRAzo+MgjeXez/9vtyyehx
-	 U9OZcdBVhceKTs4dFF6UNRCM10qzB4mVj4zwmYMjtOH40xbc14k+D3yXQ3BtxXzkyEh12
-	 QlbY1U6UmOZxFQ06NrjqZwBR6ariIw+lz0//Y7OvcoDc+dilZWj9l+15qpBZeaIncCTFJ
-	 cBJQa/O9EH6lqOpzA7xyIuL74IpVuCsESrk2GyXrgs9d8wCk0vujuRsJVYFFnqIqAxKyH
-	 AXm51UzIlPiiGGNxtn7uHS/4Lwk4cTfZDyVd+G4LoD6BsK8IAeNOTLRVeTUlF4UbuwA==
+	t=1796899811;
+	b=jvY1ZnEVR0G1i6erThpcGJeXRjll4P6jdSBQv0RiQvK7lKgcpi1+hIqMT87A83vNBZsw
+	 sp9s4fNycwwFHAlJCAypvfALg2VXMnrekCBm/orVIiwstqSO7S0GBvdhX7cV7UXlVb86T
+	 Bz3T0GyxqeHmkAjLJxK+GH0/5gS6SFb7Nze+1dbZxEV6ga7SMRGVYOq49QJJRL2swmMF9
+	 ZYfWNUXCRTUIk0+hsJ6gHbCQttFOdyNmkAj4f1qanucNhAN2uZS6Lpz2SIFOZldLAtusW
+	 0k5KhLeENTEyDSL0WbihiTYLlxvME4HVcAwMa/e0XbkMk8sFVc1jcXs1hLC6m55tGcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899811;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=1onersfoOksdXiYbNx40YRRwVHt6k4qS59uXiE2ki0w=;
-	b=ZlATBW3SUWUHPGwnrpYRBk3HARt6FPg9a1n8+CujHut4XVhy/ehlrvbbCWx8YSwMwwgj
-	 nFUnJo+I9fnlc4WcC7hHP/hq9sOw27LOsJtlv2RShrxIdpOLvyYV+8xdR0GNDWH0nMT58
-	 I3VUwzJ02I6NPdItCL48ZG9YY2ujqayOaNrZyjHkk1+QirzFWosUNUS6+NGOY+3ykniVs
-	 MHVZQwrAiWIV5/hHEI/dP11bgEics6vTS3LjnVrubJ58hI4GRtMs+8cb+OoJsb0W2whVL
-	 7Iwfu8oR1mDaOqEfNmoStbSCZdsJicOydT1MhPXEy1CoGi+HIOl5XxmCWjNB4ApxSPA==
+	bh=LkZ39BHptsWUdqK45TeQjfuSigB77cQ5ZNuIYULMQZE=;
+	b=s7AwIj+PX59+WN0Yh2Y/CPG0dnkEVBBPGIuYgAfwlG4OFc4zlP6bT/jyIam8GR0jJ3nZ
+	 0SdAOWHASV4zLPgYxY3S+1EkZ0wOk/FT+8oL+3NbJuterzzZhX4nwszi+YjFAgpZZ6AiZ
+	 lptiMIDOIlyaMQqhQLLiGSniaNAsRaS+ZXV3ObApwMdWkWqLB58hIz5ycrnijRR6w/24U
+	 asIYuR+0XJpWAUvvMmUmBLoX4oTkPR5CSxIjncKw2KUoMWCBYsQgHlgYvGDChomwiyHsf
+	 IfIeojViTJ57JFIgvZzPKuG1yXxeeToNgwVeGAoo109j06lDQIws1UgISp3AODtBWmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GH0z7UK+;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZCuVnjVi;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B21F606A339
-	for <linux-coco@lists.linux.dev>; Thu, 10 Dec 2026 10:34:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B21F606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E70606A32D
+	for <linux-coco@lists.linux.dev>; Thu, 10 Dec 2026 10:50:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15E70606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GH0z7UK+
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZCuVnjVi
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796898874; x=1828434874;
+  t=1796899810; x=1828435810;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=1onersfoOksdXiYbNx40YRRwVHt6k4qS59uXiE2ki0w=;
-  b=GH0z7UK+Fv9Q/tfM3OtfXfiEvf//VIUA3uN59ddfo8cvtkCx1Vp2h6Cq
-   IGY+tt5omKFGyE3FGFfQ/st8dMdnO69ih3GwndeImQXtM5K2TIBbonxq7
-   z0LyBHCthLZQKyJesl6P8MuMBmlLV5ujR8ZjWMB17qY0pLVvHzRL1Wr+E
-   DFW0f5W6GvSn/DupbnzC40G2LaViuIKDR7SQbwE1ZpORl+zOEAGw2CwDn
-   X6+I0KmwpHZQ63aZVxbZI0J3++euv10FwThcHB7KBNfmRcghYZlxgWyxY
-   tnTIV+l2gUPon1yDTrTQf34kKSpZ45PYmLlKPSVUgfimCTGlj/5GxWG3O
-   w==;
-X-CSE-ConnectionGUID: R7bkhEKtQxejGsPcRB/wKg==
-X-CSE-MsgGUID: +34cAUVJTZeRZHWgiCIbug==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5816001"
+  bh=LkZ39BHptsWUdqK45TeQjfuSigB77cQ5ZNuIYULMQZE=;
+  b=ZCuVnjViVWl2UEA74iS/Ve/mMhqEHUCMQpWV9+a7AdPJnof7OTLxBdYA
+   pl/s3i86Qf1OWBIdmCqAokPjlbyD0ttnxZ1A0P0r3Jk028XYDu3zVVV6t
+   qqJ0ztbZG2LZ7YIQleMbpyQa4TVv2k0iLIB/YOWS+BvuDPWHkjnawC2TG
+   owpAqcv0Z9tI8At9Kv/9BygguG01IMzI60+UGHf2/hVXaYyn3UKiaxriK
+   EcJs6C+WA0qSOPE0GBT7pmefrFcZtPipKEHQRrcD9cMNcpOfup7+J6qQs
+   VBd0/TpS6Vu5u3qfYnOL3xrva0rEK6d4YWgTtNdTdFPRssIl6HSTqXBo6
+   Q==;
+X-CSE-ConnectionGUID: CKgfdGDLQwqaRBx4MOxPag==
+X-CSE-MsgGUID: cF6Csf45RqqofAU72k38Hg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5969515"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5816001"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:34:33 -0800
-X-CSE-ConnectionGUID: VZ9sq1bnTBCgg/7HiHjEng==
-X-CSE-MsgGUID: +rn+LEezSRu7mHpmTsSFhw==
+   d="scan'208";a="5969515"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:50:09 -0800
+X-CSE-ConnectionGUID: 0RDzO0raSk6KqdpD+Vzx+g==
+X-CSE-MsgGUID: 0VubSjOsQt2+MydKNz89JQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15973108"
+   d="scan'208";a="17287552"
 Received: from unknown (HELO [10.238.0.101]) ([10.238.0.101])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:34:29 -0800
-Message-ID: <25e8579e-f2cf-43b6-99eb-b1e505160580@intel.com>
-Date: Thu, 10 Dec 2026 18:34:26 +0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:50:05 -0800
+Message-ID: <f907a639-904b-4d72-b603-2925f5ac8bd9@intel.com>
+Date: Thu, 10 Dec 2026 18:50:02 +0800
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -73,8 +73,8 @@ List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 2/6] x86/virt/tdx: Configure add-on features on TDX
- module init
+Subject: Re: [PATCH v6 3/6] x86/virt/tdx: Add extra memory to TDX module for
+ the extensions
 To: Xu Yilun <yilun.xu@linux.intel.com>, x86@kernel.org,
  linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org
 Cc: Kiryl Shutsemau <kas@kernel.org>,
@@ -86,133 +86,60 @@ Cc: Kiryl Shutsemau <kas@kernel.org>,
  baolu.lu@linux.intel.com, zhenzhong.duan@intel.com, chao.gao@intel.com,
  artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
 References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
- <20261202-tdx-module-ext-v6-2-f6d8510fe498@linux.intel.com>
+ <20261202-tdx-module-ext-v6-3-f6d8510fe498@linux.intel.com>
 Content-Language: en-US
 From: Xiaoyao Li <xiaoyao.li@intel.com>
-In-Reply-To: <20261202-tdx-module-ext-v6-2-f6d8510fe498@linux.intel.com>
+In-Reply-To: <20261202-tdx-module-ext-v6-3-f6d8510fe498@linux.intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/2/2026 12:43 PM, Xu Yilun wrote:
-> The TDX architecture identifies some features that are off by default.
-> They are classified as add-on features because enabling them affects
-> existing TDX systems: they may change existing feature behavior, or
-> reserve more memory.
+> The TDX module needs memory to build the extensions. The TDX
+> architecture implements the extensions in such a way that they use the
+> memory outside of SEAM range, so the kernel should add the memory
+> upfront at initialization time.
 > 
-> The TDX module extends TDH.SYS.CONFIG with a new register argument to
-> specify which add-on features to enable. This new argument is a bitmap
-> that uses the same feature bits as TDX_FEATURES0. Note that Dynamic PAMT
-> is an exception: although it is an add-on feature, it is controlled via
-> a legacy, dedicated register argument [1].
+> Introduce a new memory adding process backed by a new SEAMCALL leaf
+> TDH.EXT.MEM.ADD. The kernel queries TDX module how much memory needed,
+> allocates it, adds it to the module, and never gets it back. Note that
+> the initial implementation can't work with DPAMT. A subsequent patch
+> ensures these 2 features can't be enabled simultaneously. This doesn't
+> break bisectability because the extensions remain inactive until some
+> subsequent kernel change enables an feature that uses them.
 > 
-> Although add-on features can introduce overhead to TDX runtime, the
-> impact of the first features will be low enough to pursue a simple
-> approach - just enable them when kernel support lands. Pass the bitmap
-> of features that are supported by both kernel & TDX module to
-> TDH.SYS.CONFIG. Initially, the bitmap is 0; it will be updated to
-> contain specific feature bits as subsequent kernel changes support them.
-> If a feature with high overhead appears in the future, this can be
-> revisited.
+> The TDX module accepts the memory in the form of an HPA array. This
+> array is passed via a single 64-bit SEAMCALL leaf parameter, which
+> encodes two values: the PFN of the container page holding the array, and
+> the number of entries in the array. Create a helper to encode this
+> format and name it after the TDX module term: HPA_LIST_INFO.
 > 
-> The TDX module requires leaf version 1 for TDH.SYS.CONFIG when passing
-> the new bitmap argument. Set the version field to 1 if the argument is
-> used to enable any add-on feature, otherwise keep the version as 0. This
-> retains backward compatibility with older modules that don't recognize
-> version 1.
+> TDX module extensions consume tens of megabytes memory that will never
+> be returned to the host. Use contiguous page allocation to isolate these
+> large blocks entirely. This is a simple way to avoid permanent memory
+> fragmentation: requiring the full size to be contiguous is more
+> expensive than needed but should be good during the boot time. Print the
+> allocation amount on TDX module extensions initialization for
+> visibility.
 > 
-> Signed-off-by: Xu Yilun <yilun.xu@linux.intel.com>
-> Reviewed-by: Tony Lindgren <tony.lindgren@linux.intel.com>
-> Reviewed-by: Nikolay Borisov <nik.borisov@suse.com>
-> Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
-> Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-> Link: https://lore.kernel.org/all/20260904215841.303070-10-rick.p.edgecombe@intel.com/ # [1]
-> ---
-> v6:
->  - Rolled back the changelog structure to v4 (Artem)
->  - Clarify that we enable add-ons when kernel support lands (Artem)
->  - Refactor code comments (Artem)
->  - Remove the AI usage in the log (Rick)
-> 
-> v5:
->  - Simplify the changelog, saved 5 lines
->  - Better clarify the AI usage
-> 
-> v4:
->  - Add explanation why kernel enables add-on features solely on
->    available support in the 3rd paragraph of the changelog. (Rick)
->  - Collect Reviewed-by tags
-> 
-> v3:
->  - Update the stale changlog for bitmap arg of the wrapper (Chao)
->  - s/get_tdx_addon_features0()/get_tdx_usable_addon_features0() (Tony)
->  - Collect Reviewed-by tags
-> 
-> v2:
->  - Don't pass addon_features0 parameter around, get it in the wrappers
->   (Dave)
->  - Remove TDH.SYS.UPDATE wrapper (Dave & Rick)
->  - Drop the changelog section explaining why add-on feature enabling is
->    needed in this series, as it is a generally understood pattern (Rick)
->  - Add a note in the changelog that Dynamic PAMT is not enabled via the
->    new bitmap argument (Rick)
->  - Add __init tag for get_tdx_addon_features0() (AI nitpicker)
-> 
-> v1:
->  - Use tdx_module_args.version to assign SEAMCALL leaf versions (Dave)
->  - Remove DICE specific descriptions (Rick)
->  - Remove the global var tdx_addon_features0 (Chao)
->  - Add a Macro to collect kernel supported add-on feature bits (Rick)
->  - Changelog & code comments change
-> ---
->  arch/x86/virt/vmx/tdx/tdx.c | 19 +++++++++++++++++++
->  1 file changed, 19 insertions(+)
-> 
-> diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
-> index c7bd0b01786d..1edcb85a91e8 100644
-> --- a/arch/x86/virt/vmx/tdx/tdx.c
-> +++ b/arch/x86/virt/vmx/tdx/tdx.c
-> @@ -1033,9 +1033,19 @@ static __init int construct_tdmrs(struct list_head *tmb_list,
->  
->  #define TDX_SYS_CONFIG_DYNAMIC_PAMT	BIT(16)
->  
-> +/* List kernel-supported add-on features0 bits here */
+> The TDX module provides a metadata field "required_pages" to indicate
+> the required memory size. This metadata is meaningful only after the
+> add-on feature configuration. Don't read and cache the metadata in
+> tdx_sysinfo. Instead read it right before allocating memory for the
+> extensions, when it is guaranteed to be valid.
 
-This comment helps nothing. I think we can drop it.
+It doesn't explain why the extensions needs to be enabled. It's for add-on
+features right? If so, ...
 
-Other than it,
-
-Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
-
-> +#define TDX_KERNEL_SUPPORTED_ADDON_FEATURES0	(0)
-> +
-> +static __init u64 get_tdx_usable_addon_features0(void)
+> +static __init int init_tdx_module_extensions(void)
 > +{
-> +	return tdx_sysinfo.features.tdx_features0 &
-> +		TDX_KERNEL_SUPPORTED_ADDON_FEATURES0;
+> +	if (!(tdx_sysinfo.features.tdx_features0 & TDX_FEATURES0_EXT))
+> +		return 0;
+
+... seems we can add a check like below?
+
+if (!get_tdx_usable_addon_features0())
+	return 0
+
+> +	return tdx_ext_mem_setup();
 > +}
 > +
->  static __init int tdx_sys_config(u64 *tdmr_pa_array, unsigned int nr_tdmr_pa,
->  				 u64 global_keyid)
->  {
-> +	u64 addon_features0 = get_tdx_usable_addon_features0();
->  	struct tdx_module_args args = {
->  		.rcx = __pa(tdmr_pa_array),
->  		.rdx = nr_tdmr_pa,
-> @@ -1047,6 +1057,15 @@ static __init int tdx_sys_config(u64 *tdmr_pa_array, unsigned int nr_tdmr_pa,
->  		args.r8 |= TDX_SYS_CONFIG_DYNAMIC_PAMT;
->  	}
->  
-> +	/*
-> +	 * Avoid unnecessarily using version 1 when no add-ons to request. This
-> +	 * retains compatibility with older modules that don't recognize v1.
-> +	 */
-> +	if (addon_features0) {
-> +		args.r9 = addon_features0;
-> +		args.version = 1;
-> +	}
-> +
->  	return seamcall_prerr(TDH_SYS_CONFIG, &args);
->  }
->  
-> 
-
