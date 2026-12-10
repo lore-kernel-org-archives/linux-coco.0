@@ -1,93 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.36.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909843;
-	b=y9W7cNvUBOCdysPWo/Llhh9JFtdnARKNqUna3NXPhdjNL0dQ2gnBFCwU4RvXl4fFrJq2
-	 1xjfVytV5xXj5SIeyAHYcEJ5H9nRnMETT8MllTSn8k2li2N5hgAvrEFmDvdJtBkPsj0kM
-	 DFnXGGuISWMwUhXWCCQYGprhgcRVqO0DNdTThx4pOFhwBP4b8kow4VcyVpTrfYc+G2uB8
-	 KQy5M/aQWrY/4lxw7+uHpqkTpdlr/4yfF3HYKFEwjhWOjX45OpkXhRx3azL9SGjAVBy7r
-	 H/BJJhU7vqV4D5N6nbqwvBhKSMItqj7Mwvvj1V6ztYX07StaKK7+RKCTaYCoEu6FEkw==
+	t=1796909926;
+	b=n7LChEgBmS0B20vwAwmMmkcqI0SeyV/D+BbPVxRY+1gvoAN4sb8H1xAVVWXKg27dgqkm
+	 I8lHGjEsB9Us50jLJwXvvhV4EXYPwzvpPwhRE3NDlvGapRuwuDEnm0DWsTIeExc8dlWiD
+	 /+m0PL54GdzHuq0RpRdQvif5oFAuBccrTo3V5uC4WTL8VbFXm8NoBV+wgCoZ3m9Y5V0TN
+	 I2nvDra0BYwS7uNWBo/Xz105QkaRMOouOnmJZ7afShKeGwDHF2AQgfIDYT5BZYKgLQglq
+	 ZF/tqTHFDBvIn9+m+wuRDsrmXARhvqaAmbrF1UfF9CS75HEzFazaCDGOx5LXc8/fc4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909843;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909926;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=vLeM6Q4y+wKaiMm06Kiufszfh2NqM8bjRgzJK8Yc38k=;
-	b=XgK7+RjmHFS4wcSqL0/a66YUuBffL/Wmig+tg0u9VDlycfmlyDVUlzi+DpdvQDugiEB+
-	 VDxqoB73cCi4yTcuf8BBL6cCJqYt6TKg5LifekWMg0icwYbNjhy2I6TNCY5nqokNOmNak
-	 XBxNemCsjuevLvgqNjbX92X2I6GvmXA3vAnFQs3pIm6ALgScW+XESD03Rqjskt0XL2kd3
-	 8G4OQET1Eb+LD6veBGELtM9X4Gm4G5MvywQhzk0oiKw81xqcSvnNldxvV2EcqU5aw5sDo
-	 pZC+Op6QxxlDwECtGEIxmIKMcqxM60D0Ceu/jsGH5lx8m+KJq+DIZ+dZMsVb0Nlazow==
+	bh=JoSHHGulVU3iXQPERChBgM8LL8bgfgkTV7pvxfWjiOE=;
+	b=NH6AZ9XvvmBydRa3fovSTsiG6oHAJL0gdaccFjg4c90T5nvdu1ExMwBm3CIwKNbz6Jh9
+	 vZlpdVJ5UsSnfWArBPOrAUBuTUoiQjVzQKkpD9hWn9Vene/QXBZAtld9BTLWTjkSWuvlB
+	 gbZyBVwkwjIgBe4fhrTDaL3qTZP8ZK08PO23oQpgHKtXZA7Tt7cUSHgLNzIjhOj7lbNiQ
+	 fh0SlIx0zkr/7VW6QBlixludPE1E5WWmMo0e6BSGCtpoKnmdDBOja1aI2GxK2DvaKWaz8
+	 +gg5xKc7trOD9et9aFlDw3ZJce5Pjw8wkFjW+5yPFtlFoG1VwD06HVuN6i0eGqF98uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=uAeAZT9q;
-	arc=none smtp.remote-ip=139.138.36.223
-Received: from esa9.hc1455-7.c3s2.iphmx.com (esa9.hc1455-7.c3s2.iphmx.com [139.138.36.223])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=sNIDYXQL;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46FCC606A32D;
-	Thu, 10 Dec 2026 13:37:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46FCC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D53606A33F
+	for <linux-coco@lists.linux.dev>; Thu, 10 Dec 2026 13:38:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1D53606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=uAeAZT9q
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1796909842; x=1828445842;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=lzcMGhZDvqbA/VbW/fFtjkDowS09U/4wMqpna0KJ4MA=;
-  b=uAeAZT9qHyWUDLw3qITMdJKtohI6Yaoa5u5w+M9tss1lolSdnL+Zl95O
-   XJNGydPZ8cjEBI1+kDCc7Aqg03aNPnd0CZVad0vJs3MO53/y2+C2bCAWV
-   0vzQNG7Uzf019JrjxQqPokNfZmd/o6DG6zNOyeOuXOzy4kZ8rCA9iFywQ
-   0QVf5SN+IVck0LMjr5O3FmZZ0ivQB3/++oeEFdigkG7tcNpy49PO4GfLk
-   gzBqFfDVaaNn1fMfBqx3+T4cWMEmnVqLOf12L7jas6q+LmOXjgqzxa93X
-   sFAvDXYcq2tSriNLIg/eQnZLuAVhDmYcHePrso/aKfAseRySPkh5ECEPq
-   A==;
-X-CSE-ConnectionGUID: 6d6/TjePSjKUSPdKn6dYkg==
-X-CSE-MsgGUID: M72c3kfDTvW4AP6JNuEE+A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="252513014"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794841200"; 
-   d="scan'208";a="252513014"
-Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
-  by esa9.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 22:37:15 +0900
-Received: from az2uksmgm4.o.css.fujitsu.com (unknown [10.151.22.201])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id 86115C023E9;
-	Thu, 10 Dec 2026 13:37:15 +0000 (UTC)
-Received: from az2nlsmom3.fujitsu.com (unknown [10.150.26.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2uksmgm4.o.css.fujitsu.com (Postfix) with ESMTPS id 3E8281400603;
-	Thu, 10 Dec 2026 13:37:15 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.8.223.187])
-	by az2nlsmom3.fujitsu.com (Postfix) with SMTP id C7BCA101BB44;
-	Thu, 10 Dec 2026 13:37:06 +0000 (UTC)
-Date: Thu, 10 Dec 2026 22:37:05 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>, 
-	Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
-	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Fuad Tabba <fuad.tabba@linux.dev>, Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: Re: [PATCH v7 02/11] KVM: arm64: Pass range filter to
- stage2_unmap_range
-Message-ID: <axqqzbV58WD5HCTg@FCCLS0092175.localdomain>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-3-steven.price@arm.com>
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=sNIDYXQL
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so16768145e9.0
+        for <linux-coco@lists.linux.dev>; Thu, 10 Dec 2026 05:38:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796909924; x=1797514724; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JoSHHGulVU3iXQPERChBgM8LL8bgfgkTV7pvxfWjiOE=;
+        b=sNIDYXQLJpGFXdU2u6foCk7muSomegr6gjubwwW/7Mes3NL1oi+TD0i6i8Y2+MEntE
+         kQOefX7uxa4+ItO4vq1Ay4zIvWxz3EoBYn5WVeUt5ZBy5PsNh7QAUvZ2lA09SHudU7GD
+         xRDKrOzpEqbvBD1OmBPl+gzuAhdxxwvBM6AEbx+ue7uZLP0ZOJQ9ZAst6oM5+V8f7J+7
+         0xTHzAZ1/sTe74tfiWazP2kpvLUSLHTxu4poyLw7GsBMIlmEKnZ1FAIwxvLaKYf4WOau
+         sCOkFfTbrySdiZdFso8xGsDgYNLgcCXQNsARz9S40su1Ue289tDZboOGC9BDL3DFpMii
+         iaAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796909924; x=1797514724;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JoSHHGulVU3iXQPERChBgM8LL8bgfgkTV7pvxfWjiOE=;
+        b=QDr3EutbBBlRzSnVscSWrttlzEC6d2kZlczwaMn7akOa+pXyV5ouGSAT7/vUePQ/Ke
+         +oRtjtXg1CYNI+hpFiH4g9DnM9wpEtdEHXJFkuo0QUO96vBusBJ8iE77qEc+SHiTB59/
+         WRWQ+jv0JcIwQLGv0wW3JTB+l13h4BQsZ6TKYeHL7HVxHMuK8s17aaAlx/mhHh9hmZxv
+         HIRamHWHAa1dBCAL4oDkXKV4GSAQ3VsTzvKC2YCbvvb5x/xjLjjwaMF+PbZMZGj2lNeH
+         Az/QN0RMMaE9PtshmgFfWoNGXxopU1uOZ9srxhS3hl0JFBtPD/NSFXsQar3ast+IA/Gp
+         EkJg==
+X-Gm-Message-State: APuU4Z/zAKfJ58EoXSksPF9cyMgYv9Ik+2FbwElodHcM4M7ZPq3AVWqm
+	br6db22CJsA+Cr10xuqeA+FVLFibHhQAFfslqbItqR//XaGs5EXNjYoIfMm/1teplfA=
+X-Gm-Gg: AZFdTZfqxXRJVy0Ye5ZwKxsqqvBWscX3QG+iBZbQYjl5sTTvBwdmgfDIeY7npFYMtoA
+	9sCq20Z5UMO3QswrbwS9LHEL8KzL4o/wFQtltGxGxMftcgSgYR4rkd7ciMlZ08cBlTthvkHlx/z
+	hOJYewuE1oQljFxrZcEKBbO07yZDr8CRuLlGlvOWOmMkoSqMSCqagd8CIOg3nHafN6LaoCNeNTd
+	STakczcZccciWB2tsTOKJFmBoEhLUxr+C8eTsFqgInz+rawBu6w0aCCY9EgaEpAUi5WzqQZI+ZV
+	+b8FhiUqE0jFApv1U4DjJ5ENJPo4mEcoGqgyOwU0vd2DeYq280Ao5RNuWdC8nf/4L/II+5hy4uN
+	kBRLuRG+3vJf35CZfwA7+DzifaN/25ehUQMO5pXHE9Hf0DJknvovijNYpAIkrWXfYwLAbplbwN2
+	1kbmx8FbHPhatA2wUYRR8UBzUMJxf8BgPHf6BPx1BUsbihQABYWueP5fTBaEI0A1CD0ZNJ4W+PQ
+	566Vcvx1aq8JR4nlXg3euI7Vi7ILg8NPmf0tVqrKd8uSgu2x4sVdIjrty5rAZgyipposwCWuaRl
+	UL5nTGiVV6UQX1wiHUwYAT6199q2oP/cqq7Ytg==
+X-Received: by 2002:a05:600c:699a:b0:4bc:1c3e:c345 with SMTP id 5b1f17b1804b1-4bc1c5d7632mr37631945e9.22.1796909923946;
+        Thu, 10 Dec 2026 05:38:43 -0800 (PST)
+Received: from localhost ([208.127.45.21])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a9041eesm43809945e9.0.2026.12.10.05.38.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 05:38:43 -0800 (PST)
+Date: Thu, 10 Dec 2026 14:38:39 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>, aik@amd.com
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
+	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <axqq-zZT0WAZGpCa@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <aw16t1hwXcT89wRd@FV6GYCPJ69>
+ <20261130203538.GB114472@nvidia.com>
+ <axAlm15gTqRk45XI@FV6GYCPJ69>
+ <20261202150802.GC868208@nvidia.com>
+ <axErfyEaDkjcK5ri@FV6GYCPJ69>
+ <20261208171629.GC139675@nvidia.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -97,20 +113,38 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210110722.31693-3-steven.price@arm.com>
+In-Reply-To: <20261208171629.GC139675@nvidia.com>
 
-On 12/10 11:07, Steven Price wrote:
-> From: Suzuki K Poulose <suzuki.poulose@arm.com>
-> 
-> With the introduction of private memory support, we need to handle
-> invalidation requests with filters for a given type. Pass the range
-> filter down to the stage-2 unmap operation.
-> 
-> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-> Signed-off-by: Steven Price <steven.price@arm.com>
-> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Tue, Dec 08, 2026 at 06:16:29PM +0100, jgg@nvidia.com wrote:
+>On Thu, Dec 03, 2026 at 10:14:32AM +0100, Jiri Pirko wrote:
+>> >If the tpm-ek isn't signed I wonder why it should come out here?
+>> 
+>> It is what the report signs, one step removed. REPORT_DATA of the
+>> SVSM's report is SHA-512(challenge || manifest), and for the vTPM
+>> service the manifest is the EK's public area. The verifier cannot
+>> recompute REPORT_DATA without those bytes, so the report does not
+>> verify without them. They are also the point of that report: it
+>> tells the verifier which EK the attested SVSM stands behind.
+>> configfs-tsm hands them out as manifestblob for the same reason.
+>
+>manifestblob is terribly misnamed, manifest should be a *list* of
+>things.
+>
+>Just cramming a raw ek public in TPM format in there is weird.
+>
+>We will have to make a yaml schema for AMD to see how all of this
+>looks..
 
-Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
+Any volunteer from AMD perhaps, Alexey?
+
+
+>
+>It is tricky because the ROT is issuing several kinds of signed
+>evidence and then the additional data helps to understand different
+>kinds..
+>
+>There will be a signed pTPM EK as well..
+>
+>Jason
