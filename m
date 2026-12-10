@@ -1,69 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919609;
-	b=2GyiypSn32Q2s1V9Nnyhla5PVHqzWWtYbFcouLJI0dzMP5z/JjB5y3iityjdDVD1BMrd
-	 XFfwy3rIazI1mZJhg7jKteIWPGWPyJdzVlpPJV3LFfivHsdf8T6nihuFt1YHcUQxh339U
-	 gSEu7FTjQDfifoRNgkr7DpuE9pYhchKXC67Ny+icdzsBY+ZThoFvKXgH2Nif4n5oiaoZM
-	 uY/iGhb2eZ4ljcPbBwE+o/zBKGP+xWBT2bXUf359JFFu9MfJHZTmWFKTF60fj0cAjKxGJ
-	 xDdBy+5JvPipqHsxeDgDxtw+aKWbL1Scsg0UczAy0g35bUQ6mQ6OFTsw7Ux9UYq1Iyg==
+	t=1796920697;
+	b=YbEYuXJQDa+aScYUS8T5aE0+hNAWGOt+WYysxrZlkG2My59fybRbP+S2EPPCSkty9JRg
+	 sD3oGewEh8yMfBObdFgnVufvbuxk+tZw+DmHroX4nb8ixePzjFqG6QAoVo6QDu221q+tb
+	 1PAOEkq4jRaz0/Lbi2YDza7py7osS9zT/DdE74oCBYqBUamuLOC6ZgUqJk0FS4FudatTH
+	 4RTFxLY8v4kIZfbq9t/WN5aMCZP6QkrZt08tZ0hL+QhYUE6cGmlyt6LJw0T/LbXlsOjHT
+	 OL3urGASIWcqjEgRyxH6dJ4QCAYMn6+PPLMZgiK6R0jsTUoUOh2wnYrg8AMQL69IZ6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920697;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=WtSU6bzDS0cz+1bVFjYIZqMr+PWf5gC/o3n8OWpdWJs=;
-	b=zJs9uXlw8N7UBGAf+oQV7Va+QfT4tWe+4aMTElOAZkNv56FGC9eBKIVLg+lnNUCX/g2/
-	 QVnhEnXe2RwzV3RvYUok87d2R6wOqNVCcu8vK4LqjBTTkFJSF+AWDun2j32r39uqeA5z3
-	 w1bLlICqRRwidCCsbf2r/3o1I+XBi4PS4recZMYGyDCC+zzbGbakLA4bexjMEdAxxVK8d
-	 f/uYK0qwOJ+QwTUgdZBKWnhDAoe72KpzSRu1stb+4pjQ2a4abMXyj8A5knYTaRLimHeJW
-	 G7JOclVqmwN+PLWbH8OzYDqWClf0yn5k8B+HJWmir6zJqxHntQyahFdu3/xzqYrXh8A==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=13vtxZUxQZWYanAasgAWRV7IAeuH/9QpJPuHMdfGT7c=;
+	b=JcsnbvxwA/6el2ZgGz58QHC1LfQuPwbRC4mwb/CI6tqjc4doOBCMabTautLYQWKor1lb
+	 kai0ba6RQvD7dodIm5Vht3NrGF2bdHUREydrNm7fJD/gLi8oJv/JvyjQXcAla36ybA9dW
+	 3PxP7jO7H/WkpDy518uYjhve/BhMazcBreSt6KRsmjZfSzf0hcodnXIHvy/umP1/vWwPj
+	 RXJtzhGCYmd8POzhupzBs/LFYvjm722LuffuJwPwFZkQcvsabYpBnxKMDXGe+Jssc8+zi
+	 D0Etxo0rIFAEl3ym1AaAQfMS+YyGVFq3WTj47MD52M2TQyQxuGZludqtJJwSWQySTIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fYYw9yvR;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V6iKYMwa;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D1E5606A31A
-	for <linux-coco@lists.linux.dev>; Thu, 10 Dec 2026 16:20:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D1E5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE8D8606A32F
+	for <linux-coco@lists.linux.dev>; Thu, 10 Dec 2026 16:38:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE8D8606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fYYw9yvR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V6iKYMwa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796919608; x=1828455608;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=WtSU6bzDS0cz+1bVFjYIZqMr+PWf5gC/o3n8OWpdWJs=;
-  b=fYYw9yvRDSNRLxALSSEP07tTj474hx31X3wgsRGZJfoP++khBVFEgPKK
-   wf3QW3TBhCT4sxkfgR9kMRePNwz7t3VXcJGHWd50vSTqjL6iOSh4sBKOx
-   +x64WzLBD/+F5FyIhQXtWB7g/3P5ow3AuGDBtwX1V+td1zDM/Sm0+wmRt
-   psNJpOsWK0dwlJzAqhcWNrhK/x/PVRBgAaixUZLZPia8V7OnPm8xjfQSU
-   sW8eIqV/t+nLkTulB++q81fSs6OHr/b8xkJLHwU21k9IdBO5xdCEL+dQp
-   wJNU27LUuvMGR4sftcROezm9Mmg7oEvekJDQ6SkOGSvPz+XkjBdMwWtlc
-   g==;
-X-CSE-ConnectionGUID: 7tcQxVQrSvmjMFdXa+XBXQ==
-X-CSE-MsgGUID: WzvBgp60S6adNSxMRKxIXw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5843434"
+  t=1796920696; x=1828456696;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=13vtxZUxQZWYanAasgAWRV7IAeuH/9QpJPuHMdfGT7c=;
+  b=V6iKYMwa7jun4qCW6nUMihg86J9j8qxheTzEom3c8sUT3vrLnlP5B0M0
+   AbTUZCZWWRTsNGq+zA1h/Kc8R7YH+vr2mLe4iE2cYHtxe+rynxG6sYMAy
+   k4ecU/+OyvLqvc1Bh6J7lc681E1O1KGOBWSKJta7IJF5iYUGZ8oE8sxUH
+   0QNNNbR71+cgjqrWU1ofgUZaCAdWe/Eu38IkXCf1P6xjZFwRBFSH8iox4
+   GaYqt1Fqu9dBEk96hHqfESr6aaq1jF8RdxPje+xngX7zeReSB+IqyO4rZ
+   cDwQo7DqtBURcgDwprWG2oPB6YluOTCi4usqtbeodbervS+F9nIXgLb/6
+   w==;
+X-CSE-ConnectionGUID: yG/zz12oQDuHsQGasxgixA==
+X-CSE-MsgGUID: V7M56hB1Q/ipkTkDIqEFjA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5796026"
 X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5843434"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 08:20:07 -0800
-X-CSE-ConnectionGUID: iv+ZOuFVRKewsCmetk/VNQ==
-X-CSE-MsgGUID: kyPsV0CJQJajT9QYTAcWSw==
+   d="scan'208";a="5796026"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 08:38:16 -0800
+X-CSE-ConnectionGUID: hOfuHSr+TOW1Heq672vjdw==
+X-CSE-MsgGUID: iGX26YNMSwKQuj7A/ELiIg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="15653061"
-Received: from dwoodwor-mobl2.amr.corp.intel.com (HELO [10.125.109.43]) ([10.125.109.43])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 08:20:05 -0800
-Message-ID: <3b74ce48-49fc-4041-96f1-dd01fad67e80@intel.com>
-Date: Thu, 10 Dec 2026 08:20:02 -0800
+   d="scan'208";a="15518638"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by fmviesa003.fm.intel.com with ESMTP; 10 Dec 2026 08:38:12 -0800
+Date: Fri, 11 Dec 2026 00:26:07 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: Peter Fang <peter.fang@intel.com>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org,
+	linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Tony Lindgren <tony.lindgren@linux.intel.com>,
+	Chao Gao <chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>,
+	Binbin Wu <binbin.wu@linux.intel.com>,
+	Sohil Mehta <sohil.mehta@intel.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Kishen Maloor <kishen.maloor@intel.com>,
+	Nikolay Borisov <nik.borisov@suse.com>,
+	Elena Reshetova <elena.reshetova@intel.com>
+Subject: Re: [PATCH v3 4/8] KVM: TDX: Add KVM_TDX_GET_QUOTE sub-ioctl for
+ quoting
+Message-ID: <axrSn1pj5mbjEy44@yilunxu-OptiPlex-7050>
+References: <20261204182022.324230-1-peter.fang@intel.com>
+ <20261204182022.324230-5-peter.fang@intel.com>
+ <axfDVTbGgIyrU4+x@yilunxu-OptiPlex-7050>
+ <axiqY_n8T2XdsADs@intel.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -73,86 +98,55 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 0/9] TDX: P-SEAMLDR: Support large TDX modules and
- sigstructs
-To: Chao Gao <chao.gao@intel.com>, x86@kernel.org,
- linux-coco@lists.linux.dev, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: yilun.xu@intel.com, arjan.van.de.ven@intel.com,
- binbin.wu@linux.intel.com, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner
- <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, "H. Peter Anvin" <hpa@zytor.com>
-References: <20261210135704.43196-1-chao.gao@intel.com>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261210135704.43196-1-chao.gao@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axiqY_n8T2XdsADs@intel.com>
 
-On 12/10/26 05:56, Chao Gao wrote:
-> One thing I want to mention is that populate_module_pa_list() takes
-> both the head page and the whole sl_alloc, even though the head page
-> is part of sl_alloc. I was tempted to drop the head page argument, but
-> taking both did not seem wrong, or even that bad, so I left it as is.
+On Tue, Dec 08, 2026 at 05:09:55PM -0800, Peter Fang wrote:
+> On Tue, Dec 08, 2026 at 04:44:05PM +0800, Xu Yilun wrote:
+> > > +	/*
+> > > +	 * There is a 1:1 mapping between a quoting session in use and a
+> > > +	 * quoting thread in the TDX-Module. Since KVM guarantees there are at
+> > > +	 * least as many threads as logical CPUs, limit the number of sessions
+> > > +	 * to the same number to ensure there is always a free thread. Using
+> > > +	 * the module's own limit would make the ABI unpredictable.
+> > > +	 *
+> > > +	 * In a typical setup where TDs aren't oversubscribed, there is always a
+> > > +	 * free session since each TD runs at most one session at a time.
+> > > +	 * Otherwise, let userspace handle -EBUSY when sessions run out.
+> > > +	 */
+> > > +	session_id = ida_alloc_range(&tdx_quoting_ida, 0,
+> > > +				     num_present_cpus() - 1, GFP_KERNEL);
+> > > +	if (session_id == -ENOSPC)
+> > > +		session_id = -EBUSY;
+> > > +	if (session_id < 0) {
+> > > +		ret = session_id;
+> > > +		goto out_unpin_quote;
+> > > +	}
+> > > +
+> > > +	ret = tdx_quote_generate(&kvm_tdx->td, session_id, virt_to_page(report),
+> > > +				 gq.report_size, quote_pages, gq.quote_buf_size,
+> > > +				 &quote_size, &cmd->hw_error);
+> > > +
+> > > +	ida_free(&tdx_quoting_ida, session_id);
+> > 
+> > Why does the TDX module expect the host to provide the session_id, and
+> > given that the host just picks an arbitrary value and frees it anyway,
+> > what's the point of needing/choosing the argument?
+> 
+> My mental model is that sessions are a global resource in the TDX
+> module, and the session ID points to a slot inside the module. We
+> actually discussed having the module allocate states internally or
+> having the guest provide state pages in the TDG thread [1]. But now we
+> are returning to the host-based approach so the kernel does the session
+> allocation. In theory you could have more than one session per TD but
+> it's not a common case.
 
-That was 100% intentional.
+The changelog says the kernel only allow one Quote request per TD at a
+time. So I'm wondering if we really need a dedicate ida to manage the
+session_id. Why not leverage some existing TD identifier? kvm_tdx->hkid?
 
-I wanted there to be obvious symmetry here:
-
-	populate_pa_list(head->sigstruct_pages_pa_list, sig, sig_nr_pages);
-	populate_module_pa_list(head, sl_alloc,
-				mod, mod_nr_pages);
-
-to show that both population calls work on the same "head".
-
-Ideally, it would look like this:
-
-	populate_module_pa_list(head, tails, ...);
-
-but I didn't have a super nice way to do that _and_ pass along the tail
-array length information. It should have been mentioned in the changelog.
+> 
+> [1] https://lore.kernel.org/all/24a751d16ba0dc37aa7774df5739f39734cf9aca.camel@intel.com/
+> 
+> > 
