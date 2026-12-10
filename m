@@ -1,88 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.61.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911199;
-	b=AYjOLoMp+1zzIHIJqcsnfiM3NRiVkdhipWMRwGoFsThB6ELH+YPaKTyNfizKqryc3PVh
-	 4N98e3hPYHKvLSG5DWMzYCaCwgj9siqUjLQct2A8GpF4qPPoP1lSd/2OhovnvaIV+9OfU
-	 Mo9rcA0fFUV3DqUqmZsvRvqmXpgVgNBFS+TUeWtA8xmfBCz7wGGGmypsjkJtnD7Sl3XEh
-	 Fk6qGWnApbno6v34QK1Q46xyoCrGE4iVBN3MirxYxOMXl/xMYARTYWE87Jw0AL+g6NKDL
-	 hdmaRItQCbZEMfCPEqnBrpqBv5C8PTfv4/qKGG8C5jD6d9IvoOv+E1sjYGSwoMXc6ug==
+	t=1796911259;
+	b=AGB4UPBpWRwgioBm0tSVT29rTSto4YtheM9ci3UvijvezzTe/kLxpBivVudc91rxoVHD
+	 sf/2ufDOx/2e/QCf1mCDiS4+cck5dbEcj2H9ssDyad7R3tQC712qUomZ+3rKWWYW6jVrY
+	 dQqwQDvr9yKLCZvpJnA05js6oY8yGTXenRvIkYL0Jkh+Tq5C7Sd/nq0d3D6b9affxKMQq
+	 NvwXxtiBKJbidxs15XOL7zWS4C3d2c0I1czVLPNdoGCgSDvXgvcXzvccp85C837LzegGc
+	 wCd9aNs7j6PKTgjidUb2C+BwPeyh2Xf2tH+5H+qZm8jQnkazME66MfooLCpOTZDksCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911199;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911259;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ERmyqQdZcnTEiPlZQ7HnKsbnsy7A841ulQMnV0LDQ3g=;
-	b=25BdGWMk6XtNbUQRnoavixOiLPlJN67iAPLtuKq3DPqM3QF7U9quPVllW2Szd2McZBfR
-	 0YV5z5+47wNuVtEoOQsvOrd94xThl3Q5RSwWRUyYGkz0ftC84CZKNb2+tUDsYyI2oWvCL
-	 Kk7kJQP2ccnXfjjyAdi71oQ1gbLE6Filkh5ROZgbFHZEM6sT9yW3kwMCXzwlQJshyfSj0
-	 A/xY1YgS1vwhnIFbvZwjBrCOPD+c+NkyHtsyUcQrtL5cgaiclqLEweHN7xXk8iUTvHIzb
-	 nM5bh4YA8Eatan+GbYRMl7ElO8jsQVlJ5kt4hvBDx9Vcbv0KPL2ayY2+jP1H9XmT74A==
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=lOzyvmlKLv7LTYskEqOyY7oxWXd4Z71iZefIJajJVNs=;
+	b=WmnVtFF4cfAw61aak/lJkXn2Sn3o47JsJL/2+h8sdDChu7e/VvxBAuspJ+uDtDSegOUW
+	 9lRt/C+LZqzcBgfHmdAegj9B+CpYcDrt3LrywZfYz+enr+uVYHp05UluUejGGd8+8r2w+
+	 e6nFZib/iUZSYAxkYR2Jx74BI+g6XNFTkcYyCmR7VFMJofwxF0kTGK8bGDo4SHfHeO0v/
+	 xbbizshVxM2WB2S0VEzW8fi2Av6XiixgloKraVdkIMCaVQNrzxmj/Fh5+EeBcVQWKG/QE
+	 GuFfEz5HXC70KHXBTuVP4irq3Bw+1+oZF1gji1osf1bLpYtOQ62nn5Zd65PiBF3S3hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E4ijioTY;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=NskFOFSk;
+	arc=none smtp.remote-ip=139.138.61.252
+Received: from esa7.hc1455-7.c3s2.iphmx.com (esa7.hc1455-7.c3s2.iphmx.com [139.138.61.252])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9990F60A2616
-	for <linux-coco@lists.linux.dev>; Thu, 10 Dec 2026 13:59:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9990F60A2616
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E14606A31A;
+	Thu, 10 Dec 2026 14:00:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47E14606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E4ijioTY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796911199; x=1828447199;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=ERmyqQdZcnTEiPlZQ7HnKsbnsy7A841ulQMnV0LDQ3g=;
-  b=E4ijioTYhsgDcds44GfHkkL48OJVk0ZRHFwt3NcYmE36Fg35jKfyqGem
-   m6nndLkQ0lMkxvNYixGFZgHC2iVjWKY7W9cm3Q6iONqaMgLzy6fksIVef
-   Ns0sxIA8/+q9LmtG4ADYd6mmsZH+MI7/ID6rUJvQTy6HIRscVqk1HBHgS
-   U5x2NR2fcGNE8n4KXUlrIXFcoP16gHy2D/Cqi8QdfbKwOGQyAYUy6IErn
-   SCB+2GHZuN1O/jpeTAwnWhPKkE2/kIYlUinLnmLqec0xWSVUCDHp4Dg61
-   4D6BDjS6Wnq3E2BMbvK2uX6E5lFdjUwAeoqZqoCg/XeICkGkgR2mjYjYJ
-   Q==;
-X-CSE-ConnectionGUID: HwcdLPwHS/WgYLlb7LkUYw==
-X-CSE-MsgGUID: ODtGBh1MS5SxbL/947625Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5801696"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5801696"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:59:58 -0800
-X-CSE-ConnectionGUID: cFaoP/0XTOSVR3JATTcuAw==
-X-CSE-MsgGUID: V6e+3vXcSNOELt5imSnUeQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15480440"
-Received: from 984fee019967.jf.intel.com ([10.23.153.244])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:59:59 -0800
-From: Chao Gao <chao.gao@intel.com>
-To: linux-kernel@vger.kernel.org,
-	linux-coco@lists.linux.dev,
-	kvm@vger.kernel.org
-Cc: yilun.xu@intel.com,
-	arjan.van.de.ven@intel.com,
-	binbin.wu@linux.intel.com,
-	Chao Gao <chao.gao@intel.com>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Kiryl Shutsemau <kas@kernel.org>
-Subject: [PATCH v6 9/9] x86/tdx/seamldr: Support multiple sigstruct pages
-Date: Thu, 10 Dec 2026 05:56:54 -0800
-Message-ID: <20261210135704.43196-10-chao.gao@intel.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261210135704.43196-1-chao.gao@intel.com>
-References: <20261210135704.43196-1-chao.gao@intel.com>
+	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=NskFOFSk
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1796911257; x=1828447257;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Yhp9gcKChAN6sv9iEIbBxkIP10gDXHwSjQcZoadfmuI=;
+  b=NskFOFSk/jr1zxvidGY9uCmv4QZaPvRe7QDpPUgNGWy1yWrrcmg1qNVY
+   vsKg/iyOJlUYcSe4byS7rZ/EZ9jGz2hAfhMornCZ+jkeRpo3lJfgCkCoe
+   kqEsfZK0xuLQMNLC1mzvMzNYdygZkWq5/M+Ad1JVZi9ljkUmTbiaR1W67
+   w2L5K1GEgMgI1A4PuzlaIXFdISMsVBi+Y9f63SRcVJGYXuTB+FYnhkf2M
+   trmFkaEJ4M5XaKhJ1VNv4rtVGUYLpngXGxxt3arRTswOPSiUIyRWXZkL+
+   If+DW/lGmDDPf5iv5GXCP/LNhXgak/58Zwe2Pyw5dELOyEXUuU8ekUQkJ
+   g==;
+X-CSE-ConnectionGUID: McmDtGb/SiqG2878JyiYNg==
+X-CSE-MsgGUID: ZyiwbU8QROm0eivM0vYXcQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="243842550"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794841200"; 
+   d="scan'208";a="243842550"
+Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
+  by esa7.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 23:00:54 +0900
+Received: from az2uksmgm2.o.css.fujitsu.com (unknown [10.151.22.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id 755A11C01683;
+	Thu, 10 Dec 2026 14:00:55 +0000 (UTC)
+Received: from az2nlsmom4.fujitsu.com (unknown [10.150.26.201])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2uksmgm2.o.css.fujitsu.com (Postfix) with ESMTPS id 2BBD218002D4;
+	Thu, 10 Dec 2026 14:00:55 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.8.223.187])
+	by az2nlsmom4.fujitsu.com (Postfix) with SMTP id D7D7D2005D13;
+	Thu, 10 Dec 2026 14:00:46 +0000 (UTC)
+Date: Thu, 10 Dec 2026 23:00:45 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>, 
+	Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
+	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
+	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
+	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	Fuad Tabba <fuad.tabba@linux.dev>, Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Subject: Re: [PATCH v7 07/11] KVM: arm64: CCA: Restrict Realm memslots to the
+ lower IPA half
+Message-ID: <axqwRv-Ahg7d5Xmo@FCCLS0092175.localdomain>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-8-steven.price@arm.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -92,85 +97,24 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261210110722.31693-8-steven.price@arm.com>
 
-TDX module sigstructs are limited to 4KB. Each update image carries a
-sigstruct, which is handed to P-SEAMLDR in 'struct seamldr_params' along
-with the module binary. The structure has room for the physical address of
-only one sigstruct page.
+On 12/10 11:07, Steven Price wrote:
+> From: Suzuki K Poulose <suzuki.poulose@arm.com>
+> 
+> The upper half of a Realm's IPA space aliases its lower, protected half.
+> Restrict memslots to the lower half so a memslot cannot be created in
+> the shared alias.
+> 
+> Keep the existing post-creation move/delete restriction scoped to pKVM.
+> Protected VMs, including Realms, continue to reject dirty logging and
+> read-only memslots.
+> 
+> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> Signed-off-by: Steven Price <steven.price@arm.com>
+> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-TDX modules are moving to a post-quantum signature algorithm. Its
-signatures are far larger than the ones in use today, so the sigstruct no
-longer fits in 4KB.
-
-The P-SEAMLDR ABI was extended to take up to four sigstruct pages. The
-physical addresses of the three added pages go in new fields that follow
-the existing one, in space that was reserved. P-SEAMLDR allows these fields
-to be non-zero only if the 'version' field of the structure is set to 1.
-
-Grow sigstruct_pages_pa_list[] to four entries to match. In anticipation of
-this change, the list is already filled in a loop, so filling the new
-entries needs no new code.
-
-Use version 1 only when the sigstruct spans more than one page. Old
-P-SEAMLDRs reject version 1, so this keeps today's modules working on them.
-P-SEAMLDR enumerates its support for version 1 with a feature bit. Do not
-query it. Userspace selects the update image and is responsible for
-ensuring the module is compatible with P-SEAMLDR.
-
-Note that in Linux kernel uABI design, reusing a field that was reserved
-and had to be zero normally needs no flag or other opt-in. The P-SEAMLDR
-ABI is a bit odd in bumping the version for this.
-
-Signed-off-by: Chao Gao <chao.gao@intel.com>
-Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
----
-v6:
- - Rebase onto Dave's series
-
-v5:
- - Explicitly state that bumping the version for this change is odd [Rick]
- - Collect Rick's tag
- - Reword the version 1 description
----
- arch/x86/virt/vmx/tdx/seamldr.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/arch/x86/virt/vmx/tdx/seamldr.c b/arch/x86/virt/vmx/tdx/seamldr.c
-index 7994c1d89422..1d876635c261 100644
---- a/arch/x86/virt/vmx/tdx/seamldr.c
-+++ b/arch/x86/virt/vmx/tdx/seamldr.c
-@@ -27,7 +27,7 @@
- #define SEAMLDR_NR_PA_ENTRIES_HEAD_PAGE	495
- #define SEAMLDR_NR_PA_ENTRIES_TAIL_PAGE	511
- 
--#define SEAMLDR_MAX_NR_SIG_PAGES	1
-+#define SEAMLDR_MAX_NR_SIG_PAGES	4
- 
- #define SEAMLDR_ALLOC_TAIL_PAGES	15
- 
-@@ -50,7 +50,7 @@ struct seamldr_params {
- 	u32	version;
- 	u32	scenario;
- 	u64	sigstruct_pages_pa_list[SEAMLDR_MAX_NR_SIG_PAGES];
--	u8	reserved[104];
-+	u8	reserved[80];
- 	u64	module_nr_pages;
- 	u64	module_pages_pa_list[SEAMLDR_NR_PA_ENTRIES_HEAD_PAGE];
- 	u64	next_pa; /* Points to the first tail page. */
-@@ -240,6 +240,12 @@ static void populate_seamldr_params(struct seamldr_alloc *sl_alloc,
- 	struct seamldr_params *head = &sl_alloc->root;
- 
- 	head->version		= 0;
-+	/*
-+	 * Use version 1 only for multi-page sigstructs, to stay
-+	 * compatible with old P-SEAMLDRs that lack version 1 support.
-+	 */
-+	if (sig_nr_pages > 1)
-+		head->version	= 1;
- 	head->scenario		= SEAMLDR_SCENARIO_UPDATE;
- 	head->module_nr_pages	= mod_nr_pages;
- 
--- 
-2.52.0
-
+Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
