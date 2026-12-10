@@ -1,112 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796900758;
-	b=Gfyzuo+hDwau3B4MZFs7vWQKg8CyHlEeDgskqo0/wekIDAv/PCsxF8zbzwVACdms0/9k
-	 DPxiTOYJvSsEb3wTtrblgn8H0rnz4J7gakGpiW8bmbjXHH4+f4xz/vs0fdZrt9b/tMgMx
-	 OKzhCFxlyiUZDCJ3vD70gaFdSBSPK5gf+jHcchV48VZQp1s6/FxNYJAsdbTS9vN0ABCY3
-	 B5n/b1jT2vXPdT3vTz9spHrlwhiXf6YTKokXCPQ6vV+b9NJXyfMKFn0aQ932TnyS6/wZN
-	 eSkNb/jca5U7oswHuKETeFUy8eqBh+8Myb24M4KA24VWiL1cL6KuiWZGXBst7lGDI5Q==
+	t=1796900859;
+	b=ETCLToYuS8chyFU0c/NYTdl7i+A67soj85Cjw6wR4Z9gUxKjaF1X/XNZZyJNy75ORO1U
+	 iQIJBYIgcqCy//7MjHoP4B5ieKb9JrDqj+FfH782/e+fdHK+FzzjZCpgMKYlpvhimCWw7
+	 FdhoJ6mMV2aWPXfc4WJOd+kRRnrbqpAjAUECIIKChUdpzOWcN+EyUiycMhcyf0k014CwA
+	 JYuOOwXJGzctjC6u8K5DMVonBwrwprkyISFyP5P82S/VvjBuRvOp6K/4hBPwrVwSooWI9
+	 d7HrOnhcrnfjIyf2UkyeI1J4gAJUDYiNgcYw+hNJAzku6HBo0yxnDxSgKDFRI9URYIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900758;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ZCG7dPwSwRaX98CDRexE/XKbGS2mFnRapsXmm+jbPI4=;
-	b=F9JCrKy8SFyDowhXwpxOpG9jWjksrTuu58Owbx0dUHEdGroTSKWlCPqnPGL2bQIfIH6x
-	 CjL6DjFvuNsprT1znnJ5xk29Ru5ofajikmfhRe1XDhe+++liXXGSFPAhqxfEAB0lcHyb9
-	 tuynB3O0HQoMYdwt+AYrsk9Y3IKs+wOm931GADQZALaVKeKTKDoOzT9LPWCZLvMnijXHG
-	 R9UAHOEChJ/esaa8EmXMmWdlZa6D+qQbqqNWQ7gv1WH+tiszZFyvRsTzvaeTi3TCLxbmk
-	 k4Kws3dkK51ZSWnTKF+6VuCYk0t0UkUCHzC1xE5CjDO1mwxaATRuFCrQaBkyYS2FpoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900859;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=qHAEtYyxWSNrI0qpVJHtdJqDoxRIg39nAHPSZJyp+Ic=;
+	b=iGwJfEybvic6GmBv2L+sCU/0aIJpF5XQ542fMp0qQeCe3ZCvaHpdDi3BhuFbocI19nbQ
+	 bLzDM0rQuEOcLsGH3O1VCwRsdk7MkEmMVcU1UoDey0K69AnW1ZCjUywlk4ZAmIsesz6Oy
+	 0s8P4grUNUyHZbw7QaiGci9Z8FAtP7WVcZbK0rSMAi7WJS8ZpyfboLPUol+5IOdmgVpPZ
+	 e2Cbkyt28cNukazMLfKvyWDLERXG2b7h4Jfc1YtvrDwuvbxw7pIG/WKIqJwSGBZJJThf6
+	 NI77FMn1BLwjDyGiSadj6rXI16mpPzITmBiIJGQBy4+Xz17SW8OGyNM5CogQV4Mgj/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eGCmQmC6;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bDcfHDfW;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4267E606A325
-	for <linux-coco@lists.linux.dev>; Thu, 10 Dec 2026 11:05:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4267E606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Brus3YnF;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A7E4C606A323;
+	Thu, 10 Dec 2026 11:07:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7E4C606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eGCmQmC6;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bDcfHDfW
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA6nS5k2749072
-	for <linux-coco@lists.linux.dev>; Thu, 10 Dec 2026 11:05:56 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ZCG7dPwSwRaX98CDRexE/XKbGS2mFnRapsXmm+jbPI4=; b=eGCmQmC6Ta3FAbRS
-	iuPNMotcepOCZOeO1e6Ct/v/hv9qVx/edLdF05JPzB33DEZzWe7v/n65AAVcisdW
-	jcRy2KpjqSBMXtT2AuUQs7t0/RvL2pXeJT84a9f9MUrBMz/YO7ij24kqDOrpJoI4
-	WOcPoJ4qtm7m8386VuRVsa36Ib5wSyw0qNnNw6Pi23vHFwFESuPk9CzXICPHNgH3
-	L5PLjm/KNFBrEYJC1KhrFUBxkhOazwuqQ3pBvn8LcoYO88nMbiiXuipPp7QdJ8he
-	0msqK41mn+O3LSnDVw+ASQNpIZKmi0GHZZ/HWdLY7aP3x8jNNX2RF3X2KGtE29tz
-	DgHI3A==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfb3bbvbm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-coco@lists.linux.dev>; Thu, 10 Dec 2026 11:05:56 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f0ac2d8225so17511925ad.3
-        for <linux-coco@lists.linux.dev>; Thu, 10 Dec 2026 03:05:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796900756; x=1797505556; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZCG7dPwSwRaX98CDRexE/XKbGS2mFnRapsXmm+jbPI4=;
-        b=bDcfHDfWn1yxKeMRmwI0W/njWATIn2jzw+TuDKW4W3F0TwsV0Sluoayzf0zmlLdedp
-         Voo3JFAjwyoLmlDvpjnEu6SJZ1faCopBNzOMQnBwBoSnRMX4B04rPBGWnKn5uVkWyyEV
-         94M35iHKvjj2QO5EsMaGqenvkcotLLJxMEf9MtuCKzg1hW0lJ18M1CXiV7Kt4Dqwe2q4
-         UJ1Tk7Xf5MIVQcQ6REYokxMynU41Y2tkOqHuHClQ0y22X0+iIgNqEXMCL7DrAb4e8L1Z
-         dO4ridz03Ht/pEDj8VbDPqwKhMiTQLYsLHQMlQ/LpByU40rEDQ1muuvWt4J8jAMHMYRB
-         FIfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796900756; x=1797505556;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZCG7dPwSwRaX98CDRexE/XKbGS2mFnRapsXmm+jbPI4=;
-        b=jtbPvRfvC1hQkZ2S675uzxF5YTgNeic4R8nTmx78LoC5efjKbm6++OyTb/D+rQLSIV
-         CznQs1a97HqCekwO6izatuwi9uJQMdBsIzx2NQzkYnerYhQYtUBr5Bah1ANE0FQBKVVF
-         NAQlc+sI+NIlXarOQ7Fomqv7fjGQ0OMd0Yq9SbnUKgEfmXYju4g86TCkrgG0LR1Cl54j
-         yycye1BzLu2lZM87W6edOpcm2EMTxwGsIHtQo1CgUw82QB0CbUOMjpa2I9ndFM+VOC7m
-         RWH0AnDGE5ZUCfIYDU0dJqUxoqY+XaksqNBek8bEw/aYOoTqmCabmebZPDYKvo1VaTe8
-         ZQHQ==
-X-Forwarded-Encrypted: i=1; AL+hErFjlVWWhsJQCaY/d8JL6ya0GziKCPapPKDyWDEdkmAgbm+biYa3t8xKeVBPvygrEr+bGnWhutkogwb2@lists.linux.dev
-X-Gm-Message-State: AB4q+uHV7REQkgPVFfPAU1V+Zzj1Fk381G2F28jbvCvytLcEwmZswLS0
-	m31FhkA3slZ0Jk3WAUJqBhAC5YPfIQwVoMD3l7W79AqaDqPA5tEDoIBPlH1Q9TPw4eR5Bv/p1lq
-	U59EyqOwRJ0Ub9dQj+uHT/mLXTYdIh8/IRjUweCsC18B6tYH9yIIFp+eMqe7Ergyj
-X-Gm-Gg: AZFdTZdBp0JR6AtGt3pm4FfNMeiOyLTRAOCc5idU8xjZnd8BEsQ2+cyFcOKL+z8YW3P
-	CfbYJ/OpV7w+KHY/cHX0KmiKd2c4t1kJNlqsu73aPlREhrB8VNLwkto3t0+NIVRRGoBxE7H3Pp/
-	wq//VU90ybIj3woH7cer5jF4k3rPwzZRioQOp1Z8jqZ05r196uN5nSN+OiKl3+IRWYPTdkS8Lf6
-	QMuW3tgHuUMpuzY2GJbMIiHA75DNySWH81Pwfv2dC9a9fqRdUOZNNUgqtB650KoVXn1QlLmt5Lc
-	vXCI6Y1WoPFo31GTRhb49YZ2VsAarOhVNVGN58Q13wECqaahAI5zGcDUND4QmxxvKwbXCHoS8jD
-	G9qGbLoupGvorATs13kktNbmHnv6rWmbzK7/O3JPoh65Um1yKd5Vgau2yIUAmUBrQu1/8wIRGzy
-	T/Jwm1YZ4L3uPR3rZtcLg9mS8zYa1DY56Lvr/JI6IpsWk7GZrrMLNtxXetRjLjKjnlkA==
-X-Received: by 2002:a17:903:22c4:b0:2e4:a360:fcc6 with SMTP id d9443c01a7336-2f42c58c5b8mr60847075ad.35.1796900755484;
-        Thu, 10 Dec 2026 03:05:55 -0800 (PST)
-X-Received: by 2002:a17:903:22c4:b0:2e4:a360:fcc6 with SMTP id d9443c01a7336-2f42c58c5b8mr60846625ad.35.1796900754866;
-        Thu, 10 Dec 2026 03:05:54 -0800 (PST)
-Received: from [10.149.103.243] (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b59eesm37780975ad.24.2026.12.10.03.05.44
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 03:05:54 -0800 (PST)
-Message-ID: <dcf9220e-5893-4e15-bee2-74a5bfac63eb@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 16:35:42 +0530
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Brus3YnF
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id ED1B61476;
+	Thu, 10 Dec 2026 03:07:33 -0800 (PST)
+Received: from e122027.cambridge.arm.com (e122027.cambridge.arm.com [10.0.129.60])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 203F83F7B4;
+	Thu, 10 Dec 2026 03:07:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796900856; bh=2MX36BSJQIDC7/xXMhBCitDdDbCy3phuMqkJRF26DqY=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Brus3YnFAQddz0ICE5Hi0n4pN8laQKeixGM3kG353hCXeAzdApS3A1jU59dW+ouMk
+	 3D4V24XgO+FtqEKaIBKzeUg+h4X8THfMRWAQWFenQdOO/J9xrEeJbAZjsV0GznveIJ
+	 TV9I8zv80n6+c6VamREntI1Gq+mZbPemSHLfZJ3w=
+From: Steven Price <steven.price@arm.com>
+To: kvm@vger.kernel.org,
+	kvmarm@lists.linux.dev
+Cc: Steven Price <steven.price@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	James Morse <james.morse@arm.com>,
+	Oliver Upton <oliver.upton@linux.dev>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Joey Gouly <joey.gouly@arm.com>,
+	Alexandru Elisei <alexandru.elisei@arm.com>,
+	Christoffer Dall <christoffer.dall@arm.com>,
+	Fuad Tabba <tabba@google.com>,
+	linux-coco@lists.linux.dev,
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+	Gavin Shan <gshan@redhat.com>,
+	Shanker Donthineni <sdonthineni@nvidia.com>,
+	Alper Gun <alpergun@google.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+	Emi Kisanuki <fj0570is@fujitsu.com>,
+	Vishal Annapurve <vannapurve@google.com>,
+	WeiLin.Chang@arm.com,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Kohei Enju <enju.kohei@fujitsu.com>
+Subject: [PATCH v7 00/11] KVM: arm64: CCA: Prepare Realm memory management
+Date: Thu, 10 Dec 2026 11:07:10 +0000
+Message-ID: <20261210110722.31693-1-steven.price@arm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -116,389 +82,145 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 06/11] KVM: arm64: CCA: Destroy RTTs
-To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org,
-        kvmarm@lists.linux.dev
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
-        Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
-        Oliver Upton <oliver.upton@linux.dev>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Zenghui Yu
- <yuzenghui@huawei.com>,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-        Joey Gouly <joey.gouly@arm.com>,
-        Alexandru Elisei <alexandru.elisei@arm.com>,
-        Christoffer Dall <christoffer.dall@arm.com>,
-        Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
-        Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
-        Gavin Shan <gshan@redhat.com>,
-        Shanker Donthineni <sdonthineni@nvidia.com>,
-        Alper Gun <alpergun@google.com>,
-        "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>,
-        Emi Kisanuki <fj0570is@fujitsu.com>,
-        Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Kohei Enju <enju.kohei@fujitsu.com>
-References: <20261204115725.45272-1-steven.price@arm.com>
- <20261204115725.45272-7-steven.price@arm.com>
-Content-Language: en-US
-From: Lokanadha M R <lokanadha.r@oss.qualcomm.com>
-In-Reply-To: <20261204115725.45272-7-steven.price@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0NCBTYWx0ZWRfX1culOK4IoSeo
- 4PhGn2H/ZSC8VDfT6pc/Kh8zxliWm6fBA2X4MfWp3DSpCxPGEqaiO72XjuIQxxiYU+LLtQNDVOm
- SbmKBZm8s52Bp+qkv1F6SNAnWW5UIGA=
-X-Authority-Analysis: v=2.4 cv=WYSZ+EhX c=1 sm=1 tr=0 ts=6b1a8794 cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=7CQSdrXTAAAA:8 a=cHH7yiFQxKbe7uhbWCgA:9 a=QEXdDO2ut3YA:10
- a=324X-CrmTo6CU4MGRt3R:22 a=a-qgeE7W1pNrGK8U0ZQC:22
-X-Proofpoint-GUID: EWKCIKj4q_JJECyNKfSFmKtrILRVNYMu
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0NCBTYWx0ZWRfX6JaBtp2QCCQ3
- plJuxH8temkX3VPD3fM8a/n+mZuBghXU4YwM6z1pfZLI4faDwPU1PnWrSJEF6C3qD8S7Ga6flh6
- M/j7P+wKm6zLE73vYI3rMralXpmL9OQ3IxjI7RMKY4hx/zorPj/HnsWtm8f/Ey4fBlFjJUhbjtR
- D6wu5dSerV5MZKjaL1ZvaHFp9yxkSrbmUmFtawzVuw+c3365ZA2hhtpsPyazG2YaNsqXu9/LRIB
- q6ZVDd14fF/JcDr/WXEr0wzLvBFXsZX/IpvKR7+agTNggWTWneNhv3e9Qv3F0dQGkGSrCs5UlVH
- nAruJKNiHYCsTJuI22Y37RIqQ6VgGSdtFe3VCYHlxywhAcKqka8t/NbnO9ttrDc9b5e6k5CeqCN
- 5URwJmfRrKe86WJwNJW+7WNKQAfY6az8ghoTYdro/w2wMCR+HXvQTabajgmAz83qbjUFnwdL4Jt
- uoT/yPXYotV8F9NFOhA==
-X-Proofpoint-ORIG-GUID: EWKCIKj4q_JJECyNKfSFmKtrILRVNYMu
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 malwarescore=0 suspectscore=0 lowpriorityscore=0
- impostorscore=0 adultscore=0 phishscore=0 priorityscore=1501 bulkscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612100044
+Content-Transfer-Encoding: 8bit
 
+This series adds the memory management plumbing for CCA, building on the
+basic RMM support [1]. Thanks to everyone who reviewed and tested the
+earlier versions. Although the changes are relatively minor this time, I
+haven't kept the Tested-by tags as I'd appreciate it if you could double
+check everything still works.
 
+The patches introduce internal Realm VM state, prepare Realm stage-2
+setup and teardown, and provide RTT mapping and invalidation helpers.
+Realm memslots are restricted to the lower half of the IPA space because
+the protected and shared halves alias each other. The final patch
+connects the helpers to KVM's stage-2 MMU operations.
 
-On 04-12-2026 17:27, Steven Price wrote:
-> The RMM owns the stage 2 page tables for a realm, and KVM must request
-> that the RMM creates/destroys entries as necessary. The physical pages
-> to store the page tables are delegated to the realm as required, and can
-> be undelegated when no longer used.
-> 
-> Creating new RTTs is the easy part, destroying them is a little more
-> tricky. The result of realm_rtt_destroy() can be used to effectively
-> walk the tree and destroy the entries (undelegating pages that were
-> given to the realm).
-> 
-> REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. Unmap
-> the protected IPA half, then use REALM_TERMINATE to move the Realm to
-> ZOMBIE. Destroy non-root RTTs before destroying the RD. Unprotected
-> entries are not live and need no explicit unmap. Undelegate the root
-> RTTs only after the RD has gone away.
-> 
-> Signed-off-by: Steven Price <steven.price@arm.com>
-> 
-> ---
-> Changes since v5:
-> - Place RTT teardown after the mapping helpers it calls. Use the
->    Realm unmap helper directly during destruction.
-> 
-> Changes since v4:
-> - Clarify Realm liveness and drop the stale start-level explanation.
-> - Fold the RTT destroy wrapper, use a scoped mutex guard, and unmap
->    only private mappings during teardown.
-> 
-> Changes since v3:
-> - Match VTCR's minimum of two stage-2 levels for Realm RTTs.
-> - Use explicit config_lock cleanup in Realm destruction.
-> 
-> Changes since v2:
-> - Use the actual stage-2 start level and correct the RTT skip
->    granularity. Free SRO state on final teardown errors.
-> 
-> Changes since v1:
-> - Tear down created Realms in both NEW and ACTIVE states. Fix the
->    RTT start level, page accounting on failed undelegation, and
->    handling of RTT granules returned by RMI.
-> ---
->   arch/arm64/include/asm/kvm_rmi.h |   3 +
->   arch/arm64/kvm/mmu.c             |  17 +++-
->   arch/arm64/kvm/rmi.c             | 164 +++++++++++++++++++++++++++++++
->   3 files changed, 183 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_rmi.h b/arch/arm64/include/asm/kvm_rmi.h
-> index 8d23d542bdd0..d23ec620195b 100644
-> --- a/arch/arm64/include/asm/kvm_rmi.h
-> +++ b/arch/arm64/include/asm/kvm_rmi.h
-> @@ -58,6 +58,7 @@ enum realm_state {
->    * @state: The lifetime state machine for the realm
->    * @ia_bits: Number of valid Input Address bits in the IPA
->    * @start_level: Starting level of the Realm Translation Table
-> + * @stage2_unmapped: The Realm's protected stage-2 mappings have been removed
->    */
->   struct realm {
->   	phys_addr_t rd_phys;
-> @@ -72,12 +73,14 @@ struct realm {
->   	enum realm_state state;
->   	unsigned int ia_bits;
->   	int start_level;
-> +	bool stage2_unmapped;
->   };
->   
->   u32 kvm_rmm_ipa_limit(void);
->   
->   int kvm_init_realm(struct kvm *kvm);
->   void kvm_destroy_realm(struct kvm *kvm);
-> +void kvm_realm_unmap_stage2_all(struct kvm *kvm);
->   
->   enum kvm_gfn_range_filter;
->   
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 5e34555d4fa6..37adc20f0042 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -1149,9 +1149,24 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
->   	return err;
->   }
->   
-> +static void kvm_realm_uninit_stage2(struct kvm_s2_mmu *mmu)
-> +{
-> +	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
-> +
-> +	guard(mutex)(&kvm->arch.config_lock);
-> +	if (kvm_realm_state(kvm) == REALM_STATE_NEW ||
-> +	    kvm_realm_state(kvm) == REALM_STATE_ACTIVE) {
-> +		kvm_set_realm_state(kvm, REALM_STATE_DYING);
-> +		kvm_realm_unmap_stage2_all(kvm);
-> +	}
-> +}
-> +
+This is the memory management portion of the larger Realm host series.
+Realm descriptor creation, REC entry and exit, activation, and the new
+uAPI follow in the integration stack. This series alone does not enable
+Realm creation.
 
-A question about the teardown flow here.
+The integration branch [2] includes Realm creation, REC entry and exit,
+and the remaining host support on top of this series. The MM branch [3]
+contains just this series.
 
-Could REALM_STATE_DEAD be handled in kvm_realm_uninit_stage2()?
-If so, could the kvm_realm_unmap_stage2_all() call then be removed
-from kvm_destroy_realm()?
+Changes since v6:
+- Clarify which Realm lifecycle states are internal to KVM.
+- Account the SRO allocation to the VM. Improve private invalidation's
+  cache top-up retry and continue after an undelegation error.
+- Serialize final Realm teardown with configuration changes. Correct
+  the RTT walk at the end of a partial range, and retain references
+  to root RTT pages that may remain delegated on teardown failure.
+- Retry mapping an already delegated page instead of assuming another
+  vCPU installed its mapping. Pin remaining pages when failed
+  undelegation leaves progress unknown.
+- Warn and reject unexpected Realm access-flag faults.
+- Add Reviewed-by tags from Jonathan Cameron, Kohei Enju, Suzuki K
+  Poulose and Fuad Tabba.
 
-Since kvm_destroy_realm() currently runs after kvm_uninit_stage2_mmu(),
-I was wondering whether the additional unmap is needed for a specific
-state.
+Changes since v5:
+- Drop the guest_memfd mmap patch altogether.
+- Move RTT teardown after the RTT mapping and invalidation helpers.
+  Private invalidation can top up its local cache after dropping
+  mmu_lock, then restart the RTT walk. Shared invalidation retains
+  atomic splits and its block-unmap fallback.
+- Move protected VM fault lock, cache, pre-fault and stage-2 debugfs
+  decisions into a separate VM flavour patch. The Realm fault and
+  stage-2 operations patches now focus on Realm-specific behaviour.
+- Add Reviewed-by tags from Suzuki K Poulose and Fuad Tabba.
 
->   void kvm_uninit_stage2_mmu(struct kvm *kvm)
->   {
-> -	kvm_free_stage2_pgd(&kvm->arch.mmu);
-> +	if (kvm_realm_is_created(kvm))
-> +		kvm_realm_uninit_stage2(&kvm->arch.mmu);
-> +	else
-> +		kvm_free_stage2_pgd(&kvm->arch.mmu);
->   	kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
->   }
->   
-> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
-> index ee16f5364b9a..f176ea9184d7 100644
-> --- a/arch/arm64/kvm/rmi.c
-> +++ b/arch/arm64/kvm/rmi.c
-> @@ -102,6 +102,30 @@ static long realm_rtt_create(struct realm *realm,
->   	return rmi_rtt_create(realm->rd_phys, phys, addr, level);
->   }
->   
-> +/*
-> + * realm_rtt_destroy - Destroy an RTT at @level for @addr.
-> + *
-> + * Returns - Result of the RMI_RTT_DESTROY call, and:
-> + * @rtt_granule:	RTT granule, if the RTT was destroyed.
-> + * @next_addr:		IPA corresponding to the next possible valid entry we
-> + *			can target
-> + */
-> +static long realm_rtt_destroy(struct realm *realm, unsigned long addr,
-> +			      int level, phys_addr_t *rtt_granule,
-> +			      unsigned long *next_addr)
-> +{
-> +	unsigned long out_rtt;
-> +	long ret;
-> +
-> +	ret = rmi_rtt_destroy(realm->rd_phys, addr, level,
-> +			      &out_rtt, next_addr);
-> +
-> +	if (ret == RMI_SUCCESS)
-> +		*rtt_granule = out_rtt;
-> +
-> +	return ret;
-> +}
-> +
->   static int realm_create_rtt_levels(struct realm *realm,
->   				   unsigned long ipa,
->   				   int level,
-> @@ -143,6 +167,125 @@ static int realm_create_rtt_levels(struct realm *realm,
->   	return ret;
->   }
->   
-> +static int realm_destroy_rtt_level(struct realm *realm, int level,
-> +				   unsigned long start, unsigned long end)
-> +{
-> +	ssize_t map_size;
-> +	unsigned long addr, next_addr;
-> +
-> +	if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
-> +		return -EINVAL;
-> +
-> +	map_size = kvm_granule_size(level - 1);
-> +	if (WARN_ON(!IS_ALIGNED(start, map_size)))
-> +		return -EINVAL;
-> +
-> +	for (addr = start; addr < end; addr = next_addr) {
-> +		phys_addr_t rtt_granule;
-> +		long ret;
-> +		unsigned long align_addr = ALIGN(addr, map_size);
-> +
-> +		next_addr = ALIGN(addr + 1, map_size);
-> +
-> +		if (next_addr > end || align_addr != addr) {
-> +			/*
-> +			 * The target range is smaller than what this level
-> +			 * covers, recurse deeper.
-> +			 */
-> +			ret = realm_destroy_rtt_level(realm,
-> +						      level + 1,
-> +						      addr,
-> +						      min(next_addr, end));
-> +			if (ret)
-> +				return ret;
-> +			continue;
-> +		}
-> +
-> +		ret = realm_rtt_destroy(realm, addr, level,
-> +					&rtt_granule, &next_addr);
-> +		if (ret < 0)
-> +			return ret;
-> +
-> +		switch (RMI_RESULT_STATUS(ret)) {
-> +		case RMI_SUCCESS:
-> +			free_rtt(rtt_granule);
-> +			break;
-> +		case RMI_ERROR_RTT:
-> +			if (next_addr > addr) {
-> +				/* Missing RTT, skip */
-> +				break;
-> +			}
-> +			/*
-> +			 * We destroy the RTT range for the full IPA
-> +			 * space, after everything is unmapped. Also we
-> +			 * descend down only if we cannot destroy a
-> +			 * top level RTT. Thus RMM must be able to walk
-> +			 * to the requested level. e.g., a block mapping
-> +			 * exists at L1 or L2.
-> +			 */
-> +			if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
-> +				return -EBUSY;
-> +			if (WARN_ON(level == KVM_PGTABLE_LAST_LEVEL))
-> +				return -EBUSY;
-> +
-> +			/*
-> +			 * The table has active entries in it, recurse deeper
-> +			 * and destroy the RTTs.
-> +			 */
-> +			next_addr = ALIGN(addr + 1, map_size);
-> +			ret = realm_destroy_rtt_level(realm,
-> +						      level + 1,
-> +						      addr,
-> +						      next_addr);
-> +			if (ret)
-> +				return ret;
-> +			/*
-> +			 * Now that the child RTTs are destroyed,
-> +			 * retry at this level.
-> +			 */
-> +			next_addr = addr;
-> +			break;
-> +		default:
-> +			WARN_ON(1);
-> +			return -ENXIO;
-> +		}
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int realm_destroy_rtts(struct kvm *kvm)
-> +{
-> +	struct realm *realm = &kvm->arch.realm;
-> +	unsigned int ia_bits = realm->ia_bits;
-> +
-> +	lockdep_assert_held(&kvm->arch.config_lock);
-> +	if (WARN_ON_ONCE(!realm->stage2_unmapped))
-> +		return -EINVAL;
-> +
-> +	/* Root RTTs remain until after the RD has been destroyed. */
-> +	return realm_destroy_rtt_level(realm, realm->start_level + 1,
-> +				       0, 1UL << ia_bits);
-> +}
-> +
-> +void kvm_realm_unmap_stage2_all(struct kvm *kvm)
-> +{
-> +	struct realm *realm = &kvm->arch.realm;
-> +
-> +	lockdep_assert_held(&kvm->arch.config_lock);
-> +
-> +	if (realm->stage2_unmapped)
-> +		return;
-> +
-> +	write_lock(&kvm->mmu_lock);
-> +	kvm_realm_unmap_range_filter(kvm, 0,
-> +				     BIT(realm->ia_bits - 1), true,
-> +				     KVM_FILTER_PRIVATE);
-> +	write_unlock(&kvm->mmu_lock);
-> +
-> +	realm->stage2_unmapped = true;
-> +}
-> +
->   static int realm_unmap_cache_topup(struct kvm *kvm,
->   				   struct kvm_mmu_memory_cache *mc,
->   				   unsigned int needed, bool *lock_dropped)
-> @@ -352,14 +495,32 @@ void kvm_destroy_realm(struct kvm *kvm)
->   	struct realm *realm = &kvm->arch.realm;
->   	size_t pgd_size = kvm_pgtable_stage2_pgd_size(kvm->arch.mmu.vtcr);
->   
-> +	/*
-> +	 * Serialize final Realm destruction with Realm creation and stage-2 unmapping,
-> +	 * which also access Realm state under config_lock.
-> +	 */
-> +	guard(mutex)(&kvm->arch.config_lock);
-> +
->   	if (!kvm_realm_is_created(kvm))
->   		goto out_free_sro;
->   
->   	kvm_set_realm_state(kvm, REALM_STATE_DYING);
->   
-> +	/*
-> +	 * REALM_DESTROY requires the realm to be non-live: all RECs must have
-> +	 * been destroyed and the root RTTs must be empty. Unmap protected IPAs
-> +	 * and destroy any non-root RTTs before tearing down the RD. The root
-> +	 * RTT pages are still owned by the RMM at this point, so keep the KVM
-> +	 * pgtable alive until after REALM_DESTROY and undelegation.
-> +	 */
-> +	kvm_realm_unmap_stage2_all(kvm);
-> +
->   	if (WARN_ON(rmi_realm_terminate(realm->rd_phys, realm->sro)))
->   		goto out_free_sro;
->   
-> +	if (WARN_ON(realm_destroy_rtts(kvm)))
-> +		goto out_free_sro;
-> +
->   	if (WARN_ON(rmi_realm_destroy(realm->rd_phys, realm->sro)))
->   		goto out_free_sro;
->   	rmi_free_delegated_page(realm->rd_phys);
-> @@ -370,6 +531,9 @@ void kvm_destroy_realm(struct kvm *kvm)
->   
->   	kvm_set_realm_state(kvm, REALM_STATE_DEAD);
->   
-> +	/* Now that the realm is destroyed, free the entry-level RTTs. */
-> +	kvm_free_stage2_pgd(&kvm->arch.mmu);
-> +
->   out_free_sro:
->   	kfree(realm->sro);
->   	realm->sro = NULL;
+Changes since v4:
+- Permit private-only guest_memfd backing by dropping the arm64 memslot
+  check that previously required mmap-capable guest_memfd.
+- Restrict Realm memslots to the protected IPA half and advertise Realm
+  private-memory support in separate patches. Remove the early
+  post-creation Realm memslot change restriction; faults validate the
+  guest_memfd state when mappings are made.
+- Unmap only private mappings during Realm teardown. Drop RTT folding
+  during unmap; shared invalidation uses atomic splits and unmaps the
+  enclosing block if a split cannot be allocated.
+- Preserve completed RMI mappings on partial failure or interruption,
+  and account for partially mapped writable backing memory.
+- Skip stage-2 debugfs dumps for Realms because the host cannot read
+  their RTTs.
 
+Changes since v3:
+- Keep pKVM-specific protected VM handling in the nVHE path and move
+  stage-2 destruction dispatch before basic Realm infrastructure.
+- Derive the Realm RTT start level from VTCR, matching KVM's minimum
+  two-level stage-2 layout for narrow IPAs on 64K-page hosts.
+- Split Realm guest_memfd and userspace-backed faults into dedicated
+  paths, leaving the native fault handlers unchanged.
+- Unmap earlier shared mappings when a later RMI map call fails.
+- Clarify the early memslot validation rationale and the arm64-wide
+  effect of in-place guest_memfd conversion.
 
-Best Regards,
-Lokanadha M R
+Changes since v2:
+- Move RMM mode reservation and RMI availability and feature checks to
+  the integration stack.
+- Require mmap-capable guest_memfd backing for all arm64 VMs and route
+  all guest_memfd faults through gmem_abort().
+- Store the Realm Descriptor physical address from initial Realm setup,
+  and improve SRO cleanup and RTT teardown error handling.
+- Use a local MMU cache for RTT invalidation, handle failed splits, and
+  validate returned RTT levels.
+- Bound protected RMI mapping calls to the encoded range and tighten
+  RTT creation, retry, and error handling.
+- Split common stage-2 destruction dispatch into its own patch before
+  registering the Realm stage-2 MMU operations.
+
+Changes since v1:
+- Add a guest_memfd prerequisite patch that checks whether the backing
+  file supports mmap when preparing an arm64 memslot.
+- Combine the RMI availability and feature checks into one patch, and
+  move Realm vCPU feature restrictions to the integration stack.
+- Correct Realm IPA sizing and RTT teardown, including teardown before
+  activation, RTT accounting, and handling of missing or folded RTTs.
+- Rework RTT mapping to respect IPA and physical alignment, handle
+  partial RMI progress, and retry interrupted operations.
+- Preserve private mappings when a Realm guest_memfd memslot deletion is
+  rejected, and tighten Realm fault handling and stage-2 destruction.
+
+[1] https://lore.kernel.org/all/20261007073537.2454351-1-suzuki.poulose@arm.com/
+[2] https://gitlab.arm.com/linux-arm/linux-cca
+    branch: cca-host-mm/v7/integration
+[3] https://gitlab.arm.com/linux-arm/linux-cca
+    branch: cca-host-mm/v7/mm
+
+Steven Price (7):
+  KVM: arm64: Dispatch stage-2 destruction by VM flavor
+  KVM: arm64: CCA: Add basic infrastructure for creating a realm
+  KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers
+  KVM: arm64: CCA: Destroy RTTs
+  KVM: arm64: CCA: Advertise private memory support for Realms
+  KVM: arm64: Select protected VM behaviour by VM flavour
+  KVM: arm64: CCA: Support runtime faulting of memory
+
+Suzuki K Poulose (4):
+  KVM: arm64: CCA: Introduce Realms
+  KVM: arm64: Pass range filter to stage2_unmap_range
+  KVM: arm64: CCA: Restrict Realm memslots to the lower IPA half
+  KVM: arm64: CCA: Add Realm stage-2 MMU operations
+
+ arch/arm64/include/asm/kvm_emulate.h |  29 +
+ arch/arm64/include/asm/kvm_host.h    |  27 +-
+ arch/arm64/include/asm/kvm_mmu.h     |   4 +-
+ arch/arm64/include/asm/kvm_rmi.h     | 107 ++++
+ arch/arm64/kvm/Kconfig               |   1 +
+ arch/arm64/kvm/Makefile              |   2 +-
+ arch/arm64/kvm/arm.c                 |  13 +-
+ arch/arm64/kvm/mmu.c                 | 322 +++++++++--
+ arch/arm64/kvm/pkvm.c                |   2 +-
+ arch/arm64/kvm/psci.c                |   3 +-
+ arch/arm64/kvm/ptdump.c              |   4 +-
+ arch/arm64/kvm/rmi.c                 | 837 +++++++++++++++++++++++++++
+ drivers/firmware/arm_rmm/rmi.c       |  10 -
+ include/linux/arm-rmi-cmds.h         |   8 +
+ 14 files changed, 1308 insertions(+), 61 deletions(-)
+ create mode 100644 arch/arm64/include/asm/kvm_rmi.h
+ create mode 100644 arch/arm64/kvm/rmi.c
+
+-- 
+2.43.0
+
