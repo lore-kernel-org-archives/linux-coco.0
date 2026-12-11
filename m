@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999512;
-	b=DrIgR+l7ZY9MXo/r46Ph6dupeqZee2N8UMVUphCjy+afjOWHphoQZ2kn0ouQUuPf7w7r
-	 T5/e7OzZZzEO3+tK5DiPpujzZCmXeCqD/2u4IaviGML5Almz0dbIB8TGLJw+ySDS4mwx4
-	 HzN1M0FpLA4hLM9vTO8WtPrUvfimULacLREof7udn6NIMiNaCyToxM2ISf9navVcU1GV6
-	 bDaylsqZdGZOfk3DjkS22xmNUjRodbqsq6ZbogcND4B6yyZ9Um8OeIKvimxm5hJEh00Gx
-	 CTgdwnvlK3QGYIxDRhuW+SPF+FTM2+NQkC87qTLl7aQJNZ/VRnGom5qioZh89gpx+Aw==
+	t=1797001093;
+	b=uPdLHUV324j5BIFObejVHtngzWKU/whxqY963GJBKYIgUKbgEIKSS/5B/0TogncEq+P3
+	 murxAO+BW/I2vb7k5y/+hs88InzJ3YJeKs9vTJh7ij6QFpMXiNcPqsqq2fsQdyOoFw0t5
+	 VMTnlvtS6TISkPIWhtm/9Ws2YRBGvZLGofCt5iBJafeNG1OYrVU23j8k4AmMAH6aY6BKe
+	 R/WcfXAsKgJITThHAIwfDj7vXzlY1t5y6Lg7sfq0XK37A5hDzN8ty3/t4k8qyrf8zqn3j
+	 FMie1c/WCOjf8pSxVPRWUeYQP4uC1MbGjTH0LaDd/fgCkmlBy6HLbFzDK7Jk39a/B5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001093;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=xLlAqpksBBHc6WEiV0j9VcNEa2Acr59nrq+N6Hh7MC0=;
-	b=cylzREJe4lPELz6NqiTFxEQftojFP2bb8Eme8MAFClmdCJ8u8H8Gug4C+gelUAlEJMlj
-	 o4i9iRSfOuAbUiK5g84GZzrUR6PE66RzntQMgzQUTJ8stE98ke8kKf1/IXvKMMtPq52me
-	 tXHBpVgBuVOWyoD4s9+fpvsVqMzf4mqPpRk8dJhpCXJXYCSs01MMQz6PLz7+7XiIpwKgP
-	 uUjuNNAhgYFseXCnQ/XMfUKoHhJbDXOXo8I4H8/Bwr6t7z/hlNPxS+fenIjxivsoWyOX7
-	 nxd98a402bLKRC2ZPxCOBaE4lXKx26Nl1F1MDjx7MGKwyivilxpKrrlWTcfXfimhMGQ==
+	bh=8TaTEJVMW831LZq5YLyCJkuwQgPDpSYbLYTzVLthsSw=;
+	b=NL8sI2Kb6B5if+2QAHNMOVyJGZp4QU9OVmJiLqelIrl+gbqAkLnwkh2bfdaoQTo8PUg3
+	 HVnIHu96pIEotPyS15ZaOscc3IpecPfetYBblcItJGY/mV2XTp7czuS32emhM0+2zy7qy
+	 vGi2JTdYhEoB8jBLI1G0WPO9amIsU2E0JidY+uGajayCl0dhuILsUXMMn31VsKBHVZrqN
+	 Dwo7bNCkB2js2kDWwpJuyqxGGgOgt5XgF+uCH9OKHGTlK2mzuLHT2EQMKzMJg1IQDaWUF
+	 QaoOLC/ur2miLYtvcj5w7UdCUOl4hPHG0sjCqTD4bokg0+TmYNqHXRYul/xwXIn2NZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=a8GpnCu8;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=KciIt153;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47B52606A31A
-	for <linux-coco@lists.linux.dev>; Fri, 11 Dec 2026 14:31:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47B52606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C9C606A32E
+	for <linux-coco@lists.linux.dev>; Fri, 11 Dec 2026 14:58:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85C9C606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=a8GpnCu8
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so5572935e9.1
-        for <linux-coco@lists.linux.dev>; Fri, 11 Dec 2026 06:31:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=KciIt153
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so8362155e9.1
+        for <linux-coco@lists.linux.dev>; Fri, 11 Dec 2026 06:58:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796999510; x=1797604310; darn=lists.linux.dev;
+        d=suse.com; s=google; t=1797001091; x=1797605891; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt
          :content-language:from:references:cc:to:subject:user-agent
          :mime-version:date:message-id:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=xLlAqpksBBHc6WEiV0j9VcNEa2Acr59nrq+N6Hh7MC0=;
-        b=a8GpnCu8rEiXTZXRVkeMC9MSlhMTkrG9hIVakvGZN8MSUmCcczYEVXPC22F77hjE/i
-         JKijQ47N2f3MGZbGI9jyn9UmCBiertBPLStCCaNsyZWWnukGqArEc2y6wuk3waMGWERw
-         Js7NCeR/4gAoFFN91F68BHLlrpCXPVWLrSDDZ2ou9UWXmDDl0oPmFWs25BBBf6xoz18D
-         Ybj/VHaLFT1BVqBKspobrjDw6BIz0ORa3/CUG7HaNpowxr9rDVnesz4VA8qiMOcZTgQ2
-         OK6uFKUxkTJLFl+TuaPyvRxz37Gq+O5qGXUuGhF9ZPkndvfCZ43f5dJ8KK7TUd9x3EBG
-         21OA==
+        bh=8TaTEJVMW831LZq5YLyCJkuwQgPDpSYbLYTzVLthsSw=;
+        b=KciIt153SdstY9hZB5LL2z46HQ2QqWyT12QGe7fUBlypPZ6rGXQFnmaN3PuVZNhPor
+         7mjDQaaRjVpjPSN3OJUcwu7GWqiyYdfiesIwf78gim1yvqlJwaSVz61SA4E2qsLK2EX8
+         ML54lCjtAAtHCag99G+s6g0EDYbU1snuGsSbwN12SPRk6Ij/NDewHZRV7KXxZMxuNfL0
+         nsCcqz+grGwyJTexCX0W6Avs9IXIt9WWutKHOn214Fcbs0MbCImOB1aOfwQBcyh9pe6M
+         W/IUroL0JY7u9cpE7FSZmgyofdgZMYXbeYA4LBztL8dmg2tCe5g/1n2TzmPICV+tD9DT
+         a9vQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796999510; x=1797604310;
+        d=1e100.net; s=20260707; t=1797001091; x=1797605891;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt
          :content-language:from:references:cc:to:subject:user-agent
          :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=xLlAqpksBBHc6WEiV0j9VcNEa2Acr59nrq+N6Hh7MC0=;
-        b=Yux+dabMPZ/kbkmM82QCGGx1NyjlAxzsaY/9EF5aiDyjgZr0Rv10OKrbb2ugaocoqf
-         rPKbfwkff96ShcX1+Auq87e2bNoL6IxdOpZ67NAZj6Z3wRfvjdv/LMuY5yaXzmrMZd/x
-         KxaynJ9k9w9czD/4PR7ORz5TnWhH7PA3MzYaTBBNtnkCc/p/0KRO1Ri4Vp+ps7+VcPkM
-         FbccFgVyFS+hSQWNFSmGMGGovIti0cFmrWWaszGhqcwoWnAxC1F+W7RxLNaNa+CKbGPN
-         DY/Hh/pGCl/r+ls6YT6Lwlqj7FitfcWQl8tDGTpfCZsjKWaOrnpiNAIYAuY4wCPntZtv
-         k91g==
-X-Forwarded-Encrypted: i=1; AL+hErHp2h4ras289m0hMUkv91/O/nn7tduq6uem+NK4SE1+asbzyZ2iaLFJ66zyjvcqlKB+etPcyfWp4jav@lists.linux.dev
-X-Gm-Message-State: APuU4Z/cl6imBuVCx/MUP1m3/1E1R1wGPG3p/JsAQ70f3RKtM4oQaUsz
-	sDqFtnGaAKDBlAKpKMOFOmO0bZzK+UglxEhGZ+eNyPMBVf2L3cahPj4+Sq1QelIvDdc=
-X-Gm-Gg: AZFdTZfw8GSY5ATvFm8zGiEo1Q59OGD+UW/AN3M6yTRqof3jdIKFdiv1ss1hfCq/jUe
-	5Ghm1uZB/ZLN736Po6cCGzXJi7LLH9tWgLXEHAUMQDtOSliPuKZkgOcP69fTmga3zuv3yrq7hh/
-	mr7U7LPYueLG+cw153CBJOQHg1AK4QM8DFPGG8xJthkcKHuKEnFBf+LnLDtmomNkcyLAHIADXkQ
-	fOHSnYPERT+WD8edyK05RwzkwINklDO3j66iyhR+Cxr5+F3bPcj0PJ149c5/oIhD1g7oRyHkhAH
-	0RTLocHUDDY+EC9pJuyVRFjyLU84L77WPZG+UpBmMRH56Vd7PEqoFjwgXnAXEnjE90CJS+eQh2m
-	VNHMWES6/UPVxP9GZUjRb7Ss2SnpuxILggpw9DHCQWngLGNtuhnCszXfPvXB/9oUMz+jjh3C/d+
-	j0RpIqNxloKY5DWossojUlgOUcr79DxfSODkKF4HC+vwfK7yJsZ5NE0hQldXHqXF/hJ74TL6uE4
-	0e7wumU7xRIAHyvfQAu+e6gs5K4rrFGgiYiUlviD2vVvpAnq6WVqNIynrRN9Ibowf6ZcVG0I6Lm
-	HuHdR4oacfG/ybBEBYcBB3ft+wIvLmbPtQdBtZzxIJrYn19APO8=
-X-Received: by 2002:a05:600c:6216:b0:4a6:30c3:1114 with SMTP id 5b1f17b1804b1-4bc27a06bfemr58923195e9.12.1796999509578;
-        Fri, 11 Dec 2026 06:31:49 -0800 (PST)
+        bh=8TaTEJVMW831LZq5YLyCJkuwQgPDpSYbLYTzVLthsSw=;
+        b=lSY+vzQQvhyVS3i6x128nYhSsy0puKJBHh36PD7tyHjv07gagdfFNvyY4sFMouNTyD
+         efBGQ5R7IyErL8ixDLFdfkM5ARO53cuN9YWqy1YO4ypp+Re3LtsBBxX609tmYtH8OMRU
+         GTpGNWVP+gMnudd/SNCqE/yvlluSloI4xvuKfMCsflfcLY6pzeXyvkhRjPyKzZvprt+f
+         6BZBx/358PKoNo/oKssx6UdJx6jf5OTR6L6+NsrHsluB/moSCNhAcsgxf8kdhk5fMrdG
+         +nnRs+J2HF7tNfwa/cjhFO4uBd1V7GOij17AzaaUC4A+y62AwIO+DKTXAU7r2jb7JbO5
+         MiwQ==
+X-Forwarded-Encrypted: i=1; AL+hErHH1a90N87rsglDTsy7+mUj5RrjLtDa6CQqNuishpcd0i+D+ky5BDysa6oXF4qyiwGTTUS4jABXXcxc@lists.linux.dev
+X-Gm-Message-State: APuU4Z80+D+9CIb5WmYjmeZYrX1e/l113RWM8GJM+Um0+3NVMgzoXk+l
+	HTX4A4UjYaJNd82k8s9Ty/bTy4iLlSjC/+dvjdzxDeQvWYzFR1XY1dNGZH27/aL9Hys=
+X-Gm-Gg: AZFdTZerr31aMWqkzC31RGmx1192b34Dhznyf0b9YvAaVvslE6sPsMxKj8w9zVLM0fO
+	U2KUeiMhlrzh0MPfvJE1AQG70XTtW2ScI/FXWjRMeqEsTJN4Rg7cVr7iBSpV69qwQYvMolNLbFJ
+	1/mNSHWrysbOeKABU/qsyPm2LutFuj43mPUZQti2YynIK74YOmZcaqNTnPymIPXuv0kXN1n/+Fv
+	s67Jwr4fCOp63+sV61SD+RqEwaFxl5c/WESK7ju/Bh38LhA3kVgNyWQzt/HZ3K3sa4WE6Cluw9N
+	PvVUq1F8oyPS5XEg2u26sJXuCUvP/X1zjmHcNvxTnx1zMhEOP512Xa68Mrxw/xMvSF3YJMQsS1+
+	CaXQ0fTByP7VN/M+IF2fCcmmrK66JXcNZICQbdXphoVB8PvbsllHBBVb6B5ttEWeiSp028rh7nv
+	fPfhFjntyGER3Fcd2tF6tDs1f+1BzoB9gdvaAN+t2PkIbg32Jp4jq49USwaDd85FLpJr9sac1fF
+	ibLuUTF8/T3OuhnQJ9K7N5MPQ5nNAEzmJz5CxzncFHDlSe0rE6mtCwm5P+MetCS1QSm8A/sI49a
+	JA+E9T0WGA+nrK1C9iq8nLAn1EhU8j4XAv5UZ9M+qGMtj9ptRks=
+X-Received: by 2002:a05:600c:3e16:b0:4a2:133:45e1 with SMTP id 5b1f17b1804b1-4bc27a34069mr56077795e9.24.1797001090917;
+        Fri, 11 Dec 2026 06:58:10 -0800 (PST)
 Received: from [10.20.0.214] (ivokam.ddns.nbis.net. [109.121.139.111])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a469adasm56919105e9.4.2026.12.11.06.31.47
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4d7a70sm45466415e9.14.2026.12.11.06.58.08
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 06:31:49 -0800 (PST)
-Message-ID: <73530924-f5e0-4257-9114-b59171a85ebd@suse.com>
-Date: Fri, 11 Dec 2026 16:31:46 +0200
+        Fri, 11 Dec 2026 06:58:10 -0800 (PST)
+Message-ID: <744be9e2-8403-437d-8689-051334753169@suse.com>
+Date: Fri, 11 Dec 2026 16:58:07 +0200
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -93,8 +93,8 @@ List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/8] KVM: TDX: Add KVM_TDX_GET_QUOTE sub-ioctl for
- quoting
+Subject: Re: [PATCH v3 5/8] KVM: TDX: Report maximum Quote size in TDX
+ capabilities
 To: Peter Fang <peter.fang@intel.com>,
  Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
  Rick Edgecombe <rick.p.edgecombe@intel.com>,
@@ -111,7 +111,7 @@ Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
  Kishen Maloor <kishen.maloor@intel.com>,
  Elena Reshetova <elena.reshetova@intel.com>
 References: <20261204182022.324230-1-peter.fang@intel.com>
- <20261204182022.324230-5-peter.fang@intel.com>
+ <20261204182022.324230-6-peter.fang@intel.com>
 From: Nikolay Borisov <nik.borisov@suse.com>
 Content-Language: en-US
 Autocrypt: addr=nik.borisov@suse.com; keydata=
@@ -157,270 +157,71 @@ Autocrypt: addr=nik.borisov@suse.com; keydata=
  JDjakbdjBoYDWVoaPbp5KAQ2VQRiR54lir/inyqGX+dwzPX/F4OHfB5RTiAFLJliCxniKFsM
  d8eHe88jWjm6/ilx4IlLl9/MdVUGjLpBi18X7ejLz3U2quYD8DBAGzCjy49wJ4Di4qQjblb2
  pTXoEyM2L6E604NbDu0VDvHg7EXh1WwmijEu28c/hEB6DwtzslLpBSsJV0s1/jE=
-In-Reply-To: <20261204182022.324230-5-peter.fang@intel.com>
+In-Reply-To: <20261204182022.324230-6-peter.fang@intel.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
 On 12/4/26 20:18, Peter Fang wrote:
-> Add a new VM sub-ioctl, KVM_TDX_GET_QUOTE, so userspace can generate a
-> DICE-based Quote through the TDX-Module if it supports quoting.
+> Add a "quote_max_size" field to KVM_TDX_CAPABILITIES so userspace knows
+> how big a Quote buffer should be for KVM_TDX_GET_QUOTE.
 > 
-> To convert the guest's local report into a remotely verifiable Quote,
-> the host currently forwards the guest's GetQuote request to an SGX
-> Quoting Enclave in userspace. Now the host can also request a DICE-based
-> Quote from the TDX-Module. These Quotes leverage Intel's security
-> hardware, such as the S3M, so they work without SGX. The GetQuote flow
-> remains unchanged, so existing TDX setups can continue to work.
-
-nit: AFAIU The last sentence should mean that the introduction of the 
-new flow doesn't break/modify the old-school one, right? If that's the 
-case how about you refer to this as "the old flow" rather than as "The 
-GetQuote flow". Or if you want to convey that the new flow retains the 
-GetQuore portion in the guest say so but explicitly.
-
-
-> 
-> The TDX-Module needs its internal TD states to generate a Quote, so the
-> quoting SEAMCALL (TDH.QUOTE.GET) takes the TD's TDR page as input. Make
-> KVM_TDX_GET_QUOTE a TDX VM sub-ioctl accordingly.
-
-That paragraph doesn't convey any useful information that is not obvious 
-from looking at the code, I suggest you remove it.
-> 
-> Only allow quoting after the TD is finalized, so it doesn't bump into
-> the TD build ioctls. These ioctls use SEAMCALLs that take an exclusive
-> lock on the TD, so the quoting SEAMCALL can't take a shared lock at the
-> same time. Doing so could fail a build-time SEAMCALL and bug the VM.
-
-Too much implementation detail that is specific to the tdx module, just 
-state that quoting is exepcted to work after a VM has been finalized - 
-which actually should be self-explanatory.
-
-> 
-> Use a plain read for the TD state without tdx_vm_state_guard. The read
-> could race with the following:
-> 
->    - KVM_TDX_INIT_VM: sets the state to initialized, so a racy read would
->      never observe a finalized state. Updating the state only changes its
->      lowest byte, so this is true even with a torn access.
->    - KVM_TDX_FINALIZE_VM: the only place that sets the state to
->      finalized, which is the stable state of a running TD.
-> 
-> Being a VM ioctl like KVM_TDX_FINALIZE_VM, KVM_TDX_GET_QUOTE's
-> observation of the TD state is governed by the VFS layer. Dropping and
-> grabbing a reference to the VM file have release and acquire semantics.
-> This guarantees that if userspace calls KVM_TDX_GET_QUOTE after
-> KVM_TDX_FINALIZE_VM returns, it must observe the state change fully. A
-> racy userspace implementation would at worst fail with -EINVAL, which
-> just means "not ready yet".
-
-Rather than go into all those details about racing and VFS and semantics 
-how about simply stating that quoting is supported on a well-formed VM 
-and be done with it. Also the explanation above is stated again in the 
-code. Just leave it as a comment in the code rather than repeating 
-implementation detail here. I guess the stupid LLM did it....
-
-
-> 
-> Add a mutex to allow one Quote request per TD at a time. This lets the
-> checks at TDX init guarantee that quoting sessions never run out when
-> there is no oversubscription of TDs. Each request has a unique "session
-> ID", so create a session ID allocator to support concurrent requests. To
-> keep the uABI predictable, always use the number of logical CPUs as the
-> session limit, since userspace has no way of knowing how many sessions
-> the TDX-Module actually supports. If userspace decides to oversubscribe
-> TDs, it must be prepared to handle -EBUSY, as KVM could run out of
-> quoting sessions in this case.
-> 
-> The TDX-Module takes quoting data blobs in pages. Rather than having to
-> support unaligned data in the uABI in perpetuity, require both the
-> report and the Quote blobs to be page-aligned from day one. This gives
-> KVM the freedom to change its implementation underneath later (e.g. pin
-> the report with GUP) without breaking userspace.
-> 
-> Pin the Quote buffer with GUP. DICE-based Quotes can reach several
-> megabytes in size [1], so using bounce buffers could at worst mean
-> gigabytes of kernel memory to shuffle data around on a large system.
-
-That last paragraph is way too LLMy. How about something along the lines 
-of :
-
-"Use GUP to pin the pages required for the quote buffer as a way to 
-minimize memory usage. Since DICE-based quotes can reach several 
-megabytes in size [1], on busy hosts with a high number of attestation 
-requests, the required kernel memory could reach gigabytes. "
-
+> Quotes can have different size limits. They depend on the signing
+> algorithms and platform configuration. A value of 0 means quoting isn't
+> available in the TDX-Module.
 > 
 > Signed-off-by: Peter Fang <peter.fang@intel.com>
-> Link: https://lore.kernel.org/all/20260211001712.1531955-1-sathyanarayanan.kuppuswamy@linux.intel.com/ # [1]
 > ---
 > v3:
->   - Redesign the Quote generation path. Keep the GetQuote flow unchanged,
->     and let userspace request a Quote with the new KVM_TDX_GET_QUOTE
->     sub-ioctl. [Sean, Rick]
->   - Allow one Quote request per TD at a time, and support concurrent
->     requests across TDs. [Sean]
+>   - New patch.
 > ---
->   arch/x86/include/uapi/asm/kvm.h |  12 +++
->   arch/x86/kvm/vmx/tdx.c          | 152 ++++++++++++++++++++++++++++++++
->   arch/x86/kvm/vmx/tdx.h          |   6 ++
->   3 files changed, 170 insertions(+)
+>   arch/x86/include/uapi/asm/kvm.h | 4 +++-
+>   arch/x86/kvm/vmx/tdx.c          | 6 ++++++
+>   2 files changed, 9 insertions(+), 1 deletion(-)
 > 
 > diff --git a/arch/x86/include/uapi/asm/kvm.h b/arch/x86/include/uapi/asm/kvm.h
-> index 00ce265391e11..9326f48c0d377 100644
+> index 9326f48c0d377..ee32d5225985f 100644
 > --- a/arch/x86/include/uapi/asm/kvm.h
 > +++ b/arch/x86/include/uapi/asm/kvm.h
-> @@ -980,6 +980,7 @@ enum kvm_tdx_cmd_id {
->   	KVM_TDX_INIT_MEM_REGION,
->   	KVM_TDX_FINALIZE_VM,
->   	KVM_TDX_GET_CPUID,
-> +	KVM_TDX_GET_QUOTE,
+> @@ -1012,7 +1012,9 @@ struct kvm_tdx_capabilities {
+>   	__u64 kernel_tdvmcallinfo_1_r12;
+>   	__u64 user_tdvmcallinfo_1_r12;
 >   
->   	KVM_TDX_CMD_NR_MAX,
->   };
-> @@ -1017,6 +1018,17 @@ struct kvm_tdx_capabilities {
+> -	__u64 reserved[250];
+> +	__u64 quote_max_size;
+> +
+> +	__u64 reserved[249];
+>   
+>   	/* Configurable CPUID bits for userspace */
 >   	struct kvm_cpuid2 cpuid;
->   };
->   
-> +struct kvm_tdx_get_quote {
-> +	__u64 report_uaddr;
-> +	__u64 report_size;
-> +
-> +	__u64 quote_buf_uaddr;
-> +	__u64 quote_buf_size;
-> +	__u64 quote_size;
-> +
-> +	__u64 reserved[27];
-> +};
-> +
->   struct kvm_tdx_init_vm {
->   	__u64 attributes;
->   	__u64 xfam;
 > diff --git a/arch/x86/kvm/vmx/tdx.c b/arch/x86/kvm/vmx/tdx.c
-> index 4ccb41f002dff..704a267e9f8be 100644
+> index 704a267e9f8be..5118498a3f351 100644
 > --- a/arch/x86/kvm/vmx/tdx.c
 > +++ b/arch/x86/kvm/vmx/tdx.c
-> @@ -58,6 +58,8 @@ module_param_named(tdx, enable_tdx, bool, 0444);
->   
->   static const struct tdx_sys_info *tdx_sysinfo;
->   
-> +static DEFINE_IDA(tdx_quoting_ida);
-> +
->   void tdh_vp_rd_failed(struct vcpu_tdx *tdx, char *uclass, u32 field, u64 err)
+> @@ -189,6 +189,8 @@ static void td_init_cpuid_entry2(struct kvm_cpuid_entry2 *entry, unsigned char i
+>   static int init_kvm_tdx_caps(const struct tdx_sys_info_td_conf *td_conf,
+>   			     struct kvm_tdx_capabilities *caps)
 >   {
->   	KVM_BUG_ON(1, tdx->vcpu.kvm);
-> @@ -658,6 +660,8 @@ int tdx_vm_init(struct kvm *kvm)
->   	 */
->   	kvm->max_vcpus = min_t(int, kvm->max_vcpus, num_present_cpus());
+> +	u16 quoting_sessions, quoting_threads;
+> +	u32 quoting_max_size;
+>   	int i;
 >   
-> +	mutex_init(&kvm_tdx->quote_lock);
+>   	caps->supported_attrs = tdx_get_supported_attrs(td_conf);
+> @@ -207,6 +209,10 @@ static int init_kvm_tdx_caps(const struct tdx_sys_info_td_conf *td_conf,
+>   	for (i = 0; i < td_conf->num_cpuid_config; i++)
+>   		td_init_cpuid_entry2(&caps->cpuid.entries[i], i);
+>   
+> +	if (tdx_quoting_enabled(&quoting_max_size, &quoting_sessions,
+> +				&quoting_threads))
+> +		caps->quote_max_size = quoting_max_size;
+
+Those 3 members really start to look as if they have to be cached in 
+tdx_sys_info in a sub-struct, similarly to how the rest of the config is 
+done?
+
 > +
->   	kvm_tdx->state = TD_STATE_UNINITIALIZED;
->   
 >   	return 0;
-> @@ -2363,6 +2367,146 @@ static int tdx_get_capabilities(struct kvm_tdx_cmd *cmd)
->   	return ret;
 >   }
 >   
-> +/*
-> + * No need to take tdx_vm_state_guard here. Quoting takes TD locks as shared, so
-> + * it doesn't run up against any other runtime SEAMCALLs.
-> + */
-> +static int tdx_td_get_quote(struct kvm *kvm, struct kvm_tdx_cmd *cmd)
-> +{
-> +	struct kvm_tdx *kvm_tdx = to_kvm_tdx(kvm);
-> +	struct kvm_tdx_get_quote __user *ugq;
-
-
-'ugq' is an awful name.... Could be something like "context" or 
-"quote_context", whatever, just something more descriptive than 3 
-letters....
-
-
-> +	int num_quote_pages, ret, session_id;
-> +	struct kvm_tdx_get_quote gq;
-> +	struct page **quote_pages;
-> +	u16 sessions, threads;
-> +	u32 max_quote_size;
-> +	u64 quote_size;
-> +	void *report;
-> +
-> +	if (cmd->flags)
-> +		return -EINVAL;
-> +
-> +	/*
-> +	 * TDH.QUOTE.GET needs the TD locks, so avoid colliding with
-> +	 * build-time SEAMCALLs that lock the TD exclusively.
-> +	 *
-> +	 * The VFS syscall path guarantees that any VM ioctl issued after
-> +	 * KVM_TDX_FINALIZE_VM succeeds observes the state change fully. It also
-> +	 * ensures that tdx_vm_destroy() can't run and reset the state while
-> +	 * this call is in progress.
-> +	 */
-> +	if (kvm_tdx->state != TD_STATE_RUNNABLE)
-> +		return -EINVAL;
-> +
-> +	/* Grab the lock early to throttle the TD before pinning memory */
-> +	if (mutex_lock_killable(&kvm_tdx->quote_lock))
-> +		return -EINTR;
-> +
-> +	if (!tdx_quoting_enabled(&max_quote_size, &sessions, &threads)) {
-> +		ret = -EINVAL;
-> +		goto out_unlock;
-> +	}
-
-Those values are unlikely to change, how about we cache them on TDX init 
-and use the cache rather than constantly going to the tdx module?
-
-> +
-> +	ugq = u64_to_user_ptr(cmd->data);
-> +
-> +	if (copy_from_user(&gq, ugq, sizeof(gq))) {
-> +		ret = -EFAULT;
-> +		goto out_unlock;
-> +	}
-> +
-> +	if (memchr_inv(gq.reserved, 0, sizeof(gq.reserved))) {
-> +		ret = -EINVAL;
-> +		goto out_unlock;
-> +	}
-
-Rather than checking if it's zeroed, just zero it out explicitly.
-
-
-> +
-> +	/* The TDX-Module takes the report in a single 4K page */
-> +	if (!PAGE_ALIGNED(gq.report_uaddr) || gq.report_size > PAGE_SIZE) {
-> +		ret = -EINVAL;
-> +		goto out_unlock;
-> +	}
-
-
-Move the checks for gq.quote_buf_uaddr here .
-> +
-> +	report = kmalloc(PAGE_SIZE, GFP_KERNEL);
-> +	if (!report) {
-> +		ret = -ENOMEM;
-> +		goto out_unlock;
-> +	}
-> +
-> +	if (copy_from_user(report, u64_to_user_ptr(gq.report_uaddr),
-> +			   gq.report_size)) {
-> +		ret = -EFAULT;
-> +		goto out_free_report;
-> +	}
-> +
-> +	/* Avoid pinning an unreasonable number of pages */
-> +	gq.quote_buf_size = umin(gq.quote_buf_size, max_quote_size);
-> +
-> +	if (!PAGE_ALIGNED(gq.quote_buf_uaddr) || !gq.quote_buf_size) {
-> +		ret = -EINVAL;
-> +		goto out_free_report;
-> +	}
-> +
-
-
-<snip>
 
