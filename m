@@ -1,93 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994849;
-	b=GuAHpeLkTltb5t+kxckswlJmoQxcOVBOMZECtHF2lZqPQpglDuBxlE8+ug+dBoOael4y
-	 Wq6k7Xz+IdnBcDL6ql9bZctKSI4+wGYLyldn4pj+W4HRF2mTUNHXSPTqWy1dIKCRPY3Pt
-	 Eta9WEhl8hqUIFlbw08XuH4Ukcz4dxcSPE1rCpmTFo1698TckgvZsB5c9+7Kpg9KNyo2X
-	 Lqd8Q/Obf7PNA5qweI3t7EtmbD7Mtw9iBpFG7Z3e8SKgI3blht9OeAYlLqpWDXEvjTwIx
-	 2mZ8Svo0SYOGA5KTJ2Mm1wE+WdOOk0eyk2eEuSBd5MKaQKwnJ1oSNJdREmYE1CATWPA==
+	t=1796998221;
+	b=pgkU+yB1oBZHVPcbQruVBHu4RYw2gbE3DpMuOQpqHflmZ9Jh89vDzKTRtreg81YTHSs6
+	 +j1ZsmyiAcIOZKTgcazpgsNCXKuXkVkuKJP+Qen7Pl0v6XayuF7YofdQN2vX0VIbkchMG
+	 946pQqSMunG6DW7gpWxJG9LeMVliL4g8M7DhttE/17MAiWSuzKAarj80+rGM731Ikm+lj
+	 hvCuFzGAcna8EnS67z8bdyNZl8Im5d1ingT19tmJuW8/JNGagcS2ey6/P9fHFDwTiGOqZ
+	 TNWvhWm2254f28eBngpC9xUOIlMvn5K81RpjubXyEfMJEHIUNGiL697muL64brcjLjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994849;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=dcAMMDrmFXP4w8qYh44UnV+K9o42nmGuJSETmSgHs/w=;
-	b=ob1MjOUhTt/Gh9RpP84BFTLV8iUx6105W5Yia01+p6xKV6y2itS9tAq9nZTw5wI8JZbH
-	 mnyqWO9pJeaC42Ob/NFn8zsknjEuoOI4nOMToC/aiFpvR1UL9Y3dO8QiXB7bsg6EVwe2/
-	 3emKYkCNX210D60hKd3ZRCgOTS8vgubEUVLP0yZzVGJXYA2ef6IOoJqzUdbPYHBKR+TTd
-	 9l5ak6FB5HwmphvacxvcxBcBkLzKig6z9gSfUK7WfNcEL7IcA/ZIOdq+ljxFWzyrpIYkB
-	 47G/M/wpGUtf0lMTnA+oGmI1kEwJaPgqNyRgswlqtBtGMToJIyEMaXFNM+qyiRAktgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998221;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=CUxVG4KzVRpKuSA3Z0528LLxYUKuGih/257Foh8SZwQ=;
+	b=ZdMqkpYizCpvVcCvZyNg1YW99RfarSWX8XFptc2kWzSpO60YcK8HiG7F8LA1Sa79Oian
+	 v7GHr2/S1PM/gOA21tNFuQM6iTjkO5utbVuVPdIweA8eoYW42m33yHc8U8ylY8pikCCwe
+	 O1/MspgOFB6Wwkn20Nd7imdqxCgB9M25UMYkwop7C/LHVgP+xiB2ZrwJOSuXM4nnXuol0
+	 n0FTa5JcO5CLTzZmLYlrlHZo5oUNI1oA4tU65nViQcNG4gHnSEwDkpZ5ajd40v/Se/uMs
+	 s8ke2c8IrNAgh+FVef/1fJS+9M+/UAmzvun+BiFFIpRoHpRQiDOXTV70vcPcKvk1alw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f0NSpRcU;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=Tka+RKIR;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85906606A31A
-	for <linux-coco@lists.linux.dev>; Fri, 11 Dec 2026 13:14:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85906606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EBA606A327
+	for <linux-coco@lists.linux.dev>; Fri, 11 Dec 2026 14:10:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76EBA606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f0NSpRcU
+	dkim=pass (2048-bit key, unprotected) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=Tka+RKIR
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94a7cf5badbso104032985a.1
+        for <linux-coco@lists.linux.dev>; Fri, 11 Dec 2026 06:10:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796994848; x=1828530848;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=dcAMMDrmFXP4w8qYh44UnV+K9o42nmGuJSETmSgHs/w=;
-  b=f0NSpRcUq+7sXzApqRyxOcpJNNKYn0+QoESh8c2q5mbaX3Cego6xBWuW
-   d6SG7WEFU+QZ9a4DLBUmiMUMG0REBsMdesoNRMBqsqtT7aoa23hPT3kRB
-   3/PtRZb8Z+HVnoFrI8C3v7rov8EFb7pqSYDq+OjP6kNUOpBCYYQgCLMZo
-   ow7G8/klqwHpmRZq3WsX5JNKG8vDrX8N2nm6pomhgRvBSaCEW7SjUE5EB
-   ojxExyZhQXJSM7bhL9/pTDZ6uADuES13iZzaYslAiror94rTB9xidRvwt
-   VB1A1QRXkKspQB29wG/XhJ3KWQnegS00L7nyqng25I13DHAMztK/Z9Jo6
-   A==;
-X-CSE-ConnectionGUID: 54ZFTkqDTrav2ejKd1bciA==
-X-CSE-MsgGUID: SrDUPORjToWJTKdC+Q2ZQQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6030633"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="6030633"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 05:13:57 -0800
-X-CSE-ConnectionGUID: nfvkCNEjQ2y1JcxU9g8scA==
-X-CSE-MsgGUID: llf5RWzwTLWdCR5Ly97M0g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="16270233"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by fmviesa006.fm.intel.com with ESMTP; 11 Dec 2026 05:13:53 -0800
-Date: Fri, 11 Dec 2026 21:01:41 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: "Tian, Kevin" <kevin.tian@intel.com>
-Cc: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+        d=ziepe.ca; s=google; t=1796998220; x=1797603020; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CUxVG4KzVRpKuSA3Z0528LLxYUKuGih/257Foh8SZwQ=;
+        b=Tka+RKIR+yxcKlqyobCvQolGmTMcjWboQFIAQ8vuw+3rZG8v++jRdjCCHBZdC5KBQO
+         jQHR6uxfvorU20Q1qTlbT8N8/WGCBseUwy4VMCiw+JS+wiuGKRmr7fxZ9fFs3fb8viJi
+         tIX9bgaSzH5QsLFZJTWHvy98ZrX6cWuxH3HKoo+CWANQk/KNVsXcBlwbGZAK9K8mXkiV
+         vuprglSIBmxtBJfO3WY2tO9pP6L4bGgirb2u+K8aV9NHmLrjZ9XoydvNptbNckA07+Tg
+         LZy/h8Yuc66P6g4eDNBeP2M5842+Lu2gfkwOH2AVT/tmRlbEpqqBb8RuiUfDrVd0sAme
+         Lbow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796998220; x=1797603020;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CUxVG4KzVRpKuSA3Z0528LLxYUKuGih/257Foh8SZwQ=;
+        b=rYGkk4GMsfU9jC20Tqi+/a3QmFK0GhEiSHizNrkajvk3stQ+wGWBMqrV8p0EjbaQa+
+         0jfTqi0VrhiJZjb7lE4rtiIzFaChD+G0PH/0u0QzUbjOHfivRayZUwTxmTsqGHz5Ko3b
+         H2zooYhZDW4+b++IdHp7Tx+xMt3+NZYFLnEBE0VdxNiL2Be80mTp5i/x4H7HHE2CncWV
+         WR0FQ6J4zlzPVnAQJUOueGHcnq5euIXYJw6woM4T9wrBntFyQuR1YWXYAmwHCPhpZ/5M
+         r7TollYiV9fkLPJYHGP9KkqBvL65rocsF5gqMU1vT0EffNcIEVdvgpxgKarumdLNUz+R
+         sW+A==
+X-Forwarded-Encrypted: i=1; AL+hErEVip+3pIIjiYSM3U5/OHVncaGP6ZsDrGeqLCgnuSxXhoEnrHVD4V/gQVO+GBxAQbIUUN36Tvb1qtNk@lists.linux.dev
+X-Gm-Message-State: APuU4Z8jR6EBpHd2MUBAFIeVUc+epbUNGSBB/1FQEjLmAhlihUk5mI1x
+	wc27AavFDC+XFnnVNQWqHgJqH24xPFkvAMubo2C4ZFs5/E0DvtJ54UMGUijq4Hyja6I=
+X-Gm-Gg: AZFdTZfouiNeJMgjonzTfYsy2KIIEeU9EnTIG2WZICbTYBB3Fb/tf/EhWF/qyasVqKh
+	jkZQ54PxdXctsW0i36MCZGTyzzq54h9P0AgtvLKSbvSvCrD/EOFlZ9XfxzI4If9NOZYfq6gPBQi
+	ODwo6ybjQRDJ6wPC60lZUh4RefLR0BFsO1HUb6W6JjvO/DJoTEqgtKXxFXWDlh9j73/RSg5j3+R
+	E50w44G2PeJoDcFmXJmtEeliItl2judmjefkoBmKAI0pdCABv9ytf4zztqCD42ojMYaEvSD0Qja
+	zBGL+ZS672IszOn0x25LUITlQM/86uPZK3JCIde9GKOAO+cuOsBBRbWbz4fmN+gsTxBbrcjSj9a
+	25PA4r7PfwOo1phIVtWDBlYM9SBgwh+/aakMaopKgyD3Do2VfDECd6jSFHPkQsMGSwe76bZezOp
+	tSsxyhF9pxKfwUZr/dzwdfEvyfGhrSPIbl6H0+O4uD3XGFxXqZoUe41zedPyMeYjYAQ4UbF2gAo
+	h4Dt/51GnApzrX/faqaQRy4TtYAGFIMFp6svj4y7t88j4CCA+o+HT8/RRkqSd9KpD6vAsHy4RTj
+	zj2RL4RlExRZdfNnFv88SLPXZEcj1LLPBkZ4nbxJkJnWneStd7OETcvxFqIXtYln/zHOLmMP7hJ
+	qoTeP6yfkPcv7iq6zEZ/1RFYlcWvAc3I=
+X-Received: by 2002:a05:620a:4045:b0:949:698f:8beb with SMTP id af79cd13be357-94aece17608mr247268385a.5.1796998220094;
+        Fri, 11 Dec 2026 06:10:20 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4c15f4asm246262885a.25.2026.12.11.06.10.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 06:10:18 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xc1KD-0000000Cpjr-3DvZ;
+	Fri, 11 Dec 2026 10:10:17 -0400
+Date: Fri, 11 Dec 2026 10:10:17 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: "Reshetova, Elena" <elena.reshetova@intel.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
 	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
-	"Yao, Jiewen" <jiewen.yao@intel.com>,
-	"Reshetova, Elena" <elena.reshetova@intel.com>,
-	"kas@kernel.org" <kas@kernel.org>,
-	"seanjc@google.com" <seanjc@google.com>,
-	"Xu, Yilun" <yilun.xu@intel.com>,
-	"pbonzini@redhat.com" <pbonzini@redhat.com>,
-	"jgg@nvidia.com" <jgg@nvidia.com>,
-	"aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
-	"Fang, Peter" <peter.fang@intel.com>,
-	"Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
-	"Gao, Chao" <chao.gao@intel.com>,
+	Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
 	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"x86@kernel.org" <x86@kernel.org>
-Subject: Re: [RFC] CoCo: Use MMIO-based protocols (instead of vmcalls) for
- guest-host talk
-Message-ID: <axv0NUofjLHxR8Bj@yilunxu-OptiPlex-7050>
-References: <axJscptf4J1BxIF7@yilunxu-OptiPlex-7050>
- <9bcbfbf77489cfc06976decf7abf8d12f592ae57.camel@intel.com>
- <CO1PR11MB4835CF246F3958A6B5AE7A1E8C532@CO1PR11MB4835.namprd11.prod.outlook.com>
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"patches@lists.linux.dev" <patches@lists.linux.dev>
+Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
+ guest-assigned devices
+Message-ID: <20261211141017.GC2497031@ziepe.ca>
+References: <yq5ao6bd9tb5.fsf@kernel.org>
+ <DS4PPFA84FA90FCA130DC05201B99F39CE9E74E2@DS4PPFA84FA90FC.namprd11.prod.outlook.com>
+ <20261201133245.GE1856591@ziepe.ca>
+ <0a5cd563-bcc3-49df-aca5-9f0765990a45@amd.com>
+ <20261207135024.GN1074888@ziepe.ca>
+ <fb363146-6261-4c1c-86cc-37cc41e209df@amd.com>
+ <20261208133412.GV1074888@ziepe.ca>
+ <8ee00526-4c45-40aa-9b36-c3282d4bcc6d@amd.com>
+ <20261209130025.GB1074888@ziepe.ca>
+ <f3377462-7e89-4d7b-ae1f-b09e43746726@amd.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -99,132 +129,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CO1PR11MB4835CF246F3958A6B5AE7A1E8C532@CO1PR11MB4835.namprd11.prod.outlook.com>
+In-Reply-To: <f3377462-7e89-4d7b-ae1f-b09e43746726@amd.com>
 
-On Fri, Dec 11, 2026 at 02:33:33AM +0000, Tian, Kevin wrote:
-> > From: Edgecombe, Rick P <rick.p.edgecombe@intel.com>
-> > Sent: Thursday, December 10, 2026 1:46 AM
+On Fri, Dec 11, 2026 at 11:24:24AM +1100, Alexey Kardashevskiy wrote:
+> On 10/12/26 00:00, Jason Gunthorpe wrote:
+> > On Wed, Dec 09, 2026 at 11:35:18AM +1100, Alexey Kardashevskiy wrote:
+> > > > It is not multiple devices, nor is it locking "in flight" it is you
+> > > > cannot disturb the VM's context from the host.
+> > > > 
+> > > > The host cannot fetch measurements while a VM is running if that fetch
+> > > > will cause the VM state to be mutated. Very simple statement.
+> > > 
+> > > I get the statement. And the state is "digests". What I miss is how
+> > > the host can mutate the state to corrupt the guest. I am missing
+> > > some assumptions here or I badly misunderstand the specs.
 > > 
-> > On Fri, 2026-12-04 at 15:32 +0800, Xu Yilun wrote:
-> > > Hi all,
-> > >
-> > > This is to discuss the use of MMIO-based protocols for generic guest-host
-> > > communication, e.g., getting a TSM report, delivering TDISP requests...
-> > >
-> > > Note this is not formal proposals that have been agreed internally, just
-> > > to start the conversation and gather feedback.
+> > Guest triggers a collection
+> > Host triggers a collection
+> 
+> Here Host should stop and wait until it sends the digest to the
+> guest.
+
+It can't, the guest is not required to issue only one digests call, it
+could do more than one and the digests are not allowed to change
+between calls. Right?
+
+> Because it is lot more likely that it is not Host but Guest#2 which
+> triggers the second collection.
+
+WTF is guest #2? See my email to Elena, it is fully broken if guests
+can cause digests of each other to change.
+
+Each and every function gets its own digests storage. That is
+essential!!
+
+> > No way, the device is free to change its measurements on every fetch,
+> > you can't guarentee the digests will match like this.
 > > 
-> > We briefly discussed this thread at PUCK. I suggested that we investigated
-> > this
-> > and I was surprised but didn't see an advantage. Sean said he was "resigned".
-> > So
-> > I think we can close this if we all agree on this thread.
-> > 
-> > But one lingering doubt I have is, should we expect the SNP exits to be like we
-> > expect? If there is going to be some SNP userspace exit already we can share,
-> > changing to MMIO may be worse. And given that it is mostly GPA based
-> > already
-> > there is not much left to tweak. But I wonder if we could get some idea from
-> > the
-> > SNP folks what they expect.
-> > 
-> > What do you all think?
+> > You must block host measurements once the guest can view the digests,
+> > or provide an API for the host to do a collection without updating the
+> > digests.
 > 
-> [1] says SNP defines two exit reasons in current implementation:
-> 
-> "
-> 1) TDI operation: the host executes on the guest behalf:
-> - TDI bind/unbind to/from the SNP VM in the PSP;
-> - TDI start/stop which translates to TDISP interface start/stop.
-> 
-> 2) TIO guest request for an encrypted communication channel between
-> the SNP VM and the PSP, it follows the existing Extended Guest Request
-> pattern to read device evidence:
-> - get TDI status;
-> - validate MMIO ranges (a variant of the PVALIDATE instruction for
->   MMIO RMPs);
-> - configure sDTE (a secure IOMMU descriptor).
-> "
-> 
-> I'm not sure why the two have to been separated. 1) has exact same match
-> to TDX as it's all about the tdisp state machine. some of 2) e.g. get TDI status
-> is general too.
-> 
-> Not sure whether any specific trick in 2) prevents it from sharing with TDX
-> (plus some vendor extended ops)
-> 
-> [1] https://lore.kernel.org/all/20260916115159.1938195-15-aik@amd.com/
+> I see digests as 1) a trusted component of the measurements 2) an
+> optimization to know if measurements are still valid. Correct me if
+> there is more.
 
-Previously there are already SVM_VMGEXIT_GUEST_REQUEST &
-SVM_VMGEXIT_EXT_GUEST_REQUEST, but most of the commands of these kinds
-are directly passed to firmware driver, no generic GUEST_REQUEST KVM
-exit ABI.
+It is not #2 at all.
 
-Only the tsm report request (SNP_MSG_REPORT_REQ) has a dedicated exit
-ABI:
+The only purpose of the digests are to provide an authenticated
+channel for the TSM data that flows through the host because of how
+DOE was designed.
 
-  /* KVM_EXIT_SNP_REQ_CERTS */
-  struct kvm_exit_snp_req_certs {
-	__u64 gpa;
-	__u64 npages;
-	__u64 ret;
-  };
+> When the measurements change on every fetch, why is the guest happy
+> with an old digest vs fetching the new measurements every time? I
+> struggle imagining such device and if we want to ... reattest it on
+> the go?...
 
-[2] shows SNP TIO is trying to add a new ABI to shuttle vmgexit to
-userspace. Note this is not on recent public mail list yet, may not be
-the finally intent.
+Measurements are really only a point in time thing, you capture them
+and use them. If you capture them again they can be different, but the
+first capture is supposed to constrain what could be in a later
+capture.
 
-TIO_OP_BIND/UNBIND/RUN/STOP implements the TDISP state transition,
-TIO_REQ_XXX_/CERTS/MEAS/REPORT implements the evidence collection.
-These are the common needs for Trusted I/O.
+> I remember your colleagues asking me if we can read new measurements
+> every time from the device, then the 2) goes away.
 
-TDISP state transition ABIs have no shared data pages to exchange.
-Evidence collection has data pages.
+You must always read fresh measurements, the guest supplies the nonce,
+the nonce is random every time.
+ 
+> Anyway, the PSP fix I am thinking of now is modifying the PSP's
+> DEV_MEASUREMENTS to take a TDI context (in addition to the DEV_CTX)
+> and store the digest in there (+special case of TDI_CTX=0 to say "it
+> is the host's digest"), this should do, right?
 
-I think if we want a unified passthrough mechanism same as MMIO, we
-should not have so many exit reasons/op_code/types/flags. We should
-embed all these bifurcations in data pages.
+That broadly makes sense and matches the API that ARM has so I'm
+confident it will get things much further along.
 
+But there is this 'tsm provided nonce' flow we haven't worked out yet
+as well. Hopefully next year I will learn more about this.
 
-struct kvm_user_vmgexit {
-#define KVM_USER_VMGEXIT_TIO_REQ	4
-#define KVM_USER_VMGEXIT_TIO_OP	5
-	__u32 type; /* KVM_USER_VMGEXIT_* type */
-	union {
-		struct {
-			__u32 guest_rid;	/* in */
-			__u16 ret;		/* out */
-#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_PARAM_STATE	BIT(0)
-#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_PARAM_CERTS	BIT(1)
-#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_PARAM_MEAS	BIT(2)
-#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_PARAM_REPORT	BIT(3)
-#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_MMIO_VALIDATE	BIT(4)
-#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_MMIO_CONFIG	BIT(5)
-#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_SDTE_VALIDATE	BIT(6)
-			__u8  flags;		/* in */
-			__u8  tdi_status;	/* out */
-			__u64 data_gpa;		/* in */
-			__u64 data_npages;	/* in/out */
-			__u64 req_spa;		/* in */
-			__u64 rsp_spa;		/* in */
-			__u64 gpa;		/* MMIO or vTOM */
-			__s32 fw_err;		/* out */
-		} tio_req;
-
-#define KVM_USER_SVM_VMGEXIT_SEV_TIO_OP_BIND	0
-#define KVM_USER_SVM_VMGEXIT_SEV_TIO_OP_UNBIND	1
-#define KVM_USER_SVM_VMGEXIT_SEV_TIO_OP_RUN	2
-#define KVM_USER_SVM_VMGEXIT_SEV_TIO_OP_STOP	3
-		struct {
-			__u32 guest_rid;	/* in */
-			__u8 op;		/* in: SEV_TIO_OP_ */
-			__u8 reserved[3];
-			__s32 fw_err;		/* out */
-			__s32 reserved2;
-			__u64 fw_tdi_id;	/* out */
-		} tio_op;
-	};
-} __packed;
-
-[2] https://github.com/AMDESE/linux-kvm/commit/07fb82367304fdfa438171aa18fc33bcc1d04d1b
-
+Jason
