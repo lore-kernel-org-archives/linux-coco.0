@@ -1,123 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998697;
-	b=QzdGD+MTFPi9AEq3OI8vU/YbdjCFM60LOlIhtmr//XnI3jdilFMukNQ+2ALd7zKIpT81
-	 S6O2CCf+KLRfPgH+qjtmjg1InZ5Ql9r45Lg6tV1rhuOVX5hXFv5FkgXztpuMvyIBT42JV
-	 UCet7yBUC3gyR+dTekxufFj1mpTGkt1tRD+diX9MS8yutCMBp0aeO9Z/mB5DhF92r8edl
-	 Dwi4CuPs/DtllyqYXHvVwQNfSFr6A9tC/NwGNysS4JH3QnDDVviKTUAv4vjuCMeAzQhXr
-	 3ihaUJxc/scPFylnN53rIEcH2FYq8WXCzZgA23YA76fEXNWergUukt+MHduwZZhhaWQ==
+	t=1796999512;
+	b=DrIgR+l7ZY9MXo/r46Ph6dupeqZee2N8UMVUphCjy+afjOWHphoQZ2kn0ouQUuPf7w7r
+	 T5/e7OzZZzEO3+tK5DiPpujzZCmXeCqD/2u4IaviGML5Almz0dbIB8TGLJw+ySDS4mwx4
+	 HzN1M0FpLA4hLM9vTO8WtPrUvfimULacLREof7udn6NIMiNaCyToxM2ISf9navVcU1GV6
+	 bDaylsqZdGZOfk3DjkS22xmNUjRodbqsq6ZbogcND4B6yyZ9Um8OeIKvimxm5hJEh00Gx
+	 CTgdwnvlK3QGYIxDRhuW+SPF+FTM2+NQkC87qTLl7aQJNZ/VRnGom5qioZh89gpx+Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999512;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=jCihCRAZx8OVtxXlmHcJp9rhcVcvi+fNAaDi0dXCfW0=;
-	b=2Y1cH1HVppQzBSK1V8FXvmedtfub/K0BCTM7aA3D0r3b/s4uCveEZoVEkhplFBQsLDYd
-	 M2qQ31RieNtf7BNjsG89e+/DBV0IawdIt5OQF5ksaTMXCOhqulTue6hWgb6Dfc+xMaFyX
-	 8BmhbGzybU/N5hkbhVa2FJ4Je3LwHxejOnZaBUfbdhdz+GcvAXYi2zaF6AemsANQZvdeE
-	 XZcd1tHca+Y7DsgJpvSo6uqMWo1QQX8Z3waPPnPOf7vQ4QRFkMU5EMyJ+1p5Tqj5Qh2Ks
-	 hOXtEa7O5GjEDk3OErD1q1yFTPamWGhCS0IaOHdb/s1V+0R8eWIk+H1s1w34Bd1jNEw==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xLlAqpksBBHc6WEiV0j9VcNEa2Acr59nrq+N6Hh7MC0=;
+	b=cylzREJe4lPELz6NqiTFxEQftojFP2bb8Eme8MAFClmdCJ8u8H8Gug4C+gelUAlEJMlj
+	 o4i9iRSfOuAbUiK5g84GZzrUR6PE66RzntQMgzQUTJ8stE98ke8kKf1/IXvKMMtPq52me
+	 tXHBpVgBuVOWyoD4s9+fpvsVqMzf4mqPpRk8dJhpCXJXYCSs01MMQz6PLz7+7XiIpwKgP
+	 uUjuNNAhgYFseXCnQ/XMfUKoHhJbDXOXo8I4H8/Bwr6t7z/hlNPxS+fenIjxivsoWyOX7
+	 nxd98a402bLKRC2ZPxCOBaE4lXKx26Nl1F1MDjx7MGKwyivilxpKrrlWTcfXfimhMGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=GnQqMmzE;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=a8GpnCu8;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D843606A31D
-	for <linux-coco@lists.linux.dev>; Fri, 11 Dec 2026 14:18:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D843606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47B52606A31A
+	for <linux-coco@lists.linux.dev>; Fri, 11 Dec 2026 14:31:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47B52606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=GnQqMmzE
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-949589c1495so84864285a.3
-        for <linux-coco@lists.linux.dev>; Fri, 11 Dec 2026 06:18:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=a8GpnCu8
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so5572935e9.1
+        for <linux-coco@lists.linux.dev>; Fri, 11 Dec 2026 06:31:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796998696; x=1797603496; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jCihCRAZx8OVtxXlmHcJp9rhcVcvi+fNAaDi0dXCfW0=;
-        b=GnQqMmzE/w3aV/bU8Uk/z0zZWZtlkbNEzd8qvC8Y92jLaTS15kw9e+jWC1s/k/PCkJ
-         ClPbzF//eVKywgfICFNNdSNLTXABFahGYK906n34yJNY3dw+rE79B7BKksfIgcXZV2Ve
-         1Q39e/v6NWfBhy0LHSva6aeDVjSl2ucGvqQ+LG/aqZUmYRkJhEB0YjlwLoyhl3Olml7p
-         a393hXjqZuqdKcdYijZW7bpyHZKRN41DwUYEQljpYhevTUBrtwcEpVgOmSXJQC8u6hJ3
-         viIoRmhFLMEEf4EfAbhvkPpI+jNLs8BNsBKaFMUbTrT9/0DWwS/Q5JjnspcIVzuF8h3F
-         +iDg==
+        d=suse.com; s=google; t=1796999510; x=1797604310; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+         :content-language:from:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=xLlAqpksBBHc6WEiV0j9VcNEa2Acr59nrq+N6Hh7MC0=;
+        b=a8GpnCu8rEiXTZXRVkeMC9MSlhMTkrG9hIVakvGZN8MSUmCcczYEVXPC22F77hjE/i
+         JKijQ47N2f3MGZbGI9jyn9UmCBiertBPLStCCaNsyZWWnukGqArEc2y6wuk3waMGWERw
+         Js7NCeR/4gAoFFN91F68BHLlrpCXPVWLrSDDZ2ou9UWXmDDl0oPmFWs25BBBf6xoz18D
+         Ybj/VHaLFT1BVqBKspobrjDw6BIz0ORa3/CUG7HaNpowxr9rDVnesz4VA8qiMOcZTgQ2
+         OK6uFKUxkTJLFl+TuaPyvRxz37Gq+O5qGXUuGhF9ZPkndvfCZ43f5dJ8KK7TUd9x3EBG
+         21OA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796998696; x=1797603496;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jCihCRAZx8OVtxXlmHcJp9rhcVcvi+fNAaDi0dXCfW0=;
-        b=reOwBElpzO0ERq/jtqughXFHHJIDkocc8v/clVlRj0MmBEVNz7AIjewKC0XXNtL1uQ
-         yuvGTUyuatN6/l7anVP4erEwuuSoc9FSUFHRttxnJA9bLfWBg6UGRT4m1ug81OifiUv7
-         vMwx7HEMvi3tCEv4SkS1a2fh+IDVn8tmhKy1e12mxmcGrutnQtRy4IJ812Jx06Gza/G3
-         mZpjCJRjaVJe67nFX9V5gBa5rCzErhL7sEkIxV5DqPFGMgzZZUZbVHBI9ALYP8KBnSpw
-         UDxEWSHIVXlRE9KAPIHZysEsKEKGimKY6MXdOqO168dtEyYt6+qsN41OB3KTrMoopQni
-         P+9Q==
-X-Forwarded-Encrypted: i=1; AL+hErH4Ad56o8Vjv6g8SiFN2Ul/HrF2GoJe0SJholnHBFdWGj1VUr7W6E6vo3C1+2QJtNwy92kwMQYYOyPY@lists.linux.dev
-X-Gm-Message-State: APuU4Z9qliqCs52FeFptOQoO7JepuXHx1pTldxJAvYsT24XttIkZbfFB
-	0e2OBJXNPji9Dtt89roMHrAxk9mWC6YvDwDBhtYUvreBMJpZESx6DlYLBPeEZSVkGbY=
-X-Gm-Gg: AZFdTZdLcPM2qhXNqzEGQ6G2AthKv7fr5fJB69IaudBDv3WlOHlKcKMraybw9ZsqTua
-	X1Ei4TSKUtixujxzTi+RThk4gKAm/0UCtbXpU5mwz+cmlqFPpx29B02hg4F3+jSeW7/gTKItrFN
-	KFalAIaSQ6qduYX2xsMuxQ3AdWXmyAjfbKyeeUnsUedCzZnLbU83/OrRn203Zr3iG6OtgJqHXTx
-	ZSq0cX2YB6gNF/HgD22FT2cGklt2TvUnATKBzV5HcBuO8tPJ+6e5i2TfdWnb/j/pXlph9L7/32e
-	jv/PdMrPWsGinLbMYOJVcwJBUy4bQojKDZg+lCkhh7otoElF7yMv4kc7mtZrZkkj9Ox1d3PBGPa
-	VEkMH9K+bVy1KvxCQVvJLg/FRfJr+xN5W00SPCZ2fVxcYnQ62mRstpso0pth3pJxK/p901wFMM5
-	PM/9gVoZ0i2cwrLlfPrD2Re/AR1egUYP1geb2AuAUj+MI1dFdi+fibqHUq3iFsVnqs9DhFtVaA/
-	BmJd91xzJeVSlzkzhZT/MQ+pa51BiG/h5a2JIsEmAfvJCS1kCTKy1g+3sOt4LcTlAoFizjR2sf5
-	4yVozJF/qtPZQnC1Lv7PiYiTY9WCZ1Q/b06Ki31zgkbdGDSQrH7sYP4Mxl7H38e8CSYv5nWEHHR
-	r9s2Q0TYWDGiLUzmKHyzZIMmt4RBzfYc=
-X-Received: by 2002:a05:620a:29c2:b0:949:8d02:38aa with SMTP id af79cd13be357-94ae6dd86b4mr387265985a.51.1796998695960;
-        Fri, 11 Dec 2026 06:18:15 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4be12besm240284685a.8.2026.12.11.06.18.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:18:14 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xc1Rt-0000000CqfH-2t2s;
-	Fri, 11 Dec 2026 10:18:13 -0400
-Date: Fri, 11 Dec 2026 10:18:13 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Reshetova, Elena" <elena.reshetova@intel.com>
-Cc: Alexey Kardashevskiy <aik@amd.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Steven Price <steven.price@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>
-Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
- guest-assigned devices
-Message-ID: <20261211141813.GD2497031@ziepe.ca>
-References: <20261208134037.GW1074888@ziepe.ca>
- <IA0PR11MB8302692E1DBE7F9A92462622E7562@IA0PR11MB8302.namprd11.prod.outlook.com>
- <20261208141330.GX1074888@ziepe.ca>
- <IA0PR11MB83027C97E2AC18BCE0201BD1E7562@IA0PR11MB8302.namprd11.prod.outlook.com>
- <20261208154010.GY1074888@ziepe.ca>
- <IA0PR11MB83029DC1FE5F3035779FFB83E7552@IA0PR11MB8302.namprd11.prod.outlook.com>
- <20261209131840.GC1074888@ziepe.ca>
- <IA0PR11MB8302B25FD73F82E74E7971C4E7542@IA0PR11MB8302.namprd11.prod.outlook.com>
- <20261210132108.GB1855835@ziepe.ca>
- <IA0PR11MB83028A44F209594563F49BA0E7532@IA0PR11MB8302.namprd11.prod.outlook.com>
+        d=1e100.net; s=20260707; t=1796999510; x=1797604310;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+         :content-language:from:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=xLlAqpksBBHc6WEiV0j9VcNEa2Acr59nrq+N6Hh7MC0=;
+        b=Yux+dabMPZ/kbkmM82QCGGx1NyjlAxzsaY/9EF5aiDyjgZr0Rv10OKrbb2ugaocoqf
+         rPKbfwkff96ShcX1+Auq87e2bNoL6IxdOpZ67NAZj6Z3wRfvjdv/LMuY5yaXzmrMZd/x
+         KxaynJ9k9w9czD/4PR7ORz5TnWhH7PA3MzYaTBBNtnkCc/p/0KRO1Ri4Vp+ps7+VcPkM
+         FbccFgVyFS+hSQWNFSmGMGGovIti0cFmrWWaszGhqcwoWnAxC1F+W7RxLNaNa+CKbGPN
+         DY/Hh/pGCl/r+ls6YT6Lwlqj7FitfcWQl8tDGTpfCZsjKWaOrnpiNAIYAuY4wCPntZtv
+         k91g==
+X-Forwarded-Encrypted: i=1; AL+hErHp2h4ras289m0hMUkv91/O/nn7tduq6uem+NK4SE1+asbzyZ2iaLFJ66zyjvcqlKB+etPcyfWp4jav@lists.linux.dev
+X-Gm-Message-State: APuU4Z/cl6imBuVCx/MUP1m3/1E1R1wGPG3p/JsAQ70f3RKtM4oQaUsz
+	sDqFtnGaAKDBlAKpKMOFOmO0bZzK+UglxEhGZ+eNyPMBVf2L3cahPj4+Sq1QelIvDdc=
+X-Gm-Gg: AZFdTZfw8GSY5ATvFm8zGiEo1Q59OGD+UW/AN3M6yTRqof3jdIKFdiv1ss1hfCq/jUe
+	5Ghm1uZB/ZLN736Po6cCGzXJi7LLH9tWgLXEHAUMQDtOSliPuKZkgOcP69fTmga3zuv3yrq7hh/
+	mr7U7LPYueLG+cw153CBJOQHg1AK4QM8DFPGG8xJthkcKHuKEnFBf+LnLDtmomNkcyLAHIADXkQ
+	fOHSnYPERT+WD8edyK05RwzkwINklDO3j66iyhR+Cxr5+F3bPcj0PJ149c5/oIhD1g7oRyHkhAH
+	0RTLocHUDDY+EC9pJuyVRFjyLU84L77WPZG+UpBmMRH56Vd7PEqoFjwgXnAXEnjE90CJS+eQh2m
+	VNHMWES6/UPVxP9GZUjRb7Ss2SnpuxILggpw9DHCQWngLGNtuhnCszXfPvXB/9oUMz+jjh3C/d+
+	j0RpIqNxloKY5DWossojUlgOUcr79DxfSODkKF4HC+vwfK7yJsZ5NE0hQldXHqXF/hJ74TL6uE4
+	0e7wumU7xRIAHyvfQAu+e6gs5K4rrFGgiYiUlviD2vVvpAnq6WVqNIynrRN9Ibowf6ZcVG0I6Lm
+	HuHdR4oacfG/ybBEBYcBB3ft+wIvLmbPtQdBtZzxIJrYn19APO8=
+X-Received: by 2002:a05:600c:6216:b0:4a6:30c3:1114 with SMTP id 5b1f17b1804b1-4bc27a06bfemr58923195e9.12.1796999509578;
+        Fri, 11 Dec 2026 06:31:49 -0800 (PST)
+Received: from [10.20.0.214] (ivokam.ddns.nbis.net. [109.121.139.111])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a469adasm56919105e9.4.2026.12.11.06.31.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 06:31:49 -0800 (PST)
+Message-ID: <73530924-f5e0-4257-9114-b59171a85ebd@suse.com>
+Date: Fri, 11 Dec 2026 16:31:46 +0200
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -127,100 +92,335 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <IA0PR11MB83028A44F209594563F49BA0E7532@IA0PR11MB8302.namprd11.prod.outlook.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 4/8] KVM: TDX: Add KVM_TDX_GET_QUOTE sub-ioctl for
+ quoting
+To: Peter Fang <peter.fang@intel.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org,
+ linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+ Xu Yilun <yilun.xu@linux.intel.com>, Jason Gunthorpe <jgg@nvidia.com>,
+ Tony Lindgren <tony.lindgren@linux.intel.com>, Chao Gao
+ <chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>,
+ Binbin Wu <binbin.wu@linux.intel.com>, Sohil Mehta <sohil.mehta@intel.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Kishen Maloor <kishen.maloor@intel.com>,
+ Elena Reshetova <elena.reshetova@intel.com>
+References: <20261204182022.324230-1-peter.fang@intel.com>
+ <20261204182022.324230-5-peter.fang@intel.com>
+From: Nikolay Borisov <nik.borisov@suse.com>
+Content-Language: en-US
+Autocrypt: addr=nik.borisov@suse.com; keydata=
+ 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
+In-Reply-To: <20261204182022.324230-5-peter.fang@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 09:08:45AM +0000, Reshetova, Elena wrote:
-> > On Thu, Dec 10, 2026 at 12:49:26PM +0000, Reshetova, Elena wrote:
-> > > Next, when host invokes TDX module to do measurement fetch
-> > > on behalf of guest (and passes the guest nonce also), TDX Module
-> > > based on earlier recorded information can determine who asked
-> > > for this measurement request (given that nonce should be random
-> > > and bit enough collisions are improbable) and would know that
-> > > this this guest above and update digest respectively
-> > > once it gets measurements.  Having host indicating his own measurement
-> > > with some input bit helps here also just to save time for TDX
-> > > module search, but it is no longer required.
-> > 
-> > Please don't rely on comparing nonces, nothing should rely on matching
-> > random numbers when we have definitive knowledge available. Just use a
-> > bit.
+
+
+On 12/4/26 20:18, Peter Fang wrote:
+> Add a new VM sub-ioctl, KVM_TDX_GET_QUOTE, so userspace can generate a
+> DICE-based Quote through the TDX-Module if it supports quoting.
 > 
-> But where is the definite knowledge?
+> To convert the guest's local report into a remotely verifiable Quote,
+> the host currently forwards the guest's GetQuote request to an SGX
+> Quoting Enclave in userspace. Now the host can also request a DICE-based
+> Quote from the TDX-Module. These Quotes leverage Intel's security
+> hardware, such as the S3M, so they work without SGX. The GetQuote flow
+> remains unchanged, so existing TDX setups can continue to work.
 
-The host knows definitively if it is collecting for itself or for a
-specific vdevice. The host can always tell TDX module.
+nit: AFAIU The last sentence should mean that the introduction of the 
+new flow doesn't break/modify the old-school one, right? If that's the 
+case how about you refer to this as "the old flow" rather than as "The 
+GetQuote flow". Or if you want to convey that the new flow retains the 
+GetQuore portion in the guest say so but explicitly.
 
-There is no integrity or confidentiality issue here, a hostile host
-can only cause DOS by causing guest evidence collection to fail.
 
-> Host bit will only indicate whenever
-> this collection is for the host itself or for one of the guests. 
-> Or are you saying that *in addition* to this bit, the host request for
-> measurement collection should contain TDI identifier?
-
-Yes, that's what ARM is doing. Host knows exactly what it is
-collecting for.
-
-> (you dont need the bit in this case actually, you can just provide
-> NULL TDI identifier when host collects for itself which is always
-> from host pov scoped to device SPDM session).
-
-Yep
- 
-> I know ARM's RMI host measurement request is VDEV scoped, but
-
-Yep
-
-> for us this request from the host side is scoped to the device spdm
-> connection (and since only one SPDM session is done per device,
-> this equals to be device scope). 
-
-This is wrong design for all the reasons we have recently discussed..
-
-I'm not sure it can even work for all the SRIOV cases?? You can't have
-one digest per PF shared between VF guests. That is completely broken.
-
-> If I understand AMD spec correctly (Alexey please correct me), AMD
-> is the same as Intel with regards to the host facing interface,
-> i.e. device/connection scoped.
-
-It sounded like it, and has the same problems.
-
-> > With TSM provided nonce, I think the idea is the host triggers a
-> > collection, the TSM stores the digests, a vdevice is created, VM
-> > started, guest observes the digests from the original host collection.
 > 
-> Yes, in this case there is an additional requirement for the guest to
-> securely access the digests from the host initial collections.
+> The TDX-Module needs its internal TD states to generate a Quote, so the
+> quoting SEAMCALL (TDH.QUOTE.GET) takes the TD's TDR page as input. Make
+> KVM_TDX_GET_QUOTE a TDX VM sub-ioctl accordingly.
 
-Yes, I think/suspect so.
+That paragraph doesn't convey any useful information that is not obvious 
+from looking at the code, I suggest you remove it.
+> 
+> Only allow quoting after the TD is finalized, so it doesn't bump into
+> the TD build ioctls. These ioctls use SEAMCALLs that take an exclusive
+> lock on the TD, so the quoting SEAMCALL can't take a shared lock at the
+> same time. Doing so could fail a build-time SEAMCALL and bug the VM.
 
-I think probably end up storing a 'VM current' and 'freshest' digest,
-and you need a specific operation to make 'VM current' match
-'freshest'.
+Too much implementation detail that is specific to the tdx module, just 
+state that quoting is exepcted to work after a VM has been finalized - 
+which actually should be self-explanatory.
 
-When the VM requests collection it will trigger the above
-operation. This ensures the VM visible digests change in sync with the
-VM's expectations and don't just randomly change while it is running.
+> 
+> Use a plain read for the TD state without tdx_vm_state_guard. The read
+> could race with the following:
+> 
+>    - KVM_TDX_INIT_VM: sets the state to initialized, so a racy read would
+>      never observe a finalized state. Updating the state only changes its
+>      lowest byte, so this is true even with a torn access.
+>    - KVM_TDX_FINALIZE_VM: the only place that sets the state to
+>      finalized, which is the stable state of a running TD.
+> 
+> Being a VM ioctl like KVM_TDX_FINALIZE_VM, KVM_TDX_GET_QUOTE's
+> observation of the TD state is governed by the VFS layer. Dropping and
+> grabbing a reference to the VM file have release and acquire semantics.
+> This guarantees that if userspace calls KVM_TDX_GET_QUOTE after
+> KVM_TDX_FINALIZE_VM returns, it must observe the state change fully. A
+> racy userspace implementation would at worst fail with -EINVAL, which
+> just means "not ready yet".
 
-The host decides when it issues a new physical collection request to
-update 'freshest'
+Rather than go into all those details about racing and VFS and semantics 
+how about simply stating that quoting is supported on a well-formed VM 
+and be done with it. Also the explanation above is stated again in the 
+code. Just leave it as a comment in the code rather than repeating 
+implementation detail here. I guess the stupid LLM did it....
 
-'freshest' would be stored on the physical device and 'vm current'
-would be stored on the vdevice
 
-> Btw, is this model smth Linux ready to support in foreseeable future?
-> i.e. do we want to design the flows now with this usecase in mind in the
-> way that even if we dont enable it now, the overall flows/structs/etc
-> are ready for plugging it in later?
+> 
+> Add a mutex to allow one Quote request per TD at a time. This lets the
+> checks at TDX init guarantee that quoting sessions never run out when
+> there is no oversubscription of TDs. Each request has a unique "session
+> ID", so create a session ID allocator to support concurrent requests. To
+> keep the uABI predictable, always use the number of logical CPUs as the
+> session limit, since userspace has no way of knowing how many sessions
+> the TDX-Module actually supports. If userspace decides to oversubscribe
+> TDs, it must be prepared to handle -EBUSY, as KVM could run out of
+> quoting sessions in this case.
+> 
+> The TDX-Module takes quoting data blobs in pages. Rather than having to
+> support unaligned data in the uABI in perpetuity, require both the
+> report and the Quote blobs to be page-aligned from day one. This gives
+> KVM the freedom to change its implementation underneath later (e.g. pin
+> the report with GUP) without breaking userspace.
+> 
+> Pin the Quote buffer with GUP. DICE-based Quotes can reach several
+> megabytes in size [1], so using bounce buffers could at worst mean
+> gigabytes of kernel memory to shuffle data around on a large system.
 
-Everyone seems to be reacting to the one customer that is asking for
-this weird flow, so I'd like to have some notion about how it should
-work, especially on the guest if running on a hypervisor using it.
+That last paragraph is way too LLMy. How about something along the lines 
+of :
 
-And from a guest perspecitve we can't have the digests changing
-unpredictably out of sync with the host provided evidence.
+"Use GUP to pin the pages required for the quote buffer as a way to 
+minimize memory usage. Since DICE-based quotes can reach several 
+megabytes in size [1], on busy hosts with a high number of attestation 
+requests, the required kernel memory could reach gigabytes. "
 
-Jason
+> 
+> Signed-off-by: Peter Fang <peter.fang@intel.com>
+> Link: https://lore.kernel.org/all/20260211001712.1531955-1-sathyanarayanan.kuppuswamy@linux.intel.com/ # [1]
+> ---
+> v3:
+>   - Redesign the Quote generation path. Keep the GetQuote flow unchanged,
+>     and let userspace request a Quote with the new KVM_TDX_GET_QUOTE
+>     sub-ioctl. [Sean, Rick]
+>   - Allow one Quote request per TD at a time, and support concurrent
+>     requests across TDs. [Sean]
+> ---
+>   arch/x86/include/uapi/asm/kvm.h |  12 +++
+>   arch/x86/kvm/vmx/tdx.c          | 152 ++++++++++++++++++++++++++++++++
+>   arch/x86/kvm/vmx/tdx.h          |   6 ++
+>   3 files changed, 170 insertions(+)
+> 
+> diff --git a/arch/x86/include/uapi/asm/kvm.h b/arch/x86/include/uapi/asm/kvm.h
+> index 00ce265391e11..9326f48c0d377 100644
+> --- a/arch/x86/include/uapi/asm/kvm.h
+> +++ b/arch/x86/include/uapi/asm/kvm.h
+> @@ -980,6 +980,7 @@ enum kvm_tdx_cmd_id {
+>   	KVM_TDX_INIT_MEM_REGION,
+>   	KVM_TDX_FINALIZE_VM,
+>   	KVM_TDX_GET_CPUID,
+> +	KVM_TDX_GET_QUOTE,
+>   
+>   	KVM_TDX_CMD_NR_MAX,
+>   };
+> @@ -1017,6 +1018,17 @@ struct kvm_tdx_capabilities {
+>   	struct kvm_cpuid2 cpuid;
+>   };
+>   
+> +struct kvm_tdx_get_quote {
+> +	__u64 report_uaddr;
+> +	__u64 report_size;
+> +
+> +	__u64 quote_buf_uaddr;
+> +	__u64 quote_buf_size;
+> +	__u64 quote_size;
+> +
+> +	__u64 reserved[27];
+> +};
+> +
+>   struct kvm_tdx_init_vm {
+>   	__u64 attributes;
+>   	__u64 xfam;
+> diff --git a/arch/x86/kvm/vmx/tdx.c b/arch/x86/kvm/vmx/tdx.c
+> index 4ccb41f002dff..704a267e9f8be 100644
+> --- a/arch/x86/kvm/vmx/tdx.c
+> +++ b/arch/x86/kvm/vmx/tdx.c
+> @@ -58,6 +58,8 @@ module_param_named(tdx, enable_tdx, bool, 0444);
+>   
+>   static const struct tdx_sys_info *tdx_sysinfo;
+>   
+> +static DEFINE_IDA(tdx_quoting_ida);
+> +
+>   void tdh_vp_rd_failed(struct vcpu_tdx *tdx, char *uclass, u32 field, u64 err)
+>   {
+>   	KVM_BUG_ON(1, tdx->vcpu.kvm);
+> @@ -658,6 +660,8 @@ int tdx_vm_init(struct kvm *kvm)
+>   	 */
+>   	kvm->max_vcpus = min_t(int, kvm->max_vcpus, num_present_cpus());
+>   
+> +	mutex_init(&kvm_tdx->quote_lock);
+> +
+>   	kvm_tdx->state = TD_STATE_UNINITIALIZED;
+>   
+>   	return 0;
+> @@ -2363,6 +2367,146 @@ static int tdx_get_capabilities(struct kvm_tdx_cmd *cmd)
+>   	return ret;
+>   }
+>   
+> +/*
+> + * No need to take tdx_vm_state_guard here. Quoting takes TD locks as shared, so
+> + * it doesn't run up against any other runtime SEAMCALLs.
+> + */
+> +static int tdx_td_get_quote(struct kvm *kvm, struct kvm_tdx_cmd *cmd)
+> +{
+> +	struct kvm_tdx *kvm_tdx = to_kvm_tdx(kvm);
+> +	struct kvm_tdx_get_quote __user *ugq;
+
+
+'ugq' is an awful name.... Could be something like "context" or 
+"quote_context", whatever, just something more descriptive than 3 
+letters....
+
+
+> +	int num_quote_pages, ret, session_id;
+> +	struct kvm_tdx_get_quote gq;
+> +	struct page **quote_pages;
+> +	u16 sessions, threads;
+> +	u32 max_quote_size;
+> +	u64 quote_size;
+> +	void *report;
+> +
+> +	if (cmd->flags)
+> +		return -EINVAL;
+> +
+> +	/*
+> +	 * TDH.QUOTE.GET needs the TD locks, so avoid colliding with
+> +	 * build-time SEAMCALLs that lock the TD exclusively.
+> +	 *
+> +	 * The VFS syscall path guarantees that any VM ioctl issued after
+> +	 * KVM_TDX_FINALIZE_VM succeeds observes the state change fully. It also
+> +	 * ensures that tdx_vm_destroy() can't run and reset the state while
+> +	 * this call is in progress.
+> +	 */
+> +	if (kvm_tdx->state != TD_STATE_RUNNABLE)
+> +		return -EINVAL;
+> +
+> +	/* Grab the lock early to throttle the TD before pinning memory */
+> +	if (mutex_lock_killable(&kvm_tdx->quote_lock))
+> +		return -EINTR;
+> +
+> +	if (!tdx_quoting_enabled(&max_quote_size, &sessions, &threads)) {
+> +		ret = -EINVAL;
+> +		goto out_unlock;
+> +	}
+
+Those values are unlikely to change, how about we cache them on TDX init 
+and use the cache rather than constantly going to the tdx module?
+
+> +
+> +	ugq = u64_to_user_ptr(cmd->data);
+> +
+> +	if (copy_from_user(&gq, ugq, sizeof(gq))) {
+> +		ret = -EFAULT;
+> +		goto out_unlock;
+> +	}
+> +
+> +	if (memchr_inv(gq.reserved, 0, sizeof(gq.reserved))) {
+> +		ret = -EINVAL;
+> +		goto out_unlock;
+> +	}
+
+Rather than checking if it's zeroed, just zero it out explicitly.
+
+
+> +
+> +	/* The TDX-Module takes the report in a single 4K page */
+> +	if (!PAGE_ALIGNED(gq.report_uaddr) || gq.report_size > PAGE_SIZE) {
+> +		ret = -EINVAL;
+> +		goto out_unlock;
+> +	}
+
+
+Move the checks for gq.quote_buf_uaddr here .
+> +
+> +	report = kmalloc(PAGE_SIZE, GFP_KERNEL);
+> +	if (!report) {
+> +		ret = -ENOMEM;
+> +		goto out_unlock;
+> +	}
+> +
+> +	if (copy_from_user(report, u64_to_user_ptr(gq.report_uaddr),
+> +			   gq.report_size)) {
+> +		ret = -EFAULT;
+> +		goto out_free_report;
+> +	}
+> +
+> +	/* Avoid pinning an unreasonable number of pages */
+> +	gq.quote_buf_size = umin(gq.quote_buf_size, max_quote_size);
+> +
+> +	if (!PAGE_ALIGNED(gq.quote_buf_uaddr) || !gq.quote_buf_size) {
+> +		ret = -EINVAL;
+> +		goto out_free_report;
+> +	}
+> +
+
+
+<snip>
+
