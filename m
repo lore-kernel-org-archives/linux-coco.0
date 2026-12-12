@@ -1,147 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797024865;
-	b=TdPW7s4DBBf+s6UwbrM6PU4C5Qbj1SA9U67LNw/qseCU+OZ1FLAz8rXYBAp2zuKpgdTc
-	 Vnw/HejBo3/X6lOmjsIS2pqGriOYyOH/1rl8QiLm193uc2MTPsb6vzNYp69NWFj9UxB3f
-	 n4Ptu7ghqZqJqK7Q3w/wwfyzWE5XLA12IgZXTZjYlNrifVIxIrF7IW2vGWHQnrr9vHKMh
-	 NuaBozc16aXdgzTfliBdiSPHf7rIX7wfrK7mgB7/ujIrp3RPuk8PuztbEpestdbBZVVjk
-	 bMvd6WUEmGCiXn6bT4G17FQ5w3hDi4uQOF4UtzDcJY/1tidah0vlAlJwTqB0ARs7IaQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024865;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797048790;
+	b=kmbhx3zGCmUcG9efUKW7oUMG6X2UPgyIHCu7LN21Zz7KuJlrv6aLB/DbWOeZMPN3zKDs
+	 9iXvtNnpm2HyM66V9a0hxOdabq1vTjD3IoCZFRmeVMAwsxYr2r/eA+Xb78e/JqjJ3V6J9
+	 0L4pQpwV0kQyeBycffLCMfuMG6PiFHwoUe3uJsrZsz+tLZRK2PTysd0zsB/CWCHcxQGcZ
+	 w0RfDRAhdcoRWqWd9TE906YWOnE3JtB4RcfXzebP0NSIySriTFd2YeWFUvgreIFH9DN2E
+	 m4d+DBbn1X/yT51cNY5HCoFSXNGmgIUdGDpbqZTzyQRCr4KD4+oR3JYkoeEzbshWQ1Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797048790;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=IQvUiXV1Hq4CezcJdEY54UxkIKLn9f7sWiL23qYsUY0=;
-	b=MptGRRXOkiAZP8ao35YTYtRNQ9ZqoZEc+8vYBj2JcMJdcS2lXq4ArYHfWxsV5qjd6oak
-	 Tg9w72HyhF5GRblaTwfrTGdJKzJquHH5v69h/TpITf4q4bVLt68RuYSaFPSlMcr9h5LyX
-	 B0gpFFNNOtDOtcbp830gb/dgvsX7bSga4tDd3EDHazzoIu/3fOfus3qKDSxgl94bb4b9l
-	 Hkm6YcwpYFyFZIHki2Zh+lFB/lIoDSYJAyQIYVIgRXRQadTtiasuL9AONAd4fKL+5T8Z8
-	 De3LMzJwob108497jK2mwajkSCNrXNBfEcAqrbCE1nbDkZUIqD+kjc1vgoNgFVUzzmQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="JzFkDU/E";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pNwcdxM3eD/p3kLQXvXiX5mYflgyhtuWMiMf3A3hBIs=;
+	b=AGNuuTMwDomT1/kPvDWxTWpeIT2Qe6hyfL4rkvbOPXnkvRftObAAIZj1pSXmWimDTKcD
+	 SDwv2W7t8wyHs5CUybRr85De9RmE5kprLV1lSUmNmhv7k2xX7D2fjnwrzj9AErEmjBQMQ
+	 VJNWfTmjuQ00zjM0Xbf0P8U+SWfQo3tNpt04wMexYnf5os59QzcDfD/pubk0rFBC192b2
+	 WC5mvoQoeBQjV1U/K1cal0A9oFn9cZhs3zmeOqmnuxchIsyaiSAN9FTfhEUBPC9whU5DQ
+	 c5RNnIJJyEPyeWLKilYsM/YG/1pkLDL2vvBdnBC6+Z9MvL1IaH756VqXha8ugXGnK9g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jyfn4IkW;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3890606A31D
-	for <linux-coco@lists.linux.dev>; Fri, 11 Dec 2026 21:34:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3890606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1652606A31A;
+	Sat, 12 Dec 2026 04:13:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1652606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JzFkDU/E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jyfn4IkW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797024866; x=1828560866;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=HO7R2p52jXT/0Ec/sVFPKtPxp3lNqTkc9G2dzobRJ+0=;
-  b=JzFkDU/Ei5udq/iKfjBNVcalkoZ0Zs0jen0O5/L0FXj6UXDzFQ4mQhX5
-   v600Aktgy4lRnrwbl3NqnJiOrnuvCAhO17+kjWtYnV5CycZUVhg7em1+6
-   1uuY8GvDuRQ6ML/BnD8V/587h95hDsksHvYVwBEbUCwOeNmg6JxSHJagj
-   2KPAs3lnKED6qURZx8cXWXI9e4664/PBNfXG2cuTcgYSc9VjXe5ecUwOy
-   YQHcRkq/kx3USd5ZBfK0TaNcWBGnp15gSX3uT5zrqlwRmmbYhbXWYKjnT
-   S6T7Tkzkah9DTA3fId9E8raTtkL7WJ0zlWhu4uk9Ps7LPvfTNE3+l2BFp
-   g==;
-X-CSE-ConnectionGUID: s8Y4EvF+Qja/erJK7Y1zsg==
-X-CSE-MsgGUID: yhxpQPMWRuWxrr8/bHiH5w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="461467"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="461467"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:34:25 -0800
-X-CSE-ConnectionGUID: tl5uMXO+TH29Be0rD6OuIQ==
-X-CSE-MsgGUID: 8wi+TnPUToST+3FX31ELOQ==
+  t=1797048790; x=1828584790;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=pNwcdxM3eD/p3kLQXvXiX5mYflgyhtuWMiMf3A3hBIs=;
+  b=jyfn4IkWAlmkW2s6wTEN/Jq1xr5RNc6826fUmN1eibp2O6oWnx3Rm2/4
+   1W4hH8F1RJVpvndzN/RRZYpzSbKYSF12zqsLLZgW20cWikYGlEtYIg7Nd
+   US8b4xxPQ6DVs83AlihXuIgitSUdrbvKC3cLfh3PT3QaRnYsxI69yqZpa
+   R9avKXUm/HXstkc1WXgPr9n1YyXqz6fRuyoWBnjvGSy3RBNhomfuHSz6l
+   I9L82y+NlM0HRa/KwO51ENNcwPt6ti42p62D5iUjqsoWn1ZycWUrj49cJ
+   avqlLFNyPtLbWVMDDNrmQO54Dd06Xnzwrip+knlp7wOSPwt+t8qY4UQAM
+   A==;
+X-CSE-ConnectionGUID: bYsKLzRgQ56TwrU+PX/TCA==
+X-CSE-MsgGUID: DSli1cnXRq6u10dab6bq5A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6053112"
+X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
+   d="scan'208";a="6053112"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 20:13:09 -0800
+X-CSE-ConnectionGUID: 7ymjHaN8TRC1+SuilL4UhQ==
+X-CSE-MsgGUID: wR2vhWt+RfWjYhnT+vSoFQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="16034131"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:34:24 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 13:34:22 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 13:34:22 -0800
-Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.19) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 13:34:22 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WGkrchOydkr9ie5RMe3WKbI0jn0QsUdPWfktUg/PDDrEo1k5boHtLRwIZqbnBxFwJWLUzrRa+JAfbsxWGpJJO4dH05v0neNXOWVAMl0UXBmBG+p32Xug1ePdHG05PKwI9d9QKuz0SgD29G0ta5cHBvUnv6k+ATrCn4/whfsVJHKxsCFJYKCd8sYIILZSlViXJ5xZQuLA/n1ww2iwLznjtMwg6bdaRXHy+SNZcxfOHaP4bgxpI9Zce+gOSBdJIYQ2Tm+Qao/r8xoXmurwY0yWSUdWi97lNxkBSmz7XNLZ1pR/8CYTdFt1rj5jel7C9g2XXr8Hss2+rZXlnFrIscpydA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IQvUiXV1Hq4CezcJdEY54UxkIKLn9f7sWiL23qYsUY0=;
- b=TEUlv8vmn8RbFyZFXSYnA+7u3+YGJP3MtlLvELLfe2gPZ8xNy7ScWop0rFlPqE2IPcELCrS34mBZuZ5hHbmydyRZ1hRZCsPVGpbto/8R12FQvnd4VqG3440wv21D61erNX1H/3EWgP0fFvCj84K98MZpE3karZi5VYczFECgky0uj+dxHYDjGimF0/gbWOSyQMqbumjRbmEGwNDrQRu5y7TM9ULJudmfjrdtKPy2bNqoTJkJ6hME/8dx9syhJwv1TlFeHqrjhiHH/IK8daJZYCJbmwrBcaJZsrEDk1kcalFLT+Ic6eK8OFzshcv88J/dJtlJMP+ueVWR9HHCF7XI0A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CH3PR11MB435924.namprd11.prod.outlook.com
- (2603:10b6:610:34a::8) by LV4PR11MB9514.namprd11.prod.outlook.com
- (2603:10b6:408:2e0::10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 21:34:19 +0000
-Received: from CH3PR11MB435924.namprd11.prod.outlook.com
- ([fe80::1696:c90e:60af:a0cd]) by CH3PR11MB435924.namprd11.prod.outlook.com
- ([fe80::1696:c90e:60af:a0cd%5]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
- 21:34:19 +0000
-Date: Fri, 11 Dec 2026 13:34:09 -0800
-From: Peter Fang <peter.fang@intel.com>
-To: Jiri Pirko <jiri@resnulli.us>
-CC: Jason Gunthorpe <jgg@nvidia.com>, <linux-coco@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, <linux-api@vger.kernel.org>,
-	<x86@kernel.org>, <kvm@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<david.quigley@intel.com>, <lukas@wunner.de>, <ksinyuk@kernel.org>,
-	<rodrigo.vivi@intel.com>, <cedric.xing@intel.com>, <sameo@meta.com>,
-	<drdeeglaze@gmail.com>, <James.Bottomley@hansenpartnership.com>,
-	<aik@amd.com>, <jpiotrowski@nvidia.com>, <qinkun@google.com>,
-	<pgonda@google.com>, <jic23@kernel.org>, <alistair.francis@wdc.com>,
-	<ankita@nvidia.com>, <suzuki.poulose@arm.com>, <kas@kernel.org>,
-	<rick.p.edgecombe@intel.com>, <elena.reshetova@intel.com>,
-	<dave.hansen@linux.intel.com>, <sathyanarayanan.kuppuswamy@linux.intel.com>,
-	<jarkko@kernel.org>, <zohar@linux.ibm.com>, <yeoreum.yun@arm.com>,
-	<aneesh.kumar@kernel.org>, <dave.jiang@intel.com>, <nik.borisov@suse.com>,
-	<sergii.dmytruk@3mdeb.com>
-Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
- and generated files
-Message-ID: <axxsURu5RY-REPQq@intel.com>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-9-jiri@resnulli.us>
- <20261208201716.GA1125654@nvidia.com>
- <axkkAlhECrhp6HBX@FV6GYCPJ69>
- <20261209133339.GL139675@nvidia.com>
- <axlq9OdfXKPDN9LI@FV6GYCPJ69>
- <20261209151122.GS139675@nvidia.com>
- <axpjlc3AUmhgc-Ld@FV6GYCPJ69>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axpjlc3AUmhgc-Ld@FV6GYCPJ69>
-X-ClientProxiedBy: SJ0PR03CA0088.namprd03.prod.outlook.com
- (2603:10b6:a03:331::33) To CH3PR11MB435924.namprd11.prod.outlook.com
- (2603:10b6:610:34a::8)
+X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
+   d="scan'208";a="16164196"
+Received: from allen-box.sh.intel.com ([10.239.48.101])
+  by fmviesa007.fm.intel.com with ESMTP; 11 Dec 2026 20:13:04 -0800
+From: Lu Baolu <baolu.lu@linux.intel.com>
+To: iommu@lists.linux.dev,
+	x86@kernel.org,
+	linux-coco@lists.linux.dev,
+	kvm@vger.kernel.org
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	yilun.xu@linux.intel.com,
+	xiaoyao.li@intel.com,
+	Chao Gao <chao.gao@intel.com>,
+	Binbin Wu <binbin.wu@linux.intel.com>,
+	linux-kernel@vger.kernel.org,
+	Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Lu Baolu <baolu.lu@linux.intel.com>
+Subject: [PATCH v4 1/6] iommu/vt-d: Add interface for tdx-host trusted DMA
+Date: Sat, 12 Dec 2026 11:59:35 +0800
+Message-ID: <20261212035940.504658-2-baolu.lu@linux.intel.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -151,127 +99,299 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH3PR11MB435924:EE_|LV4PR11MB9514:EE_
-X-MS-Office365-Filtering-Correlation-Id: c4cc3124-5b1a-4f2d-af05-08df57ce8373
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|7416014|376014|366016|1800799024|4143699003|11063799006|6133799003|261009223027099003|18002099003|22082099003|56012099006|261102123227099003|261021121427099003|10067099003|261026121527099003|261021135927099003|261028144727099003|261026140227099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: EsivxMY97ycDimLoTuZwGlxBe9zFncDnyNJ2m7Qu2MwjrFglSgfGHmLzgGF7qddvSfX897PH/3735xiDO8tLrpyx8oDJ9ET37CYLZ7fKwMi0D1tgc64cnJF5rutNAk0xR+vZaElOqzw9Q6m1OylwmhWR+aN+bK3NMcGHyd4ZAaZ77LJgl4CD6ERgx32N8LCCnxH4j4OlshPGisffetkyEfmBfy3NwwUwdEzP0qLqLiRW5sEjQka4UrCY2uxxwkl+XBHD55tqwTwwTH7HiHKA6ZXEazcjdAwOL9+SWasNHtX+dTNFADh/CiK1PC84CtdwcRRW5Oq99cdBOcc2DL9BndkITLLTKwn56m7SEZ3qS/GV87VekOSk58Il4qMhBfF1jMa/LCmaaOrl1VoPMP16djgyEgWZbLHqnpRZF/BAd2O7KseEHG0hj8Kh13jqyjqMwMNRlmx1jJaqguT56GYig67bc8G1GjAyD+9dsCOkZupkdc5nEzjhPmPSe9UzNPTVa8pRjJFj80gci4ysqpTiEEizF7nOrdc5XLWJXuFdNTNMzDmELI2fvBXwf6n+Pfog3Lp8NbG5M0PmwqPI1awlP+KQrRw95PpT8xFkdF/kVCOQxFghFbUPAZJ6T4MAKQ87
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB435924.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(366016)(1800799024)(4143699003)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261021121427099003)(10067099003)(261026121527099003)(261021135927099003)(261028144727099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?fU0MNopybo3xKIVobT0TmkjOHRTP1yF/9iOtcvjftUT9SLUCQfZl4Mi9Ldxv?=
- =?us-ascii?Q?/bfhv1qyArikQ+0lfKn82CleGTwPmvlltI78C3hd07APtfUM0HbyqdjxbsA9?=
- =?us-ascii?Q?vXBfECfHjd9fGL2KXxu8F3YCA8EttjtRmGy6O2VyIKejk2RN4BZZKBoZHJNx?=
- =?us-ascii?Q?0l3jCR9sX26ZhKjssFJRQV7NAjDIVH8QdiefCFnFUr935OvRJAs3jHMSk/uv?=
- =?us-ascii?Q?NmmEat8vlP6CAy93DDRVhFCinsuo6qP55Px4fXtRfFOs7pBKxC54TC50Zzp2?=
- =?us-ascii?Q?uji7YErmd0S2WHZtApvFgdaJomhBhcQQrqo37imMdH6JM14iGrMivDahQUtA?=
- =?us-ascii?Q?bXTK3yXKiR1A61OBvhQI2By0BgMVHCBnU07ATfw9WPiSU48RFXqJCw6rRFhH?=
- =?us-ascii?Q?9D08sNbysVaa2VKM1vqSpdyCaOmMUeB8/OvrhR2AlJ57dxp7WDlgT/EPQX+7?=
- =?us-ascii?Q?TO7uDmiIkQgKAgI6OuC+STNdrGCpiCsB6TzdzVMY3xoAmfcUi4Bue+JrYIT9?=
- =?us-ascii?Q?YZoQPLRR0CO7tltBeoRkcZHSM3sMJPV8FzfCRit4C78Du/N51EGZhvd1K6eN?=
- =?us-ascii?Q?kWYKn0pwB4SIVokhITNu3lbdZSOJ2ttHJeRHo+Cd0Xjc8WIJWNphoTu/qxug?=
- =?us-ascii?Q?jdIAOnJE1lNjGm5KUIMNKCm+UuwEy2LwH2uBdw/6+OX2+mpOXeYDrM7VKWA0?=
- =?us-ascii?Q?PKJT8ByMaaoFcs8pi5SfF4ysQTERZeUX+wsVL4Av4vPsq9QjvSsYdBXlGiYC?=
- =?us-ascii?Q?OifVdwAh8Yv2BxqGl9+T89V7j8/05rS4BTqiMDijLItGftAarLWetWu/n6nS?=
- =?us-ascii?Q?Lbyosw3op0EVqcu3l4gCvb/ADhPqrfF61B0MimjmUUZ5N6+H2h9ey6fX7Y6S?=
- =?us-ascii?Q?2fPPcZRdNSfUQK/g7MXSICKEg9BHnXb2PGMlHMm2fUBma3+q1YTLdQJiwXc4?=
- =?us-ascii?Q?E+Tk3l0ZpzKpYT3BCdKrcwF3NNpy37Dbfnbl4hjPc8UGUwug+gJNSJYbND76?=
- =?us-ascii?Q?Wm8pNVY5jviLToU9WglXEC7/K0ksnEz4SybViozSr04SOrS54Wo4wVO5IwDS?=
- =?us-ascii?Q?HvOmrrS8Jr/pSIcTP9+Bu79MetHSvge5+CRx+kbv16s4fQiDcNupouIEe599?=
- =?us-ascii?Q?0DvJDudC/nHEyYxhgEPx6J5Dr8ZGe+VVjF3FN5g0YoDP3QhtVwj2IV9/er75?=
- =?us-ascii?Q?PisWPjrjwExoAM4mrSmwi9EjBfFp7eVNW8ruS3exp9NSTwl29ncgTdjaQn4R?=
- =?us-ascii?Q?q4PraF3NQ98O1KcYY5/tRabHPKeLNTZ3tmxnKpLG96YEuHrSItS2dng+rNaR?=
- =?us-ascii?Q?0VlanIDaRnc37Lbnp54gM7KjIeKhc5e4D5SBWDWNoCPS1Y9B5XH5GHiTM58o?=
- =?us-ascii?Q?bzVdvMhhjyo58KHS1FEH+lulTU3n6Y82SU1LzyRaG/scBLZpXOvxPk0aejah?=
- =?us-ascii?Q?yvwW43WAD1CIF+xQOHWXieJyosPW3pWxb8p0UnURE053smhpHWJ/DfOG0lff?=
- =?us-ascii?Q?O8/4JlHvBIo8sl9hICsdHKuUxh71CQV9XRMWWCHMlEAbkDrSmFnOQB5CMWyz?=
- =?us-ascii?Q?QlsBl36QeYSvq1+/EiRSdhE5n+0n34eO2ujfudkY0rF0aq7hhInF8hWbCCfp?=
- =?us-ascii?Q?mOyj77VyOIF3cBF+rub9QW0Gt2HvQPXUR/XJsi+imZKxJWaNVBq1jP4gVm56?=
- =?us-ascii?Q?SAIPgvihrkf3bg+/ag8gdNkcxCfz40JO6yFUjKi2DzgluYRylwFpfnpsyEgd?=
- =?us-ascii?Q?F2oeOelsCg=3D=3D?=
-X-Exchange-RoutingPolicyChecked: Wkmd5BvapV2Kxutm8wUuLf3rhIDTMxYcz+tIi/py5mWbxA1GSBGenYssOgsapGGgqBrxTp6n3yCSzwZvQUFB5NUDdxTohz0X/QeXWTHiySox9ljXioTGGfZUhjcmBN0RqwYt3auoWBq/e1jDgKpn+IUwc66xeLZjAo/t++eao7HQP/zKPry1MiBpImugZdySRBXnLqZOCaKop5KnXwuP+NJQr16PqHn1JQ8UFoG9TStzjxav7o2ubwkfVG7PMd7bK/TnH4LKZChvewNFWtUIQZo8WpHwo4U2ECpDtCzgUdeyU1KIGqkTU5LqGbvH98ynTlRDdbjcLEgg0B+alOH0Qg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: c4cc3124-5b1a-4f2d-af05-08df57ce8373
-X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB435924.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 21:34:19.2220
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: m5kkHX9rScbq/uoy6npKf8BSY9NBv7RUQPyZtQNTOVSOoQn0C4qEwwnlh5td0C/M4eKCQLYWaNZ2l9gntXbyVA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV4PR11MB9514
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 09:38:05AM +0100, Jiri Pirko wrote:
+An Intel IOMMU supporting trusted DMA (ECAP.TDXCS) provides a second set
+of DMA translation resources managed by the TDX module for devices
+assigned to TDs. The tdx-host driver puts the IOMMU into TDX mode via
+TDH.IOMMU.SETUP and exits it via TDH.IOMMU.CLEAR.
 
-[ ... ]
+Because the VT-d driver holds the IOMMU hardware information and owns the
+host hardware state that the second set of DMA translation resources
+depends on, add an interface for tdx-host to query these parameters,
+acquire that state before TDH.IOMMU.SETUP, and release it after
+TDH.IOMMU.CLEAR succeeds:
 
-> >> 
-> >> Fair. I looked researched who reads these values today::
-> >> 
-> >> - Confidential Containers and Kata put the digest of their "initdata"
-> >>   (agent policy and config) into MRCONFIGID, HOST_DATA or the RPV, and
-> >>   the agent in the guest compares what it was handed against it.
-> >> - Azure does the same with the container policy hash in HOST_DATA.
-> >> 
-> >> So on every platform it is one opaque value, 48, 32 or 64 bytes, in
-> >> practice a digest of a document the host passes in.
-> >> 
-> >> The other two TDX values are different. All three are set by the VMM
-> >> at launch, 48 bytes each, but I found no reader in the guest for
-> >> MROWNER and MROWNERCONFIG. MROWNER is checked by verifiers from the
-> >> quote, MROWNERCONFIG by nobody I could find. The same goes for SNP's
-> >> ID block fields.
-> >
-> >Yeah, not sure about SNPs other stuff myself..
-> >
-> >> So I would do this:
-> >> 
-> >> - device-get of the base family gets
-> >> 
-> >>     # What the host set at launch, immutable since.
-> >>     personalization?: binary(1..64)
-> >> 
-> >>   filled from MRCONFIGID here, HOST_DATA and the RPV in the other
-> >>   providers.
-> >
-> >That seems a reasonable place to start.
-> >> - ignore mrowner and mrownerconfig in TDX provider. A verifier has
-> >>   them in the quote.
-> >
-> >It looks to me like the two owner IDs are also intended as
-> >personalization information as well (and nobody used them). Why they
-> >split them formally is mysterious.
-> >
-> >I think Intel should decide here if we concatinate all their values
-> >into a giant field or we expose owner as say personalization_owner
-> >with the two concatenated?
-> >
-> >Though given there doesn't seem to be use of it already maybe it was
-> >just an idea that didn't work out and we can ignore it.
-> >
-> >We need to document the mappings for some of this stuff so admins can
-> >figure out how to use it..
-> 
-> Peter, could you please provide feedback?
+- dmar_tdx_get_params() resolves the DMAR unit for a PCI device and
+  returns its register base address (used by the TDX module to identify
+  the IOMMU) and NUMA node (for TDX metadata allocation).
 
-Hi Jiri & Jason,
+- dmar_tdx_acquire() runs before TDH.IOMMU.SETUP. It checks required
+  preconditions, reserves the upper half of the domain ID space for
+  the TDX module, and marks the IOMMU acquired.
 
-It took me a minute to poke around and do a bit of archaeology on this.
-These 3 fields came from some learning in the SGX era. Some SGX users
-wanted separate identifiers for their environments. For example, in a
-secure container type of use case, MRCONFIGID could identify the runtime
-layer. MROWNERCONFIG would be for the workload running above the runtime
-layer, and MROWNER for the owner of the environment. This was previously
-discussed in a QEMU thread [1].
+- dmar_tdx_release() undoes dmar_tdx_acquire() if TDH.IOMMU.SETUP fails
+  or after TDH.IOMMU.CLEAR succeeds.
 
-So in today's context, I think MRCONFIGID is a good starting point for
-the common layer. I think not mixing all 3 of them would be better,
-since they are intended to be used separately. Leaving MROWNERCONFIG and
-MROWNER out for now sounds okay to me.
+Reject DMAR hotplug on units advertising ECAP.TDXCS, as no platform
+supports both features and this keeps cached DMAR pointers valid for
+the system lifetime. Export the new symbols only to the tdx-host module.
 
-Thanks,
-Peter
+Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
+---
+ drivers/iommu/intel/iommu.h |   3 +
+ include/linux/dmar.h        |  19 +++++
+ drivers/iommu/intel/dmar.c  | 139 ++++++++++++++++++++++++++++++++++++
+ drivers/iommu/intel/iommu.c |   7 +-
+ 4 files changed, 165 insertions(+), 3 deletions(-)
 
-[1] https://lore.kernel.org/all/31d6dbc1-f453-4cef-ab08-4813f4e0ff92@intel.com/
+diff --git a/drivers/iommu/intel/iommu.h b/drivers/iommu/intel/iommu.h
+index 5b3d234ae265..d9aed1b1d67f 100644
+--- a/drivers/iommu/intel/iommu.h
++++ b/drivers/iommu/intel/iommu.h
+@@ -187,6 +187,7 @@
+  */
+ 
+ #define ecap_pms(e)		(((e) >> 51) & 0x1)
++#define ecap_tdxcs(e)		(((e) >> 50) & 0x1)
+ #define ecap_rps(e)		(((e) >> 49) & 0x1)
+ #define ecap_smpwc(e)		(((e) >> 48) & 0x1)
+ #define ecap_flts(e)		(((e) >> 47) & 0x1)
+@@ -689,6 +690,8 @@ struct intel_iommu {
+ 	u64		ecmdcap[DMA_MAX_NUM_ECMDCAP];
+ 	u32		gcmd; /* Holds TE, EAFL. Don't need SRTP, SFL, WBF */
+ 	raw_spinlock_t	register_lock; /* protect register handling */
++	/* Acquired for TDX mode. Protected by register_lock. */
++	bool		tdx_acquired;
+ 	int		seq_id;	/* sequence id of the iommu */
+ 	int		agaw; /* agaw of this iommu */
+ 	int		msagaw; /* max sagaw of this iommu */
+diff --git a/include/linux/dmar.h b/include/linux/dmar.h
+index 63e35df2cef4..0c5388da2622 100644
+--- a/include/linux/dmar.h
++++ b/include/linux/dmar.h
+@@ -47,9 +47,28 @@ struct dmar_drhd_unit {
+ 	u8	ignored:1; 		/* ignore drhd		*/
+ 	u8	include_all:1;
+ 	u8	gfx_dedicated:1;	/* graphic dedicated	*/
++	struct mutex tdx_lock;		/* serializes acquire/release */
+ 	struct intel_iommu *iommu;
+ };
+ 
++/*
++ * struct dmar_tdx_params - IOMMU information for driving TDH.IOMMU.*
++ * @reg_base_addr: Register base address of the IOMMU. The TDX module
++ *		   identifies an IOMMU by it.
++ * @node: NUMA node of the IOMMU, for allocating the TDX module's
++ *	  metadata pages local to it.
++ * @private: Private to the VT-d driver.
++ */
++struct dmar_tdx_params {
++	u64 reg_base_addr;
++	int node;
++	void *private;
++};
++
++int dmar_tdx_get_params(struct pci_dev *pdev, struct dmar_tdx_params *params);
++int dmar_tdx_acquire(const struct dmar_tdx_params *params);
++void dmar_tdx_release(const struct dmar_tdx_params *params);
++
+ struct dmar_pci_path {
+ 	u8 bus;
+ 	u8 device;
+diff --git a/drivers/iommu/intel/dmar.c b/drivers/iommu/intel/dmar.c
+index 6377ba97a9ea..2b6d5fe9dee1 100644
+--- a/drivers/iommu/intel/dmar.c
++++ b/drivers/iommu/intel/dmar.c
+@@ -431,6 +431,7 @@ static int dmar_parse_one_drhd(struct acpi_dmar_header *header, void *arg)
+ 	/* The size of the register set is 2 ^ N 4 KB pages. */
+ 	dmaru->reg_size = 1UL << (drhd->size + 12);
+ 	dmaru->include_all = drhd->flags & 0x1; /* BIT0: INCLUDE_ALL */
++	mutex_init(&dmaru->tdx_lock);
+ 	dmaru->devices = dmar_alloc_dev_scope((void *)(drhd + 1),
+ 					      ((void *)drhd) + drhd->header.length,
+ 					      &dmaru->devices_cnt);
+@@ -912,6 +913,12 @@ dmar_validate_one_drhd(struct acpi_dmar_header *entry, void *arg)
+ 		return -EINVAL;
+ 	}
+ 
++	if (arg && ecap_tdxcs(ecap)) {
++		pr_info("DRHD %llx: hotplug IOMMU with TDXC capability is not supported\n",
++			drhd->address);
++		return -EOPNOTSUPP;
++	}
++
+ 	return 0;
+ }
+ 
+@@ -2337,6 +2344,10 @@ static int dmar_hp_remove_drhd(struct acpi_dmar_header *header, void *arg)
+ 	if (!dmaru)
+ 		return 0;
+ 
++	/* Only hot-added units can be removed, and TDXCS hot-add is rejected. */
++	if (WARN_ON(ecap_tdxcs(dmaru->iommu->ecap)))
++		return -EOPNOTSUPP;
++
+ 	/*
+ 	 * All PCI devices managed by this unit should have been destroyed.
+ 	 */
+@@ -2518,3 +2529,131 @@ bool dmar_platform_optin(void)
+ 	return ret;
+ }
+ EXPORT_SYMBOL_GPL(dmar_platform_optin);
++
++/*
++ * When the IOMMU runs in TDX mode, the TDX module owns the MSB-tagged
++ * half of the domain ID space. Confine the host to the lower half,
++ * failing if any upper-half DID is already in use.
++ */
++static int dmar_tdx_reserve_did(struct intel_iommu *iommu)
++{
++	unsigned long ndoms = cap_ndoms(iommu->cap);
++
++	guard(mutex)(&iommu->did_lock);
++	if (ida_find_first_range(&iommu->domain_ida, ndoms >> 1, ndoms - 1) >= 0)
++		return -EBUSY;
++
++	WRITE_ONCE(iommu->max_domain_id, ndoms >> 1);
++	return 0;
++}
++
++static void dmar_tdx_unreserve_did(struct intel_iommu *iommu)
++{
++	guard(mutex)(&iommu->did_lock);
++	WRITE_ONCE(iommu->max_domain_id, cap_ndoms(iommu->cap));
++}
++
++static void dmar_tdx_set_acquired(struct intel_iommu *iommu, bool acquired)
++{
++	guard(raw_spinlock_irqsave)(&iommu->register_lock);
++	iommu->tdx_acquired = acquired;
++}
++
++static struct dmar_drhd_unit *dmar_tdx_find_drhd(struct pci_dev *pdev)
++{
++	struct dmar_drhd_unit *drhd;
++
++	if (!intel_iommu_enabled)
++		return ERR_PTR(-EOPNOTSUPP);
++
++	guard(rwsem_read)(&dmar_global_lock);
++
++	drhd = dmar_find_matched_drhd_unit(pdev);
++	if (!drhd || drhd->ignored || !drhd->iommu)
++		return ERR_PTR(-ENODEV);
++
++	if (!ecap_tdxcs(drhd->iommu->ecap))
++		return ERR_PTR(-EOPNOTSUPP);
++
++	return drhd;
++}
++
++/*
++ * dmar_tdx_get_params() - Get the IOMMU information for a device
++ * @pdev: PCI device that will use trusted DMA
++ * @params: Filled in on success
++ *
++ * Look up the IOMMU that translates @pdev and return what tdx-host needs
++ * to issue TDH.IOMMU.SETUP and TDH.IOMMU.CLEAR on it. This only reads
++ * information and doesn't change any state. Devices behind the same
++ * IOMMU get the same @params->reg_base_addr.
++ *
++ * Return 0 on success and error code on failure.
++ */
++int dmar_tdx_get_params(struct pci_dev *pdev, struct dmar_tdx_params *params)
++{
++	struct dmar_drhd_unit *drhd = dmar_tdx_find_drhd(pdev);
++
++	if (IS_ERR(drhd))
++		return PTR_ERR(drhd);
++
++	params->reg_base_addr = drhd->reg_base_addr;
++	params->node = drhd->iommu->node;
++	params->private = drhd;
++
++	return 0;
++}
++EXPORT_SYMBOL_FOR_MODULES(dmar_tdx_get_params, "tdx-host");
++
++/*
++ * dmar_tdx_acquire() - Acquire an IOMMU for TDX mode
++ * @params: Parameters returned by dmar_tdx_get_params() for the IOMMU
++ *
++ * Call this right before issuing TDH.IOMMU.SETUP to put the IOMMU into
++ * the TDX mode.
++ *
++ * Return: 0 on success and error code on failure.
++ */
++int dmar_tdx_acquire(const struct dmar_tdx_params *params)
++{
++	struct dmar_drhd_unit *drhd = params->private;
++	struct intel_iommu *iommu = drhd->iommu;
++	int ret;
++
++	guard(mutex)(&drhd->tdx_lock);
++	if (iommu->tdx_acquired)
++		return -EBUSY;
++
++	if (!(iommu->gcmd & DMA_GCMD_TE) || !iommu->qi || !sm_supported(iommu))
++		return -EINVAL;
++
++	ret = dmar_tdx_reserve_did(iommu);
++	if (ret)
++		return ret;
++
++	dmar_tdx_set_acquired(iommu, true);
++
++	return 0;
++}
++EXPORT_SYMBOL_FOR_MODULES(dmar_tdx_acquire, "tdx-host");
++
++/*
++ * dmar_tdx_release() - Release an IOMMU acquired for TDX mode
++ * @params: Parameters passed to dmar_tdx_acquire()
++ *
++ * Call this right after issuing TDH.IOMMU.CLEAR to move the IOMMU out
++ * of TDX mode.
++ */
++void dmar_tdx_release(const struct dmar_tdx_params *params)
++{
++	struct dmar_drhd_unit *drhd = params->private;
++	struct intel_iommu *iommu = drhd->iommu;
++
++	guard(mutex)(&drhd->tdx_lock);
++	if (WARN_ON(!iommu->tdx_acquired))
++		return;
++
++	dmar_tdx_set_acquired(iommu, false);
++	dmar_tdx_unreserve_did(iommu);
++}
++EXPORT_SYMBOL_FOR_MODULES(dmar_tdx_release, "tdx-host");
+diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+index 5a2e705a2f2e..e921d5670af3 100644
+--- a/drivers/iommu/intel/iommu.c
++++ b/drivers/iommu/intel/iommu.c
+@@ -1116,7 +1116,7 @@ static void copied_context_tear_down(struct intel_iommu *iommu,
+ 	context_clear_present(context);
+ 	__iommu_flush_cache(iommu, context, sizeof(*context));
+ 
+-	if (did_old < iommu->max_domain_id) {
++	if (did_old < READ_ONCE(iommu->max_domain_id)) {
+ 		iommu->flush.flush_context(iommu, did_old,
+ 					   PCI_DEVID(bus, devfn),
+ 					   DMA_CCMD_MASK_NOBIT,
+@@ -2563,7 +2563,7 @@ static ssize_t domains_supported_show(struct device *dev,
+ 				      struct device_attribute *attr, char *buf)
+ {
+ 	struct intel_iommu *iommu = dev_to_intel_iommu(dev);
+-	return sysfs_emit(buf, "%ld\n", iommu->max_domain_id);
++	return sysfs_emit(buf, "%ld\n", READ_ONCE(iommu->max_domain_id));
+ }
+ static DEVICE_ATTR_RO(domains_supported);
+ 
+@@ -2571,10 +2571,11 @@ static ssize_t domains_used_show(struct device *dev,
+ 				 struct device_attribute *attr, char *buf)
+ {
+ 	struct intel_iommu *iommu = dev_to_intel_iommu(dev);
++	unsigned long max_did = READ_ONCE(iommu->max_domain_id);
+ 	unsigned int count = 0;
+ 	int id;
+ 
+-	for (id = 0; id < iommu->max_domain_id; id++)
++	for (id = 0; id < max_did; id++)
+ 		if (ida_exists(&iommu->domain_ida, id))
+ 			count++;
+ 
+-- 
+2.53.0
+
