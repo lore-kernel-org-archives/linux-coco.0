@@ -1,105 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797081553;
-	b=5jRK/V3/xacL7sdBMa1nHLkc1CDBjR4+Q173J8eHy+9Uc/ZRUOlvdXumMYKyAJ7MrvOj
-	 5Bthl/JAUj8qaT8QGVGEOf9KcaFKFErGTNOSWXIsi8GjJXR4KoI0pIr9zWL3F2d8vj0Xt
-	 h0Gs6DUO+TnfoPFXkCKR53CWTglJ7EVbPJnv2qBjf0udWZafECaX4RT4aOg9P40T4MPOZ
-	 mZcV2jkIAithwbqr2E/fatRlwkHrwFNCAfNe77eL70IAkLDvB9DsfHkoCtZDi4R1gP3w3
-	 +lodtC13gIDtZzLfe+Wk404itR63MQBTN2hkurjRlYXoG7prKInQ+WjIJPYexYH6aGA==
+	t=1797141825;
+	b=PVkOXWLknbzQJ3JeZK87hEVeIczljfuCYTGJI1mg+BMI96DYeRe5i1+KRZdaJKwQd1yb
+	 ZkQcgCu+9oWgEc53gYt6d9f5Akv+QvL+h2WKBQw/GKN1/IbafIuPM5RkzgKkYzMGdtH/9
+	 ELcZP/pA0qz+bRZU60MBcr3pMWBBR0t1n0vWf1pDeaR8BkyGfdwdYDNccP1nSP+wtu+Qk
+	 Bj16U3JG6NV/1kVCCPFL+3HjDRVR+a9H9aN5qtPOMGBFL1zdFRdT4SAzlgdZ2mTzIOvYI
+	 aXW5xwxi5vfCdzr/lmuLguSE32wCygEJ+PCE7B49XAZCr/8zyRl7hbInRLHM8QrmkHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797081553;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=PR2ZdTkmN/VqzEaWysqD+Mkek993HmAsD7cS2d1xpV8=;
-	b=N0ZDl37GPsXRuPlR9DBDl5rP8g82xNp/spxU0i7I1YjHC9CADX+3+C98NstY7DZXMu/3
-	 oXzTHpokhDQMQlmmqnL517AsZfbfzh/P/1w2Nh4ANU4fgkM6gV4PX4+oT1k2S7tL7DhVO
-	 lNjZgOFGAzON0qXmnTvBbh2X8A+OTkkgHRqw4Fqg1Z7ei7yc9rIk5jSmKUEDcHwQ0ELaO
-	 paDZQktu5jY/j141pWLyprhaXtWP46Nl6PT80eeMO6eS3IpIq1dZhMWLUHHAZqvQ3kgJz
-	 s5LCuCNho52dFr1WjTVlhTtV7HI+YnkcCIMEFbRbtBatlbJQepBq92JvWAyztgR5JxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797141825;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=rAvwSMfU59v0UskX4PSwUfvMdZIGlYHIYT+9Gfhogsk=;
+	b=x8//kjQQt/yi6riFaxeJLSd6JFT51y00HaVGUdc8nzDpzfLqNfk3eYiKpifp1kCAjuxq
+	 cOC6XT8uq3LPdVVU+EuE94jWQ8K1NW/KSeQYmuJUncKsgkQHMW9BoRHfGtbNXPjnxc3aV
+	 t1ox1x2KezzDlgG3vpn7YqwpTPxNf13UUf/FzYemudT3Ab37ve4D88kmuPFqcq8/+U4kL
+	 Bc7mKQgts1FY6fsPhRRxyqvdmXnTgybUko1ZdBYvde3AcXIVGlr+hPX4OwBVXYMB8IfeL
+	 zVR+Dpwhtvm71dmobIZKyBC5Qdo1+R05F3HPfdsRAGa2HmW36cgixNe45ufRNhG3GHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=p7U9dYUN;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYKxaAGB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74398606A338
-	for <linux-coco@lists.linux.dev>; Sat, 12 Dec 2026 13:19:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74398606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D450606A31D;
+	Sun, 13 Dec 2026 06:03:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=p7U9dYUN
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so17721245e9.3
-        for <linux-coco@lists.linux.dev>; Sat, 12 Dec 2026 05:19:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1797081552; x=1797686352; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=PR2ZdTkmN/VqzEaWysqD+Mkek993HmAsD7cS2d1xpV8=;
-        b=p7U9dYUNluuJmyXVVBbOFTKsmmtEiWYHupyUbuo8s8+9I+8O3hXKmdVMueHTPRpWML
-         s/QT7b9dlHub5n4AbYyQMkZxdgihew7BYzQvM+ZJa9yy1JDCihdOPShDqQcuuc4MF8i8
-         sJPQ8Dho6P54ErvTvtMXXyw1+ACtMz9ecnZjtIM+Ewm8x6fU9uFI6M/+EdWUBAEcUhLX
-         FliqQ8AcxwNo7JmuwwY8YLjXDS80fY2OMXeYq5Bb/1ptJBrjvC063DLUG700Glk8g0pl
-         cZupA/5qt+UNrNwrqZm/vK2Ykvmf7jnupFN+igJDa7RVt4+TxfJ/WOhCuvOrPiK7jPoG
-         xuGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797081552; x=1797686352;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PR2ZdTkmN/VqzEaWysqD+Mkek993HmAsD7cS2d1xpV8=;
-        b=lW2dhTlDGjpOlDM+jxSeKfxlx+S3L1wF/O9RTSHoB1tviLUnaVqXiZxej0y9f2tyrA
-         DXotZaegVUAkn5D5cKtPJuuEY3HeV59qmWNhvCHzJCAH6oATY7275PxyqMpQ5UeLUPKs
-         gY2VEL7fwq085cx2gEmpn7dK4RjBB+mI+nqUj0EXvCN66NmldkE5BOAWb2gX5tacDM9Y
-         9XVq84AiRNBmkbo6rQh2mNg0RL+VgFKQybpZzenBnhPudNQAOrmGnpjN9n2XDw7wO1h5
-         g0a7N0SmV7l7zN9M5lo2pTNmxONBJdGDcXg3yzF28/c/nu/hVsjv8dIj2eGr+upJADHc
-         MrAw==
-X-Forwarded-Encrypted: i=1; AL+hErFt5yiOBUKDtjelO/oQNQ8fUVKctwkFALrX/CTocdRm5QE3+TH8C8S/YW4PgnZeO8aNlQFnLZCJ5tBb@lists.linux.dev
-X-Gm-Message-State: APuU4Z/6cHsUr8muZM4VOfr34644LKRt5FKsE2SqsLlAuCsKQSMo3Kix
-	2uebLkD4eemojZrp6jdUmcqJfyp2V5S5H2X2WbAM72snqG4JwYVXR1nWj5U0OIpJUqs=
-X-Gm-Gg: AZFdTZeeSvBS8BX9e8N98g8FwBvI/BIw9xruvY2WyncyIjG8tPZB7PHACytqT52V4l2
-	m9kCC3jXQgHauWGigKZekUO7JFFLvVzzHFOCgmOC+NNEMNhMOUB6Nw6mcyh7fJ67bhmCcXE/f3o
-	LbQRIywT7hsKZpRJighHENlCbHlaczeZbzeOQFH2XSM/W+pOopZiIkiM3JK0Nc1HWxgnqCos9k1
-	MOoO0i5SM9wdSpFx9ZqBGZBcTatXiY+Ez/CiqpOmQ8z1uksazMa9lnpjW+9bjwHawKQLGAirpyP
-	O0FYs2ZA7BXBeNEexG1L6Kb973/JamEv9v0PdvuMMJhfcLaRSh8Xo0f+oJCMK+XJLlvRYozbftJ
-	UVf3H1xZU3i6iG4vuiyLpcLltbnb8tJk+gH6nPIL48ud+Hh6ymTnlq5cXj3ujazg5GVU3EyhChO
-	rREDJ4HmUl8Ci5bM/iDTLQjy87w9MZDgvKsMj0DZubp+O+bHTWT7pt+U6bRpQK1NqzHLH3EVrZv
-	k/lpKk0o2JkgA8Lb0GcCDrhtKBR9pJXGR47wAdjFNQr40Pip4tQsrXFKfD35SAMDQWNUUkzymQ8
-	Mrrin/iamdDEpTbWVJCulDpGt/C/JbYJNk2NaNuR9VvpyY9cZjGO5nyBw6Vr
-X-Received: by 2002:a05:600c:8012:b0:4bc:2e89:8cfb with SMTP id 5b1f17b1804b1-4bc36817ef5mr23144085e9.2.1797081551507;
-        Sat, 12 Dec 2026 05:19:11 -0800 (PST)
-Received: from localhost ([208.127.45.21])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a496beesm131046445e9.9.2026.12.12.05.19.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 05:19:11 -0800 (PST)
-Date: Sat, 12 Dec 2026 14:19:07 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
-	linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, 
-	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, jgg@ziepe.ca, 
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
-	dave.jiang@intel.com, nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 11/15] ctlv: Add operation dispatch
-Message-ID: <ax1JfsaaZlsX4hZv@FV6GYCPJ69>
-References: <20261113155515.2510194-1-jiri@resnulli.us>
- <20261113155515.2510194-12-jiri@resnulli.us>
- <yq5azeul19kx.fsf@kernel.org>
- <axlgcvMTqd0ozw0H@FV6GYCPJ69>
- <axlkg64Cb-F3f8Ow@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYKxaAGB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EB341F00936;
+	Sun, 13 Dec 2026 06:03:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797141824;
+	bh=rAvwSMfU59v0UskX4PSwUfvMdZIGlYHIYT+9Gfhogsk=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=JYKxaAGBWn9q5hVesmAtG+P9mydKdfpkE1HU0XPmp6tWwi1m+HQHhSlB5FGShMdXj
+	 mMEimcnmsURFHnYKYkmSWPRaEnHA8e1AHxR8IOvKYxszvuVNsNPq6GaYdIkS4pT1+F
+	 ybw9NuyE1YBvSi0hWMG8nozZpb2aBrSRuOinCREFv5MiBHF09W+4QcUBpFMPkTS1nG
+	 9rV5jd9uEiCbKfEvaVFtR9mJyhCnxAtTVOA+AML5La3HiWqR1clqKmhF/AViW6+TY7
+	 wuqFYXLA9/43T7qkT+QiTdpqneuX830qym4tKzFG8D6NxvcQKFJVKWYMfGoFg7KjEn
+	 VbPhI8BkYdATQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
+ <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+Date: Sun, 13 Dec 2026 11:33:28 +0530
+Message-ID: <yq5acxr5ra33.fsf@kernel.org>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -109,50 +98,56 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axlkg64Cb-F3f8Ow@kernel.org>
+Content-Type: text/plain
 
-Wed, Dec 09, 2026 at 03:24:03PM +0100, jarkko@kernel.org wrote:
->On Wed, Dec 09, 2026 at 03:07:00PM +0100, Jiri Pirko wrote:
->> Fri, Dec 04, 2026 at 02:03:58PM +0100, aneesh.kumar@kernel.org wrote:
->> >Jiri Pirko <jiri@resnulli.us> writes:
->> >
->> >> From: Jiri Pirko <jiri@nvidia.com>
->> >
->> > [ ... 1027 lines skipped ... ] 
->> >
->> >> +/**
->> >> + * ctlv_ext_fill - Delegate an extension-point output record.
->> >> + * @ctx: operation context
->> >> + * @request: validated request root
->> >> + * @record: output record selected by the generated helper
->> >> + *
->> >> + * Return: filling callback result, or 0 for an unfilled point.
->> >> + */
->> >> +int ctlv_ext_fill(struct ctlv_op_ctx *ctx, const struct ctlv_cursor *request,
->> >> +		  struct ctlv_cursor *record)
->> >> +{
->> >> +	const struct ctlv_schema_tree *tree;
->> >> +	u32 index;
+Borislav Petkov <bp@alien8.de> writes:
+
+> On Wed, Dec 09, 2026 at 12:58:32PM +0530, Aneesh Kumar K.V wrote:
+>> For x86, clearing after __set_memory_enc_dec() succeeds ensures that the
+>> final shared mapping contains zeros.
 >
->nit: just bothered why this is not just "unsigned int", or "int"?
-
-True, will change this.
-
-
+> Sounds to me like something you decided. And you're changing the behavior of
+> an interface which might not need to zero the memory. Instead of adding the
+> *choice* for callers of that interface to make and not touch existing users.
 >
+> Or better yet do explicit clearing calls where it is absolutely needed.
 >
->> >> +
->> >> +	if (WARN_ON_ONCE(!record->tree))
->> >> +		return -EINVAL;
->> >> +	tree = record->tree;
->> >> +
->> >> +	for (index = 0; index < tree->ext_schemas_count; index++) {
+> So no, not what you're doing now.
 >
->Also, giving a proper name for index looks weird but cannot complain
->about it ;-)
 
-Okay, will change.
+We discussed this previously. The zeroing is an intentional API contract
+change based on that discussion.
 
-[..]
+I initially tried making zeroing caller-selectable with CC_SHARED_ZERO,
+passing the flag through cc_make_shared() to set_memory_decrypted() [1]:
+
+set_memory_decrypted((unsigned long)addr, size >> PAGE_SHIFT, flags);
+
+The followup discussion suggsted always zeroing in the backend as the
+simpler approach, with a separate API for content-preserving sharing if
+needed. No in-tree caller requiring preservation was identified in that
+discussion [2][3]. We can add a separate API to cover that requirement
+when a caller needs it [4].
+
+You would also notice that, by the end of the series, we have very few
+code paths calling set_memory_decrypted() directly, as we move
+allocation callers to the higher-level alloc_cc_shared() API, which
+zeroes memory by default.
+
+Having an agreed contract at the API level lets us remove redundant
+clears. Otherwise, callers needing zeroed shared memory can end up
+doing:
+
+alloc_pages(... | __GFP_ZERO, ...);
+set_memory_decrypted(...);
+memset(...);
+
+[1] https://lore.kernel.org/all/yq5aa4p82sqt.fsf@kernel.org/
+[2] https://lore.kernel.org/all/arOspFxWZ1DjgcAr@arm.com/
+[3] https://lore.kernel.org/all/20261116140259.GL2532299@ziepe.ca/
+[4] https://lore.kernel.org/all/CA+EHjTywWTaKLtM6OPF_0ETv29-m8JsHdvF3BeW9Xa=h713eEg@mail.gmail.com/
+
+
+-aneesh
+
+
