@@ -1,91 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.90.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797218372;
-	b=sqFbbjKMGe51hXF6HaptslC2ahEiljbrWxB4EFXhyGPv3skAQw4voqCxh3kAXUktj7cW
-	 4IJpu875AHkwYgofZBWO5x28N786nyaTugv1nN2/WdiDlHyrcGZdWE3HekxmVAXKwKNr5
-	 1/+jTXH6w+8xcurBheO/iQexLg7ozqNriIJaJyhYNhjsaXqMrk8PK4x6DIWqwPQqdbbsG
-	 GpZ2bBTcZNONevDJM+TKMw0rbKjurvmOM7bprrPX6L+srQ1Nj7T7AooqbdsLYeKREiU5W
-	 5qQQRK/Bi49W/WTyRojODIE5tJ8uspZAAQeIntV09HIsiFNCTK+Ra4hTNdpFec4UWjg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797218372;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=TvCqPkqJ0CNdjACTHpGpKmcuAqDOtaE8xk/EX4Hvzgo=;
-	b=jhq0e6xMuuvtVYArVIDdbJ7wdpeyBHEoHKNQv4bP5JsPCEqKibX3aq1qVU4s+h0yZiwL
-	 Kw9vo1JvgCWk8fP3blkAZlvxQ6WWLvB3kwjbEejP9SvMsDqH6B0Ewf9lCIW997XveMKby
-	 VuDp0qYauyJP4CMaB52XZRx9jAXc4ew5G8QEVf4zpt+Z1OGFLSVvnun+tMTbdVV6+XqBd
-	 Th+PCZzbeOnv09Zwr9iC3UNP5SuVU2u6zvXCdvTySKlxEVwELt2Qg80KvC8F7tKOoRpNG
-	 dSkjgfzcCmuMMDyqmAbEr4KPGqQKS6U4gr2yBbeg4bqoD7IKUSa4OedhErUxd5qkT+g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=I3NFq3sZ;
-	arc=none smtp.remote-ip=207.54.90.49
-Received: from esa3.hc1455-7.c3s2.iphmx.com (esa3.hc1455-7.c3s2.iphmx.com [207.54.90.49])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.57
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797219658;
+	b=2OLZcz6UrRSl7d7xvED/V5xk2DOvFCk+vWeNAL6JAbgIEPeSt9w+aoD8v20VC8nxx26x
+	 YSm8ZpIv/RDJIWN8bheCLO2OSBxFCcnYmXOYfxhioHG80V+xfVS/JaSI/Kxxk9y9ysXuu
+	 ZOwnE5v5HddkMsor6NN/FYzhg8FzEhCGKId494F5WDT/EoiAs8+YqJVRhHv6ruAnLBKR1
+	 83OkyVL8OT0NdJNw9RhY5mcUSBOENXJvfoRc9h7oFpe6snOWhUgtXIjaAu9SniXEQqNDL
+	 jSyUrJXgy4Fw1K4oZByMoDs/972uCj2h+s5m1rIAlu5gIOIozlXkg0THsRhuhLQeXFg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797219658;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=an7tKqLxb8YhTeAa+ZWp3fg0A5GmQay4lBJnywwEzS8=;
+	b=fOtgQBCladCxQwrM2izp+bnT8K0RGHM0voBvwecTnaMaAVEjkiwStNfmHaOJ05Gnf+GF
+	 6dFtwbSOLefOiOdjxbXjxQKvm7X7SlrsW3966l61R/rWi4+8rL0wDuKlOZeUOxoyV1U7C
+	 imtd8Dk17XD1K1hSzpkyB3mfUtEYmuwpo0wUpNNsZ0wXIfO+rPq/MzlEIsxYobDhtqDJH
+	 QrfxPkKS9iItApvowVtwXyg8uzhjTpB9OdPgA8GX/9EXpthQR9KZ7Z5wOLId11fjzZpq9
+	 DDk43HCsUYhlraO+3xL9Pk/QeXaRYgIjWgYJvWrEd0o00fyRbL91kIpBJcnjRBJTvFg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=NRm7dxUc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.57
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012057.outbound.protection.outlook.com [52.101.53.57])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ACB5606A327;
-	Mon, 14 Dec 2026 03:19:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ACB5606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8647606A32F;
+	Mon, 14 Dec 2026 03:40:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8647606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=I3NFq3sZ
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1797218381; x=1828754381;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=EfjCI/n4ZgnR93k+V6Rpf9ThMhRLg4SAVazfnfqh1iE=;
-  b=I3NFq3sZSYo067qR+193c3xuBPBwhSNuVJlC4kTxfV777wERgiggio/y
-   0efn2nMbUXdK4blKqASRF5/1T7cP7VpCPt0UDyxeBsJDRwDlTzOm4xZ1A
-   n8w0QCDfV8PT/S02X56OAaUSx3e+6qiNeONg9HX0BO9PewxFRH41PYA2H
-   9HxeOMyCNfjMrRV6I/c8IsSGO+wuwkK+Mihu5P9ncDsoPxpO1BxjA5ZY0
-   pJKpJkdbOpO01HcZofX723KMXo/MYKvB5l45lPcxTABuxF32ZwoPfsJeQ
-   K/DFnLmUK9OAdzsDvIYcKwp4R/1KwkunSNYS9pOoE0s7kf48zvodcIk5J
-   g==;
-X-CSE-ConnectionGUID: /8e3sv9fTIiojGVBCjfJ1w==
-X-CSE-MsgGUID: evKRT6pUTG6apdMAgU8r8Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="265234797"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794841200"; 
-   d="scan'208";a="265234797"
-Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
-  by esa3.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 12:19:34 +0900
-Received: from az2nlsmgm4.fujitsu.com (unknown [10.150.26.204])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id 71BDF1C00086;
-	Mon, 14 Dec 2026 03:19:24 +0000 (UTC)
-Received: from az2uksmom4.o.css.fujitsu.com (unknown [10.151.22.204])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2nlsmgm4.fujitsu.com (Postfix) with ESMTPS id 2A59E1000082;
-	Mon, 14 Dec 2026 03:19:24 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.8.5.68])
-	by az2uksmom4.o.css.fujitsu.com (Postfix) with SMTP id A9A5C40433D;
-	Mon, 14 Dec 2026 03:19:16 +0000 (UTC)
-Date: Mon, 14 Dec 2026 12:19:17 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
-	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
-	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>
-Subject: Re: [PATCH v7 06/11] KVM: arm64: CCA: Destroy RTTs
-Message-ID: <ax9J7bMhlX_y8Mn8@FCCLS0092175.localdomain>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-7-steven.price@arm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=NRm7dxUc
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MDXC7gG0qBFjs7AqdNnO860zqaGDcGTthJJubFsgALgI11KLQct2qRAKGnPGn/EWdfkOb3vwu2XKqiiRBKsbgqMMCxW7eCT44eMShuHc8Xsg5n1v8epfJMAzsbkW9pLpMfEJkAOuC3KlT7DNYGGZ8lLPMKlwtiDLk8An9WpI3coDXnD+Ts9M1Kuu6+1QvkuE8aSz3D9El4FF5o+SnZ4Qpz0/tar2xPyO7kEZG+ENxkgdrUl97qoy2r8lsL3P0oj/KsLWWZtMH7WIcV/J+O3D9GG1YaSFnAukYgnLEELG5crL4N2erOXKyaqjY3G+fSm/6uyANlAMK6Kxl/1PTwhiBw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=an7tKqLxb8YhTeAa+ZWp3fg0A5GmQay4lBJnywwEzS8=;
+ b=BvmvEBCi9mknQTbwCAwIawRcSGew1D7WauNVLQGcJdyQ+qxDkYtMqJhuA1im17/v9gQ322EynvWFrxj6bi7FGOU1xxG3h3UpPJ96D82PGhyU/uVwCggZgxC7LynnM7U/FSVdwjxEL7zPRaaW8PfLwzVnHiFcYFuxZHXuRnc3CojUfKrEmOZTanUt0u9fnO5j+NUP3lTLltcqhgSUXJv4BZ7Y5kK5tYyikBHCxAUUszBaeDMFWfzaa0muQlsQbujCJWQCtY9XrFbmE4ScNp4hfKbs4/C2v1s8IR5vQ0lzkCP+B0gQNEewQQbUi+hzcviVXatwHsbLNHs+5wD4NSk1VQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=an7tKqLxb8YhTeAa+ZWp3fg0A5GmQay4lBJnywwEzS8=;
+ b=NRm7dxUcK4Sq6JGyJQEIaXE2xfKTg8seNsL9aTVCWD7TmkBLUY+gPGK3E2T+lVh/elOgQ3Dos+h1VWBrnevZRKQMbz4AigqP8jHsl+i8ru7WTN9zWL2f7Ms2nevGFHSvlY9uN2xrDnmalGsn7ns7u25nUoOVXh9iILAVagIFpBM=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by CH2PR12MB4200.namprd12.prod.outlook.com
+ (2603:10b6:610:ac::16) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Mon, 14 Dec
+ 2026 03:40:53 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 03:40:52 +0000
+Message-ID: <4f96dcc7-b1d1-4234-bad3-d39ef7e3936b@amd.com>
+Date: Mon, 14 Dec 2026 14:40:40 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 03/18] virt: coco: tsm: Remove the device from lookup
+ before PCI teardown
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Xu Yilun <yilun.xu@linux.intel.com>
+Cc: linux-coco@lists.linux.dev, Alex Williamson <alex@shazbot.org>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
+ Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
+ Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
+ Samuel Ortiz <sameo@rivosinc.com>,
+ Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+ Steven Price <steven.price@arm.com>,
+ Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+ Ashish Kalra <ashish.kalra@amd.com>, Herbert Xu
+ <herbert@gondor.apana.org.au>, Jonathan Cameron
+ <jonathan.cameron@huawei.com>, Tom Lendacky <thomas.lendacky@amd.com>,
+ kvm@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-pci@vger.kernel.org,
+ linux-tegra@vger.kernel.org, patches@lists.linux.dev
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-4-aneesh.kumar@kernel.org>
+ <awztUJSERsGu9P9M@yilunxu-OptiPlex-7050> <yq5a7bhr50j8.fsf@kernel.org>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <yq5a7bhr50j8.fsf@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY5P282CA0192.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:249::18) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -95,127 +119,150 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261210110722.31693-7-steven.price@arm.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|CH2PR12MB4200:EE_
+X-MS-Office365-Filtering-Correlation-Id: a12e326e-a84f-4554-b929-08df59940d79
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|4143699003|11063799006|261021121427099003|261021123027099003|261009223027099003|261022105027099003|18002099003|22082099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	6+glEnCzC5fiX/es47Wdg3wUROSNhsLobbpM+V7TkbFPYyJ13WB18qpK23DN1eHMsq6VxyadeLs3Rm828c2PZ4xrSk/irFeFmDnWYpMZhAQk3KqjLmXe+ZVqyyyPJZ0IrHtjVj896z6g035iF5z3/QFJfPov58LTYoKDiHZ9CetyBho/RTkUp3Xp7id9MeOvDNq10Xnv7Tx+A6m0wzQ/vvJ5dGbpyOY1FgxkK095titvofxWuXQZbf4o6+9sY6xkGz3fPgpydONtDzSHtCKSUBBY1jH7PeIiW6PGOmlkm5rwF/hx4Ja0jrcsWbcdMdN4oUb5QxQ/yqcZZWVHSnrnoJ2YI57WHNQfAUQ4WWW9QnqsehQ57g31kaCHzcgrsk5EvO9rQ3gP3rpgLN6kfMb631Zcb3+3s281RItCXc5AsdxvjZCYMelQeHL9KFeCxyEb2vMGXvyFxCNLDJfhTlb8BmEhXLXnVk7jKTngtnl1BwY1w1Xorsw/2fWICx9GTGaqHBYnowx2KszA2i0YXtrRrgcPgw9lNDcXJpDkDH+eM3dl7Z4fMqC8ZwP1GKCQuY8IfD3pbAzNzffcfDas8YfXlW+gHKsppqVuxHNgS5HVmqKX9I/U3aIxq5lScrgqukF+o4puX/26YnU/TM+arc6KvsY+URm/gK3J03vD7d1GvVw=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(4143699003)(11063799006)(261021121427099003)(261021123027099003)(261009223027099003)(261022105027099003)(18002099003)(22082099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MGpzN3VnOTRiTmJZRk9HWjJJYVFLU3pzSEo2OHlqdml5eFdhUWpFR1R0RmJw?=
+ =?utf-8?B?cjA5cnN0SVl1bVNJYzgyWWV4TnhmcUVNb0ZtZFgxeTVyQzBpSG84bTllcnhE?=
+ =?utf-8?B?ZWtaTHl3WGNMdUpUSEpEc0ZLZGprZ3hKK2lBK0ZNQmVTY043aUhZWVp3NFg2?=
+ =?utf-8?B?bFRqOEtOeGVtblBjNk9LNFFxcUI5M2JHTTd6THpnckVPeFdXeTYvMUFuZTJa?=
+ =?utf-8?B?OFVnRldldVB6L3VMYmJtM3dpQi9LOXgrdXlRclk1U0FzRjN6Tms1UkxzYXBG?=
+ =?utf-8?B?VFg4MDJmSmR3eXRuWkF0VlkyRUtnQUxvZ1Z4Y2p2RXMxK0dLZ1ZjSUxSS0ZR?=
+ =?utf-8?B?SVdiUjlieXJGbjRmZmxPeElJSnY5MWtqRVlyRnQrWkRpa091MlprRlQrRUVo?=
+ =?utf-8?B?ZVhkY0UxNkxHQ3o4UDgvbmpiaXFxekhyZFNVc3VOZUR2c0syeVRmT1RGZUww?=
+ =?utf-8?B?SHJUS2QwaTNUOThMbzU1OGxlRCt1eU9neGl5eThqNEZIWi93TjdSVlhDT2x6?=
+ =?utf-8?B?WFU1Qm9rbXVHQ0NLbEJOVi9FeXhFZDl6bW9nbklQVXMzYWtvcmJuOWZrK3o4?=
+ =?utf-8?B?V1ZWZlFsMERSbTZKcC91aVZtRGx6ck4zUCtFMUdPVmlSVi9vOTJ1ZnBEWm1a?=
+ =?utf-8?B?d3NRSjh1K3ZvVWY0MEFIRzNWdmxOR29ickRKUmZockJveFc4NmlhMURodmcz?=
+ =?utf-8?B?UDVhdmluOEw1V3RYRUhhV05hNFpwOS9VUTg1ZzdlSURiOHcxYksyTk1uVnda?=
+ =?utf-8?B?TGdCVmJsMVduQXEwYzZCeFd5cktTczhncFRTRDhadTFyTldDcWtUUDNqUFhY?=
+ =?utf-8?B?Nys2OUtzZHZrSzUwajQwbFUyRDhlb09LWmdqQVY4RXR3bC9ZOHdsQWNjUmFn?=
+ =?utf-8?B?blBOYzVyd2V0QlJocyt2S2t1eTBGNmVRbjgrRE9tSjNaKytTOERBWnBFMzZQ?=
+ =?utf-8?B?djVxd1VFOHFQRy9wNnhLdkFkNEttYW5qMG9ZQUxKVjNDaHFWb2ZvKzJvNERE?=
+ =?utf-8?B?ajRsWm9HMnhkdzc3cTAxbTZCZWZOZkgvZFhhbWlrY05VZGRWdkVNL1ZDK3pF?=
+ =?utf-8?B?N3lJQXJxYUJnays0YmtxWituOU1TM0N4Mk11WWpSWFhLK3ZuL2RPaURHV3VG?=
+ =?utf-8?B?MkRwY2dTZHlycWVQTmRydmtMTm5mZUdsVmhxV2FFa2NmWkJ0UTlnN0RZa1pa?=
+ =?utf-8?B?SVFMVWxLeGxuR3FzYkI5eWRZRnpSZHVteU9hU2RWZTgwMWVGaUFsVE5jbURu?=
+ =?utf-8?B?YndjaUsvY1ArRjVZQ2xabk5qc2d1SVF5MHl4Y1c2S0gvWlU2S1kzMkRHazkr?=
+ =?utf-8?B?bm4yamhHM3lqU1p6alNjQUhpOFl5ODJvSTlaUWdtb2VhdkJXUTF3elVpdTdh?=
+ =?utf-8?B?aHFJc3FLZ2V4eHBxRjhoSStzQ29HWlJiQjBnb0NES2Yxak1COVlYUWJEM2N3?=
+ =?utf-8?B?Yld5YW5iU2xBZDl0b28xZlZDQWllOFRzMHZySVFVdUhjU3RYNExsLzhmRWQy?=
+ =?utf-8?B?SStGMkhPZitiZWkzUldudTVXREJyNkxIUUZiNGdMYngzYmtLQ0ptQmdmYVIy?=
+ =?utf-8?B?OXlSeGNoMUFnRUJ1VXJYY1g2YW82SHFCZW1XWE5IazhMc2FtZlR0YW9PWHpT?=
+ =?utf-8?B?V092OFBBVGtJS3hHQmhQc1lXMTFITDdwTFV5OTBmcVRobmFhVStyelRDaTJo?=
+ =?utf-8?B?bmxkbVJTa3RnanV0SFdLNlFGajdRQWg2Szl2amQvMWhhcnZXZk9Ld1FNa05W?=
+ =?utf-8?B?bm9aQTViZWYyUG1nbEhCWUF4TnRrTS8vQ1c2UTZJK2lXOG9ZeGpPU1NSQVZ2?=
+ =?utf-8?B?SU84cEljd3pqcklRaUlURlpOQVFvL1NrTnBnUnRhcjQvQit0KzVlMFh4OEYw?=
+ =?utf-8?B?V2dGMndMV25HUWROeGpCRVJHakF1VXAvSEJINStCRUNOcWNoR1dpdGs3alNY?=
+ =?utf-8?B?dkdmbUl4L2ZKeVBFRGVNUzFteXJ3YWh1bGpBc3B4TFBMRnlCZXp3OXNoMmkx?=
+ =?utf-8?B?WWE3ZTBlNmtzQzlRQ1JRenYxYldicWxOaEVWV05NU3RqZkt2bUQxMS9vZS90?=
+ =?utf-8?B?VVpyNWlqVzRURTVYTS9aN0l6WHNnRUlKUWxqSHUrdHNlZ3FXNVd3VUxlM3NG?=
+ =?utf-8?B?bXRoZkpkNmw5U1p2Vm5RaFBwd0g0MThHcmtwaHRiRzA2NDRPbDJYazQ2RE1R?=
+ =?utf-8?B?Z2hTOWRIcFBtdS8zZ2R1TWdkRVhqaDU3R1RXSWpwQ3FqaTFuU3hxc09XVVVo?=
+ =?utf-8?B?SUZxT0xtNC9haVVQb1RVMG5Xakx1S1dPWkxnZ25sRWpQM3ZEN1VJaThjakRr?=
+ =?utf-8?Q?/WQZK8j2BWD5m2VOAu?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a12e326e-a84f-4554-b929-08df59940d79
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 03:40:52.7123
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 2oj0oFHiBiBw36qOIGiLEldIJXuRUSM1MhVX5GxGCEgtK/LVgCNBv0YC7kU2g+N1jL7JZzEa4mYmc6IoktuP2g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4200
 
-Hi Steve,
+On 2/12/26 23:28, Aneesh Kumar K.V wrote:
+> Xu Yilun <yilun.xu@linux.intel.com> writes:
+> 
+>> On Wed, Nov 25, 2026 at 01:41:06PM +0530, Aneesh Kumar K.V (Arm) wrote:
+>>> PCI connect looks up a TSM by ID under pci_tsm_rwsem. Previously,
+>>> pci_tsm_unregister() released that lock after tearing down PCI state
+>>> while the TSM was still in the class lookup. A racing connect could then
+>>> attach a new PCI context that the teardown would never see.
+>>>
+>>> Remove the device from the class lookup before pci_tsm_unregister() that
+>>> destroy their contexts. Drop the device reference only after PCI
+>>> teardown completes.
+>>>
+>>> Reviewed-by: Kevin Tian <kevin.tian@intel.com>
+>>> Cc: Alexey Kardashevskiy <aik@amd.com>
+>>> Cc: Jason Gunthorpe <jgg@ziepe.ca>
+>>> Cc: Lukas Wunner <lukas@wunner.de>
+>>> Cc: linux-coco@lists.linux.dev
+>>> Fixes: 3225f52cde56 ("PCI/TSM: Establish Secure Sessions and Link Encryption")
+>>> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+>>> ---
+>>>   drivers/virt/coco/tsm-core.c | 20 +++++++++++++-------
+>>>   1 file changed, 13 insertions(+), 7 deletions(-)
+>>>
+>>> diff --git a/drivers/virt/coco/tsm-core.c b/drivers/virt/coco/tsm-core.c
+>>> index 3e45b58183e2..863e2f5bb166 100644
+>>> --- a/drivers/virt/coco/tsm-core.c
+>>> +++ b/drivers/virt/coco/tsm-core.c
+>>> @@ -56,8 +56,8 @@ static struct tsm_dev *alloc_tsm_dev(struct device *parent)
+>>>   	return no_free_ptr(tsm_dev);
+>>>   }
+>>>   
+>>> -static struct tsm_dev *tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
+>>> -						 struct pci_tsm_ops *pci_ops)
+>>> +static int tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
+>>> +				     struct pci_tsm_ops *pci_ops)
+>>>   {
+>>>   	int rc;
+>>>   
+>>> @@ -66,13 +66,12 @@ static struct tsm_dev *tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
+>>>   	if (rc) {
+>>>   		dev_err(tsm_dev->dev.parent,
+>>>   			"PCI/TSM registration failure: %d\n", rc);
+>>> -		device_unregister(&tsm_dev->dev);
+>>> -		return ERR_PTR(rc);
+>>> +		return rc;
+>>>   	}
+>>>   
+>>>   	/* Notify TSM userspace that PCI/TSM operations are now possible */
+>>>   	kobject_uevent(&tsm_dev->dev.kobj, KOBJ_CHANGE);
+>>> -	return tsm_dev;
+>>> +	return 0;
+>>>   }
+>>>   
+>>>   struct tsm_dev *tsm_register(struct device *parent, struct pci_tsm_ops *pci_ops)
+>>> @@ -96,14 +95,21 @@ struct tsm_dev *tsm_register(struct device *parent, struct pci_tsm_ops *pci_ops)
+>>>   	if (rc)
+>>>   		return ERR_PTR(rc);
+>>>   
+>>> -	return tsm_register_pci_or_reset(no_free_ptr(tsm_dev), pci_ops);
+>>> +	rc = tsm_register_pci_or_reset(tsm_dev, pci_ops);
+>>> +	if (rc) {
+>>> +		device_del(dev);
+>>> +		return ERR_PTR(rc);
+>>> +	}
+>>> +	return no_free_ptr(tsm_dev);
+>>
+>> These changes don't make functional difference, it is just trying to
+>> use the same function calls as the tsm_unregister(). I still don't
+>> think they are needed:
+>>
+> 
+> OK, I will move the tsm_register() changes to the next patch.
 
-I have some questions on realm_destroy_rtt_level(). I'm still getting
-familiar with this series, so apologies if I've misunderstood anything.
+I'd merge this and the next one. Thanks,
 
-On 12/10 11:07, Steven Price wrote:
-> [...]
-> +static int realm_destroy_rtt_level(struct realm *realm, int level,
-> +				   unsigned long start, unsigned long end)
-> +{
-> +	ssize_t map_size;
-> +	unsigned long next_addr;
-> +
-> +	if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
-> +		return -EINVAL;
-> +
-> +	map_size = kvm_granule_size(level - 1);
-> +	if (WARN_ON(!IS_ALIGNED(start, map_size)))
-> +		return -EINVAL;
-> +
-> +	for (unsigned long addr = start; addr < end; addr = next_addr) {
-> +		phys_addr_t rtt_granule;
-> +		long ret;
-> +		unsigned long align_addr = ALIGN(addr, map_size);
-> +
-> +		next_addr = ALIGN(addr + 1, map_size);
-> +
-> +		if (next_addr > end || align_addr != addr) {
 
-Can either of these conditions ever be true?
+> 
+> -aneesh
 
-The initial call covers the entire IPA space, and both start and end are
-aligned to kvm_granule_size(realm->start_level). Recursive calls also
-cover an entire parent entry, and the top address returned by
-RMI_RTT_DESTROY should preserve the required alignment.
+-- 
+Alexey
 
-Could we check that end is aligned as well as start on entry and drop
-this partial-range handling?
-
-> +			/*
-> +			 * The target range is smaller than what this level
-> +			 * covers, recurse deeper.
-> +			 */
-> +			ret = realm_destroy_rtt_level(realm, level + 1, addr,
-> +						      min(next_addr, end));
-> +			if (ret)
-> +				return ret;
-> +			if (next_addr >= end)
-> +				break;
-> +			continue;
-> +		}
-> +
-> +		ret = realm_rtt_destroy(realm, addr, level,
-> +					&rtt_granule, &next_addr);
-> +		if (ret < 0)
-> +			return ret;
-> +
-> +		switch (RMI_RESULT_STATUS(ret)) {
-> +		case RMI_SUCCESS:
-> +			free_rtt(rtt_granule);
-> +			break;
-> +		case RMI_ERROR_RTT:
-> +			if (next_addr > addr) {
-> +				/* Missing RTT, skip */
-> +				break;
-> +			}
-> +			/*
-> +			 * We destroy the RTT range for the full IPA space,
-> +			 * after everything is unmapped. Also we descend down
-> +			 * only if we cannot destroy a top level RTT. Thus RMM
-> +			 * must be able to walk to the requested level. e.g., a
-> +			 * block mapping exists at L1 or L2.
-> +			 */
-> +			if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
-> +				return -EBUSY;
-
-Can a shared block mapping still be present here?
-kvm_realm_unmap_stage2_all() only unmaps private mappings.
-
-Consider an L2 RTT with an RTTE_MAPPED_NS block entry followed by an
-RTTE_TABLE pointing to an L3 RTT. The table entry keeps the L2 RTT live,
-so we recurse to level 3. When we call RMI_RTT_DESTROY at the IPA of the
-block, the walk finds a block rather than a table at L2.
-
-As I read A5.6.8, RTTE_MAPPED_NS is a live RTTE even though it does
-not keep the containing RTT live. I would therefore expect RMI_ERROR_RTT
-with level 2 and top == addr, causing the WARN_ON() above.
-
-Does it make sense to skip such shared block mappings here and continue
-looking for child RTTs?
-
-Thanks,
-Kohei
-
-> +			if (WARN_ON(level == KVM_PGTABLE_LAST_LEVEL))
-> +				return -EBUSY;
-> +
-> +			/*
-> +			 * The table has active entries in it, recurse deeper
-> +			 * and destroy the RTTs.
-> +			 */
-> +			next_addr = ALIGN(addr + 1, map_size);
-> +			ret = realm_destroy_rtt_level(realm, level + 1, addr,
-> +						      next_addr);
-> +			if (ret)
-> +				return ret;
-> +			/*
-> +			 * Now that the child RTTs are destroyed, retry at this
-> +			 * level.
-> +			 */
-> +			next_addr = addr;
-> +			break;
-> +		default:
-> +			WARN_ON(1);
-> +			return -ENXIO;
-> +		}
-> +	}
-> +
-> +	return 0;
-> +}
