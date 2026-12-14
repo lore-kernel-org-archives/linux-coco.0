@@ -1,49 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.127
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241290;
-	b=1HrIzf+rHHzH1qzN7S4An8eJHkw4y5e5MBGyzBEgReOJzhuvpcBiwkK6RSif2zshu2UE
-	 Cb71XXk+Fs1HOW1SNDl7sGJkQS10p25DVVePbCsr+yNRoAX02PR4nmDrmtQWNXQ+9wJD4
-	 GO5THVFKsfd1ILis060jpr8mH26UO0KeY7+Q887AwCikFFg5T36g8y6Y3q0wnqL34rrXw
-	 jq+Kdp7aREQBP7hql0VJP8nWwOwJljssf/RXpK2l+L6lypmNdr4DMAk1D7BmYnaqiFe8p
-	 JlWKrT5+vqfBqzP09zcpYI4DYOtV0eWi4A0JboMsFuWbMTEf9q0appoA31f+BvOfMnQ==
+	t=1797241754;
+	b=a6aiFXQYdakhqpttSUtYa7JUf+J0T0UqKSwFpY5DcNpb2JKjrUk2mU9/V7UXMfSIGVJ8
+	 2syR/L8s4HobKOkO16j0gZZDq2zGK52PnOG9ucufquGwSGZR2W5Ezkdhc1QTLu3LgqimW
+	 9WsxW0k/MHcTrO3A9cKBglcI6ZA/1teYEP6RwQsvqr/EWJksoUdIrI//CxqdJVzWXEgc+
+	 l0i+wUbAOUOZaK2PoIY/b/uJDIh8q1KrlQbmomdu22UEX0K+ML/wnLaVBDWk09NxJDKs3
+	 A9FvubPwsZ06mD7v1V6x+61AqSzTLYm57KwOhdQgdjVpnZdDUh1tOKhBMin5Y41AQAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241290;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=z8hnaG9oguuacFaZmnGE0h3bOBUIg6HaIRVtIgx7lGg=;
-	b=rC/iSWL2Ym7h0+NUGLZjgitouX+q9PvYuk+nzIadgufKt1rL7gC+DpJn5IRYTcTHnSqJ
-	 zs9d7u6Ees/Sl2HcxN+4MpMFxbaxAgVonZvgs62kVWqAsN5dwWpHFYLmWRO8F9QoR/uYE
-	 MfF59fy0HN5BupUn7XPFQbPbyLB/ZzCxal++gUQsyUBVZ/a920341rODeKEsVzbehBir+
-	 c58CkSDmZXu90RrcV7MU6/2OYwPXI6UO8vIo4Ng+3mmjYZ8QECJBF47PAYpPEFmojN77H
-	 GAF5ChmK8YJYIm8A/dBP5ijEZ16A+s0hUuY+OVbReW95YhfyU0gga2EjrBANo9cttLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241754;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=JFRGa9HAfnr5m0ayuS3rD5fG/KgWso21uzv5t/RVgm8=;
+	b=CGySEA/LeFUjQtw+sNRvgPTAV8Gs7EQM0x91uF7q+xW8C35EzCs8NgjCc+YFyIl2aCR7
+	 SjS2h7zvxjWYf/nlThUIbCCpCFyUuLEp4PyE8Xxf7MQReD1xyMt/XtM/8Lf91sg3D24Ca
+	 skSTLeF2fsdqNYykWAeUrH8Ib6B0pOSHHlKuG1GXBRBhy0JGcTzM12/Gknro7Tkl9NIBs
+	 MqC4QAOxrvY7qtOgBwOYoASXYcUZlB81IYiRAJKWdbxRTi+WuJ0p7iqpMZ3JUB37ZWAY2
+	 LY1Tc67wI9bfGe+3A/FAQCLynb6Bc0NXGZeZ8fNkgqUtJ4xZn+1MoZEuz0bFLL8Jt/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GsE8DJw3;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A5FB7606A329;
-	Mon, 14 Dec 2026 09:41:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5FB7606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ku+eur9K;
+	arc=none smtp.remote-ip=95.215.58.127
+Received: from mta1.migadu.com (out-127.mta1.migadu.com [95.215.58.127])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A11E606A31D
+	for <linux-coco@lists.linux.dev>; Mon, 14 Dec 2026 09:49:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A11E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GsE8DJw3
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 40EB1143D;
-	Mon, 14 Dec 2026 01:41:26 -0800 (PST)
-Received: from [10.57.35.112] (unknown [10.57.35.112])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3A9433F632;
-	Mon, 14 Dec 2026 01:41:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797241288; bh=JHW/qelRhMLQV0UI2HKl9lYFexmhqg7bulaxH2XsN/0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=GsE8DJw39tjbEZolPjJUBzlTpZZzw+Q28Cg/uB7ucer0eMYq/Bh3te36DPuEkwB/m
-	 DaodedM/k5I0Yd/K1PQUsloKskNXqSFi0FIlfHS0Yl6EOeMsMmNH4poSl9C7eVTByo
-	 YIcWmj+DE2lD5wQEdbZhfQ3CmLch3Lkl7G47LWbk=
-Message-ID: <e3d3b053-9136-43e6-b89b-eb6b4a27af2d@arm.com>
-Date: Mon, 14 Dec 2026 09:41:23 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ku+eur9K
+X-Envelope-To: linux-coco@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=KdHLfKLKVJG7435xTSV/ntfNzby2X1pruIt4kFVy4B0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797241751; v=1; x=1797846551;
+ b=ku+eur9K9zoYWQVNDsEfrXghQnZM8Ziw+xQpABnWw0ybKRaSKJ5jb1WrZcGLa0GMjSxjoaiB
+ OE5x9tP0eQ04V8ChbsKCRpKa7i2p4hkc1oAJOqgXXvT8oC9FkaYjfmDLmKesYqvnOh1+vXDJ1rK
+ glW3FznhhT29Nlx1GPqplnmM=
+X-Envelope-To: linux-coco@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 222c2e252719806d;
+	Mon, 14 Dec 2026 09:49:11 +0000
+X-Mizu-Trace-ID: 222c2e252719806d
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c00d7ac49dso9306e87.1
+        for <linux-coco@lists.linux.dev>; Mon, 14 Dec 2026 01:49:10 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE7x71QZiM+WvFSI9uUAUEEQYXeD4K+3Folt48lpJaj0d3Qnb/YrHjlFZpNsPAmVFhRKp8TAYtKky83@lists.linux.dev
+X-Gm-Message-State: AB4q+uGLg37dqDcGodC2bK9ZEyXkIWe+/FHzt5p33R1hct/GD41ltZgd
+	cJvquF6v5M5Ih+sh/pRzfWQgb4prCbM0ZTsrv07ahg3Dxbi41NYbEANMioFoM0y5X4mxkf8JJiR
+	QUFLLKTyR8oc855RjdgLiljs8DEtincEgw8ri3LMC
+X-Received: by 2002:a05:6512:1389:b0:5c3:8554:def7 with SMTP id
+ 2adb3069b0e04-5c5133766efmr111750e87.23.1797241749515; Mon, 14 Dec 2026
+ 01:49:09 -0800 (PST)
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -53,89 +66,67 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
- memory
-Content-Language: en-GB
-To: Fuad Tabba <fuad.tabba@linux.dev>, Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-coco@lists.linux.dev, Catalin Marinas <catalin.marinas@arm.com>,
- Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>,
- Oliver Upton <oliver.upton@linux.dev>, James Morse <james.morse@arm.com>,
- Zenghui Yu <yuzenghui@huawei.com>, Joey Gouly <joey.gouly@arm.com>,
- Alexandru Elisei <alexandru.elisei@arm.com>,
- Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>,
- Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-11-steven.price@arm.com>
- <20261214083757.3352502-1-fuad.tabba@linux.dev>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <20261214083757.3352502-1-fuad.tabba@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261210110722.31693-1-steven.price@arm.com> <20261210110722.31693-11-steven.price@arm.com>
+ <20261214083757.3352502-1-fuad.tabba@linux.dev> <e3d3b053-9136-43e6-b89b-eb6b4a27af2d@arm.com>
+In-Reply-To: <e3d3b053-9136-43e6-b89b-eb6b4a27af2d@arm.com>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Mon, 14 Dec 2026 09:48:33 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTwEQX9yoR6Y8-pzxWaab-c+BzsTDFVrFPMt8tAWSfxe2Q@mail.gmail.com>
+X-Gm-Features: Aa3M54oRB2ASQ3M2Ilg2_FZdSJOpdBNn50jHLf50EHlWzl9a12GrWBYjgYpJV8o
+Message-ID: <CA+EHjTwEQX9yoR6Y8-pzxWaab-c+BzsTDFVrFPMt8tAWSfxe2Q@mail.gmail.com>
+Subject: Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of memory
+To: Suzuki K Poulose <suzuki.poulose@arm.com>
+Cc: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-coco@lists.linux.dev, Catalin Marinas <catalin.marinas@arm.com>, 
+	Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, Oliver Upton <oliver.upton@linux.dev>, 
+	James Morse <james.morse@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei <alexandru.elisei@arm.com>, 
+	Christoffer Dall <christoffer.dall@arm.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
+	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
+	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Kohei Enju <enju.kohei@fujitsu.com>, 
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Fuad
+On Mon, 14 Dec 2026 at 09:41, Suzuki K Poulose <suzuki.poulose@arm.com> wrote:
+>
+> Hi Fuad
+>
+> On 14/12/2026 08:37, Fuad Tabba wrote:
+> > Hi Steven,
+> >
+> > On Thu, 10 Dec 2026 11:07:20 +0000, Steven Price <steven.price@arm.com> wrote:
+> > [...]
+> >> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+> > [...]
+> >> +static int realm_map_unprotected(struct kvm *kvm,
+> >> +                             unsigned long ipa,
+> >> +                             kvm_pfn_t pfn,
+> >> +                             unsigned long size,
+> >> +                             enum kvm_pgtable_prot prot,
+> >> +                             struct kvm_mmu_memory_cache *memcache,
+> >> +                             phys_addr_t *mapped_top)
+> > [...]
+> >> +    if (prot & KVM_PGTABLE_PROT_R)
+> >> +            flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_S2AP_MASK, RMI_S2AP_DIRECT_READ);
+> >> +    if (prot & KVM_PGTABLE_PROT_W)
+> >> +            flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_S2AP_MASK, RMI_S2AP_DIRECT_WRITE);
+> >
+> > RMI_S2AP_DIRECT_READ is BIT(1) and RMI_S2AP_DIRECT_WRITE is BIT(0) in
+> > include/linux/arm-smccc-rmi.h, while in S2AP direct encoding 0b01 is
+> > read-only and 0b10 is write-only. When prot has KVM_PGTABLE_PROT_R
+> > without KVM_PGTABLE_PROT_W (for example on empty_zero_page or a
+> > PROT_READ VMA in a writable memslot), realm_map_unprotected() would map
+> > that memory write-only. Swap those definitions in arm-smccc-rmi.h.
+>
+> The flags is an input parameter for the RMM. The RMM builds the
+> attributes for the S2 PTE from the flags KVM passes. i.e., flags
+> is not directly embedded in the PTE.
 
-On 14/12/2026 08:37, Fuad Tabba wrote:
-> Hi Steven,
-> 
-> On Thu, 10 Dec 2026 11:07:20 +0000, Steven Price <steven.price@arm.com> wrote:
-> [...]
->> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
-> [...]
->> +static int realm_map_unprotected(struct kvm *kvm,
->> +				 unsigned long ipa,
->> +				 kvm_pfn_t pfn,
->> +				 unsigned long size,
->> +				 enum kvm_pgtable_prot prot,
->> +				 struct kvm_mmu_memory_cache *memcache,
->> +				 phys_addr_t *mapped_top)
-> [...]
->> +	if (prot & KVM_PGTABLE_PROT_R)
->> +		flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_S2AP_MASK, RMI_S2AP_DIRECT_READ);
->> +	if (prot & KVM_PGTABLE_PROT_W)
->> +		flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_S2AP_MASK, RMI_S2AP_DIRECT_WRITE);
-> 
-> RMI_S2AP_DIRECT_READ is BIT(1) and RMI_S2AP_DIRECT_WRITE is BIT(0) in
-> include/linux/arm-smccc-rmi.h, while in S2AP direct encoding 0b01 is
-> read-only and 0b10 is write-only. When prot has KVM_PGTABLE_PROT_R
-> without KVM_PGTABLE_PROT_W (for example on empty_zero_page or a
-> PROT_READ VMA in a writable memslot), realm_map_unprotected() would map
-> that memory write-only. Swap those definitions in arm-smccc-rmi.h.
+I see, thanks. Clearly I need to read up on the RMM :)
 
-The flags is an input parameter for the RMM. The RMM builds the 
-attributes for the S2 PTE from the flags KVM passes. i.e., flags
-is not directly embedded in the PTE.
-
-FWIW: This is how tf-RMM deals with it in build_unprot_map_attrs() in
-runtime/rmi/rtt_map.c:
-
-
-                 /* Upper s2ap bits in the flags field are SBZ. */
-                 if ((s2ap & ~defined) != 0UL) {
-                         return RMI_ERROR_INPUT;
-                 }
-                 if ((s2ap & MASK(RMI_S2AP_DIRECT_READ)) != 0UL) {
-                         attrs |= INPLACE(S2TTE_PERM_R, 1UL);
-                 }
-                 if ((s2ap & MASK(RMI_S2AP_DIRECT_WRITE)) != 0UL) {
-                         attrs |= INPLACE(S2TTE_PERM_W, 1UL);
-                 }
-
-Cheers
-Suzuki
-
-
-> 
-> Cheers,
-> /fuad
-> 
-
+Cheers,
+/fuad
