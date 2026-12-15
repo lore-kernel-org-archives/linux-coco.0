@@ -1,100 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349376;
-	b=TKwow9Rphsmba8maxNEMqSUPgL+CTX/k9Cbj68BtXn3/LoTEGh/q7wSCz2rU7cZr0TET
-	 37vdrS6KpiJT4HNiwl/XShtoZxPnu86gwF9UOEOmcz3fy4xy2lAMhoYKbLHs3Oo3Un/zb
-	 QG0FW57QAT2Vwizvy92LQbqgVk0yuJMG/93AZ2xGcjxnEDXuMQBiHzeD7j21CBKehWXXm
-	 ArnRRzfb5ViHUcKixpxdNLSt73K94Gx731Di1O7Lk8fGulNHObV43tfBVUVrrC+PdDoy1
-	 jsVb/SldN5Pu+aP+5xHQ6RxDr0twU+S6Yg8UEk7pCcz1iQzyzTiQZEZqxNSmV0a1H8Q==
+	t=1797351746;
+	b=dJG5zThF+QnHizD9K8AyG1JwmYXxzoflfrQgQ648G9IAdKspAxa77GauyR7FAXOErGod
+	 HCP2Qk2z1e4OYTqAgLU1a7twrJC6QNjQU+9H2MYlpB7XRDBazXUwUzKodhnbyOpgiz9j8
+	 IajpELkd0ybZAi5lO0xUZ0TtBia935Jk75A5SK2/kePlaKioDbK0rbDcFBq8kklDoGSop
+	 Vmn5WTtvUbzXZ5RE5vjkG5hZ7dqLzv89Pwu7dGWBm/Bmmb0mvYbd+VJaCEJjdt0WPF0ex
+	 3XLLgV8jxZDpz9aREZbEtyul1fzYzvpfFmUVItwFKgDUO/LZ4fhD3Av7F8dbZIEn8/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351746;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=HRVDa6Tf/490oQGiRk8A4rr/4U6qpv7oQu5EtYdO8Nw=;
-	b=Afz23YDov6uDcqYF/gg+zEzjUAqp4hTGzXVC3D6gx90+wYy7o23NW06g2/wq/nAFBrOe
-	 quh9SaS3FUYkfeHhAsKLH5QizftCLw3kbktm9xy9atqKBGJKd34YB0QK7x1D0VwTk1PNG
-	 mAdEJXccPP5akio8TMAuoqPoqMm7YD26q9xTlereV64S7lIr7iP2Vv91lUjqz9jzDEwiO
-	 fS1JMChm5OG0fyWgNUNxk45O+eNFyvWmvBns+9kuzEsUj0HsGF5yWhwVfcU/8b7x+5+ke
-	 FqSpweTEvapuRthTtTZac2CTW5/2n25/D7QP9pdvMknXFmyrr6Mk1VZvXhs3saWSmcg==
+	bh=TE5bSchntGnw4A1de66U7uk96F2XGPLRD54f1wiJX8E=;
+	b=aS4164P8tH6Dh0cu8q0aq3ovB+XNGqtk414aFK2aW+E1M2leFzm87RR+mQ6950CEYUpM
+	 dRy1NVQVNxM8EbxTCAQJbxZrPhF+cFO7NbZvy2QEfs+0/FeQBFKzAtBDMch4jNAsaU9tK
+	 NRCFt7lUIKdDExVvQRbMqspP36dNZ8hbNMcDyoad048Wa1P930nFHWPabJYbvn1+9NE3T
+	 uXlGomBgBAH92r2FyGrX2HNTzjHTSVvegLVKmzjYYKlMehGmsrR8MIMdxQ4PIfaRQxYZU
+	 fGnJLSkuIkc1OMTv40N3sqvmM9s/To+3jQ5Tnlw3c1TYP+lRHzT4UdPrpHz4huQysKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eYhQgtPY;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X5yQUfk5;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF44B606A31F
-	for <linux-coco@lists.linux.dev>; Tue, 15 Dec 2026 15:42:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF44B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89907606A31D
+	for <linux-coco@lists.linux.dev>; Tue, 15 Dec 2026 16:22:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89907606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eYhQgtPY
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X5yQUfk5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797349376; x=1828885376;
+  t=1797351746; x=1828887746;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=HRVDa6Tf/490oQGiRk8A4rr/4U6qpv7oQu5EtYdO8Nw=;
-  b=eYhQgtPY97bYfNvto2KsSVTQlHyTaF8w1kcJ2P5KkOI1chcnap3ZiGt5
-   NIbQxCZLqNVn7FTpXBBFOq7vxnMRuneGwOPatQqfqetfcpkHDSyJ2QWpl
-   ujQAFUX6UD7zqe1AIhYYv673e4i0vB9aE+fVI9UxDsa1vq2w0RhCNrdfd
-   bjHZQ8Ezd534CwBdR+bcDS34bixnJfqRgP34ssSSVgEtCTrjUzOIo/jnf
-   3C+mC2fDaVbDDbvACUKxJiY4U8XLH5Aisrpq+jT6l473pxmbkNrgXQB6o
-   5uWAuyVYHhaboEPyym1igxHjGoG86p541y9YjYPf+AIU8jkLm08WndTq+
+  bh=TE5bSchntGnw4A1de66U7uk96F2XGPLRD54f1wiJX8E=;
+  b=X5yQUfk52bzzRMjSKl82UD/4SUfpC6dFtnjmj2nlmnpP4OdvLOE/NsXh
+   ODeNW3yJFCEgsEeBBXhpks0aTFCYhm1YAKZUk1/UKOAoM20T/co7e74xx
+   Ezcr+RLLmG5ew9D1+pXIFA5WJlaINEI6Lys7413piq5KBBcwo74wzS8wq
+   ihxJSbiZ+NagWNo4YwY2sNwmmhm9ALeoM38wxFiL2zWNcXIRE+a4lyI0i
+   MpKqYbt6SbawG4GtJngvgbuaQiMUEZ4M7TxedJuUnHps8MrDv1s5yhZuD
+   DEExR7CnxExZXf8zocQfEh7q1DKYANc/x3fDfl116jAXRSHWi6wxkJKKv
    Q==;
-X-CSE-ConnectionGUID: HumATTMcS1uBLMmaefu9aQ==
-X-CSE-MsgGUID: zTA5pwdhRbqZ0FtFK58HvQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6361702"
+X-CSE-ConnectionGUID: 7LqYBrUeRzW5faj94eSC2A==
+X-CSE-MsgGUID: ZSbuW745SrqMzK/z9tohTQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6305726"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6361702"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 07:42:56 -0800
-X-CSE-ConnectionGUID: Z4IQ2MV+RP+ZlNV52iGEeQ==
-X-CSE-MsgGUID: pPPb2NfxTs+ZbLOAS/xrFg==
+   d="scan'208";a="6305726"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 08:22:25 -0800
+X-CSE-ConnectionGUID: 00G7wZQUS9qUK0swVWF7BA==
+X-CSE-MsgGUID: rI5PKuKzQbm/n3B7iz/d2w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17713925"
+   d="scan'208";a="17540509"
 Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by fmviesa010.fm.intel.com with ESMTP; 15 Dec 2026 07:42:50 -0800
-Date: Tue, 15 Dec 2026 23:30:04 +0800
+  by fmviesa006.fm.intel.com with ESMTP; 15 Dec 2026 08:22:20 -0800
+Date: Wed, 16 Dec 2026 00:09:34 +0800
 From: Xu Yilun <yilun.xu@linux.intel.com>
-To: Peter Fang <peter.fang@intel.com>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>,
+To: Chao Gao <chao.gao@intel.com>
+Cc: Xiaoyao Li <xiaoyao.li@intel.com>, x86@kernel.org,
+	linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
 	Kiryl Shutsemau <kas@kernel.org>,
 	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org,
-	linux-coco@lists.linux.dev, kvm@vger.kernel.org,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Tony Lindgren <tony.lindgren@linux.intel.com>,
-	Chao Gao <chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>,
-	Binbin Wu <binbin.wu@linux.intel.com>,
-	Sohil Mehta <sohil.mehta@intel.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Kishen Maloor <kishen.maloor@intel.com>,
-	Nikolay Borisov <nik.borisov@suse.com>,
-	Elena Reshetova <elena.reshetova@intel.com>
-Subject: Re: [PATCH v3 4/8] KVM: TDX: Add KVM_TDX_GET_QUOTE sub-ioctl for
- quoting
-Message-ID: <ayFc/OumW0wJz8Nw@yilunxu-OptiPlex-7050>
-References: <20261204182022.324230-1-peter.fang@intel.com>
- <20261204182022.324230-5-peter.fang@intel.com>
- <axfDVTbGgIyrU4+x@yilunxu-OptiPlex-7050>
- <axiqY_n8T2XdsADs@intel.com>
- <axrSn1pj5mbjEy44@yilunxu-OptiPlex-7050>
- <axttgROKUMxHzECu@intel.com>
- <ax+jJAe6pQ5I8zpJ@yilunxu-OptiPlex-7050>
- <ayB88djf7jh5hnp8@intel.com>
- <ayEGJ8aFRxekTJ3h@yilunxu-OptiPlex-7050>
- <ayEVSVnKtGDX15un@intel.com>
+	Dave Hansen <dave.hansen@linux.intel.com>, dave.hansen@intel.com,
+	kvm@vger.kernel.org, yilun.xu@intel.com, sohil.mehta@intel.com,
+	adrian.hunter@intel.com, kishen.maloor@intel.com,
+	tony.lindgren@linux.intel.com, peter.fang@intel.com,
+	baolu.lu@linux.intel.com, zhenzhong.duan@intel.com,
+	artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
+Subject: Re: [PATCH v6 1/6] x86/virt/tdx: Move TDH.SYS.CONFIG operations into
+ a wrapper
+Message-ID: <ayFmPp4EQT5jaYGf@yilunxu-OptiPlex-7050>
+References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
+ <20261202-tdx-module-ext-v6-1-f6d8510fe498@linux.intel.com>
+ <698e7497-e265-4350-8a10-f4b3332a1e01@intel.com>
+ <axuITDpLtPEF4qTV@yilunxu-OptiPlex-7050>
+ <6e58b379-5edb-40b4-8935-45c885bfa473@intel.com>
+ <ayCu6u5YJCwVhtlP@intel.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -106,68 +94,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayEVSVnKtGDX15un@intel.com>
+In-Reply-To: <ayCu6u5YJCwVhtlP@intel.com>
 
-On Tue, Dec 15, 2026 at 02:31:49AM -0800, Peter Fang wrote:
-> On Tue, Dec 15, 2026 at 05:19:35PM +0800, Xu Yilun wrote:
-> > > > 
-> > > > No, I'm not suggesting any TDX module change right now. I'm just asking
-> > > > the possibility of removing the session_id IDA management to reduce LOC,
-> > > > e.g.:
-> > > > 
-> > > > 	/* Explain why use hkid for session_id arg, if feasible */
-> > > > 	ret = tdx_quote_generate(&kvm_tdx->td, kvm_tdx->hkid, virt_to_page(report),
-> > > > 				 gq.report_size, quote_pages, gq.quote_buf_size,
-> > > > 				 &quote_size, &cmd->hw_error);
-> > > 
-> > > Oh I see. So how do you propose we map kvm_tdx->hkid to
-> > > [0, NUM_SESSIONS - 1]? The module doesn't always provide as many
-> > > sessions as the total number of available hkids. There can be more hkids
-> > > than the number of CPUs (the oversubscription case).
-> > 
-> > But from your description, we are not expected to play well with
-> > oversubscription, is it?
-> > 
-> > And from your latest reply:
-> > 
-> >  1. TDX supported sessions < num_pcpu		=> -EIO
-> >  2. TDX supported sessions == num_pcpu < num_vm	=> -EBUSY
-> > 
-> > Do we really have to make so many policies? I actually don't think
-> > userspace can understand what they mean. Can't it just be simple:
-> > 
-> >    TDX supported sessions < num_vm		=> failure
+On Tue, Dec 15, 2026 at 11:07:22AM +0800, Chao Gao wrote:
+> On Tue, Dec 15, 2026 at 10:08:51AM +0800, Xiaoyao Li wrote:
+> >On 12/11/2026 1:21 PM, Xu Yilun wrote:
+> >> On Thu, Dec 10, 2026 at 06:27:48PM +0800, Xiaoyao Li wrote:
+> >>> On 12/2/2026 12:43 PM, Xu Yilun wrote:
+> >>>> A follow-up case comes as the TDX architecture has introduced a new
+> >>>> variant of TDH.SYS.CONFIG by adding a new leaf version for it.
+> >>>
+> >>>> The host
+> >>>> must select the version to call based on what new features are supported
+> >>>> by the loaded TDX module.
+> >>>
+> >>> I think this statement is incorrect. The leaf version is selected based on what
+> >>> features the kernel wants to enable not what new features are supported by the
+> >>> TDX module.
+> >>
+> >> This is a heads up for future changes, so I want to be concise here. Let
+> >> the next patch discuss the details.
+> >>
+> >> Maybe the 'must' confuses people? Let me delete it:
+> >>
+> >>   The host selects the version to call based on what new features are
+> >>   supported by the loaded TDX module.
+> >
+> >If you want to be concise. I think it needs to be something like:
+> >
+> >  The host selects the version to call based on the new features it wants
+> >  to enable and whether they are supported by the loaded TDX module.
 > 
-> Hmm... I was under the impression that oversubscription cases don't have
-> to work well, but should not just fall over. But maybe this can be
-> improved later and I can just keep it simple.
+> How about:
 > 
-> But even if we go with "TDX supported sessions < num_vm => failure", how
-> would we map kvm_tdx->hkid to session ID?
+>   Selecting the version will add another branch, like the DPAMT one.
+> 
+> How the kernel decides which version to use doesn't matter in _this_
+> patch. What matters is that there will be a new branch, which hurts
+> readability if it is also open-coded.
 
-I can think of something like:
-
-int tdx_quote_generate(struct tdx_td *td, int hkid, ...)
-{
-	u16 session_id = hkid - tdx_guest_keyid_start;
-
-	...
-}
-
-mm.. this is far from good. If you don't like it let's put aside this
-HKID based approach, unless someone feels bad that KVM has to understand
-the quote session.
+Yeah, agreed.
 
 > 
-> > 
-> > > 
-> > > > 
-> > > > > But there is no hard security
-> > > > > requirement for a TD to only get one quote at a time (even though it's a
-> > > > > common design choice).
-> > > > 
-> > > > The kernel doesn't have to retain the same flexibility as the module
-> > > > provides. If per-TD quoting is what we want and the fw ABI doesn't stop
-> > > > us from doing that , we can implement our code that way, is it?
-> > > 
-> > > Same question as above.
+> Even just dropping "The host must ..." looks fine to me.
+
+No, Imperative mode would sound like we select versions in this patch.
+
+My version:
+
+ A follow-up case comes as the TDX architecture has introduced a new
+ variant of TDH.SYS.CONFIG by adding a new leaf version for it. Selecting
+ the version will add another branch, similar to how DPAMT is handled.
