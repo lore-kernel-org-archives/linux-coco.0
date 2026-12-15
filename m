@@ -1,102 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366735;
-	b=C6hK8fr02hudB7PA5OMGM+ciIdlgSFpQihYYPd4ejY9c+Rg6QoRzxEzg/Ln5+zCQWGIk
-	 xa6N24N56ai76oaFWdQ0Bs0+KqBEjK+QTzbpEvHz+4TLzfn32Zk7ZSxe75hFNDFMe8znI
-	 mU1j6LYB4pTjwTQjUPP5yopIO+kdNllPl6jUPAPvcB1dwO1Fg6dQizqtZjkW0pwvB0Uky
-	 bYqM71LIsiAbDpC4RsypY/qGblCacFgsXk/QdYs3jKjGFI29uY1ixs6RVdhn7WzlbS41e
-	 WUqZ+VSee0MrF1WnOgsXgxj3rWMj3To6Y6lRBfXk8j5mTFULfP3xWPJV/6M5aWnjdQw==
+	t=1797371033;
+	b=p0J+CbfOCnNenvu2A0pc1kgtGzKPbVnXWwLA1ByWnOFM1sIjZCfmQB5p+InSZWvxN1LP
+	 k2/q1yEXX4TY1cxu+o3nP6u0f/toxi+wJdjPtlx8IBUnuJHfuVI02sndN3WbUDwx+aKt1
+	 OvKEok/KHyX1gVWU4bCpeIbOnuid7c9NrTOavAzjKF1lBo6Kh0VVnvQhroQPcQtN5U5Eu
+	 p0TIZulH4pgPraw91hkWMkV3V53Y0BGdY1FQ3ZWWabIq+ZVPrCXlsrws2b95J8NdePHlS
+	 3K0DIUb3hW4sMJXr4HakHE+GWVfaQisU9f1ReYMauWgcaaMNDDamOtJFisjue1jXvag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366735;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=FLiwwRAGeLgou09Ik9+FS62N03xj5RzTnVjSU/8L0iM=;
-	b=DRkoPSGD8ijiIHk/CN3xsZWA9KWFFTEi87pHgAHa8Ysdl6BB6tHI+DMrbnO7adgJzq+F
-	 6Zf4M6SIFnzu76YuKnFpbRUEFyQbk2ApIfFtQV4R8DKJL/So3TRcM1wsVQwkfyMGsiEFp
-	 yYunllF13a/+jgSLtaA0q/M4QL6Z6opC0RuGYl84hSj1DQm5pYrf8EPI84+2on+lBrRkU
-	 oUfOIRBy8C3MtTkRiKFDKErjVfiAUjr+9euBBOGdgXT3fU3Z/0e4oxmPHOknfl2B2H7CX
-	 tjL04W1/T4RApWTsokXRJG0K3EtZ6q9ZMIF9wc6o/gVZqYb0d5fm7WORug1gOf4kyDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797371033;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=G2YIxl464PIDDYPjDMor1fzJYcELCQzOx0IYuMHdSYA=;
+	b=5O0DnSw+zDGjDf0NVxTPw4IJB/zyRq8HmytqRgGKEXTP8Wl++WpORo6h7g6dRiA7vH4x
+	 oEUM0BPHp7LFcrdeMoA64558dHBwBqnCWoJZRNldfXTUjWODbofyzGez0E9YLYTTMECzi
+	 nkQPYC3qUJcsHBYnaviohpCg+yCeExZtHD+/W4GYKbrSeGrcK4nyQ/pD/ULVkuacDiK1C
+	 mHi5ajfZbXAbmFWDgXQczkXLky68ImqdHLv5jHruIDA71cgM9dmlA6U0PRm1aJHw86Td+
+	 IRDacZ3FYnoIyD2nHWXO1B70wn8uVhys7PEd9e0SnvxHw72Ko3XJ9YtZGm226jMjXmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=o8oy+BMT;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fifTbgEq;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4286606A324
-	for <linux-coco@lists.linux.dev>; Tue, 15 Dec 2026 20:32:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4286606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB97D606A31D;
+	Tue, 15 Dec 2026 21:43:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB97D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=o8oy+BMT
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so9987165e9.0
-        for <linux-coco@lists.linux.dev>; Tue, 15 Dec 2026 12:32:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1797366733; x=1797971533; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FLiwwRAGeLgou09Ik9+FS62N03xj5RzTnVjSU/8L0iM=;
-        b=o8oy+BMTcQQSZImF2Cuz6ic+9Qp2ELHed9GTvKGPHMJE7fzyYFeyKayTZMrSjLhoSa
-         2oUARwscVNIoK5//IPAgghMihMJ7Gs9PqtzQxfmn5PtwrulqZmctYGBILHQt9pStcRRq
-         mwhG2giXJqWH2mRMxe86MGXJTzYtEy6m6RfmQyUhK43BwWOVO3cFXFaHoNKvVmmd8/m7
-         PYbdpqvdG5uWyCcVqNm4CclbHciRgH+67AJla6m9OzhqwdUa7hchNB5Zre20PG3d2NNr
-         ZLyntO37X6Y/2tP/Ui8l+33waKKocUH13sw/RiH6TGhDJSFWbhysmIONfKNBPVxf3F0g
-         iSVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797366733; x=1797971533;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FLiwwRAGeLgou09Ik9+FS62N03xj5RzTnVjSU/8L0iM=;
-        b=tvi1sEjoJprRkD52FlfPPn7V8uWgq7GOQ6JmJ5IwjLrdDcx7t+eojtVQ6W5bRU2wGO
-         +rRErvi1d3aFvcDDOiNQSA5ENyNXLcezVEN5NMwW6NbUnWySqHf7fpNGtx5PwdV+bfWJ
-         uwH8pcDOOf+RypAD9RvYsQeJab1dV3Xyizaft93eF2Xd2KD6NHmvwz6ioWlcL/+1htSc
-         Uamkqk/cPF/h3mFfZ04ApUtX2tY9NHqPeWT6JSn78b1aNvfm2JqDR9539Ee90xsJMQGN
-         gBj1d3gcg3RyOvx+VGC4u3uksDkuVhhBACIBY+dhVjDttmHMdYL20ocowlrgKaIoGRGD
-         jKOA==
-X-Gm-Message-State: AB4q+uHR2gGyUQfHO4OFkvvAnChYc37WNb1bfJ9vhHBqNLya9rs1DEWV
-	haKwYCMWXq/1NlTQtmBVAYobHK1UPVwMtsoSxdxDXerTjYWz17/sldTXVLeqJd9oPW4=
-X-Gm-Gg: AZFdTZd/JhoEnXGXncM57l7hf8cRdfgpsM1YiRFZESLW3YIGTT6/qpk4lJDjlN1Pmy7
-	imMyygeGPl7OLyHuV629p81yWCV6/oI6McshSgMxN1zPVa56xbKa+o3w4nL0XvvR5wAOnbE7vXh
-	2FXJ7GFMLlLn0xpIA5YlI+8c0tXOfGZqwaNiX7ZCwszB48/3oovYfutpNcTaeOZvRTP7jBrliv7
-	yGSEdi8EjNdvDZahtcTbXpxcOyWASXyIDeYOHXt6o1y8D1qQS8JLX+SXOguAW4eVxA7CFGZqs4H
-	ttTc29H2nXhUKkPT6Yml+Ruj+RZ/erMlrtRej36pNrkCKhE4H2yE1963NksT1SxsYUB9ViA362k
-	U/JvPAcoQWds5hH6ngH0lBZ+SFkC1rLSH3pFT65e6rhEK+Q+PBS7lghaeyImrmME2cmJJaQj7wl
-	cwHRHbW1T8bj0cGvfdQlOS1ndF/a7OwIlYBH2DxYYJ88Ziq1xsaCWOFOOb/DLX+gl6WoTmN+Lp0
-	A0iNwXQ5Ps9QgeC35UJkaF4uMII1fWURmQ1FHrWoZ6JcuRWUokFg06KQkxpSy9e+qt4vzpJ69sm
-	kr8+WPrtaQubThaJ+3IJaVkHytv5Gl6GcCqM1A==
-X-Received: by 2002:a05:600c:64c7:b0:4bb:8711:fcb9 with SMTP id 5b1f17b1804b1-4bd936c779fmr2633105e9.33.1797366732489;
-        Tue, 15 Dec 2026 12:32:12 -0800 (PST)
-Received: from localhost ([208.127.45.13])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb8a17sm65326875e9.5.2026.12.15.12.32.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 12:32:12 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:32:07 +0100
-From: Jiri Pirko <jiri@resnulli.us>
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fifTbgEq
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id EB7AE40E021D;
+	Tue, 15 Dec 2026 21:43:49 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id bPr_Qg5zY02i; Tue, 15 Dec 2026 21:43:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797371026; bh=G2YIxl464PIDDYPjDMor1fzJYcELCQzOx0IYuMHdSYA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=fifTbgEqaeAVyOyfFpOPMC5YVsbi82SIYvPb0TGy0104Ngq64ON87BkvzB+guNF89
+	 mA9u4Ntdf+UIvlOPMihk4bInCmeEK8R/vevB1txBWKx/TRLul4pfJISkGdRnvBsKRM
+	 IP5aviZ5R03J58NpiCTdRD/qQEUK0z54xg4QHg+Cna/w86ukuX1XHWYIrG/xKQuAxx
+	 oEkjQi7JfKNUcmbYALQv/f8OB/qRdHmUYX0Y+X4+i7DSLSk4+apVDaMTECAc9xYYmq
+	 HKJ83jaCu3W3+noOQuvwszag/PargdL8LrYMNfbvlEtivS9wasVsswDEHzcFo/4u7Y
+	 RuseWl/lpaYNO+A5lK5/09YlHdb6kP5r9pXjRO00gkvehEone3jhye9BAKoqHgpOu1
+	 mSC3HMasj1NzTp5MXiyTYB+GYKAFmwGdP7RxLLc6CLB+iwMev37xPh66soSlNdXBlU
+	 xrdV+15AN7SdMMBJ+hpMYHesDvIHRE5zeegcglNf7B4j5LStfqAa04Ay7cGy+f3ado
+	 Ws2tGCPE725aNPkVzVW5UONa5EEpR60JLseMRbwVOTXHei3xQablvyyJjNaZm+dYku
+	 x1/uCFfTSljG46fMEbZ02gOOn++GXnk+xJgnEMYhD17gEieOdbd7oh5O0y66U5iJQ9
+	 kmvMywsKMZABCMCZvFsx5fx8=
+Received: by mail.alien8.de (SuperMail on ZX Spectrum 128k, from userid 1005)
+	id 55E3440E023A; Tue, 15 Dec 2026 21:43:46 +0000 (UTC)
+Date: Tue, 15 Dec 2026 21:43:46 +0000
+From: Borislav Petkov <bp@alien8.de>
 To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
-	yeoreum.yun@arm.com, dave.jiang@intel.com, nik.borisov@suse.com, 
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 15/15] tools/ctlv: Add ctlvctl
-Message-ID: <ayGjYwSoA2gRFEgO@FV6GYCPJ69>
-References: <20261113155515.2510194-1-jiri@resnulli.us>
- <20261113155515.2510194-16-jiri@resnulli.us>
- <yq5atskt1mjr.fsf@kernel.org>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261215214346.GCayG0koH39qO5YH67@fat_crate.local>
+References: <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
+ <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+ <yq5acxr5ra33.fsf@kernel.org>
+ <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
+ <yq5azeu9e7jt.fsf@kernel.org>
+ <20261213221307.GKax8YczYovPlxZEIw@fat_crate.local>
+ <yq5ase00344m.fsf@kernel.org>
+ <20261214061158.GAax-IripWzjPJIycu@fat_crate.local>
+ <yq5ald5s2x7i.fsf@kernel.org>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -106,74 +113,27 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <yq5atskt1mjr.fsf@kernel.org>
+In-Reply-To: <yq5ald5s2x7i.fsf@kernel.org>
 
-Fri, Dec 04, 2026 at 09:23:52AM +0100, aneesh.kumar@kernel.org wrote:
->Jiri Pirko <jiri@resnulli.us> writes:
->
->> From: Jiri Pirko <jiri@nvidia.com>
->>
->> Add a command-line client that discovers and queries any CTLV device,
->> with optional names from a specification directory.
->>
->
-> [ ... 182 lines skipped ... ] 
->
->> +In JSON, a blob is ``{"file": "<path>"}``, passed as ``va`` memory. An input
->> +blob holds the file. An output blob is written to the file whole, so give it
->> +the ``"length"`` the operation writes; without one it starts at a byte and
->> +grows to each ``required-length`` the operation fails with, the operation
->> +being retried. An ``inout`` blob is read from the file and written back.
->> +
->
-> [ ... 1376 lines skipped ... ] 
->
->> +/* The device does not say how much it wrote, so a file gets the whole blob. */
->> +static int blobs_save(const struct blob_files *blobs)
->> +{
->> +	unsigned int i;
->> +
->> +	for (i = 0; i < blobs->count; i++) {
->> +		const struct blob_file *blob = &blobs->files[i];
->> +		FILE *file;
->> +		int ret = 0;
->> +
->> +		if (blob->node->blob_direction == CTLV_BLOB_DIRECTION_INPUT)
->> +			continue;
->> +		file = fopen(blob->path, "we");
->> +		if (!file)
->> +			ret = -errno;
->> +		else if (fwrite(blob->data, 1, blob->len, file) != blob->len)
->>
->
->Should we limit this write to the length returned by evidence-get? IIUC,
->blob->len is the output buffer capacity, while evidence-get reports the
->actual evidence length in results.length. That can be smaller than
->blob->len
+On Mon, Dec 14, 2026 at 11:49:03AM +0530, Aneesh Kumar K.V wrote:
+> I have v12 ready to post. It splits the changes more finely and includes
+> some of the x86-specific changes I discussed in my previous email. Would
+> you prefer to review that version, or should I wait for your feedback on
+> this series before posting it?
 
-You are right. Whenever the caller gives a longer "length" than the
-operation needs, the file ends with bytes that were never written.
-ctlvctl can't use results.length for this though. It knows no family,
-so it can't tell that this reply field belongs to that blob.
+I can look at v12, that's fine.
 
-I fixed it in CTLV itself, for v3:
+On Mon, Dec 14, 2026 at 11:57:45AM +0530, Aneesh Kumar K.V wrote:
+> The reason I avoided that approach is that we would need to add the new
+> helper to all supported architectures, and there would be no users of
+> set_memory_decrypted() outside x86 afterward. If you feel strongly about
+> this, I can use arch_make_cc_shared() as the architecture helper and
+> update the series accordingly.
 
-- A TLV of an action's request may carry a new header flag,
-  CTLV_HDR_F_WRITABLE, by which the caller lets the kernel write its
-  payload. A family declares which of its request fields take the
-  flag, integers, bools, enums and flags only, so the message keeps
-  its shape, and op-schema-get reports them. The kernel writes only
-  once the action succeeded. A failed one leaves the request as it
-  was sent.
-- The blob descriptor got such a field, "written-length": the bytes
-  the op wrote to an output or inout blob, counted from its start,
-  and zero for a blob the op did not touch. "length" stays what the
-  caller sent. The core fills it from what the family wrote, so it
-  works for every family and every blob with no code in the family,
-  and op-schema-get says which blobs take it.
+If set_memory_decrypted() becomes x86-only, that's fine if the code has been
+converted properly and you can't deal with x86 cases because you don't have
+the hw, you can't test, ... that's fine, we will fix things up eventually.
 
-ctlvctl asks for it and saves only that many bytes of an output blob.
-
-[..]
+Thx.
