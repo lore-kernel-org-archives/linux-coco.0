@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797448092;
-	b=xzJeCGIw7X5htwdDYZhHDxXMsPglXTz3T/bN/rhAJEY/+FSWcKqMdTxyl/neN2E94Q6r
-	 V17vq6KHiJKgsA9p1VzFEgkt8OHKpUTP/AUoOCOsJ5ADB1jNrpw6LoY8Kb1/BCysiDJ8y
-	 N4DX1jSW/GQJGVM6ym071kqFM8CYE8q0y82K61el8NC5WnPMnLc9jn2XnTJ2YeyyydbfF
-	 XDgfvQ4O3UEmlEtG/a4HXG22vxTjmExxARb7J+YEULJrkXkcHlz3xqlL9wfF11pRYfOXz
-	 EVZMWYbGUZfAyg6vZ8DwTfUvoV/tdOxVmkc6Lxx08bWZ9E8HMoO42nvNOaZLSCj9USg==
+	t=1797448280;
+	b=T1lHi4gShi5IVL9qrLmr7guPmFtRDtgZWyshxo2DPZflvT7zvclWO3GYAxGoGtsATnoT
+	 oL8q7cp9igjVXWh5FQinaqOlIn5SMuN/gK+MIYPAutnXl+fA68xPTfumEvumnRffJr5j+
+	 7CmrmPNvJtfyMucKiBfA85c5izmM5f/Qwgn2f4C8ge89O/cV9jNRHnLLg7vgPvlGLgl34
+	 AeQFiQkPYoGqQgomti3+eC1UaJqut31ZIt2tA7ZWfSOW2JfvHj4RV8ty6Cs3iHlkvI73J
+	 F84pLWxZg9OFSeDSb9Dm3xblLnWdCw6TOvvNO0vHxvATJPyQXmoHIt8H96VF/JXFAcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797448092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797448280;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=yNJfKiQa9e8HM3MW5pqlOZA91aHlBJH9OvcAjZCOMjY=;
-	b=2dSEzaWi4iwxQuTBOZVVYdz7xLilpRqeVYrOWFeUuF1OvU80/xyok6ZwaVthFbCAVWcb
-	 3Q8XxRiSKfif7RnrBHhn/m7dbBtI1HtHW2Jq2UDQegkg+9jTdLnsa94Qn/1BqN0Q5/Xjd
-	 iu8mOl1VS6JqsQqj0kAXh7fAMevq6GANKpxvpemeMKfzB98wYgRl+OT/tTbkw+mZFoEH2
-	 JKdddu7+zZWrULHwAlPZXZnr+08tX5sVZTn98FsD4hjNyBfu31DZLrx20R16sVS3ZOYf2
-	 TwKg7qLQQ1i0apmoUZF4eyOhQCu+uEMTjB476YsDtkjNodNDIc3NchZy2cmhNHBGwqg==
+	bh=Xb/W7OoiEj8Xtwcm3mFJz/kzepCs5uE6eEEOETqgLiE=;
+	b=t4FiSPFvEz5Hp92q5cvR+yhpNUByt5D1z5p1UwrN4sCpDt96HvNuUIVf39IbkiA6s5d8
+	 aUm+Lfahurie56F5UgX+inKYkGh09kyMW7x4alK5cuV9q6U7y5bGNl/U+wHj4wene/mUa
+	 5whqJLp6ZC7Qv3JsVCeH5cPA5luoJVD3tKiZ4Wf/dshjadwZYQOJJcKVNWO03SWqKzvFy
+	 44hgVnzLSGQzx23r++EwRt4h0O4CqcNU0t54WDCvFNDZQzBIxooxcXZ3wjrjux23LvmeT
+	 y3ZiJuHpJqLC1FtPvO+HG4kFD+MFJvqz7igQUXXUfThHL7Ep4W8fUpwm4g5WBewuWBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c5VsOEIN;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dd6tvqBZ;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31E4D606A31D;
-	Wed, 16 Dec 2026 19:08:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31E4D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FBB606A31D;
+	Wed, 16 Dec 2026 19:11:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33FBB606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c5VsOEIN
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dd6tvqBZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797448092; x=1828984092;
+  t=1797448281; x=1828984281;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=yNJfKiQa9e8HM3MW5pqlOZA91aHlBJH9OvcAjZCOMjY=;
-  b=c5VsOEIN2Va7o4gBC4uUk2JCJ+UX1lEHQTVZ2WMt/AoCGFMWkymsHX9p
-   mgngBt94Z+Ix+0at4Qc7fcHOymzavcySzvug1rT9A9oMMERvWlOMqOqGq
-   fNfpecpdt5y5G1TRcBr/TsJTH9NnfS75A9q5QJXBZD5wKo9yBZYvIzscW
-   yhOAWB1LYpAEKDrEFFOgIZWgO2/7QUXDfOJV1nUoi1hnOl2vWLLygm8gM
-   I34/e79NLx6QNI00HEiUudpylbwKs6ow+lZ+272ylGg+mOL1RiJ98fzW1
-   BBjVyDYwuLos6PTjDsgFxkDbJSHq9/ExnGGM+UpMoUafK/53E6PCNU1qI
-   A==;
-X-CSE-ConnectionGUID: cizqWcTzQeS7DqctYpEMFA==
-X-CSE-MsgGUID: SpgXi1NsSWSdL9Dnvcr8oA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6428684"
+  bh=Xb/W7OoiEj8Xtwcm3mFJz/kzepCs5uE6eEEOETqgLiE=;
+  b=dd6tvqBZM/yag/z4V3CB29SUNJaK84JjaDCU6ll3twROp5oM6bzqnOKM
+   cGquy6uBp6MN0XBGAd5i2D6HOBISpYr/bwgCWc2Y7cqhzWe7TbJmTcewH
+   O8DZjBqk2iUWRIOTEa/FuL0O1t0LEDQyKdLtAFKrKGtd0/kHjHomPiKsA
+   ZoDqW1L9iyEqct+EUCjfqhEFgbFTxrPZya/nhqnBJ78tjosuGRaSV371D
+   CIM0dS+orB2NI8WtPzv/sd281IpXC8UYQTCm1BSaPl8Qe/HrUwGpAiT0+
+   //dqIPRLmLMLtKTlmsDmcpMJCJ2oT47caM8TjC2pKgf+M3fehtGII3zv0
+   w==;
+X-CSE-ConnectionGUID: /G0flZImQ0S7D1XIWbFcdw==
+X-CSE-MsgGUID: aNRIs41ZQ2GI2ZoZEzw35g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6438156"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6428684"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:08:11 -0800
-X-CSE-ConnectionGUID: p1SDvqSFQ+yzVExVM/dlCw==
-X-CSE-MsgGUID: fL/iwwXnSxe1dumiIMGJBA==
+   d="scan'208";a="6438156"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:11:20 -0800
+X-CSE-ConnectionGUID: zaG2MQkAQzmprKpCQAZP5w==
+X-CSE-MsgGUID: WgmFVn8VTAeMhN2tFNLMvg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17293173"
+   d="scan'208";a="17360757"
 Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75]) ([10.125.110.75])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:08:09 -0800
-Message-ID: <17e4a8d3-a25e-4939-b3cc-9ac82bce9aa1@intel.com>
-Date: Wed, 16 Dec 2026 11:08:06 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:11:18 -0800
+Message-ID: <84a73278-1e56-40cd-8351-fb9db245778e@intel.com>
+Date: Wed, 16 Dec 2026 11:11:15 -0800
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -74,34 +74,41 @@ List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 10/51] x86/tdx: Force TSC frequency with CPUID-based
- info provided by the TDX-Module
-To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
- <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
- Ajay Kaher <ajay.kaher@broadcom.com>,
- Alexey Makhalov <alexey.makhalov@broadcom.com>,
- Jan Kiszka <jan.kiszka@siemens.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>
-Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,
- Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
- <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
- linux-coco@lists.linux.dev, kvm@vger.kernel.org,
- linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
- linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
- Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
- <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
- David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
- Thomas Gleixner <tglx@linutronix.de>
-References: <20260806233609.212337-1-seanjc@google.com>
- <20260806233609.212337-11-seanjc@google.com>
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Borislav Petkov <bp@alien8.de>, Catalin Marinas <catalin.marinas@arm.com>,
+ linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
+ Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <c099624c-0337-49fe-8cff-efecb3d03f58@intel.com>
+ <20261216185959.GB4979@nvidia.com>
 From: Dave Hansen <dave.hansen@intel.com>
 Content-Language: en-US
 Autocrypt: addr=dave.hansen@intel.com; keydata=
@@ -147,40 +154,17 @@ Autocrypt: addr=dave.hansen@intel.com; keydata=
  MTsCeQDdjpgHsj+P2ZDeEKCbma4m6Ez/YWs4+zDm1X8uZDkZcfQlD9NldbKDJEXLIjYWo1PH
  hYepSffIWPyvBMBTW2W5FRjJ4vLRrJSUoEfJuPQ3vW9Y73foyo/qFoURHO48AinGPZ7PC7TF
  vUaNOTjKedrqHkaOcqB185ahG2had0xnFsDPlx5y
-In-Reply-To: <20260806233609.212337-11-seanjc@google.com>
+In-Reply-To: <20261216185959.GB4979@nvidia.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 8/6/26 16:35, Sean Christopherson wrote:
-> +unsigned int __init tdx_tsc_init(void)
-> +{
-> +	struct cpuid_tsc_info info;
-> +
-> +	if (WARN_ON_ONCE(cpuid_get_tsc_info(&info) || !info.crystal_khz))
-> +		return 0;
-> +
-> +	apic_set_timer_frequency_khz(info.crystal_khz, "TDX-Module via CPUID");
-> +
-> +	/* TSC is the only reliable clock in TDX guest */
-> +	setup_force_cpu_cap(X86_FEATURE_TSC_RELIABLE);
-> +	setup_force_cpu_cap(X86_FEATURE_TSC_KNOWN_FREQ);
-> +
-> +	return info.crystal_khz * info.numerator / info.denominator;
-> +}
+On 12/16/26 10:59, Jason Gunthorpe wrote:
+>> Aneesh, something is wrong here. I think it's because this series is too
+>> big and trying to do too many things at once. It's at v12 and on its way
+>> to v120.
+> I think you should try to implement an allocator API and come with
+> *simple* conversions in one series to consume it. It can be
+> ineffecient with extra memzeroing.
 
-Never hide critical actions inside conditionals. Remember, critical code
-flow belongs at the lowest level of indentation. There better be a
-really good for it not to be there.
-
-It's more lines of code, but I massively prefer this style:
-
-	err = cpuid_get_tsc_info(&info);
-
-	if (err || !info.crystal_khz) {
-		WARN_ON_ONCE(1);
-		return 0;
-	}
-
-I'll also freely admit I'm resorting to bikeshedding because I don't
-deeply understand the claims in the changelog here. I need to spend some
-more quality time with it.
+I just want to double down on this point. I'm a million percent in
+agreement with Jason on this.
