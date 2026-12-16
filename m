@@ -1,102 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797451291;
-	b=bVkn28gTF0//UkwAspXvd8rukPgyVBJwgryjt2mO8ZuKsWB5rMFlx5PGJugtkJ1u5ffo
-	 ioB9qFLZctLYx7vnUTf5zDzI1M9idtcXag/hswL5ciGnxNViYxW2WwQTPx0ug4ckxE4In
-	 wjWf/jyUBj3LU9+g1SyL5Z+dHkiIvNtHPVFGfYPIWBLxIzwprZ4lRnkNGibtpSztBZsLa
-	 5PrZC+EEFgZvBGhTHW61fHbEROz2Cp6qXODDzNkPls4V3QFOULMhsGyj1Ru9PcJdcUUDA
-	 AXoFQKwqTY75pWvklFLSrM9N52e6ZSgIZpwq+0JK2oAfEb8vUWcPFstPIFdHOqamWZA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451291;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9JsyxGiQb8tL03x/g1SWCFf7YzjaCltN0Rk2ezTQyCs=;
-	b=4mZE7Pa4OF2wwcsylJ9Oe3H1aAdG15iK5657N26S5rHwkKfs3zN4xfeSx6Mq5LICIMVw
-	 tlN9wWHuV1I6mY71EiweeBc3bT1+flxSB8H+kc8qgaUHBCzDzO3Oao0A8KjO2UtxcekgA
-	 xssyRo6QIXYGJaoYRMLFlGN1s/MSFbF9ay/prkQa1hobJPiJLpIzuLsvgyuHzaP7j0BfV
-	 VK1AzxeyN5Rm4i1x9rrZdiPKIafsvj4UrbTrI3e8mW6fZ+X3lT3yIoND1l9RBpKvSqefH
-	 vq6UeuZwQocFpKRJm1XM0k6kPKgb3qxDJASiYh4d6LgjAQKFzHaVAARHTol1mHnJbTw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OaLSi+1Q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797452713;
+	b=wirHD6SbPDWgmRZf/8dIx6dE+inFUO83IzdkibMDPy7cWtVbZE3C4BDaD43panahzWKg
+	 hCS201XQB3LRuoql8dUhutLMBWfcj3l/EwhdJLlcykYSxJyte7vxB8Y6uhU/ZU48sYZP5
+	 Rz+OPBp2v4qz7lH6sfQtXJJmopiTfR8tC6TI8dOU05VGCD/3FXVf8FolwPLFLk68NNiLn
+	 czt0XSG1cHOJFTHFxif71/X4kkgINTfdLQfPuO+sQiZTVNlwde50NELdc7EiGBqMx8gy7
+	 jz1h097nQHP28pQT6iL2CEbwBXnT/jFIrTolyolhfSU7osIPYxNmprUfr87SJdDzB9w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452713;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=URVNjfsls3XjTxIp1pnnRZ+pLrdUPwcc5tJ5h1ix+3Q=;
+	b=sb+C/1OlduKUyJXMclMZ8fhVN/opw/uNPLNGYoxHAS9C7Lffj2Y6h41EKH69C5R2m/4P
+	 cJNXnnZhNahZEWcZkHxfXpeMGsui0cm9b2mJ/qx9H3GHEITIAfJj1kWBngOyQ8dE8T/i8
+	 XORmiN8h7sb3nbFPxRk3Fczr9SKqXcODO8wS1NwjjkTbjKNPwSgLlbPYtESSXSunb6D9u
+	 4+4ppN+RqprJhSvAZCD3v0CfKk32KwP5mhhsuYEmowKwltIRfLzrZO3fhiwtWwqWD5mJ/
+	 M1rmYzNoZFBRETf41cdQcgxq/WKdLGVm1rG1CqjF6Ju1UaaMSCNBHbTMTK5hDBm2Uvg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=bQykF0hW;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED76606A320
-	for <linux-coco@lists.linux.dev>; Wed, 16 Dec 2026 20:01:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AED76606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 074D8606A339;
+	Wed, 16 Dec 2026 20:25:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 074D8606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OaLSi+1Q
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4aa5833c263so1874226f8f.2
-        for <linux-coco@lists.linux.dev>; Wed, 16 Dec 2026 12:01:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797451289; cv=none;
-        d=google.com; s=arc-20260327;
-        b=He/4Ga+fYTtbGzFIMR6y5c3iuGtiBoIh6/MlybwRP2TvKMdeAVPtn/0C91YKWAQa9U
-         i7Zp2EcOTqBvCBNxA6dSJ7RrHqJt4ZEWyewP63uDWrDEW92bveD+jbXYeo1RJES4TJ6a
-         zROmMs78zjOdlKo0ZnoG8gZKPm7K2z18ew7SH/q4NjK9xqDkX03+9a2uR5zm3u1TjFUw
-         UAISOHfa85o8TbMJmlkSKiIX/ig0mBQVu3HarVx1aL44Q95wPphkT2j8X4rCnWvosZ4s
-         jm9lnb+jRfoYcqKO6objVEseJm+a1OnQ5VG0XOL/KPLZDFp8s7379dpLX7GhbxWs2OIZ
-         jUyQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9JsyxGiQb8tL03x/g1SWCFf7YzjaCltN0Rk2ezTQyCs=;
-        fh=JpWsaqYhwRArhIZ2ETmUdz+XyQ52u1YDovTCb6PNUj0=;
-        b=oSKjroA/TWkzwWLbh7iTF8T9n2jhQ40GK7qkyUzkQPhyXWpFiD5SdZES26U+wIHmbG
-         ZJW48/lcjZXk5OAL0AeuN38V0rqOCJowHcnulnquU9xUsgQqxm0lfhMTccyf3/P4wm+v
-         Fk09syWUHeC77B4XUj1sFgdYGmjXvHXya+VvAIOO3IoUwk8QEpAy/QtRoyRN5LKoFmix
-         Q8fRHFtMNPqd7Xr89ObXd1VQ5cuHQRG5yQ7Jrsf1rcuQyFQIQ/wLw2MjuT9+kQ3zV/5K
-         bjjmJPHmqKiyEp6BI2C+rbH3t2qg78SoHjQ/yvz23pWhiViuOKKP3m0zMvC5pg6lHasA
-         lDmQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797451289; x=1798056089; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9JsyxGiQb8tL03x/g1SWCFf7YzjaCltN0Rk2ezTQyCs=;
-        b=OaLSi+1Q7W1pvPaEGNu31YjH0Vh+acAXH1c6Rpod8W2JN/7ThY+YClqYxzCi/ohJIg
-         M5YOPUKZF0SLT5me2I8L94cj6nRGj+27Qa3baA8BaWejYyL0EM6INQsv4CJBDt1DVq+W
-         Vi5j8m8XkgHAyXh16wpvB60KHhifpAPTZbDsamCCscuaiMppmYoMLUuu7f6VaOqsaRs1
-         rLR9E7hoYgrY8J4DQFCeKPy69gjxrnfcla/MZc7PFf0FOxQVZp9s6sEIogknDR3VAV9f
-         UTdmzGu7oaO2raWRZzPA9Ehj2BYxbz3omYxUgwZ8h1OIieupxBlaOS4/09li27WP8QAO
-         Nc0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797451289; x=1798056089;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9JsyxGiQb8tL03x/g1SWCFf7YzjaCltN0Rk2ezTQyCs=;
-        b=njqH/tnwcAhiSHHgHAqo//gsptIzS/kulvYEbA8EznE+gO4xffYjXrBcz8l/9JA+3q
-         yF3u43y8y6EBxaPOAlxQJnPET8JNv7CIqrelpjTwPVu8J//OammJJEP3XRir/Hf+HBvt
-         qW5aPrGQJwC8R9xTQfNLyngXZb4nkgw8C+cpIQnHU2WzNZ5JGL6M4r63z2AO1u8rsAsQ
-         Gnnv6j+rSdvH/8xcDeDURzCdyxVS9LkkH06/kwb88dR114y4Yu+BS/Rpub58G7S4haax
-         1QdVkCySDLA0hmKwxp3RGppMWFByvcQ+NXpiBjQiWKfzp4t+hU/D35uzhih01vrEL0Fr
-         eQ4A==
-X-Forwarded-Encrypted: i=1; AL+hErFDuhajJSZlKPhatwsLdqaK4fw4KrRs7YyvggRS58r9IooswWSJcxZ+Mj7ta+mqoEil2AN5najrnHqq@lists.linux.dev
-X-Gm-Message-State: AB4q+uHybDjUiYZ8h5Xja/E4H2WB+dW4jJJKHRp76vzKdA/mY56kEYZL
-	x/3JTx5P3vnLg8paXstAYk0bxfltHj8u7OYMittF9bJ9rrYe3GUM8cd966ZBlybCVjNn+20fhXF
-	ddI4Ux8VPZfIWOKTRkMCmMSNJxlOMGKVNuhuONso=
-X-Gm-Gg: AZFdTZeFUG+Og5P6c7Dt51rN2oaMsZQQSV5d9vg0wikU8XDuhzBBWgE0OUbYutILyv/
-	isVQga51tsSF0VGcjf54iNdo7770oZBVUctY8fjnZ+j32VQPBq4tw287HVuA4EBO1WYxCK/apK/
-	urlnLcADx9y1HgE95I5Fo4EdI9q7XNRmqtHjoFdULl89AK/IjtHomCEkI1rnUUYDYdA6+DIV5HK
-	yBe8Fz52lV5Kg5h2F6+sAO9JfxI9ji4lv38dDG1dcuDsE9IQxVG9jd7A62FDBLPLCQ4cTjTRVJH
-	hiSlsE+9+Ha/YJFnRw6Dd52Q9OJCwt0rACHQ3FvbTRn0xGX3N+VlQ7qZemrbZY4vM5TcuAkbSFq
-	iLpqhfONN18cV7J+S1HLlzXNLmRdMRJM8OqSPW7Tn0LV+zoIYA+XBzhYT/kXmWwncJBODGJzPHP
-	jE9bTpJmWMMkYLlKQ3kNrcn1rQumdyt0SQvrhb2aHjIKZ0J4y0ekg4HE7mp9Z0xrRnoVnHClac8
-	kP6JSP/HREFQlggEFqKLiQjWO/GFLnzLLLRs9VJRlhK6DT074R8fdcLhcByatvV7ICO8fDD8a4=
-X-Received: by 2002:a05:6000:2510:b0:4ea:2128:dd59 with SMTP id
- ffacd0b85a97d-4ea7a886b5fmr6985570f8f.6.1797451287882; Wed, 16 Dec 2026
- 12:01:27 -0800 (PST)
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=bQykF0hW
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 0C9A240E01B4;
+	Wed, 16 Dec 2026 20:25:04 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id UNUHZ9G92FbN; Wed, 16 Dec 2026 20:25:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797452701; bh=URVNjfsls3XjTxIp1pnnRZ+pLrdUPwcc5tJ5h1ix+3Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=bQykF0hWMtUegribgsqZrxKqbr0ESks+9puDTCKcu0K4RVYtpDn6EY/Hjnp5Ktf40
+	 iLiKRrZSkZ0q9RyyOHDqtt3Jjl3irAyv0iMW/Y+rBXLdnYQbMFzzjf6OGwr1V9t78Z
+	 nN37rQkZeXc8YbzyEuBJ7aB2FjEZzJtBzgl/WE07oxOeye+Q7xhPhUxDfColMAW6Qm
+	 DInZ7AcS+w3UX0NKit4gQVmONNaAXfPEt+wQ2bru6a1UQ1Q3qRaqUtZ7vdxm4WPPCb
+	 KGq581bAaIpMFHwXW8TJnfnj0l2CQxyEXeEkrdw2ZjAiwRkvaq1pYPUPcIFrFonUHt
+	 lcHBnD89UIuNUWbPLtF72tYnkZF69/H3rSD3N21/ILX+dFtpj2PrPUBtWiw0CuNYIm
+	 CnECfrTyrIvM2rYRQ7+pCZuANOgdLWedU4PjNrf9/LwhuHdZPzbig6fGjcLW9TasgV
+	 f8ig+hfMuDlbWUzp7m4qHKuTZQ52L/C1oVl67K6CsqTyBoRqqFa6jpQ0ydjNm/9cCL
+	 XmpnS7yG7PVQr70+uCRhBwZ1Un1gcF/NDpEJF70vXZdPbwZAqHsxcZF9LHsS2+ksNs
+	 +mv0XA6mbhQsUWVVtPUIqm9w/om0BMTml/R2KrWPk2yatWeswzwLWXfqcvd9N1FdGZ
+	 hB25SgDFNXc4Rvro+LvxGZP4=
+Received: by mail.alien8.de (SuperMail on ZX Spectrum 128k, from userid 1005)
+	id 00BA840E021D; Wed, 16 Dec 2026 20:25:00 +0000 (UTC)
+Date: Wed, 16 Dec 2026 20:25:00 +0000
+From: Borislav Petkov <bp@alien8.de>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: Sean Christopherson <seanjc@google.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	"K. Y. Srinivasan" <kys@microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Long Li <longli@microsoft.com>,
+	Ajay Kaher <ajay.kaher@broadcom.com>,
+	Alexey Makhalov <alexey.makhalov@broadcom.com>,
+	Jan Kiszka <jan.kiszka@siemens.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juergen Gross <jgross@suse.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
+	linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+	linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
+	Michael Kelley <mhklinux@outlook.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Nikunj A Dadhania <nikunj@amd.com>,
+	Thomas Gleixner <tglx@linutronix.de>
+Subject: Re: [PATCH v6 00/51] x86: Try to wrangle PV clocks vs. TSC
+Message-ID: <20261216202500.GAayLznB8JjUQS647o@fat_crate.local>
+References: <20260806233609.212337-1-seanjc@google.com>
+ <aqLv9GwBNymyHs8q@google.com>
+ <c9a6455eb88c24d4271b7a7c86f7a4e90799e40a.camel@infradead.org>
+ <auuJjiowddGlysWI@google.com>
+ <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
+ <ayLiXZFkDS5UXYvW@seanjc-mac.roam.internal>
+ <b3dcdaa7-abe4-45d9-a155-6e7d77c4d01e@intel.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -106,131 +109,16 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20260806233609.212337-1-seanjc@google.com> <aqLv9GwBNymyHs8q@google.com>
- <c9a6455eb88c24d4271b7a7c86f7a4e90799e40a.camel@infradead.org>
- <auuJjiowddGlysWI@google.com> <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
- <ayLiXZFkDS5UXYvW@seanjc-mac.roam.internal>
-In-Reply-To: <ayLiXZFkDS5UXYvW@seanjc-mac.roam.internal>
-From: John Stultz <jstultz@google.com>
-Date: Wed, 16 Dec 2026 12:01:15 -0800
-X-Gm-Features: Aa3M54rkIHlfUMKV0wLwWaVIYOf88X2CP99RDEjAhuRZf58VFItFavR331KPmUc
-Message-ID: <CANDhNCpyzQW_EC-ozoDRXnXuuyQLLqJ6CMXrB8aET1GMnwbhSg@mail.gmail.com>
-Subject: Re: [PATCH v6 00/51] x86: Try to wrangle PV clocks vs. TSC
-To: Sean Christopherson <seanjc@google.com>
-Cc: Dave Hansen <dave.hansen@intel.com>, David Woodhouse <dwmw2@infradead.org>, 
-	Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>, 
-	Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>, 
-	Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
-	Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>, 
-	Ajay Kaher <ajay.kaher@broadcom.com>, Alexey Makhalov <alexey.makhalov@broadcom.com>, 
-	Jan Kiszka <jan.kiszka@siemens.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Juergen Gross <jgross@suse.com>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Vitaly Kuznetsov <vkuznets@redhat.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org, linux-coco@lists.linux.dev, 
-	kvm@vger.kernel.org, linux-hyperv@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	xen-devel@lists.xenproject.org, Michael Kelley <mhklinux@outlook.com>, 
-	Tom Lendacky <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>, 
-	Thomas Gleixner <tglx@linutronix.de>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <b3dcdaa7-abe4-45d9-a155-6e7d77c4d01e@intel.com>
 
-On Wed, Dec 16, 2026 at 11:11=E2=80=AFAM Sean Christopherson <seanjc@google=
-.com> wrote:
-> On Wed, Dec 16, 2026, Dave Hansen wrote:
-> > On 11/4/26 11:37, Sean Christopherson wrote:
-> > > Note, this also provides meaningful hardening for SNP and TDX.  /me s=
-tares intently
-> > > in the direction of Dave and Boris.
-> >
-> > We've got to find a way to do this that doesn't involve applying 51
-> > patches to tip in one go. Keep me honest here, but I _suspect_ you've
-> > never pulled 51 of someone else's patches into your tree at once,
-> > either. I'm a bit surprised you'd expect tip to do that.
->
-> I don't care if it takes multiple rounds, but I've been working on this f=
-or nearly
-> two years, and have heard little more than crickets.  And I put a *lot* o=
-f effort
-> into ordering the patches such that the more urgent stuff is earlier in t=
-he series
-> and can be grabbed in stages.
->
-> > That said, there does appear to be some good material here, including
-> > some no-brainers, like 02/51 and 05/51.
-> >
-> > I'm not sure why it takes ~51 patches to get TDX/SEV guests to ignore a
-> > potentially bogus host PV clock. Timekeeping also isn't my strong suit.
->
-> There are multiple affected clocks in the kernel: sched_clock, wall time,=
- and
-> the clocksources used for core timekeeping.
->
-> Each of those clocks has interactions with PV behavior, multiplied by eac=
-h supported
-> hypervisor having different capabilities, behaviors, and bugs.
->
-> The crux of the problem is that no one has actively maintained the result=
-ing mess
-> for the 10+ years that we've been piling PV hacks on top, probably precis=
-ely because
-> trying to properly fix anything requires touching three different types o=
-f clocks,
-> gory TSC quirks, and code for half a dozen hypervisors.
->
-> E.g. the whole thing that kicked off my interest in this was a hack to fo=
-rce the
-> kernel to use SNP's secure TSC for sched_clock[*].  We've collectively be=
-en piling
-> on those types of hacks for *years*, all over the place.  So yeah, disent=
-angling
-> that in a way that is remotely reviewable and doesn't break existing setu=
-ps for
-> one hypervisor or another takes a ton of patches.
->
-> [*] https://lore.kernel.org/all/20250106124633.1418972-13-nikunj@amd.com
->
-> > So, how about this: As long as somebody who knows their stuff in this
-> > area, like:
-> >
-> >       TIMEKEEPING, CLOCKSOURCE CORE, NTP, ALARMTIMER
-> >       M:      John Stultz <jstultz@google.com>
-> >       M:      Thomas Gleixner <tglx@kernel.org>
-> >
-> > gives a broad thumbs up on this (not a detailed review), we can start
-> > peeling off the cleanups or other independent, reviewed pieces of this.
->
-> I think that's going to fail miserably.  This series is bisection-friendl=
-y and so
-> can be taken in chunks, but in my experience, decomposing this into multi=
-ple
-> independent series is a fool's errand.
+On Wed, Dec 16, 2026 at 11:32:05AM -0800, Dave Hansen wrote:
+> I honestly can't think of another way forward. Maybe Thomas or Boris has
+> some other ideas.
 
-Hey Sean!
+Looking at how overworked we all are, I don't see any solution besides
+splitting this. I have had Sean's series on my to-review list for a while now
+and it just keeps getting pushed back by other urgent sh*t.
 
-So first, my apologies! As someone who's been maintaining an 80+ patch
-patch-series and trying to trickle changes in upstream over multiple
-years (and somehow the larger series never seems to shrink!), I can
-understand how difficult and tedious that can be.
-
-But since I'm already unfortunately overwhelmed with my own work, when
-a 0/50 coverletter shows up, it instantly overflows my review ability.
-I can't even pretend to put it on a todo queue. :(
-(And that's before I glaze over at SNP and TDX, which I have no
-familiarity with - can we maybe point to the LPC discussions - I see
-there have been some - on this to help ramp folks up)
-
-Now, I'll admit to my capacity running too thin to properly justify
-having my name there in the maintainers list these days (Thomas has
-really been carrying all the weight for a long while, and I'd be eager
-to promote others, maybe DavidW to help).
-
-But for reviewers' sake, I'd recommend trying to go with much smaller
-patch sets (a quick patch or two can often be a really nice break from
-whatever of my own troubles I'm currently stumped on).
-
-thanks
--john
+Unfortunately, I don't have a better idea here...
