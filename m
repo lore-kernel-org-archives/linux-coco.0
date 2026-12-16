@@ -1,98 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434600;
-	b=qnkx/RAHlZgo5ySX9m+mL+KVHn3H5sivc5EGG8TV7/BN1sW38EdIC257iknjApLIS/Uf
-	 SCY35/+6xsIJazVBRjRFNCXVTe6VcQ8LXa8uEcFgHfDdo1dHIiC/dle7HT+5yZLTa+SzT
-	 1uvIay3GR7XjZvGJnM6pYpaL5qszxhr5xKlm2thgHoBRONTNRN9x0jDnrg2ovSa4PqACW
-	 CZL3HT6OimDnquGryBFRIbMb9QWHEfzkN7+EcjRlg/d7znZe7gy7uMzcE5rIZpi/UGzWB
-	 Ytw73kVTTwi9ffQxV+AVrchD4y3CO5SgRqX2WmhX08Fk5aG2QSj7NODLeIW/4GyXh+A==
+	t=1797437882;
+	b=JR8e/WF5Gycg38EbNJMxueuqcDwe0lFNagwahgHFvHINDQYKzRY6IpKCwDCL4f1OpU7Z
+	 o9sI2gfn+wms/h9DsKV5kuwT1c21RekxJgdA4LnBMEoJLZzQrSJX4qgQoxuWxIJIHbLga
+	 dNVELhMZL4bi5als4cDz3DQCF1bRD4bsxnij+RABncDZfYYHuzVQGDCG+JwNTadkeAp49
+	 hFf3k3N1zODpUNleO6296nfF+m+R/EwdtVjE6D8N/3J/EwYQ3eCVgsHSqPzoyBx6JMhp+
+	 x25ltryfKK54CzEcM8bNK3YPWd0IrnZfVk3gaAPFbMGZAvUG1bmOxju02/xePtA0eBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434600;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sNudzAP3VrDlfUPiB71X2BBJBW+xkI4IN5pPkrg0eMo=;
-	b=KMQM/FKhRu2q8TK3R7XZST9a4miGN2Px6CXTgvKSOzGUuq5gGJunrPM1RX7QbUI5h0wh
-	 sZ5aAkHcrhA6MgZ58CtmNoMhi2G0tjFcfOiz9FltNYfOLssgJk517FwlOjGiMmGHrkjPj
-	 KCvTkMeQYmkXJHcw/EOMjvzG9/ZbJ4IuTnQFTg7GqbjI7zUVHqKOYX/itdhCLQw6D7VKT
-	 nLnFwlzZSscY7IBbeL1LT7IyAgnl2PI2NkYIkyIwnBkS8l/9gRCIPZWdddoJfSrwtMBnZ
-	 2wvch4HDsdsDmQ4H4VDW+c4EDo5wonJv5Nq10wiw/4cNG5AxDaZYNvDlTUUsKb9Qe+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437882;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DA9u143UlB0+etyLmdPQ0dmi5WJTiEMIGWDZ8Etx6sM=;
+	b=OrdS1xAiINcLAmZY6NRqBUHg7uXvgtbhcoRHtHLfsTksE6vim6ieMHNLT+rgnJtgSMK1
+	 +bCm5fGjNqCMjWy929Hdio5y1JO/2Y1pWzMPvC7vIjpAg7GmSeSqbk2Duf1lq+fKdyN4Y
+	 KTn7xOB4xA8eJdhC/BKxvJoxfSuq72O+3Mj9L0DPP1XgLbs+C6kFNh599kwo7kNOz1hqw
+	 FCSA/LNsqig679rFJiF3b7sLmXc61MqVVyExJ7Kg0rtcKPGHZSvw6/o6+Ims4oDvOfKVL
+	 htioKT4T4ZO8kGO69OgV/AMrzLmL/s+T0akWE89SgSV5eCeTefMhN45bUPwCJ5fiDvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbcoeae4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED52E606A321;
-	Wed, 16 Dec 2026 15:23:19 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kRjPDw27;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2C6F606A326;
+	Wed, 16 Dec 2026 16:18:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2C6F606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbcoeae4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0B981F00936;
-	Wed, 16 Dec 2026 15:23:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797434599;
-	bh=sNudzAP3VrDlfUPiB71X2BBJBW+xkI4IN5pPkrg0eMo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bbcoeae4dwNRImsGdhxN6dqpFl1KDjLUpzOG6+ZE5WR4x+G5pzSRHg+33pxSU5OI0
-	 j8iO5rU5lXynJ8NTnBldogLy6X+XJUWhDspvW6p1kqEDpLJHB5Uij5Vdz0nu7zqoj8
-	 i0OWBK3b2qQTW8W4nacVeBJIt4WfW318Cr904XRiQLEGh1y8++UiOWrYWeI7iv7fMJ
-	 rQmKVzQdS1QVZR5RwT5eXfCQQ2NFqtcUjZx38X1gEC1skogtlW8/Vqjgm6avqMwgn4
-	 vhzg29+fS6Cf+xjaeKPMIl3jK4twdz4lW9HfqWYiH8DcUQxFHWbopJxzYvV2stg25/
-	 ooGJFRQ6sErIg==
-Date: Wed, 16 Dec 2026 17:23:15 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Alexey Kardashevskiy <aik@amd.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v5 22/33] driver core: Expose device trust authorization
- interfaces
-Message-ID: <20261216152315.GL32164@unreal>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
- <20261203-device-trust-core-v5-22-485cc6eddd46@nvidia.com>
- <09caaddd-19a2-4422-9cfd-fb51cc3e6621@amd.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kRjPDw27
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2CC84143D;
+	Wed, 16 Dec 2026 08:17:58 -0800 (PST)
+Received: from e122027.arm.com (unknown [10.57.33.226])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D6CA73F628;
+	Wed, 16 Dec 2026 08:17:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797437880; bh=jv9t7DezIsTt1RbEvIpe3bbo+NDXDdZZ8VmqTVlvEzs=;
+	h=From:To:Cc:Subject:Date:From;
+	b=kRjPDw27+s4J9OeH171GNGB5faJ0vqXhrffW2hNxH+FzNXBLU78AiEzrx/puNXCku
+	 wbMjeVo8SHt3qNxFuZ184OsWXXlL69gMBJVzpVnX2CDIHHPvYEaUHh3z20NBrf7uoI
+	 YdfxTzL1HG6s6CWcFwBc9SIA9vpbX5uZzSCsxgAk=
+From: Steven Price <steven.price@arm.com>
+To: kvm@vger.kernel.org,
+	kvmarm@lists.linux.dev
+Cc: Steven Price <steven.price@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	James Morse <james.morse@arm.com>,
+	Oliver Upton <oliver.upton@linux.dev>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Joey Gouly <joey.gouly@arm.com>,
+	Alexandru Elisei <alexandru.elisei@arm.com>,
+	Christoffer Dall <christoffer.dall@arm.com>,
+	Fuad Tabba <tabba@google.com>,
+	linux-coco@lists.linux.dev,
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+	Gavin Shan <gshan@redhat.com>,
+	Shanker Donthineni <sdonthineni@nvidia.com>,
+	Alper Gun <alpergun@google.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+	Emi Kisanuki <fj0570is@fujitsu.com>,
+	Vishal Annapurve <vannapurve@google.com>,
+	WeiLin.Chang@arm.com,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Kohei Enju <enju.kohei@fujitsu.com>
+Subject: [PATCH v8 00/12] KVM: arm64: CCA: Prepare Realm memory management
+Date: Wed, 16 Dec 2026 16:17:34 +0000
+Message-ID: <20261216161749.161009-1-steven.price@arm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -102,69 +82,161 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <09caaddd-19a2-4422-9cfd-fb51cc3e6621@amd.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 11:55:00PM +1100, Alexey Kardashevskiy wrote:
-> On 3/12/26 23:03, Leon Romanovsky wrote:
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> > 
-> > An initrd must be able to authorize a blocked device after attestation and
-> > distinguish that permission from a successful driver binding. Existing bus
-> > authorization interfaces also need a way to grant access without bypassing
-> > the common policy.
-> > 
-> > Expose policy and active trust through sysfs, with shared authorization
-> > rules for bus callers. Authorizing a blocked device fixes the choice for
-> > its lifetime, so a failed probe cannot reopen the decision. Require boot
-> > opt-in for the new writable interface to preserve legacy attachment
-> > assumptions.
-> > 
-> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
-> > ---
-> >   Documentation/ABI/testing/sysfs-devices-trust |  32 +++++++
-> >   MAINTAINERS                                   |   1 +
-> >   drivers/base/base.h                           |   2 +
-> >   drivers/base/core.c                           |  15 ++-
-> >   drivers/base/trust.c                          | 129 ++++++++++++++++++++++++++
-> >   include/linux/device.h                        |   5 +
-> >   include/linux/device/trust.h                  |   3 +
-> >   7 files changed, 186 insertions(+), 1 deletion(-)
+This series adds the memory management plumbing for CCA, building on the
+basic RMM support [1]. Thanks to everyone who reviewed and tested the
+earlier versions. Because of the changes to the teardown paths I
+haven't kept the Tested-by tags and I'd appreciate it if you could double
+check everything still works.
 
-<...>
+The first patch is new and rejects unexpected stage-2 access-flag faults
+for both pKVM and CCA Realms. The remaining patches introduce internal
+Realm VM state, prepare Realm stage-2 setup and teardown, and provide
+RTT mapping and invalidation helpers.  Realm memslots are restricted to
+the lower half of the IPA space because the protected and shared halves
+alias each other. The final patch connects the helpers to KVM's stage-2
+MMU operations.
 
-> > +/**
-> > + * device_trust_set_policy_locked - Request policy with the device locked
-> > + * @dev: registered device
-> > + * @policy: requested policy
-> > + *
-> > + * Apply the admission rules while the caller holds the device lock.
-> > + *
-> > + * Return: 0 on success, -EBUSY if the policy can no longer change, or
-> > + * -ENODEV if the device is being removed outside explicit unrestricted mode.
-> > + */
-> > +int device_trust_set_policy_locked(struct device *dev,
-> > +				   enum device_trust_policy policy)
-> > +{
-> > +	device_lock_assert(dev);
-> > +	if (device_trust_policy_frozen())
-> 
-> a nit: "frozen" confused me, sounds more like "immutable" or "explicit_unrestricted".
+This is the memory management portion of the larger Realm host series.
+Realm descriptor creation, REC entry and exit, activation, and the new
+uAPI follow in the integration stack. This series alone does not enable
+Realm creation.
 
-Let's change to "immutable".
+The integration branch [2] includes Realm creation, REC entry and exit,
+and the remaining host support on top of this series. The MM branch [3]
+contains just this series.
 
-> 
-> > +		return policy == dev->trust_policy ? 0 : -EBUSY;
-> 
-> a nit: EBUSY gives some hope that it is going to allow things some time later but this is not the case here. EPERM?
+Changes since v7:
+- Split the protected-VM access-flag fault check into a preparatory patch
+  so it covers both pKVM and Realms before Realm MMU operations are added.
+- Move the DYING state transition into stage-2 teardown and unmap the
+  protected IPA half even after failed activation leaves a Realm DEAD.
+- Yield during the RTT teardown walk, and keep root RTT pages counted as
+  secondary page tables when they must remain pinned after an error.
+- Define the protected-IPA helper in the RTT teardown patch, before its
+  first use, so that intermediate patch builds.
+- Pin granules when RTT cleanup undelegation fails and RMM progress is
+  unknown. Limit runtime fault cleanup to granules actually reached by
+  delegation, and assert the stage-2 write lock is held there.
 
-I agree that -EPERM will be cleaner.
+Changes since v6:
+- Clarify which Realm lifecycle states are internal to KVM.
+- Account the SRO allocation to the VM. Improve private invalidation's
+  cache top-up retry and continue after an undelegation error.
+- Serialize final Realm teardown with configuration changes. Correct
+  the RTT walk at the end of a partial range, and retain references
+  to root RTT pages that may remain delegated on teardown failure.
+- Retry mapping an already delegated page instead of assuming another
+  vCPU installed its mapping. Pin remaining pages when failed
+  undelegation leaves progress unknown.
+- Warn and reject unexpected Realm access-flag faults.
+- Add Reviewed-by tags from Jonathan Cameron, Kohei Enju, Suzuki K
+  Poulose and Fuad Tabba.
 
-> 
-> 
-> 
-> Tested-by: Alexey Kardashevskiy <aik@amd.com>
-> Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
+Changes since v5:
+- Drop the guest_memfd mmap patch altogether.
+- Move RTT teardown after the RTT mapping and invalidation helpers.
+  Private invalidation can top up its local cache after dropping
+  mmu_lock, then restart the RTT walk. Shared invalidation retains
+  atomic splits and its block-unmap fallback.
+- Move protected VM fault lock, cache, pre-fault and stage-2 debugfs
+  decisions into a separate VM flavour patch. The Realm fault and
+  stage-2 operations patches now focus on Realm-specific behaviour.
+- Add Reviewed-by tags from Suzuki K Poulose and Fuad Tabba.
 
-Thanks
+Changes since v4:
+- Permit private-only guest_memfd backing by dropping the arm64 memslot
+  check that previously required mmap-capable guest_memfd.
+- Restrict Realm memslots to the protected IPA half and advertise Realm
+  private-memory support in separate patches. Remove the early
+  post-creation Realm memslot change restriction; faults validate the
+  guest_memfd state when mappings are made.
+- Unmap only private mappings during Realm teardown. Drop RTT folding
+  during unmap; shared invalidation uses atomic splits and unmaps the
+  enclosing block if a split cannot be allocated.
+- Preserve completed RMI mappings on partial failure or interruption,
+  and account for partially mapped writable backing memory.
+- Skip stage-2 debugfs dumps for Realms because the host cannot read
+  their RTTs.
+
+Changes since v3:
+- Keep pKVM-specific protected VM handling in the nVHE path and move
+  stage-2 destruction dispatch before basic Realm infrastructure.
+- Derive the Realm RTT start level from VTCR, matching KVM's minimum
+  two-level stage-2 layout for narrow IPAs on 64K-page hosts.
+- Split Realm guest_memfd and userspace-backed faults into dedicated
+  paths, leaving the native fault handlers unchanged.
+- Unmap earlier shared mappings when a later RMI map call fails.
+- Clarify the early memslot validation rationale and the arm64-wide
+  effect of in-place guest_memfd conversion.
+
+Changes since v2:
+- Move RMM mode reservation and RMI availability and feature checks to
+  the integration stack.
+- Require mmap-capable guest_memfd backing for all arm64 VMs and route
+  all guest_memfd faults through gmem_abort().
+- Store the Realm Descriptor physical address from initial Realm setup,
+  and improve SRO cleanup and RTT teardown error handling.
+- Use a local MMU cache for RTT invalidation, handle failed splits, and
+  validate returned RTT levels.
+- Bound protected RMI mapping calls to the encoded range and tighten
+  RTT creation, retry, and error handling.
+- Split common stage-2 destruction dispatch into its own patch before
+  registering the Realm stage-2 MMU operations.
+
+Changes since v1:
+- Add a guest_memfd prerequisite patch that checks whether the backing
+  file supports mmap when preparing an arm64 memslot.
+- Combine the RMI availability and feature checks into one patch, and
+  move Realm vCPU feature restrictions to the integration stack.
+- Correct Realm IPA sizing and RTT teardown, including teardown before
+  activation, RTT accounting, and handling of missing or folded RTTs.
+- Rework RTT mapping to respect IPA and physical alignment, handle
+  partial RMI progress, and retry interrupted operations.
+- Preserve private mappings when a Realm guest_memfd memslot deletion is
+  rejected, and tighten Realm fault handling and stage-2 destruction.
+
+[1] https://lore.kernel.org/all/20261007073537.2454351-1-suzuki.poulose@arm.com/
+[2] https://gitlab.arm.com/linux-arm/linux-cca
+    branch: cca-host-mm/v8/integration
+[3] https://gitlab.arm.com/linux-arm/linux-cca
+    branch: cca-host-mm/v8/mm
+
+Steven Price (8):
+  KVM: arm64: Reject stage-2 access flag faults for protected VMs
+  KVM: arm64: Dispatch stage-2 destruction by VM flavor
+  KVM: arm64: CCA: Add basic infrastructure for creating a realm
+  KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers
+  KVM: arm64: CCA: Destroy RTTs
+  KVM: arm64: CCA: Advertise private memory support for Realms
+  KVM: arm64: Select protected VM behaviour by VM flavour
+  KVM: arm64: CCA: Support runtime faulting of memory
+
+Suzuki K Poulose (4):
+  KVM: arm64: CCA: Introduce Realms
+  KVM: arm64: Pass range filter to stage2_unmap_range
+  KVM: arm64: CCA: Restrict Realm memslots to the lower IPA half
+  KVM: arm64: CCA: Add Realm stage-2 MMU operations
+
+ arch/arm64/include/asm/kvm_emulate.h |  29 +
+ arch/arm64/include/asm/kvm_host.h    |  27 +-
+ arch/arm64/include/asm/kvm_mmu.h     |   4 +-
+ arch/arm64/include/asm/kvm_rmi.h     | 107 ++++
+ arch/arm64/kvm/Kconfig               |   1 +
+ arch/arm64/kvm/Makefile              |   2 +-
+ arch/arm64/kvm/arm.c                 |  13 +-
+ arch/arm64/kvm/mmu.c                 | 322 +++++++++--
+ arch/arm64/kvm/pkvm.c                |   2 +-
+ arch/arm64/kvm/psci.c                |   3 +-
+ arch/arm64/kvm/ptdump.c              |   4 +-
+ arch/arm64/kvm/rmi.c                 | 837 +++++++++++++++++++++++++++
+ drivers/firmware/arm_rmm/rmi.c       |  10 -
+ include/linux/arm-rmi-cmds.h         |   8 +
+ 14 files changed, 1308 insertions(+), 61 deletions(-)
+ create mode 100644 arch/arm64/include/asm/kvm_rmi.h
+ create mode 100644 arch/arm64/kvm/rmi.c
+
+-- 
+2.43.0
+
