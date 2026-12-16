@@ -1,119 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797422551;
-	b=FeCDpyuWTMpeuNJW0g4o0udb2ol35maTi/hG3qKuKfmpHHA94dlobo6kRdtLE8/nR445
-	 sdsC/IAjAYz1eNWzWUTYS+12WRGA9y5L4FzUImnN4XtT2BdfP+Vl+/bhxA5Or9rTxz13b
-	 O6KHCJCUMfjUnRoMRZYy2mDO7YgrsBECSyg0jozcl5VFodcmmt+EK8EwHcqEfT+m8QxJI
-	 NuqsEZmNEJRu3R+SQhygCDNSHEVlyHq08ipBql28BUXBvIEypLTXF4nVS1zaF0I85sQyW
-	 HZe6MHTJHQ7ZIhO594RkSokmffFiDKREjv64tJHtndjC/ehHA81V1dNxRlSwcJhNVVQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422551;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=nF3wy6JcRjdAJLBRuumfjt56vHgRdkEoHWUrdK4o1Zo=;
-	b=IfEUurC/ds+PRE/w5ldd7lYEL/T/NPgc1KbWKm8RoaK8BlQCC1FLfRbTJh2Z00Z2QOak
-	 MWm0E0Lkzr8OabAWgHaIbs15fvtOVh07edy6CwL56Sux/1BTMzFJgVram+bqttF29GWwW
-	 6kB5Qi0wuhIsLmcrG5tP3+xb83rHTPFEgmihWvZLxKudfq4wDkFS9dD3FBlor+4DncdSN
-	 QTgDU+17BuSHqZDmqt8+VEPyWrwO0O2NAqgAAJgy8KpIAjXqvyo4qtbFScD+aXZWuBHUW
-	 d+ndQKOJVP56YURH57f/mJk7uaaY5ZxHOswFDrS+YmDbyMQmSFui4WPQV5drAIU5gxQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="Kl+NU4z/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.18
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012018.outbound.protection.outlook.com [52.101.53.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797429820;
+	b=R6/XjCiRn1ecSj0VO0JMvQDN+4p4nfDeAfIgG+61BcuMk1d0+MJmrmpAJ+djLVBffT4f
+	 Z703tkaNZOU8IahjNNswx5VeNAXDvQ4ja5CKS9qrKuGtInqgM4pWSRw0Exy6uV25ecHTY
+	 CUN1tdJZCBLdYaC+Z3OZJNm8XATc1lDNQ/vOiqKCS3von/zywulPgLbi0ROuU+dFLGZEa
+	 Z04CUmxLjOKWEr20ArHeCMPe9iP3Qif81m/RuKoo9wffAk6/4+bYQZ8pfx6s8xduPQeOH
+	 1o8/RJHUWAxF0yUHTsFdfxWMg5MD0IjEER+pdKDTuOjX0mk/wEIeoCE/paPVQdroQAA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429820;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=efHXiQHs6JqrgGNzdpOLT1t8O8tamlQmB7BZ7cVoOZE=;
+	b=SLzQYqb+kqeXH77Lw+hyHu3354pJo2GafTX2ZW74J17YMya23JGJpy6bYFkRN4nmL22X
+	 2f0QkJ86x720Gcj7pYFbmhJYFfHYYgGJyAnLWoE0gWF7tB4TK4gB3RhR8PZIhRsIRYESa
+	 PSU0S2ZBKjHxuHCkl6EsoS0HDMpseYvsowBngpnK7fWMLOkTSflgACFxvB4P+iTq60u77
+	 mEm3R/N9mf8RdwIOr+fI1eAv1cPG3yeJKnLN6r1ywW8R8gJQzcH7gJD4dUp7wZxBGqY0D
+	 JehfND00dx/wCLeyCO66gGlfGDU2MR+EPT3UNjyLbrjrdJpbm2C7TUheIaQeTiyfFgg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQKRRKip;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91FC606A31D;
-	Wed, 16 Dec 2026 12:02:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E91FC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A598E606A32D;
+	Wed, 16 Dec 2026 14:03:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Kl+NU4z/
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Xlqw+MQ0g03DnwuU1PuvzrZNKuBN/IvVgkQvuLiY+mpyuLOrYvq4yLPpg0Qt0Cj9kJbCsOTa7RdT+z6YHCU8ImHZKot7NRxGBzzO0RRmWhtVwTgYywav2Kq0djVdb2XoGY7NtaiXYl3jg+dJgGVu47hzTmQ04a1vNK4r1RWVlr0Bc4/Mi5EV6/dLA2pWVNBisvdGPIpeUsS5XP699Ebeqp3Zl8nEDy2ImiAz7qeNrQE5n43H7HGrzUBS0YuzvKYVik2/OZdggZPBlKqXSLQM4nRfe1GbDMGMmnRV5uzgguGDWVKlco+tq+zwtRM0yIxsze1Qo+jUSliq2gwjMWECng==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nF3wy6JcRjdAJLBRuumfjt56vHgRdkEoHWUrdK4o1Zo=;
- b=CJZCcYb3fdixV6d3VV17s4sycFgErr2X0Rcj6Cz185lfKRfEyI8dLELC3PvWE/6YnDoK1/9r+U1rQZ848kdzUlgSPxIg+nPUZH89AcoEVoOv8mXqFrFjK1lw7qR4FJaOUvHeM7CHUTAHZ8eVJUdjMrFuNzrWUUv8nghXVVOtL43ZWAhn38MxAQLhxhVzG2yI/3046ZP1/1LTgXIPE10AO2Ks6alHqgwmkEtiH77OGzVZicsYe8GwcEYH/aTjk0gKqCZPVf9Yed5X369mbj1FmPXNzpRVCYSaj6YswqG+ZlX6fmV+SInu9RfxopDW9hV8XXK7HZNm5CCXZ+C+kAD0MQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=nF3wy6JcRjdAJLBRuumfjt56vHgRdkEoHWUrdK4o1Zo=;
- b=Kl+NU4z/XUKiG+svwG29HdzAHmJzK/iCvo7uL72OC5IUVjH5oSG5uRBkmZ9aTT0v19J42GYsbT6PFE4mSLSHjG9C9LQczaLTAZSxybNR0z9z91kst3xG/40AakCSTm55eLshoNBC+TWyGFxo80HnQWOZ24gMd7/vzLyygz62XkQ=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by MN6PR12MB8513.namprd12.prod.outlook.com
- (2603:10b6:208:472::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Wed, 16 Dec
- 2026 12:02:18 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 12:02:18 +0000
-Message-ID: <78891a0b-3738-44b5-b0e5-56c101bf5319@amd.com>
-Date: Wed, 16 Dec 2026 23:02:01 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the CoCo
- sharing granule
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
- patches@lists.linux.dev
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-17-aneesh.kumar@kernel.org>
- <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com> <yq5ao6alkazv.fsf@kernel.org>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <yq5ao6alkazv.fsf@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY6PR01CA0003.ausprd01.prod.outlook.com
- (2603:10c6:10:e8::8) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQKRRKip
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B868B1F01562;
+	Wed, 16 Dec 2026 14:03:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797429820;
+	bh=efHXiQHs6JqrgGNzdpOLT1t8O8tamlQmB7BZ7cVoOZE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SQKRRKipfhq0xaemVLWJGI2k8WLsSLnKop2PVgFNS/3kXLskFROjnZudl6e7GM/QK
+	 xdXQ3VqRaX+1sEmUv8vuyB2Lx/eYrNlRzQqBUomrjs4pbVVS+nzKZY9tFTyRp8LGUC
+	 SCUs5AMeCBdoheNI4v3DRNodMiixmv800Ot5C77/iXeTEl6cAEkOdq5CnWHG9UrN8j
+	 y4xlsV0p2mn/IrnC3wUg9t5I47EccTrwYC4D9MmZqzQ+ZlnIpcgvnYHv3sk5kvKNz5
+	 Jd4eKliIcrxglBuigkxBG+DowXDyiAJVH9RtucdJxl65vfo4IQuID/Doox++jfBK9O
+	 YHjAXUPPNiZig==
+Date: Wed, 16 Dec 2026 16:03:35 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v5 04/33] USB: serial: Register USB drivers with their
+ owning module
+Message-ID: <20261216140335.GJ32164@unreal>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <20261203-device-trust-core-v5-4-485cc6eddd46@nvidia.com>
+ <axZqQY8bMV_-exyY@hovoldconsulting.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -123,168 +103,82 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|MN6PR12MB8513:EE_
-X-MS-Office365-Filtering-Correlation-Id: d8841b6f-283d-42c2-cfdb-08df5b6c6ea4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|7416014|56012099006|4143699003|11063799006|5023799004|22082099003|18002099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261102123227099003|261021121427099003|261009223027099003|261022075727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	Cf+ZusV/ClwXmmbPVJAY7hx6dlNjAoQ8lh+XbhnQb03hYbgJKlRzGFhElgu/TuEHI8Fmauf4zcZclpWLuPeV2GPJNn9+oVXrfZQ+Q5N5+DhOXb6hAftpqW0V6AXtl4X3QbUYqKwwkaCRBEEDzp6L5Xvj5WITVmE0h9HEuciDQr/KzlgxZiHRsvzyB3mfvVaEXf/T1DEkTy45BVmxiLxWzflHO/0SZxC9VyQVrLlsLVeDgAppZUB4TP9zWD5yaq2+bZl9R99iR3DzvlMwPiVVeff8kLG49sK57dVBmUGo6sVyTNN1qy/9JypvKfCJzhwLYvG/N4C+X6LGdWIt2KAvwktzBO8WGlLJ6atJQkN23VmL72qPhIagBMBBjmYCiu3aK3KuAwlfz+g3I0ZFR7pVunJRAI43/VaXybWK2VM/PGSYqUonKOcrA/gvw5gkpNA6fFRMF1YNLXZtJxvyFjZZEdAIhZ3X3UX+S3N5aNbdn5Nxcw5lCoQnFu/hRSo43tIrrH7iZpBwu0V3zV/QzLrQ3yahARC90wrCHOD7SvZFbG30XVoAU4V689YDIniPqstQ6x3/TxlbL7ByGQ9Sd16zkytIg9W/1r8emVxBJ0IZFCZE4OCnrA8d6xgCvM7tUddj
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(7416014)(56012099006)(4143699003)(11063799006)(5023799004)(22082099003)(18002099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261102123227099003)(261021121427099003)(261009223027099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?WjVqL1F1cXp6YlI0dFg2SEdvWGpIUEx0VTdmMTVmUy9ubnVuWXo1MkFwVi96?=
- =?utf-8?B?SVF6ei9jdEsxQ2ZHZTV1K0NsOEd4eEQveFNMU2E1R3RSbVhkT1VIUmo4dzZ0?=
- =?utf-8?B?ZjJnd25QcDFZUDM2TXVhVGg5ajA5d09zcGhwcVcxN2YyQlFQNVpZcCtVUWND?=
- =?utf-8?B?WUNOZm5ta3BkQjBSUW1lcFY4bFcrYXk1TUJkd1FCRURhNThmcGdaa2FBVHY2?=
- =?utf-8?B?Q3U3VU5xd2F5SDAvNmFKK0pIWmd5VE5NTmNxaTFDZGc4Yks2UU9KQjNyQ2hw?=
- =?utf-8?B?eW9uUHROd2kzMTZzaWIrYzZDY2xNMHRBQmZJbHJoSGw5b241SE5CcDB3TmZx?=
- =?utf-8?B?dWw3TjU3QnhIR3VVaXFONE9jeWxiUzBFV2VVeUx4anlhdnhZdy9tamZ6SnNo?=
- =?utf-8?B?UlZhNFdGRE1WbTVYbW0xV0pBaEp0RXU3Wjl1cGg5NVA3dXpQUFVpaFJEbU82?=
- =?utf-8?B?VXlPOEZUL1c1WEZhT01KK3RFWkpUUDg5SWFoS3BQYUZvNlRZNVd4QzZoNGFi?=
- =?utf-8?B?TGMxVmM1ZEpFSmdaU1U0ODFnbDdBdGpMN2lDWkU1QVE0MHF4b3lLakJDcGhH?=
- =?utf-8?B?cmJZSjBnQXErZlBBdGx2ZDE4cG9nclloRzE3QkdGMDVMUEoyTlhaSytrTDRN?=
- =?utf-8?B?UGtFQnBhcjBJS2pZUkhrcXBDSHJQQjEyd3doa0VlUWowdEo3eFIybmUwTnJw?=
- =?utf-8?B?eldnZzI1V2lBdDFDd1F4cjY3SDVsdGpFNS9wdmxPdTl0QlRzOG92UkNnblVy?=
- =?utf-8?B?TTlJbXpOSStlNW1DQ2RNOEpsbTdYMGxlV29NQldvSXlmTFU1S0Jya0xndElK?=
- =?utf-8?B?emZRbUlkYlp1LzVCbmpEZGdsYlBNeENYTHBtUWNsc3NFRk9wNktsVFp1dmx2?=
- =?utf-8?B?ejBmYzRZNlFZOUtkK1R0Tk0wY0xtT2doVCtDclNMenpFYVNwMzN5dmt6MHl4?=
- =?utf-8?B?Y1pBK2JUR3RYS2xJa0NnTFdhL0FybzZTaWxTeUtmYnJ5VG9ocmQzUEFhTmYw?=
- =?utf-8?B?dDZHSmpPZXR0cUV3ZDZTVml3SUljdmtsdExFbDJtc2ttcmZWdTlicjZwQVVP?=
- =?utf-8?B?d2Y0b1psYlEvYlE3ZTlpVXRYazlrTU9rTFNhWWVTTGZaTFpxbk9XdFVLQm9G?=
- =?utf-8?B?SzFYT05ITDFaZVBXYTBjZ2NQbXAwTkhWUC9SV0VBdnNNdWNwTkNEUDg3MHlQ?=
- =?utf-8?B?ZzNJUjVTTzBoV2dxdXd2ZStYNjRnakt1NmxEZytKOXZacTV3VStSMkdxOUFS?=
- =?utf-8?B?TlcxVS9PdzlwWmo4SGVlQTJOS1E3RjJwWm8zdkVQYWZ6NWhCT0FSdGhrem9q?=
- =?utf-8?B?dUdUTVBXTVZGVzdEcHloSzNKdzlWQ21qdENFaHJNdlB6UCtPSkJlbG8wWTRO?=
- =?utf-8?B?ODZxS1NKMSs2N1pFSHJzS3JYYmM1T2xNMExRUGoxUXJnV00yVSttNGJTTFJM?=
- =?utf-8?B?SzVPZEQ3bGZ3RlhZUnpmNTIzTjBHbXBzYVhQNXFxYUtBeHhtRGtWQzVNRkZ2?=
- =?utf-8?B?Zzhra0RNckV6am5haHR6dy8xaytNaDlyYTNSSGNwSW82SjBITC9NejJVREk0?=
- =?utf-8?B?UDJycWVmNWFaUnRlamNQTzA2bWdyb09DdjBkQW9FMVRPaFI2VnYrMTFXTkNn?=
- =?utf-8?B?a0xhTFIwYkRoYVZ4Rjk1Qlo2V285blBxUVlmbjVIMzhKN3VnYlJZQUowdmN6?=
- =?utf-8?B?blR4MmJId1FNUllmK0hqVXlwbU1GZENDcWJXRjIzN3Jka0cxSVZoUlZVNEJn?=
- =?utf-8?B?ZUpvaDZVUnBYV2YxTGZQR0g0WFpudDFrb2wwZlI3NU1RNXlsZWUwVUU4c3Jx?=
- =?utf-8?B?RUJQdys1dFVJQ1NQZzZFZ2YyRUlSaVlwbHBMT1d5eGFhdWZqU25NcWZ2N1h0?=
- =?utf-8?B?R2VEYThQdDNVZC9VeWRsR2ZXMXI0THYwRGVIUDBFYlpyNGpRazBFYk5SUzJJ?=
- =?utf-8?B?elpuNW5URVNvbWtwWlpvRjdidSs0TlNJQ3FsR1NDTThCQjloRzlaYTNGUXg2?=
- =?utf-8?B?aWNDMnh0dzg0LzNUZFZ5TnZpeE1Vd1c2aTlOV1RHWjZZeWR6dVNCUmVoZmxK?=
- =?utf-8?B?aVp3SnUyUUxTNEZzU0dpcUdCU01VdytXSk5lOXpYb0pjcXhEVkhMY2NRL2NW?=
- =?utf-8?B?Qkp2REJIRWZERGVjNmVyOEFKVVlGT3gwcWZBQ1cwSk52RlljNytCdzRDN3p3?=
- =?utf-8?B?aWdyS05yTG9MdjNDRE1TT0V5Q25wTGJKczRjUlk0UXBqWk9yTHh0OHE4eDZo?=
- =?utf-8?B?enFSSGpOaEx1c21PY2gyYzlWekUwMFJ2dHErYld2eDMyNGtVUXlBdVlMQ013?=
- =?utf-8?B?Um15QmFJWDVLOWtDMGpucHlQUXVRZTRnN0Y0aVMyR1FHYzVVaFZ0Zz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d8841b6f-283d-42c2-cfdb-08df5b6c6ea4
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 12:02:18.1900
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jLK6BCYuCTvirpfcQ2uO6yly3badGqwePwnKJYhS2MNy6qt2Ajs7HC9nWrFjKbS/un0QcN4ge8DLxzk/jQepPA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN6PR12MB8513
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axZqQY8bMV_-exyY@hovoldconsulting.com>
 
-On 16/12/26 17:14, Aneesh Kumar K.V wrote:
-> Alexey Kardashevskiy <aik@amd.com> writes:
+On Mon, Dec 07, 2026 at 09:11:45AM +0100, Johan Hovold wrote:
+> On Thu, Dec 03, 2026 at 02:03:26PM +0200, Leon Romanovsky wrote:
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> > 
+> > The USB-serial core allocates each USB driver on behalf of its serial
+> > module, which deregisters and frees it during module exit. Registering
+> > through usb_register() instead identifies the USB-serial core as its
+> > owner, so a module reference does not retain the driver's allocation.
 > 
->> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
-> 
->   [ ... 59 lines skipped ... ]
-> 
->>> @@ -92,6 +95,21 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
->>>    	int ret = -ENOMEM;
->>>    	pgprot_t prot __maybe_unused;
->>>    
->>> +	if (dma_pool->cc_shared) {
->>> +		int err;
->>> +
->>> +		err = cc_shared_round_size(pool_size, &shared_size);
->>> +		if (err)
->>> +			return err;
->>> +
->>> +		pool_size = shared_size;
->>> +		min_order = get_order(cc_shared_granule_size());
->>> +		if (min_order > MAX_PAGE_ORDER)
->>> +			return -E2BIG;
->>> +
->>> +		attrs = __DMA_ATTR_ALLOC_CC_SHARED;
->>
->>
->> am I correct to assume I can ditch https://lore.kernel.org/r/20260916115159.1938195-10-aik@amd.com now?
->>
-> 
-> 
-> It is not clear to me why that change was needed before. We should
-> already be marking things correctly. This patch passes attrs to
-> dma_alloc_from_contiguous().
+> The change itself is fine (and restores the original intent) but there's
+> no mention of this patch in the change log and not clear from this
+> commit message why you want to fix it now (e.g. as nothing takes a
+> module reference until later in this series).
 
-afaict first we decide we want shared, add CC_SHARED to the attrs and because of that we go to swiotlb.
-
-But in my test/debug tree, I force swiotlb for everything (in order to test my vTOM feature where T=1 trafic with offset DMA can go to/from shared memory) so when it gets to swiotlb - nothing bothered to set CC_SHARED (as it is CVM and accepted TDI) so DMA handles did not have the shared_offset added.
-
-I do realize such use of swiotlb is not really production thing though. I'll try retesting.
-
->>
->>> +	}
->>> +
->>>    	/* Cannot allocate larger than MAX_PAGE_ORDER */
->>>    	order = min(get_order(pool_size), MAX_PAGE_ORDER);
->>>    
->>> @@ -99,10 +117,10 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
->>>    		pool_size = 1 << (PAGE_SHIFT + order);
->>>    		if (cma_in_zone(gfp))
->>>    			page = dma_alloc_from_contiguous(NULL, 1 << order,
->>> -							 order, 0, false);
->>> +							 order, attrs, false);
->>>    		if (!page)
->>>    			page = alloc_pages(gfp | __GFP_NOWARN, order);
->>> -	} while (!page && order-- > 0);
->>> +	} while (!page && order-- > min_order);
->>>    	if (!page)
->>>    		goto out;
->>>    
->>> @@ -111,8 +129,7 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
->>>    	 * shrink so no re-encryption occurs in dma_direct_free().
->>>    	 */
->>>    	if (dma_pool->cc_shared) {
->>> -		ret = set_memory_decrypted((unsigned long)page_to_virt(page),
->>> -					   1 << order);
->>> +		ret = cc_make_shared(page_to_virt(page), pool_size);
->>
->>
->> cc_make_shared() is "if (!cc_validate_transition()
->> set_memory_decrypted()" and all the checks in cc_validate_transition()
->> seem useless as just above cc_shared_round_size/cc_shared_granule_size
->> were called, and then memory allocated (so page is valid) and so on...
->>
-> 
-> The sequence here is
-> __dma_alloc_shared_contiguous()
-> 	cc_shared_round_size(size, &size)
-> 	page = __dma_alloc_contiguous(dev, size, gfp, attrs);
-> 	cc_make_shared(addr, size)
-> 
-> 
-> I wanted to avoid using set_memory_decrypted() directly here and keep
-> the calls within the cc_shared namespace. If the additional validation
-> is a concern, I can add __cc_make_shared() that skips it. I guess the
-> overhead is small enough to continue using cc_make_shared() for consistency
-> and simplicity?
-
-Such __cc_make_shared() is set_memory_decrypted() which is not going away anyway (or is it?) so no point in even more names.
-
-But initially I noticed it as it belongs more to [PATCH v11 19/23] than here.
-
-Which now seems even less useful as I suspect not every callsite needs all the cc_validate_transition() checks. Distinct use of cc_make_private (instead of set_memory_encrypted) would tell that the check is allowed to fail potentially.
-
-Now the reviewer must suspect that unaligned size or incorrect address could survive the entire, say, alloc_dma_pages() and then have cc_validate_transition() failed anyway? (Un)likely? Thanks,
+The series is structured as follows: it begins with fixes needed to ensure the
+remaining patches are error-free. This is why they are grouped together.
 
 > 
-> -aneesh
+> Note that this will also affect the async_probe module parameter which
+> will now control both the USB driver and the USB serial driver.
+> 
+> Also it seems most of the findings in this series are LLM-assisted but I
+> couldn't find any mention of how you used LLMs or links to Sashiko
+> reports etc.
 
--- 
-Alexey
+sashiko.dev, which runs gemini AI, is full of these reports.
+v1: https://sashiko.dev/#/patchset/20261105-device-trust-core-v1-0-1e536825b4eb%40nvidia.com
+v2: https://sashiko.dev/#/patchset/20261109-device-trust-core-v2-0-3b12d9a9f861%40nvidia.com
+v3: https://sashiko.dev/#/patchset/20261118-device-trust-core-v3-0-d655875c4bfb%40nvidia.com
+v4: https://sashiko.dev/#/patchset/20261124-device-trust-core-v4-0-037eb0d17b1f%40nvidia.com
 
+In addition, I used local version of sashiko with two models: sol and opus-1m.
+
+> 
+> > Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
+> > Keep the module name separate from the USB driver name so built-in drivers
+> > also link to the correct module.
+> > 
+> > Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
+> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+> > ---
+> >  drivers/usb/serial/usb-serial.c | 4 +++-
+> >  include/linux/usb/serial.h      | 4 +++-
+> >  2 files changed, 6 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
+> > index 4a19621f08ba..ccbd0875339a 100644
+> > --- a/drivers/usb/serial/usb-serial.c
+> > +++ b/drivers/usb/serial/usb-serial.c
+> > @@ -1513,6 +1513,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
+> >   * @serial_drivers: NULL-terminated array of pointers to drivers to be registered
+> >   * @owner: owning module
+> >   * @name: name of the usb_driver for this set of @serial_drivers
+> > + * @mod_name: name of the module containing the serial drivers
+> >   * @id_table: list of all devices this @serial_drivers set binds to
+> >   *
+> >   * Registers all the drivers in the @serial_drivers array, and dynamically
+> > @@ -1520,6 +1521,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
+> >   */
+> >  int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
+> >  				  struct module *owner, const char *name,
+> > +				  const char *mod_name,
+> 
+> Please keep owner and mod_name together here.
+
+No problem.
+
+Thanks
+
+> 
+> >  				  const struct usb_device_id *id_table)
+> >  {
+> >  	int rc;
+> 
+> Johan
