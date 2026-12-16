@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415266;
-	b=umpcHNB4S5d+ZdUtHXtyU/RGuB5uW2pdP8Ne4ae5bOaFrjRr7nrw8UeHz7B8QIzoHJ5k
-	 2gEzJIhKBWKYhZd5bwp4bTYICM9wCBFoeM2xb+hAvSTwatzj+H0L1BkXIMNAlP68pqveG
-	 GUcQbITalEUHfdnKgKau8vvdx1/59PskhRt/QSHwtyxt64hDXAIMb72Kk8fNiLyJlbYe1
-	 lRCRh2ToMyRf7EwEaxwOumlvtHWH8pfR0fkRI98p6HYZ/qWAvNCRv/Xwj5hXXo8HiuEyE
-	 cfgqSRA5rvNUUyuVesS5ar3k3EeKDjGpDuB2IrlaUuAOJR+yKUySOodrEvHpfh5v2Ig==
+	t=1797416382;
+	b=oOJdpPxcwru62eDKMqvH/U8FjlmJL5lYEhbAKf6zfNeO25jo3EDrgG6yBwuO4uZqbOU+
+	 Cz6Xs8DrLk/K4r69sHyBp+lig/6Qb6ZnG6JflCYF763UjeEPJ/MkZhFShJ+Dvi3G79K7Z
+	 vnn3JGeTAlkZOlA2T5XjyeVnx0fyWEA+vpqReKjDI48sfndfKfD/DjEtlBXfuHhayo2U/
+	 wf3mi+3gSOEiu3i+45vBOWOFFK+EAPH6Wwc08MjoRDJwXomACh4f78syNhhABV0iRY8r5
+	 SIbRnhMECdWh12SJE/n0x77TAmItkR/DyBkLAGePmm1XHEZxnTB7P+l6OaiVHmX+RmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416382;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=HRV0QUxNm+qo3aCmS3Ol89rru6YjtWx43gzl+RxOPwI=;
-	b=CklxOhOCr50/Zb16zNqAt9QI+LdquA5YOOMQrhvcTNGp/x9arcmL/aySnyouRJlQFdpc
-	 IGJDu0JCWXA46+FLj1c4uEGurn2rGvHr5ySAS5EfQHWVfOrgOLB3am138Xj9zjMaBj9o7
-	 60cuSFyhe1JiFOC51Y1av0bwWnJ0HuS0b7lew9eLiFFmRBbLlmbdccsAFFG+/KE20pWzy
-	 ble0BgYSeJ3hwTced7Ch+vwxb2zDHADD+POQtVAD5abyyF+JACrvWhAyo3cHPv7+rKabC
-	 R6k7zg6SMUtKotlwf0+ecTstFMNrYiiYTS1Bh2+c/wbr6KJ0vZBoX4tZuiBvsM2DNGw==
+	bh=nv4Gk991LjWXuoo9IgrT3hlh9gsqjY/ZSRnvwS72Niw=;
+	b=CGp/Cdb3wHtOk7exqy8Jns+66rEGZCmMh4mTuAoy0WV9q09VuOImiSoF0aKuVF0rKA3N
+	 qON8brZGgnQ5/Yn2fFeqwQ5LBZTitQemqU/Fq7ZrmlQdoW32V2xFQVsicZG29fv/5fm5/
+	 oszH8os6ozurZILXpMIYq6ep1uIg+1HqF/05/CUDCFIMGxSglNivyM7M8lmGwn1BWUlYC
+	 mUDOmppWS4AyF9G+ubyJba8ge4Chl0Jt35wF86PSQypbFDUNBnAoCVhQ/KG8qbSEdH/RZ
+	 q0XaheYUKhSpazKBebFZ7l0sA5e8SGrFmpIAwkGxGli2y31M4U4Mzo2+uIk/DzZwPCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TsBmejTa;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hI5XrXRw;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC479606A320
-	for <linux-coco@lists.linux.dev>; Wed, 16 Dec 2026 10:01:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC479606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 143AE606A31F
+	for <linux-coco@lists.linux.dev>; Wed, 16 Dec 2026 10:19:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 143AE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TsBmejTa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hI5XrXRw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797415265; x=1828951265;
+  t=1797416382; x=1828952382;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=/c0i4wozRpLwOsFWRh1S/trT0sGSPd0vUk7yBC5iT9I=;
-  b=TsBmejTa88dr5kzWe1PJJ7Ikkiv9xYlXKZp6BN45soX3F2ZDxBZLRgzd
-   +/OG7YFnc2JI+t78MZ2VaGGAuJStOi3KNcTPZTMq6/ohk6PTiBjE9wYQp
-   nPS9UnOya7yn1kzLik5PHJMkuXDgctqLbA1l5TNlMKKae6s6/AnNgP/F1
-   IaBO0q0wHOH/gSQq1laRPdAPtBaKmLVVseZnKeziR3ADxc+0yX2ImsBn6
-   hOyI48pgq7swed0XlDaQ2OumM/yD+dYbU4DyT4zuNOE1WlnxWZ6Fg7On2
-   5Llh4GG8WZampXBN/31Ec2Bi94lU5gpdcbf1v7Jx9o1nTFSErZOTKkzMZ
-   w==;
-X-CSE-ConnectionGUID: splTVSVITxqoBpTB4ZUpog==
-X-CSE-MsgGUID: wxRyMZIRTRK9iEu7SydTSw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="1258456"
+  bh=nv4Gk991LjWXuoo9IgrT3hlh9gsqjY/ZSRnvwS72Niw=;
+  b=hI5XrXRwArymGdPh6foUowKqKyNMv8AAKAzyzXwUXegpKICJTxMmcTwd
+   sZ0P0QKqit2xLYsQUvW9ETXQ/6FG/KF2ey1fV67ModuOvsj+Jh06BGVb3
+   6WbGzXNOd7baNegIMsm3t0qaNS7H38fIrO87OpORc9ZPG9aXouomi+mWD
+   aMDRcxqDGOy7R9afLkuBNg+uK/iugNTvZxQSGzbnUrC9LqqcO8UFDbaVM
+   hg1Xj5b2W0pIqiw3SG+5TkddxxtE7wqbFqI8vjdKfwXoNZ8VR4s8/1DQR
+   qU917ojGnFX8yIamTKwi1O8aPG0CLDX8R8DW7Bhl0G247cbppIxoFUDbc
+   A==;
+X-CSE-ConnectionGUID: E7UDKKq6RZOvsGP7fwQAyg==
+X-CSE-MsgGUID: qzNcmfVDTGOLrCZcKUInDw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6520422"
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="1258456"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 02:01:04 -0800
-X-CSE-ConnectionGUID: bjPscvvuTj2A7LkEMFwXDA==
-X-CSE-MsgGUID: rFII4GVIRZeDA5IjloTU0A==
+   d="scan'208";a="6520422"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 02:19:42 -0800
+X-CSE-ConnectionGUID: i86Ux6ftThGTxwMQjIImvA==
+X-CSE-MsgGUID: qf0ZOb3ATBONZL+zS8pqbw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17203283"
+   d="scan'208";a="19289621"
 Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by orviesa003.jf.intel.com with ESMTP; 16 Dec 2026 02:01:00 -0800
-Date: Wed, 16 Dec 2026 17:48:08 +0800
+  by fmviesa013.fm.intel.com with ESMTP; 16 Dec 2026 02:19:38 -0800
+Date: Wed, 16 Dec 2026 18:06:45 +0800
 From: Xu Yilun <yilun.xu@linux.intel.com>
 To: Xiaoyao Li <xiaoyao.li@intel.com>
 Cc: Kiryl Shutsemau <kas@kernel.org>,
@@ -74,11 +74,10 @@ Cc: Kiryl Shutsemau <kas@kernel.org>,
 	linux-coco@lists.linux.dev, kvm@vger.kernel.org, chao.gao@intel.com,
 	baolu.lu@linux.intel.com, zhenzhong.duan@intel.com,
 	kevin.tian@intel.com
-Subject: Re: [RFC PATCH 1/3] x86/tdx: Make __tdcall() pass and return all
- registers
-Message-ID: <ayJeWJZsz90GnjFQ@yilunxu-OptiPlex-7050>
+Subject: Re: [RFC PATCH 2/3] x86/tdx: Convert all TDCALL users to __tdcall()
+Message-ID: <ayJitbih+oEosg4+@yilunxu-OptiPlex-7050>
 References: <20261216085857.342240-1-xiaoyao.li@intel.com>
- <20261216085857.342240-2-xiaoyao.li@intel.com>
+ <20261216085857.342240-3-xiaoyao.li@intel.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -90,83 +89,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216085857.342240-2-xiaoyao.li@intel.com>
+In-Reply-To: <20261216085857.342240-3-xiaoyao.li@intel.com>
 
-On Wed, Dec 16, 2026 at 08:58:55AM +0000, Xiaoyao Li wrote:
-> There are three TDCALL wrappers, __tdcall(), __tdcall_ret() and
-> __tdcall_saved_ret(), which only differ in which registers in 'struct
-> tdx_module_args' they pass to and copy back from the TDX module.
-> __tdcall_saved_ret() is a superset of the other two.  Having three
-> variants forces every call site to pick the right one, which is of
-> little value: the full variant only adds a few dozen instructions to
-> save, load, store and clear registers, which is small compared to the
-> cost of the TDCALL instruction itself and the work the TDX module
-> performs for each TDCALL.
+On Wed, Dec 16, 2026 at 08:58:56AM +0000, Xiaoyao Li wrote:
+> __tdcall() now uses all registers in 'struct tdx_module_args' as both
+> input and output, which makes it functionally identical to
+> __tdcall_saved_ret() and a superset of __tdcall_ret().
 > 
-> As the first step of consolidating the TDCALL wrappers, make __tdcall()
-> behave like __tdcall_saved_ret(), i.e. use all registers in 'struct
-> tdx_module_args' as both input and output.
+> Convert the sole __tdcall_saved_ret() user, __tdx_hypercall(), to
+> __tdcall().  It sees no change at all since the two functions are now
+> identical.  Update the __tdcall() comment accordingly, as it is now
+> also used to request services from the VMM.
 > 
-> This doesn't change anything for the existing __tdcall() users
-> (TDG.MEM.PAGE.ACCEPT, TDG.VM.WR, TDG.MR.REPORT and TDG.MR.RTMR.EXTEND):
+> Convert the __tdcall_ret() users (TDG.VM.RD and the tdcall() helper
+> used for TDG.VP.INFO and TDG.VP.VEINFO.GET) to __tdcall() as well.  The
+> only difference for them is that R12-R15, RBX, RDI and RSI are now also
+> passed to and copied back from the TDX module.  Those registers are
+> passed as zero since all users zero-initialize 'struct tdx_module_args',
+> the TDX module doesn't consume them for these leafs, and the users don't
+> look at them after the TDCALL.
 > 
->  - All of them use an on-stack 'struct tdx_module_args' that is
->    zero-initialized, so the additional input registers (R12-R15, RBX,
->    RDI and RSI) are passed as zero.  The TDX module doesn't consume
->    them for those leafs anyway.
-> 
->  - None of them look at 'struct tdx_module_args' after the TDCALL,
->    only at the return value in RAX.  Copying the output registers back
->    to the structure is thus invisible to them.
-> 
->  - __tdcall() stays in .noinstr.text, and the full variant preserves
->    callee-saved registers as mandated by the x86_64 ABI, so the C
->    calling convention is unchanged.
-
-Not sure if this C convention part is necessary. We are making
-__tdcall() identical to __tdcall_saved_ret(), that can't break C
-convention unless __tdcall_saved_ret() itself breaks C convention.
-
+> No functional change intended.
 > 
 > Signed-off-by: Xiaoyao Li <xiaoyao.li@intel.com>
 > ---
->  arch/x86/coco/tdx/tdcall.S | 9 +++++----
->  1 file changed, 5 insertions(+), 4 deletions(-)
+>  arch/x86/coco/tdx/tdcall.S     | 2 +-
+>  arch/x86/coco/tdx/tdx-shared.c | 8 ++++----
+>  arch/x86/coco/tdx/tdx.c        | 4 ++--
+>  3 files changed, 7 insertions(+), 7 deletions(-)
 > 
 > diff --git a/arch/x86/coco/tdx/tdcall.S b/arch/x86/coco/tdx/tdcall.S
-> index 52d9786da308..ecf8917a3445 100644
+> index ecf8917a3445..bc5b039b0e9e 100644
 > --- a/arch/x86/coco/tdx/tdcall.S
 > +++ b/arch/x86/coco/tdx/tdcall.S
-> @@ -11,19 +11,20 @@
+> @@ -11,7 +11,7 @@
 >  
 >  /*
 >   * __tdcall()  - Used by TDX guests to request services from the TDX
-> - * module (does not include VMM services) using TDCALL instruction.
-> + * module (does not include VMM services) using TDCALL instruction, with
-> + * saving output registers to the 'struct tdx_module_args' used as input.
+> - * module (does not include VMM services) using TDCALL instruction, with
+> + * module (including VMM services) using TDCALL instruction, with
+
+I feel the VMM services description is quite a distraction, why we have
+to call that out?
+
+I can see it mattered before 90f5ecd37fae ("x86/tdx: Reimplement __tdx_hypercall() using TDX_MODULE_CALL asm"),
+at that time tdx hypercall was implemented by a separate asm routine so
+it was worth a note.
+
+Can we delete the note at the beginning, in a separate patch or in the
+first patch, so we don't have to keep unnecessary alignment.
+
+>   * saving output registers to the 'struct tdx_module_args' used as input.
 >   *
 >   * __tdcall() function ABI:
->   *
->   * @fn   (RDI)	- TDCALL Leaf ID, moved to RAX
-> - * @args (RSI)	- struct tdx_module_args for input
-> + * @args (RSI)	- struct tdx_module_args for input and output
->   *
-> - * Only RCX/RDX/R8-R11 are used as input registers.
-> + * All registers in @args are used as input/output registers.
->   *
->   * Return status of TDCALL via RAX.
->   */
->  SYM_FUNC_START(__tdcall)
-> -	TDX_MODULE_CALL host=0
-> +	TDX_MODULE_CALL host=0 ret=1 saved=1
-
-The ret/saved parameters are no longer useful to guest side calls.
-Do we want to mention that host side calls are not changed so they are
-kept?
-
->  SYM_FUNC_END(__tdcall)
+> diff --git a/arch/x86/coco/tdx/tdx-shared.c b/arch/x86/coco/tdx/tdx-shared.c
+> index 29661d8dfe8e..071de402b750 100644
+> --- a/arch/x86/coco/tdx/tdx-shared.c
+> +++ b/arch/x86/coco/tdx/tdx-shared.c
+> @@ -79,11 +79,11 @@ noinstr u64 __tdx_hypercall(struct tdx_module_args *args)
+>  	args->rcx = TDVMCALL_EXPOSE_REGS_MASK;
 >  
->  /*
+>  	/*
+> -	 * Failure of __tdcall_saved_ret() indicates a failure of the TDVMCALL
+> -	 * mechanism itself and that something has gone horribly wrong with
+> -	 * the TDX module.  __tdx_hypercall_failed() never returns.
+> +	 * Failure of __tdcall() indicates a failure of the TDVMCALL mechanism
+> +	 * itself and that something has gone horribly wrong with the TDX
+> +	 * module.  __tdx_hypercall_failed() never returns.
+>  	 */
+> -	if (__tdcall_saved_ret(TDG_VP_VMCALL, args))
+> +	if (__tdcall(TDG_VP_VMCALL, args))
+>  		__tdx_hypercall_failed();
+>  
+>  	/* TDVMCALL leaf return code is in R10 */
+> diff --git a/arch/x86/coco/tdx/tdx.c b/arch/x86/coco/tdx/tdx.c
+> index 8bacbef62891..8e6c5a7a2695 100644
+> --- a/arch/x86/coco/tdx/tdx.c
+> +++ b/arch/x86/coco/tdx/tdx.c
+> @@ -74,7 +74,7 @@ EXPORT_SYMBOL_GPL(tdx_kvm_hypercall);
+>   */
+>  static inline void tdcall(u64 fn, struct tdx_module_args *args)
+>  {
+> -	if (__tdcall_ret(fn, args))
+> +	if (__tdcall(fn, args))
+>  		panic("TDCALL %lld failed (Buggy TDX module!)\n", fn);
+>  }
+>  
+> @@ -86,7 +86,7 @@ static inline u64 tdg_vm_rd(u64 field, u64 *value)
+>  	};
+>  	u64 ret;
+>  
+> -	ret = __tdcall_ret(TDG_VM_RD, &args);
+> +	ret = __tdcall(TDG_VM_RD, &args);
+>  	*value = args.r8;
+>  
+>  	return ret;
 > -- 
 > 2.53.0
 > 
