@@ -1,147 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797371125;
-	b=uQNEuYVh2vN7OSg49xBkZJHNftCbHuuKo/jJ3orIwA2N5EKQd7qBtcEYNc9znNdL5BtR
-	 cenSNpNPbL6XTLfMZxCirM/pThW7B0yorF+Jg+G9dROqYkcNaOWxIvPvO+VZGM4huyrQz
-	 28Ij5lOlrGujlf4KCfzpOFY/jWkUkYHVdZetzywrDv5bmRRFUkiBq0fK4hBbdZK1ElU6X
-	 PwIjp4uo3OfY/VbfI/Fm2DZeJb/j721ZdGkgjhnce4J/DvFiUBD3kII7BKTORVo30ZR35
-	 ozUZZdmFa+nbElYeqFo7mwxu2e3nFfhwGA5UhmXUTt8WFFuad9YIQid0LWa+SCGCN0A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797371125;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797384423;
+	b=5UQPkm1rzH7q7yy/KVDhMTmoPIBk2HmP5Minqlk9xNsBpVdT4ccGXdthlTZlsDQWmq4d
+	 HHLKHsKa1GzjQiiWUwMD5JzpO0hwqy2Svgnn4aVYkIs1Z2qlyreR8oXgDPOYgQhnYBgO6
+	 TaS4y03YVYt3ct9H1LcgmPcBVMHwd1bU/a/fV0olO3RCD7LgEvTXoKdaMrseEC7b2qioL
+	 Yzxlw6gXR5uQ1PHwjtaXP/7yUX02CD1P2PMP/0XdRwH7ybr3gA3ZYrJWsCejhyWQ7v+f+
+	 IpmEwcPRLpJS4o+JZkhrjba6hEiAhy/3r2ergeTC0h0c3pBoWqTksPwhfNQx5v0PE3w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797384423;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=xzl9fW4IZO8zjUL/k9rDxZ207SGi694W2YukaMKWBbo=;
-	b=JdwEfOAp6k0/HF3nX/0BQZlvH0cKObnDyBmg1W+cuZOz3LFLJ0UR/J0tKnUOrYyBuX8K
-	 ug3oYXxtRFnt3uzEGgkxL7p7LgQto0r0psygRNkwv869TLCcOy0D3ReZ84uBBaAjBF7GZ
-	 jvtRShlWPtLKef0OTSHbaNCfmx0kxw5YqRzyf+YwtBYZA9sl0kl3Zm+iS1WCdb2ZQAnhF
-	 JsL/B6rW97zaFjWM+xEWARSvBN6QTmX4UnDD5VidPb4/tsy6CDScQaUJFjwqi+o3YgWXL
-	 ckEiHFqbmZYF8VTkOtaylhc9VSa9iQzDctOTn/DRHsdwO9sniB0fWcN1NzFQ1e3/xWQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HM5oYHoO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=VLl/s5yNifzAg6epSwpkFZMs8rYxMbHcW7S1G7H/1kQ=;
+	b=jUHaEybx0jrOF/zT0nW7hDPaFI7kF9DdTaLbrd4VOII9b78xhX2Zjsp3VmF34U0fSBOH
+	 8BXEAtaCEftJFTETKnHPdeVd7b6WbVy8Mtpw8h+3d/ooHgYJoH47wuPYFg+jKAbuYjGUv
+	 DOg16Ludd1DwB0RWkZjbrp/TVJbHhX3CCdba3hV00XEIIVLQIsE/IG6uf2YnTs8X59I7e
+	 Sk4yBrUCOQyKrahBVEnTROg5fJ3ZMdDIoz7wP1qRPX0bNOvt3xWJDk6ptvXRAR6RNqOw5
+	 RozLDc0KLpVbtxfBNdOS4AQsc2P0wSvgOQDD/94jcpHnUmD4tL2j64sbyIrBJtk3tyw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GyInYwqd;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7DF2606A31F
-	for <linux-coco@lists.linux.dev>; Tue, 15 Dec 2026 21:45:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7DF2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC469606A31D;
+	Wed, 16 Dec 2026 01:27:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC469606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HM5oYHoO
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GyInYwqd
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797371125; x=1828907125;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=xzl9fW4IZO8zjUL/k9rDxZ207SGi694W2YukaMKWBbo=;
-  b=HM5oYHoOo3ZLRTlCkvn0pghcVoQ4pbydlW9eTlbh5fS24zFTz/vGc+Z4
-   D/XC6P2xvqB3NRXCh8GgRWDitFdnw5Ij1hBT1un5S7ZPz0JPvTzOfr2rI
-   t1dbZHilK8XSJtwCP8rWMca6XGJY9NwXjOXjEcXfZfgLNzEPkEYejEqDp
-   3NZ6NKtDNVAnhk+3wVXmGqtF3xptn09IMn1Y9GofHkfuMOAJ9P4UlksG+
-   fJlWEdE7Taem8oQuS8exdlKFwd9DZ7rIuSmtf1YDEuO1/Q3Olc+Uh9R1T
-   7h1qTSNJEIY3WhwZW7rs9AhibGmJDsqrA5ogQJsa5qFUY8PB42wV9eODM
-   Q==;
-X-CSE-ConnectionGUID: NjOk/Rp8SM+92AhR6r/8dA==
-X-CSE-MsgGUID: jWZVuuxlRIixE4vrmUEP4Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6445006"
+  t=1797384423; x=1828920423;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=VLl/s5yNifzAg6epSwpkFZMs8rYxMbHcW7S1G7H/1kQ=;
+  b=GyInYwqdfNdBfGJV8G87RWsGoxQsfVJ1APyfjAD0m68Ot7GrzfB4rjC1
+   Vudo7C3Ngp42qjwflgDPkedLICZU/Q89gO5YLoRN1mU9IoPtL32Gv1ZL4
+   9jQxEJ0cQz2+kXX1u1Ix3ONJOiBG28upomeCsHj1iuFHSpSwvPLba+Dj9
+   /YqJkly6Wk1zqjz2P3rPcGhhp1TjZ7hsn1I/c5Y7QtXi+DVRg7XlI6Ak/
+   ioqp5+IfX4Fwvx3H4vNasfr6PpJk0f/hYMCN5ghknTJ3CwckQ4xkgGiC9
+   eoipifj2QzpGBHNj4N/Iy3Gu38Qce6JAy4jOns9nAENgtogGY6yrGo/yg
+   g==;
+X-CSE-ConnectionGUID: TxMftMyeTaqWeHvec5iaCQ==
+X-CSE-MsgGUID: KTylq9iwTBqqXnhb8B+HyQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6381971"
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6445006"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 13:45:24 -0800
-X-CSE-ConnectionGUID: UtyqJZiiSoeVCwR+Dx7CJg==
-X-CSE-MsgGUID: cSxQPzYtQNyuCbnCq/J6zQ==
+   d="scan'208";a="6381971"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 17:27:03 -0800
+X-CSE-ConnectionGUID: HDGQP+RHTqaETirRhwjzSw==
+X-CSE-MsgGUID: TnHp3vvXQ4uu7BfxMY0PiQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17343549"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 13:45:24 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 13:45:23 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 13:45:23 -0800
-Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.12) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 13:45:23 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EyW/OqanB3iLii+SqD2ExWk2ikBAh2TXGmOzhi6eyYxL0/D0IZ3bhI1hnA59lCGJDC/E8adyOT8WAVYwAAW1mGQB+7PtfTGnmZl3faLqyCcUe2fZEaiy3eWtsM8fIt6Q58vo1a8duqa0AEKuPgF2KAemvY85l29NMiNy58kYKUC/GCnAzjd+KyZEKJd6TQ7SlBAYeuJwA+X5mklS6zp2gTXZ3HjpZ+i7c7XsYFuirnVrQJlDgyMWVFxBt3EoFBpaFNLPg740Xb9CYvwelJ2A6Zm1AdzhctVJlpDpdv8XE9idssdPiqQjv4YwvmHSkFbi5Gy0lAvmwr1g5g5r0ja2uw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xzl9fW4IZO8zjUL/k9rDxZ207SGi694W2YukaMKWBbo=;
- b=gWJGpnWIoPVQnn1ctxa7mkMBK5C2ELadppI71NxmyhkIZSsrTmvP79/1+iRqiBhsoBVJwGKfQG4JKuedKLE6YadxqnTOdOYzqsYIrgVVi4DdM8cKjuddQsw12TGNmSehH2klzGvTs0ek8pRKOcwwJtrxhSR3s0cM/BP5z0DlyD+xZkLrVdCivl2cVPTiDELN3YOerssPP0Ys3Q4OfWRwjBLG610UCvnDlKK52FedI/Hfb37tZHfC6qOU/OShJVW4q80vK87gvm6KxcXrnsEoAdgKEXKiYH0Mj1UhtaiOqloi+YFBa4vKzph+v3tzcBt0OBJCq8fWQ0vIM19COGZaYA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CH3PR11MB435924.namprd11.prod.outlook.com
- (2603:10b6:610:34a::8) by FT1PR11MB422970.namprd11.prod.outlook.com
- (2603:10b6:170:25::18) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 15 Dec
- 2026 21:45:21 +0000
-Received: from CH3PR11MB435924.namprd11.prod.outlook.com
- ([fe80::1696:c90e:60af:a0cd]) by CH3PR11MB435924.namprd11.prod.outlook.com
- ([fe80::1696:c90e:60af:a0cd%5]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
- 21:45:20 +0000
-Date: Tue, 15 Dec 2026 13:45:17 -0800
-From: Peter Fang <peter.fang@intel.com>
-To: Xu Yilun <yilun.xu@linux.intel.com>
-CC: Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau
-	<kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>, "Sean
- Christopherson" <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, "Borislav
- Petkov" <bp@alien8.de>, <x86@kernel.org>, "H. Peter Anvin" <hpa@zytor.com>,
-	<linux-kernel@vger.kernel.org>, <linux-coco@lists.linux.dev>,
-	<kvm@vger.kernel.org>, Jason Gunthorpe <jgg@nvidia.com>, Tony Lindgren
-	<tony.lindgren@linux.intel.com>, Chao Gao <chao.gao@intel.com>, Xiaoyao Li
-	<xiaoyao.li@intel.com>, Binbin Wu <binbin.wu@linux.intel.com>, Sohil Mehta
-	<sohil.mehta@intel.com>, Adrian Hunter <adrian.hunter@intel.com>, "Kishen
- Maloor" <kishen.maloor@intel.com>, Nikolay Borisov <nik.borisov@suse.com>,
-	Elena Reshetova <elena.reshetova@intel.com>
-Subject: Re: [PATCH v3 4/8] KVM: TDX: Add KVM_TDX_GET_QUOTE sub-ioctl for
- quoting
-Message-ID: <ayG07e0o7V_4TaeD@intel.com>
-References: <20261204182022.324230-5-peter.fang@intel.com>
- <axfDVTbGgIyrU4+x@yilunxu-OptiPlex-7050>
- <axiqY_n8T2XdsADs@intel.com>
- <axrSn1pj5mbjEy44@yilunxu-OptiPlex-7050>
- <axttgROKUMxHzECu@intel.com>
- <ax+jJAe6pQ5I8zpJ@yilunxu-OptiPlex-7050>
- <ayB88djf7jh5hnp8@intel.com>
- <ayEGJ8aFRxekTJ3h@yilunxu-OptiPlex-7050>
- <ayEVSVnKtGDX15un@intel.com>
- <ayFc/OumW0wJz8Nw@yilunxu-OptiPlex-7050>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayFc/OumW0wJz8Nw@yilunxu-OptiPlex-7050>
-X-ClientProxiedBy: BY3PR04CA0014.namprd04.prod.outlook.com
- (2603:10b6:a03:217::19) To CH3PR11MB435924.namprd11.prod.outlook.com
- (2603:10b6:610:34a::8)
+   d="scan'208";a="16956669"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 17:26:58 -0800
+Message-ID: <732aae60-24d7-4425-8580-3411437ce315@linux.intel.com>
+Date: Wed, 16 Dec 2026 09:26:56 +0800
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -151,110 +72,72 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH3PR11MB435924:EE_|FT1PR11MB422970:EE_
-X-MS-Office365-Filtering-Correlation-Id: 561d633c-9ad0-41e8-a29f-08df5af4b76f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|18002099003|22082099003|10067099003|261022105027099003|261022075727099003|261026140227099003|261026121527099003|261028144727099003|4143699003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: 7u2R9+YY8eIE7L4ZiYMCih9fOgwCd2ak1I2BrrW6BYXTvLnxzm44CwQnhd5MfPWwYzRQvZVQ/K4PglunhkoUT9SHVmUGk3mukrTvmC9ewfbWFKIf66GA/UaPsApAvQgVuK0ueh0kMCZlOsBBLRfSCwFBuI8F/RYuR/4eJuz8OSSWFgIc07XbGZ4qG6UOvRa/7JvYibcok8C0EcpAizK1/XEirZ/LbClzvnlRkk++d6LkfhroBkPNn5KhHFjrftlL23iEuDR51aG6ILQneD+aY6J9J70uaWpgRtTYqRXLO6Xy203OhjafPoERfx4NC6P/E+vHF8b0Mqpwcl/a98GdNeFHRqW8Tnc8cxUo3qDRIp4I0Svs+ZcQn9LQRjRngL4nA9k2Xr4QhVtrbjOEdqmzaElfOKrn2dreFylP5aZbHC/iMQG9ruO6+Fmvvr6XSFsdn76sX8y09zbNCUIOgHLJN7mGWuyhPQe+dMbmRH5dXsL+a0DFuDTtdh6JYeuPULoGnVcnL3s3hBqfWeqCKu2YT8O2PgQ4DqIJRSoLPMYbxh7+HPWdzYoeQizR5ZE1XmXBA7xR/QTXDBImPISllqeyXxh0by034pjuHMPHUWM9WJt57jlbrtkiy+KGUfhyZorQxEvUx4j/IEsqJHQ2lO4cwA/NNsKRgaJZaPyeUKRunlE=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB435924.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261022105027099003)(261022075727099003)(261026140227099003)(261026121527099003)(261028144727099003)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?yLV5S9Mr3RU9KLemp/pBIimvARjeaMrxzlXrbm/EmUkwWfPeo33uO8Z1rBn+?=
- =?us-ascii?Q?Yo1AffufgUJLFUUa3GhnhKq1CxsSIiwgWPWG2fFs15bCQgVeOok7KOCjyBQ0?=
- =?us-ascii?Q?5xkdV2Jfw7k+vPuhX1TIEcMePr8iwwlzITPLIbyFpgNz8wXwZ11SNR4gklYu?=
- =?us-ascii?Q?MNeM4XQulatTSncnhPao/JZIy8+xCj6j/zTtAYZMLByWAuS1/D+IIneI3Qm3?=
- =?us-ascii?Q?etc7A544SF7uqpg4AGR4ss2CnuOMNJEgG8bmuuZEpwDME0rmW/Nd4nefVcIs?=
- =?us-ascii?Q?BYE3ZPgCPH23fIeHn/MRlWRR5fSGJ88nUunQcR7JPGGurTBhuXBNoAbYffSu?=
- =?us-ascii?Q?xoerXmVKxtnHIERI/MvcPCnRG6s2S6OW5109dSpZlGvyf/bgAVrfejEdHrAd?=
- =?us-ascii?Q?IWHqF2LjYPOzYKjvSYwpXgQI2PA0B5AQ777IkK9VnzSzq0ntgAs5Hagv2ZcY?=
- =?us-ascii?Q?08zRDMKlIw3uMWVA+PiZcnpCo5jJwvQHEU62XV9UQWb/EINquN0cA6fS3eR5?=
- =?us-ascii?Q?fd4Dl7IsnPgaYOGm0HNLuJjIhoIZ9WrXFhSX82ZSX9RReDLSGpm/EsAzDUXw?=
- =?us-ascii?Q?z6hz5Vkf8uXe+YUITHPQEgci9B2WxSvyRWD46YV8tBmxU4VI3GxDQizibeJN?=
- =?us-ascii?Q?KPC2zChSvXFk9fcPRPgfv1WbbyuJGWH44eFd/AgHEmNnE+7oVy+WosZYXO13?=
- =?us-ascii?Q?Z4PeQha9uGqMfK9lo0R16m1meNZKfZY80qHN/Ol8Eylj8Z2fEAwYg3Ef2aQR?=
- =?us-ascii?Q?PRJ8QXhV8kV5F0UXhJGVN3xYWg+ePCQ+CHll0wB5I7kiwYcecmn4+BSJHjZ4?=
- =?us-ascii?Q?EGXZfaYLPyw2A6UFOezRo2b9vZYzMdPwxx/VtOrMMTI5TRI2klk+cpr2FY4F?=
- =?us-ascii?Q?cVdZgmhTSJPNw/2wyEA5Rp5kbbK6A5eH2c692cFX5Sy0ysPYEZijFZCsLB0Q?=
- =?us-ascii?Q?HnxXeZe2ByCmizL/xArHC5V7mjBzCP3cvA+MI+VScc2Rq0QXyJtwuO1nGV1s?=
- =?us-ascii?Q?/HzDup5bK/NmJNRRKIQjc9nUMK2azMu6jkIhTJuHqvAd5pDSfYVHTawJxwtm?=
- =?us-ascii?Q?foo71+lZl18vTjOZCSHnfUihSTlBmngzPzQzLdWmYwEgZq5d9aTz0higYDIs?=
- =?us-ascii?Q?573thJaMJ++OtXR8ogwjNqP1xgYRBMtieGwcOQxEwCw7RE5h86ezktvRsiia?=
- =?us-ascii?Q?HyFZxVuKMasn9/Gmxy1jDLBkwhBYXI1KztTm5al7bQL2brAmYWIZv5q7KcKi?=
- =?us-ascii?Q?BnHd9OsJO0mvvuqqPNwqqBD8jamb6+szOb4QTswNEcOJgeRcqHtvsxEsrlEB?=
- =?us-ascii?Q?SX3cPgRnJAQdMT2EwjMXY3Y2eXkHmEJvCc6LiYSO3g/6DnDl+Vx5ZzoJXywb?=
- =?us-ascii?Q?Y0Rd4gGZKjN6P+CWYwtzK3FgSdSKMFHghRbHhEFoM3wwM/STXlYoBrhkw8fn?=
- =?us-ascii?Q?l/V2pVPvbhNCzbGQdYTtMn4kP+DKK4c9aIPLYWDY2HNWDrDi7k3S0ck++Kuv?=
- =?us-ascii?Q?RWnxSBf8AHOjWxAjY6Y0olE1BSldcPq9F3jqJKVLyiigPcDBLMUBzVRU2Fct?=
- =?us-ascii?Q?TBxmLjWr3ISlOn/AoBiSYVuqT7nRAT6DgUssCQ/t7AKwO9LA0qIMarog2r1Q?=
- =?us-ascii?Q?RgT+tUQGEDH3apmCCw+Ju+e+EHtt5MqE9EC6r1NuFPmkC+Ty/XV1YfxNgJOl?=
- =?us-ascii?Q?HGAvqMm0frTuFlwK+0GaopKUtUbmzXtXE/yGBt48l7BnhoK0s8sJSmaJT71b?=
- =?us-ascii?Q?XapxXYzxYA=3D=3D?=
-X-Exchange-RoutingPolicyChecked: dBQPUd1WvEDAF/7+oxPybhONKUUqrVlWvDNSTJIL2Ph4L1yrRrFy1hbX2JkKOXtbPm5fECbj3JiYahUPNLrKL1qep2ohlUKodv5Z8VEo3I3+KIcHlEXfzb/o70ZgVVZVzINmoHB/gVyoumP+f/n4J4dA3cbJ2hscR0BUF3uVsexVXsuLDZYPhh+UvtYkAHdSJgXntOK2x/Z3A71oswtiOODIckLN+ajtpqi9+52iaClfqtGBdVhamRx+6p6SLM/MENKJKBtU6vupRKUdu8raAmRGkwyALjXdOrVwkyNRh7bEzKXghiQSBdKzmeceb9WmNMFCZTnMD6E03qHZbkje/Q==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 561d633c-9ad0-41e8-a29f-08df5af4b76f
-X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB435924.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 21:45:20.7635
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: k/+EFMP+EDzIuodbXnjbNUpAY2z4GDsuAgFlVHjubyHmDnOVBshMZPJH8rw1Ri1/OaXHTDOt2YkUE/sKgYbGCw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR11MB422970
-X-OriginatorOrg: intel.com
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Jason Gunthorpe <jgg@ziepe.ca>,
+ Kevin Tian <kevin.tian@intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>, yilun.xu@linux.intel.com,
+ xiaoyao.li@intel.com, Chao Gao <chao.gao@intel.com>,
+ Binbin Wu <binbin.wu@linux.intel.com>, linux-kernel@vger.kernel.org,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
+Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
+ stack setup
+To: Dave Hansen <dave.hansen@intel.com>, iommu@lists.linux.dev,
+ x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org
+References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+ <20261212035940.504658-4-baolu.lu@linux.intel.com>
+ <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 11:30:04PM +0800, Xu Yilun wrote:
-> On Tue, Dec 15, 2026 at 02:31:49AM -0800, Peter Fang wrote:
-> > On Tue, Dec 15, 2026 at 05:19:35PM +0800, Xu Yilun wrote:
-> > > > > 
-> > > > > No, I'm not suggesting any TDX module change right now. I'm just asking
-> > > > > the possibility of removing the session_id IDA management to reduce LOC,
-> > > > > e.g.:
-> > > > > 
-> > > > > 	/* Explain why use hkid for session_id arg, if feasible */
-> > > > > 	ret = tdx_quote_generate(&kvm_tdx->td, kvm_tdx->hkid, virt_to_page(report),
-> > > > > 				 gq.report_size, quote_pages, gq.quote_buf_size,
-> > > > > 				 &quote_size, &cmd->hw_error);
-> > > > 
-> > > > Oh I see. So how do you propose we map kvm_tdx->hkid to
-> > > > [0, NUM_SESSIONS - 1]? The module doesn't always provide as many
-> > > > sessions as the total number of available hkids. There can be more hkids
-> > > > than the number of CPUs (the oversubscription case).
-> > > 
-> > > But from your description, we are not expected to play well with
-> > > oversubscription, is it?
-> > > 
-> > > And from your latest reply:
-> > > 
-> > >  1. TDX supported sessions < num_pcpu		=> -EIO
-> > >  2. TDX supported sessions == num_pcpu < num_vm	=> -EBUSY
-> > > 
-> > > Do we really have to make so many policies? I actually don't think
-> > > userspace can understand what they mean. Can't it just be simple:
-> > > 
-> > >    TDX supported sessions < num_vm		=> failure
-> > 
-> > Hmm... I was under the impression that oversubscription cases don't have
-> > to work well, but should not just fall over. But maybe this can be
-> > improved later and I can just keep it simple.
-> > 
-> > But even if we go with "TDX supported sessions < num_vm => failure", how
-> > would we map kvm_tdx->hkid to session ID?
-> 
-> I can think of something like:
-> 
-> int tdx_quote_generate(struct tdx_td *td, int hkid, ...)
-> {
-> 	u16 session_id = hkid - tdx_guest_keyid_start;
-> 
-> 	...
-> }
-> 
-> mm.. this is far from good. If you don't like it let's put aside this
-> HKID based approach, unless someone feels bad that KVM has to understand
-> the quote session.
+Hi Dave,
 
-Yeah I tried different patterns there as well. Didn't find a good
-identifier to use as the session ID. Thanks for the discussion!
+Thanks for looking at this.
 
+On 12/15/2026 3:14 AM, Dave Hansen wrote:
+> On 12/11/26 19:59, Lu Baolu wrote:
+>> +#define TDX_IOMMU_MT_IQ_NR	2
+>> +#define TDX_IOMMU_MT_MAX_PAGES	(PAGE_SIZE / sizeof(u64) - TDX_IOMMU_MT_IQ_NR)
+>> +
+>> +/* IOMMU_MT parameter page for TDH.IOMMU.SETUP (ABI spec Table 3.35). */
+>> +struct tdx_iommu_mt_param {
+>> +	u64 iq[TDX_IOMMU_MT_IQ_NR];	/* HPA | number of 4K pages */
+>> +	u64 mt[TDX_IOMMU_MT_MAX_PAGES];	/* HPA of each metadata page */
+>> +};
+>> +
+>> +static_assert(sizeof(struct tdx_iommu_mt_param) == PAGE_SIZE);
 > 
+> Wait a sec. Is this just a host "gift" of memory for the TDX module? We
+> have an interface for that, no? Why does this need to be yet another one
+> but IOMMU specific?
+
+Yes, conceptually it is the same thing: the host gives pages to the TDX
+module. The existing interface, HPA_LIST_INFO, describes discrete 4K
+pages, while IOMMU_MT describes memory for one IOMMU using a different
+format.
+
+- HPA_LIST_INFO is a plain array of HPAs, one 4K page per entry. The
+   kernel packs the list page's PFN and the first and last entry indexes
+   into a register value.
+
+- IOMMU_MT is a page with fixed slots. The first two entries describe
+   the trusted invalidation queue buffers as "HPA | number of 4K pages",
+   so they require physically contiguous memory. The remaining entries
+   are HPAs of the metadata pages.
+
+In an earlier version, we tried a common helper to build an HPA list in
+a page. It was dropped because the different formats and encodings added
+extra complexity.
+
+I agree that the kernel-friendly fix belongs in the ABI rather than in a
+kernel helper that papers over the two formats. It could be valuable for
+the TDX ABI to evolve toward a generic interface for handing pages to
+the TDX module.
+
+Thanks,
+Baolu
