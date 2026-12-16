@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797387933;
-	b=ZW76KAuRQFhTcGVQ+W3VpYYirxKAbZxk1m10S3FpZPYnsa4zmW0x421jNcPwImv8A7rL
-	 mCZU/rUzpjgx7XUUShOJMffo/ucQF1aTW0yosEC+fil7xozyP2pGzGq8FMHhmb0kZQnqt
-	 Tu+KH6bs8ZX/33zwKQeZoPDQG/FY095YkEVTfb/dgkt/NCGh6nULdssw8lxtS1JZotdGO
-	 fkWKqe8zTi+/tppVYJYpimhHbeVIo+JoUr2G1MjP/lf6jJTp8eZGIUIhjprzr+v1xCATO
-	 zpiKVP14dtVW1TTdLQaLzYoFnG8lvruHuHhuuiYU8umUEgPYqjn9VDiFcXjutch1LIA==
+	t=1797387934;
+	b=YSJARcoc2cchm1WMYMtGWGBODlzxLRp5/s3pwSPZhFbyyHduShSqgjlMlO93eQasMx56
+	 HGVkFMoguTpzoBfChXEYVCoFXXqmJ4ds0An8bfDvleQ9+TahAE6aRHXhnTvKM5kjKfclE
+	 XDxUlqzqlT4zyVoSjevBorPUEayQsxDmhfIxgGO6oNPEUQCEW+bEJXc/jYUWa5NnmSieS
+	 Fi6RnAJvq1JnwxlTAZVSiprk7UGFxvWsH7Sg3DSrpv8U0nTDWm3xQvKdWKCLxGHCQEQvq
+	 5HCvwROoSDm+3oVOgq7p63P4xQtn4h8mnxgI3wVXLLIRWOYieO+l5zZpesyIEsczfAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797387933;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797387934;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=dAFkhWDVWxbBRV3MwJS9LaSQVxquKpKmX3unb+RAJhI=;
-	b=2YXTaTP1KzTmnsIzUQYTg1zHhV4LXOPq6dHZZohHeLoY5F4blhOME7cv4s3ZzggwqPTm
-	 rm7JK6uyhwOhEdyyD5y+MYUxmc4+bi+qordo1s927Q6EKEK3MwMVPy02MMR3xd7AS15cp
-	 GvuJSSrrD986+8ERFCv6XSS5lrWpIXEBeynXt1j/78LhpRTZQXskt9kqI6Cp7C22drGYX
-	 deXuSEvJuESbtLV+hmxcccO6pGv1oulBBIIq8L9vpVnjL1TT2Svj/5pfjPEFA7GYkie+L
-	 NEiCA21jBgZNEoqHE+8mrMDHMjSxnoetin811GiU2AxBackAChd/ckrUaZqcCHOP5LQ==
+	bh=KyRXYzCf5G0UEGfkBksUh5qsjp1UBNfCX+kYVmHWsNo=;
+	b=gCi796oP3zCNCSEZ5KD1+dwtlxj8Ke3n3xdyYzTbeX6xXjk0pW08asJQGVU0zKBIBo9T
+	 fbD+eeQ/wuHBJIyFWq7mQa0MJbnOevzNzCAP6aAXQ2L6e3exbxJyoGGyUIiw9B0Mx7YaB
+	 qo4cIgPpKDR+Opo8cempRn4objU7chKlV23SWwSbX34m6ioAIF+KxMGvgZSu3SptQW11A
+	 MzbfRIve+ArHHqIuPazvANbCeYTjo6n0sFjc44BbI0lNEkkU4LEwwgtF+Fk25ZsSgDEu9
+	 h17AWwc9hCTWkOKK3/Bh5zLzsYveu1ZIFv+4qdLQK+uk1C4vusHo7vH0Q7id5UsWyEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ikgGM6uj;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nLc51wUB;
 	arc=none smtp.remote-ip=198.175.65.21
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE3ED606A6AD
-	for <linux-coco@lists.linux.dev>; Wed, 16 Dec 2026 02:25:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE3ED606A6AD
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31CEF606A337
+	for <linux-coco@lists.linux.dev>; Wed, 16 Dec 2026 02:25:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31CEF606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ikgGM6uj
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nLc51wUB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797387934; x=1828923934;
+  t=1797387929; x=1828923929;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=dAFkhWDVWxbBRV3MwJS9LaSQVxquKpKmX3unb+RAJhI=;
-  b=ikgGM6ujHbzfvprIMQYYSbC1HV9Ke45cHjGLxy5Tgz+THyyr769BpEap
-   QRmii5lIOJh0oLVV/qBFqNXtV19p1/GmcMUZr12Tk9XQnutY7czO9VaK3
-   zPoMPs3GHWP7YAH50TW0zpJ4+KBI6YDMsQWK46kaeFlyLvKOskPf4Soyj
-   sjxqdXM3GfXQMMIWNOHpj56BO4jXSSj5CkeqJK1Xgb9C5JWWEPx4Y74cJ
-   b6M6oMk8nq1wzeJ6qz1l4nEBBG02N/nFpW5GZ44uY9SSBfic0Mno85GJF
-   5BS5gpmQrUAmj8tL/jABD7MKjhIi5eco3gCaAIPlMnanAQRumk0rQ3yGU
-   Q==;
-X-CSE-ConnectionGUID: tYqUveU3RZ6al4D+tJU79g==
-X-CSE-MsgGUID: wyh9T4OpQ7+k0aSDF4sC+w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6592451"
+  bh=KyRXYzCf5G0UEGfkBksUh5qsjp1UBNfCX+kYVmHWsNo=;
+  b=nLc51wUBunomI9CxDWg2VUW00xmyklUhM8I/X+DD3FjLLbdgBLR+LAoJ
+   gc7TZkBEoVRJoAmm2KkPCbf5/MtRMftsC9AK9W2pUZMrZJPhctKBCl2lH
+   kU0oafaoJkLIyaHyeaKjhUiG1IlMMyzCosBj07FiB5T3oJdsgZyR1X1R9
+   xwScX5LgIE5vhHqA2GGI/KX2HdO6jONjs2roZwO3kGaleuXeJcaU2/lCY
+   Yk13tlHVPH4ctsi6+RmIyy8mUTy4Jiv2zlZfhZX/J/RWxuzs9KcXr7Z9+
+   IAjft1rIgdWkcjIa46doNXz3sm7YzhWcUCCEKLXB4wtF8dOw7x5dSCoiO
+   w==;
+X-CSE-ConnectionGUID: 2pFO8YKjQU6NrwLFX2+2AQ==
+X-CSE-MsgGUID: u4immmxPQMioPgqhW6lN8A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6592444"
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6592451"
+   d="scan'208";a="6592444"
 Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 18:25:33 -0800
-X-CSE-ConnectionGUID: hQfBlqNwTIq19aqKR04K7g==
-X-CSE-MsgGUID: f1ktTknOSwuiQmBHq3Wacg==
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 18:25:29 -0800
+X-CSE-ConnectionGUID: wPhxwnLaTV+xEvHEo5grAQ==
+X-CSE-MsgGUID: SmLfOkvtTW25YOKKFOVmCw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17110500"
+   d="scan'208";a="17110495"
 Received: from lxy-dev.sh.intel.com ([10.239.48.89])
-  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 18:25:28 -0800
+  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 18:25:24 -0800
 From: Xiaoyao Li <xiaoyao.li@intel.com>
 To: Kiryl Shutsemau <kas@kernel.org>,
 	Rick Edgecombe <rick.p.edgecombe@intel.com>
@@ -80,9 +80,9 @@ Cc: Thomas Gleixner <tglx@kernel.org>,
 	baolu.lu@linux.intel.com,
 	zhenzhong.duan@intel.com,
 	kevin.tian@intel.com
-Subject: [RFC PATCH 3/3] x86/tdx: Remove __tdcall_ret() and __tdcall_saved_ret()
-Date: Wed, 16 Dec 2026 08:58:57 +0000
-Message-ID: <20261216085857.342240-4-xiaoyao.li@intel.com>
+Subject: [RFC PATCH 2/3] x86/tdx: Convert all TDCALL users to __tdcall()
+Date: Wed, 16 Dec 2026 08:58:56 +0000
+Message-ID: <20261216085857.342240-3-xiaoyao.li@intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216085857.342240-1-xiaoyao.li@intel.com>
 References: <20261216085857.342240-1-xiaoyao.li@intel.com>
@@ -97,93 +97,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-All TDCALL users have been converted to __tdcall(), which passes and
-returns all registers in 'struct tdx_module_args'.  Remove the now
-unused __tdcall_ret() and __tdcall_saved_ret().
+__tdcall() now uses all registers in 'struct tdx_module_args' as both
+input and output, which makes it functionally identical to
+__tdcall_saved_ret() and a superset of __tdcall_ret().
 
-Leave the 'ret' and 'saved' parameters of the TDX_MODULE_CALL assembly
-macro alone.  They are still needed by the host side SEAMCALL wrappers
-__seamcall() and __seamcall_ret().  The same consolidation can be done
-on the host side as a follow-up, after which the macro can be
-simplified to always save and restore all registers.
+Convert the sole __tdcall_saved_ret() user, __tdx_hypercall(), to
+__tdcall().  It sees no change at all since the two functions are now
+identical.  Update the __tdcall() comment accordingly, as it is now
+also used to request services from the VMM.
+
+Convert the __tdcall_ret() users (TDG.VM.RD and the tdcall() helper
+used for TDG.VP.INFO and TDG.VP.VEINFO.GET) to __tdcall() as well.  The
+only difference for them is that R12-R15, RBX, RDI and RSI are now also
+passed to and copied back from the TDX module.  Those registers are
+passed as zero since all users zero-initialize 'struct tdx_module_args',
+the TDX module doesn't consume them for these leafs, and the users don't
+look at them after the TDCALL.
+
+No functional change intended.
 
 Signed-off-by: Xiaoyao Li <xiaoyao.li@intel.com>
 ---
-The comment above 'struct tdx_module_args' only talks about TDCALL and
-its helper. However, the struct is also used by SEAMCALL and its
-helpers. I didn't fix it in this series and leave it for future cleanup,
-because it's irrelevant to the theme of this series.
----
- arch/x86/coco/tdx/tdcall.S        | 36 -------------------------------
- arch/x86/include/asm/shared/tdx.h |  4 +---
- 2 files changed, 1 insertion(+), 39 deletions(-)
+ arch/x86/coco/tdx/tdcall.S     | 2 +-
+ arch/x86/coco/tdx/tdx-shared.c | 8 ++++----
+ arch/x86/coco/tdx/tdx.c        | 4 ++--
+ 3 files changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/arch/x86/coco/tdx/tdcall.S b/arch/x86/coco/tdx/tdcall.S
-index bc5b039b0e9e..0176cd2c2fdb 100644
+index ecf8917a3445..bc5b039b0e9e 100644
 --- a/arch/x86/coco/tdx/tdcall.S
 +++ b/arch/x86/coco/tdx/tdcall.S
-@@ -26,39 +26,3 @@
- SYM_FUNC_START(__tdcall)
- 	TDX_MODULE_CALL host=0 ret=1 saved=1
- SYM_FUNC_END(__tdcall)
--
--/*
-- * __tdcall_ret() - Used by TDX guests to request services from the TDX
-- * module (does not include VMM services) using TDCALL instruction, with
-- * saving output registers to the 'struct tdx_module_args' used as input.
-- *
-- * __tdcall_ret() function ABI:
-- *
-- * @fn   (RDI)	- TDCALL Leaf ID, moved to RAX
-- * @args (RSI)	- struct tdx_module_args for input and output
-- *
-- * Only RCX/RDX/R8-R11 are used as input/output registers.
-- *
-- * Return status of TDCALL via RAX.
-- */
--SYM_FUNC_START(__tdcall_ret)
--	TDX_MODULE_CALL host=0 ret=1
--SYM_FUNC_END(__tdcall_ret)
--
--/*
-- * __tdcall_saved_ret() - Used by TDX guests to request services from the
-- * TDX module (including VMM services) using TDCALL instruction, with
-- * saving output registers to the 'struct tdx_module_args' used as input.
-- *
-- * __tdcall_saved_ret() function ABI:
-- *
-- * @fn   (RDI)	- TDCALL leaf ID, moved to RAX
-- * @args (RSI)	- struct tdx_module_args for input/output
-- *
-- * All registers in @args are used as input/output registers.
-- *
-- * On successful completion, return the hypercall error code.
-- */
--SYM_FUNC_START(__tdcall_saved_ret)
--	TDX_MODULE_CALL host=0 ret=1 saved=1
--SYM_FUNC_END(__tdcall_saved_ret)
-diff --git a/arch/x86/include/asm/shared/tdx.h b/arch/x86/include/asm/shared/tdx.h
-index 56d741065783..235a6376395a 100644
---- a/arch/x86/include/asm/shared/tdx.h
-+++ b/arch/x86/include/asm/shared/tdx.h
-@@ -123,7 +123,7 @@
- #include <linux/compiler_attributes.h>
+@@ -11,7 +11,7 @@
  
  /*
-- * Used in __tdcall*() to gather the input/output registers' values of the
-+ * Used in __tdcall() to gather the input/output registers' values of the
-  * TDCALL instruction when requesting services from the TDX module. This is a
-  * software only structure and not part of the TDX module/VMM ABI
+  * __tdcall()  - Used by TDX guests to request services from the TDX
+- * module (does not include VMM services) using TDCALL instruction, with
++ * module (including VMM services) using TDCALL instruction, with
+  * saving output registers to the 'struct tdx_module_args' used as input.
+  *
+  * __tdcall() function ABI:
+diff --git a/arch/x86/coco/tdx/tdx-shared.c b/arch/x86/coco/tdx/tdx-shared.c
+index 29661d8dfe8e..071de402b750 100644
+--- a/arch/x86/coco/tdx/tdx-shared.c
++++ b/arch/x86/coco/tdx/tdx-shared.c
+@@ -79,11 +79,11 @@ noinstr u64 __tdx_hypercall(struct tdx_module_args *args)
+ 	args->rcx = TDVMCALL_EXPOSE_REGS_MASK;
+ 
+ 	/*
+-	 * Failure of __tdcall_saved_ret() indicates a failure of the TDVMCALL
+-	 * mechanism itself and that something has gone horribly wrong with
+-	 * the TDX module.  __tdx_hypercall_failed() never returns.
++	 * Failure of __tdcall() indicates a failure of the TDVMCALL mechanism
++	 * itself and that something has gone horribly wrong with the TDX
++	 * module.  __tdx_hypercall_failed() never returns.
+ 	 */
+-	if (__tdcall_saved_ret(TDG_VP_VMCALL, args))
++	if (__tdcall(TDG_VP_VMCALL, args))
+ 		__tdx_hypercall_failed();
+ 
+ 	/* TDVMCALL leaf return code is in R10 */
+diff --git a/arch/x86/coco/tdx/tdx.c b/arch/x86/coco/tdx/tdx.c
+index 8bacbef62891..8e6c5a7a2695 100644
+--- a/arch/x86/coco/tdx/tdx.c
++++ b/arch/x86/coco/tdx/tdx.c
+@@ -74,7 +74,7 @@ EXPORT_SYMBOL_GPL(tdx_kvm_hypercall);
   */
-@@ -153,8 +153,6 @@ struct tdx_module_args {
+ static inline void tdcall(u64 fn, struct tdx_module_args *args)
+ {
+-	if (__tdcall_ret(fn, args))
++	if (__tdcall(fn, args))
+ 		panic("TDCALL %lld failed (Buggy TDX module!)\n", fn);
+ }
  
- /* Used to communicate with the TDX module */
- u64 __tdcall(u64 fn, struct tdx_module_args *args);
--u64 __tdcall_ret(u64 fn, struct tdx_module_args *args);
--u64 __tdcall_saved_ret(u64 fn, struct tdx_module_args *args);
+@@ -86,7 +86,7 @@ static inline u64 tdg_vm_rd(u64 field, u64 *value)
+ 	};
+ 	u64 ret;
  
- /* Used to request services from the VMM */
- u64 __tdx_hypercall(struct tdx_module_args *args);
+-	ret = __tdcall_ret(TDG_VM_RD, &args);
++	ret = __tdcall(TDG_VM_RD, &args);
+ 	*value = args.r8;
+ 
+ 	return ret;
 -- 
 2.53.0
 
