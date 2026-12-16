@@ -1,144 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797407678;
-	b=ZP6hqXqHUOx2cdmUUY2N3c9WM7YGuMlM5QYyGKzVaRe1cI19L5rNTyVPyOx40/zNvopX
-	 HG4RPMKFI7OW2hcvXrhM6hzThf1+f/gnUaGdQJcUCne5gDaIX/KfRb2ay5kkwAD8cct2O
-	 Iu7t2h9somUdjwMLckhL/WtCplYXXdwcUjBtNNLjUTefNZWpL+uFe1f+91pqzZ0m9p9MP
-	 PHbqwx+3hMrE31EaxGCOJGS5vMQ2vZ2t0gJjxYeT5Xkp8lnCBirENLZZsD+WYMTFlt3OC
-	 AakSDtM2JsqBGIvlEzjValGnxz0zjiz1ijFpxnEpFAxWemMzCIAwKalIqFRaGMtL+gQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407678;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=Rf96KuiknD/TQLsm9JZMJvKq9hJUn1wpkngJcKshbgI=;
-	b=c0Askj03965MEkkZ3e11y5IEqALozTAa1MVg4TDqWIQZvZLGMF7RPZGGN4SaQdEhR98n
-	 aoE2o7zh4sRtXbfkU9OwLGe11OFk8vaePvq+rNuRSh1bO46QudhKFf0YyJTVY7GKvyWMp
-	 S4a1dO+/CUjRSCYyLANMba81fFYO2Vr0Ofv6JID7vpQanHGxCriJaDOGcA6D+qJBOk3kk
-	 mkXyDsnRwCAKewJ5at2LBcD8Q03YyO+o42W8WoA3Xb5+qI7NEKC0C5bEHjNN7YPCVyIsF
-	 fyWHjlLWWgWnSDlJXRaalHPFfQth0pSAKLcesVzjTX4pmucrO6ez1xvR40yCtI/PJAQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UAc3N7we;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797410138;
+	b=kopZW3SMsfhuCbwhYA9Xv+yMZTfLuNSzDMGqAUm5pbAu8SfgxaqIaJs+/59kkyVWBFmQ
+	 pAEyLOKxZRusNWcBTZ0ciA1dXMuXUst6mH9qiPrW2FcRH3mxCLbgvzUul0pKjFQQ5vx1z
+	 ESj4EgYCFB0ioQGbinQKul7V+wp41Ho3q3dr0+xz96Yr2euHIxrHy58p5G+aWu1+wPKoX
+	 sNrMeHlCWJuIqVAS20/CwieWjk8ssa1Rnkk3m6Le4VDmiBouktq+sQnN/nKAfHdCsSmbC
+	 5yVZd2oQxnZe3kanL/xcm4IyvxIgYUu90bB93o0Hn0/KID3VOos4UcK3HRD6J9mc4ug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410138;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=xc9fE6QMB0DLX7jetZvXu17ZbVE0zqnCRbV5TGxA5Ag=;
+	b=rec+zJ91q8HOzgIxxbAVlA44ONVE9Xe8AU9v8yyJxEI8JX12WEEiyZP23I9RPcReLa6l
+	 WDEZ7qxgJjhEwT/4KK/Jie2WISwuuuAjn5yovohf1UxaVFhj6BQBje/2BtMbJdopCnSMu
+	 +6Uh/Xx5vbx4gAEfGk18dKbTRmBoUEbMxl1Gfzo3/nqNJjHyX8/4rMmG/FmjM9rydlv6c
+	 +HfqqhZwwkYI9I5AzcW9aggQOBfKbjdS2rDEqYjgh+ED4mnP5sNV/iQr2Mlpt16FG/mgF
+	 LhWDQdBpf3s3wsq1m3YuTbZiRUQy6TdMc+FG8uQcHs3sO5jG/DKTFsZRLzWpFnIVJJQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGGwrA0l;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A1F7606A31D
-	for <linux-coco@lists.linux.dev>; Wed, 16 Dec 2026 07:54:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A1F7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0388F606A31F;
+	Wed, 16 Dec 2026 08:35:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UAc3N7we
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797407678; x=1828943678;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=Rf96KuiknD/TQLsm9JZMJvKq9hJUn1wpkngJcKshbgI=;
-  b=UAc3N7wem6A1HgUesJGacAcJrIz4x+idYN412XoauZUgNX/61hREJhPt
-   /RWTkOh0EIcZ7lE70sKooNymvrq7cOVx9TX8aLcNdij1XyxI1KDBHTfgQ
-   tB2r89F6NMIjqIj+/1SCmUEk99B3XFDfUnXEYHnLyq7uOQZbk+3rpEA0i
-   SJo92Lo0O7Lx5tmKwjjeEwV+1X46mPhYUiU/T/IaiFbXRwQTd0GSyTeTS
-   3s2B9dxnLaWH4uA1DOItHKNrj1UvqKUlioNQz8nN+YyZAVO47BLJWjGrQ
-   1CYD/EjZwEvgk+UPwgvG02Ulo/fUNrLvjabqTyFi8w7l5QQx0Hf67MzCz
-   Q==;
-X-CSE-ConnectionGUID: 6NsEVf1NTGqT53zpjvy1/g==
-X-CSE-MsgGUID: jqA2hJ8AS9KGmgqNCT83xg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6409360"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6409360"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:54:00 -0800
-X-CSE-ConnectionGUID: 8BDaOoLPSb6447QXdhhaYA==
-X-CSE-MsgGUID: 7Ze3yvADSs2LIokWnFHmPQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17331143"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:53:58 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 23:53:57 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 23:53:57 -0800
-Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.23) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 23:53:56 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=d+3np5ErLmyH/PCDzFuGv02wjnNC06SBhOIRAe2moPkiVi+CaLn1YSVGMV0+pwx5np/ra5bsd+PRpxXkKqgxYWRxJpHbgB3nNGIrt1nazKA/CDeGE9a3SwRzo/mQEExkd4Qed8OGX2Scx0a9pf1apbD0a3HL7Ks1dsNODFPMcB/sz978vmVlTLwIT/En/DndHLorzlDlXegaIKgO6q82XA4CEZj4MifVNoTEjMcBrvNNTDt+bGTdJGQexpg57qcFsVA5ymucK0+EtbDEnYIKT0VzIgijkyTbZsCS2CCb1LbQb3Sibua5vNVbDu9HwzI3pcIOS2GXRsIwB5BgK+Onow==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Rf96KuiknD/TQLsm9JZMJvKq9hJUn1wpkngJcKshbgI=;
- b=t3lwm+o39acHgDuHi3FEIhX39TBu+3/+oUYnhguK7UNxcVrOOYE+tbsGcgxg7RPl+KWg/vXdlQJv+AYs+Lr3uh8bH+EH5Shhsg1ewJynOht0Za24GeI/fzGNXJi+kQ/WoWH2cVvgsbKlSgtABIJo/u3nP71b0Su1WgS8oki9iFdlWQFGSS1MlFS3iDJTB7Ihug4Oi9+jN7eA4ZlY7KoNgPyh2hob9Lms6hlh4lcCZ/aQJMHpoZwJv3QDaFBIXgT2OglKEdorCIWLI6r1419Muhh6/RvY/Jnn3MSgTOZIAiVJ0t0CNVAQhSjMYmwhd3/qgP8EOa9o9bDJ43i3XSw9MA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CH3PR11MB435924.namprd11.prod.outlook.com
- (2603:10b6:610:34a::8) by PH8PR11MB6612.namprd11.prod.outlook.com
- (2603:10b6:510:1cf::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Wed, 16 Dec
- 2026 07:53:51 +0000
-Received: from CH3PR11MB435924.namprd11.prod.outlook.com
- ([fe80::1696:c90e:60af:a0cd]) by CH3PR11MB435924.namprd11.prod.outlook.com
- ([fe80::1696:c90e:60af:a0cd%5]) with mapi id 15.21.0709.009; Wed, 16 Dec 2026
- 07:53:49 +0000
-Date: Tue, 15 Dec 2026 23:53:43 -0800
-From: Peter Fang <peter.fang@intel.com>
-To: Binbin Wu <binbin.wu@linux.intel.com>
-CC: Nikolay Borisov <nik.borisov@suse.com>, Dave Hansen
-	<dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>, "Rick
- Edgecombe" <rick.p.edgecombe@intel.com>, Sean Christopherson
-	<seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner
-	<tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>, <x86@kernel.org>, "H. Peter Anvin" <hpa@zytor.com>,
-	<linux-kernel@vger.kernel.org>, <linux-coco@lists.linux.dev>,
-	<kvm@vger.kernel.org>, Xu Yilun <yilun.xu@linux.intel.com>, Jason Gunthorpe
-	<jgg@nvidia.com>, Tony Lindgren <tony.lindgren@linux.intel.com>, Chao Gao
-	<chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>, Sohil Mehta
-	<sohil.mehta@intel.com>, Adrian Hunter <adrian.hunter@intel.com>, "Kishen
- Maloor" <kishen.maloor@intel.com>, Elena Reshetova
-	<elena.reshetova@intel.com>
-Subject: Re: [PATCH v3 1/8] x86/virt/tdx: Add interface to generate a Quote
-Message-ID: <ayJDh3AP15TeJgMC@intel.com>
-References: <20261204182022.324230-1-peter.fang@intel.com>
- <20261204182022.324230-2-peter.fang@intel.com>
- <02b242bb-088a-42b1-8760-87483a36ecff@suse.com>
- <axn76QgLsAWX2p8J@intel.com>
- <dab133b2-ccc3-4000-addb-9c8891a9cf76@suse.com>
- <axprYApj8Efd694S@intel.com>
- <0b35bdf9-b804-4394-847f-a84d09cebd5a@linux.intel.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <0b35bdf9-b804-4394-847f-a84d09cebd5a@linux.intel.com>
-X-ClientProxiedBy: BY1P220CA0012.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:a03:59d::8) To CH3PR11MB435924.namprd11.prod.outlook.com
- (2603:10b6:610:34a::8)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGGwrA0l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E6D01F01562;
+	Wed, 16 Dec 2026 08:35:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797410137;
+	bh=xc9fE6QMB0DLX7jetZvXu17ZbVE0zqnCRbV5TGxA5Ag=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=lGGwrA0ltF4KfwgM2mzlnyoRIUFO6aMQbRHjY9MuUsJ9i7/GKaYfJMihZTWtQA7Pt
+	 MMohCrsexOztSlDw304aHj6uz8/mUt4wqVmriSy7kFznncl0jHTsIuk1TFK1f2qpgz
+	 SYQyUSeL9mZxssQ/fXPyOzmrgiC0nUcA47guw4PvczmLOnddQeOHEHkPFPzPC9kKam
+	 IR2rAHHEuA9pRqymPmYj+X++wVYeEUHulEg+sKeDQ+6GgxBsGAQtfwefYDbAcDyJjJ
+	 nh08TEi+y/Afq1XAStlHytGo31H2AwEMBzQp5StUoO4mWglgqtxw8lfn4iwyLUurv8
+	 L8mumdMkc6o3A==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Borislav Petkov <bp@alien8.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+Date: Wed, 16 Dec 2026 14:05:19 +0530
+Message-ID: <yq5aecbhk4hk.fsf@kernel.org>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -148,89 +98,126 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH3PR11MB435924:EE_|PH8PR11MB6612:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2997ea66-a0d5-4408-a17b-08df5b49b882
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|22082099003|18002099003|261009223027099003|10067099003|261022075727099003|261026140227099003|261028144727099003|261026121527099003|261022105027099003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info: nTd3yZ6dFlMsOBsA3d4Xmzwcr3WOnfgiOrcFk0riF+XnD4Tf7yT7sJ5LrxqT6PLMawl+mR1HGb7E1Y2qu/ct5dx6CZfSyNeS0PVvJBlJpdGfUXfKPVrvP02QFNcaZSNmypIWtwkaUBqM+eYCynmXCm6dS3A2cjc9N1ulGrxhhKK8xEl1h4u4l395MQ0bsEPG0UuKM9WsHvpE1BYnLofTdxayP2U17ja4kMxazeAE/kWqRP1yEdXQIAs/C4T3BowABxhgcgNmddNqyG4X9bs5Up5Q6comFhqMszd6kYHAhJywBXf9rNT+qcO+3AmbVZuPoXikHJrLC+JD87Syz2zfsNqicjdwIly4+0kbg6yzD43cWPJABoKXaPnzrLoJ1cDvqpnweUqRZq90YRjB2mTt4r2Uf3AC3sebO+v1rYJJUHBZZA6EkgSaEj/yTTjSqvQMqH87ybV31pyETLSsOk1dCtoAIUiLALc0f61SX2JGGo1pwNWplb2ccKZgiBWmgfdVEsSOvqWiVtkjcQD6AFqWxccjwQQ9EVOWJZTXeG2kgcnbEFVtzfhNuPBa+woOxoqX29yLVs/9qK6ajd6NzFCNVDH78aipTGpcox1NfuChjOJYA6a4O7Hpq8SffXxFS6SX
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB435924.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(22082099003)(18002099003)(261009223027099003)(10067099003)(261022075727099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?hQGDlLTmf0zgZRfl9fdQRghPwK9DfEEUD5Tw8cVkklY/t81BIuaBskc8pyF1?=
- =?us-ascii?Q?wYGbs1mVAjRJ3qU+nonjC2MQvm1ZLBs4Cw9qkyjctu122UYK/WpENJVRj+Ks?=
- =?us-ascii?Q?lc0KxVIYQ9xUCDqObHFkgKFCFY+rtUg+njQe/gu+wMdtSfJiToI6oobYn9y1?=
- =?us-ascii?Q?rhcafQewM6K0ijYTLD7Rh2P02IGlmXvacXLAm3fYjvjNWiH6jXsoK2tyvxCO?=
- =?us-ascii?Q?wgtChQ1xflZ70eZsHkzNyNhJy36AoX+h1A4w7t0of3H1d/eLxeDU5St2sN77?=
- =?us-ascii?Q?ojlqI5GN3rQJZjnUUAG/bGEgZtSOYcmc8Ea5LFkXBuvGBKhb1ybZrkQKCfhb?=
- =?us-ascii?Q?s9G9wwZW/qbNXbUZj7b1FA1ImNIzApV38GiCR6wEoBOZ0Tw0SXjoS4VNNNgQ?=
- =?us-ascii?Q?L1ULRy1n4LEK5hMhXOenIJgUJ3oIWwHKRRSMSmlDX9mpeyR+WLFNHE9NDAHk?=
- =?us-ascii?Q?zFXNAg3lCoNMfjEyMvDtGS8JwhOwy5H5prLpWQZXjCe0myAYsSgOxPpFrn6Q?=
- =?us-ascii?Q?p713/tpmuzgIzW8+FYGA0Sv/brjezALgXDEneWZ1NMB5AFHdr1cMhbZMa4da?=
- =?us-ascii?Q?ZyJn2mcqd9BZrrDUfhfVxS3L5v8qkmNYHqI3VgaczRuftlfv4pJYCagbJ3Z+?=
- =?us-ascii?Q?mwe9deYK6ZZmH6RVoa36UBiLWezq05YScNgz+MWT4AkUEC8fM2Blx84nOBRp?=
- =?us-ascii?Q?YhkC462Z37WfjmFFITQOKAulVbM2/KPkdPemcQq1Kfq9l8Z/L4FVTk5DHLGG?=
- =?us-ascii?Q?uQ4kQBy5FNsyMg9idjDcsOEdO5twH0aXI7Cen9h7Qt6VObnFRfDjqYmn2IXk?=
- =?us-ascii?Q?ZirGVEsl8NZmkqqot2llo0yBGiqUfKijjojtXD9Qc8LOeRoU3WrbmG1aLeBI?=
- =?us-ascii?Q?67zzRUC6d2mFDesWl92Xf912eF96obXSLMM7p3SdLZh/gHQz3y6qzB4jdJnG?=
- =?us-ascii?Q?WuZIZnGEMJmk2D9H4yeeo/KqQNhWkvbIwHh5SJSMl8FxoOCtRRtblwnVfIFO?=
- =?us-ascii?Q?Ms3xhbyU6+B1uZdbVtdSXg8gii5vIgkpsP3s2xsMA3PDi7unsEf6kY8Uhegw?=
- =?us-ascii?Q?0tfm6cTWgbTVdhswz0Oou65hEvW/xI70PyQynTFaIYBMgmo7OmgD2+3JcI1x?=
- =?us-ascii?Q?n+hDw4v+Nz2nFB21H0qSygbWtaZFnW6TDCZEHYDztPHlvtfkmYs3LFByd9QI?=
- =?us-ascii?Q?BO1FTf6fblrTxxiRRiv1qUbWS/MM7VtaUwATOjGytZq5g7gqVjbf2JJCe9oS?=
- =?us-ascii?Q?fienxxTYOzKwSYwxRuxTAwbPFQqggNoKqz7RJM0GOrd92DaUGco9IxN8un0t?=
- =?us-ascii?Q?STUpaNaKnI6hLQhLxsq+HFBdVXj8+/XB7rq7lMC3x4kkpNl/1cWjRx+oCovd?=
- =?us-ascii?Q?F1jN6Klmme/DrO0MHB1WNkOBM2Hf/GEfjOemYv5N8C/r/pae9WtbUAi6BskN?=
- =?us-ascii?Q?oWSOr2fJI3VlZb0KSfSdrKnD4pOrmGgxsVOGuFYumeHvvmMgb+Q1P/fiRceu?=
- =?us-ascii?Q?DykLoci5/elZYYINiRNekNrknuTVSWYZwzahC3MhP9w6iLS6Qtj5r6sCR+ML?=
- =?us-ascii?Q?aWAuf5vRTVFU7tSx0r0WjlK8i5rsN6ve1ak/fYWJsMMdFaet8kbQDXzqh6qR?=
- =?us-ascii?Q?EVXEkBJ0vdskRNKfZuH5K2KU96Brwo+pxbffRMBuQ/mCNDQV4iqh90IG8//w?=
- =?us-ascii?Q?ESWpvZ5RKAn2A56rKQNo4FaZlUf03sQyl1Eo5PZJLAzILOeG4/C8Mms+8KHL?=
- =?us-ascii?Q?TZSiQkKo7Q=3D=3D?=
-X-Exchange-RoutingPolicyChecked: X+V9KYvzxd7yCQffSXLZ1Bn5/S6Qeb88WF9cDi1j6+xVCpxrJP3RDA4zTPjW7HzjeXiuAnbXEhKw6p+IhN3nXZPKtCJxKGBmUYH6/NGHPSC93TKKLtklKXzNRkrA3nFt3ZKULZtDPI3ZANoET/2aG1tgotzCfx6lulniFGxZvV9Tic5xDHcWMpzIg9h96mwNJBSq870IPwjegydjwt79VAbnGdw6unwoeCe/hQpTeBmSE1UjghEl5o6g7AHuFa/aw8vJ81cXZu0bScLLXZeEEp2LMifrp3mBMp/aQkw44G8ewEWUX4pJgzLP9Ul+8xAtRWXThEDHtlqeIHZrwJh2OA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2997ea66-a0d5-4408-a17b-08df5b49b882
-X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB435924.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 07:53:49.7621
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +2T7bqvBZsbF1y8W764YFcL2gLAz4sGqkv//pBWZzQqnG0oMb6YAqsqVwLSWStWU0UxWIEL6WDrFIK76YeGc/A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR11MB6612
-X-OriginatorOrg: intel.com
+Content-Type: text/plain
 
-On Wed, Dec 16, 2026 at 11:19:20AM +0800, Binbin Wu wrote:
-> > > 
-> > > So the 2nd paragraph states that if there are no more linked entries NULL_PA
-> > > has to be set. And the 3rd paragraph is what you described. I can see why
-> > > having a separate parameter is sufficient but then this makes the spec
-> > > somewhat ambiguous. Unfortunately the spec is written in such a way so as to
-> > > give leeway for interpretation. I guess not having the NULL_PA is fine,
-> > > however I think this aspect must be specifically called out in the
-> > > changelog.
-> > 
-> > Yeah totally agree. I'll add that to my next changelog. And I'll raise
-> > this with the TDX module team to improve the language here. Thanks for
-> > pointing this out.
-> > 
-> > BTW I confirmed with the module team and not setting NULL_PA in this
-> > case is indeed fine. But this needs to be clear in the spec as well.
-> 
-> Chao's [PATCH v6 0/9] TDX: P-SEAMLDR: Support large TDX modules and
-> sigstructs has been queued by Dave.
-> https://lore.kernel.org/kvm/20261210135704.43196-1-chao.gao@intel.com/
-> 
-> HPA_LINKED_LIST has essentially the same structure as seamldr_tail_pages.
-> Could you check if we can consolidate these two cases, and whether doing so
-> improves readability or makes it worse?
+Borislav Petkov <bp@alien8.de> writes:
 
-Thanks for the pointers. Are you suggesting including it in this series
-or doing it as a follow-up cleanup? Rick was already opposed to prepping
-this struct for migration [1], so I don't think we should add more to
-this series. Happy to sketch and discuss some patterns if you want to
-brainstorm.
+> On Wed, Dec 16, 2026 at 11:07:39AM +0530, Aneesh Kumar K.V (Arm) wrote:
+>> Clear the final mapping after __set_memory_enc_dec() succeeds.
+>> Conversion may change the contents, so zeroing must follow the
+>> successful transition. This applies to the common x86 wrapper, including
+>> when no encryption change is needed.
+>> 
+>> Cc: Dave Hansen <dave.hansen@linux.intel.com>
+>> Cc: Andy Lutomirski <luto@kernel.org>
+>> Cc: Peter Zijlstra <peterz@infradead.org>
+>> Cc: Thomas Gleixner <tglx@kernel.org>
+>> Cc: Ingo Molnar <mingo@redhat.com>
+>> Cc: Borislav Petkov <bp@alien8.de>
+>> Cc: x86@kernel.org
+>> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+>> ---
+>>  arch/x86/mm/pat/set_memory.c | 12 +++++++++++-
+>>  1 file changed, 11 insertions(+), 1 deletion(-)
+>> 
+>> diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
+>> index 2aea3c72dd75..17379586093e 100644
+>> --- a/arch/x86/mm/pat/set_memory.c
+>> +++ b/arch/x86/mm/pat/set_memory.c
+>> @@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
+>>  
+>>  int set_memory_decrypted(unsigned long addr, int numpages)
+>>  {
+>> -	return __set_memory_enc_dec(addr, numpages, false);
+>> +	int ret = __set_memory_enc_dec(addr, numpages, false);
+>> +
+>> +	/*
+>> +	 * Firmware may scrub pages with nonzero values during private-to-shared
+>> +	 * conversion.
+>
+> Which firmware? Where?
+>
 
-[1] https://lore.kernel.org/all/1a9d23233a1cd68b65c9ab6fb98165ac53a28eb2.camel@intel.com/
+I meant the CoCo firmware stack. As you can see from the existing x86
+callers that need zeroed memory, they do memset() after a
+private-to-shared conversion because the conversion can modify the
+contents.
 
-> 
+
+>
+>>	 * Clear the final shared mapping after the transition so
+>> +	 * that callers receive zeroed memory.
+>> +	 */
+>> +	if (!ret)
+>> +		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
+>
+> So I looked.
+>
+> Lemme see if I understand it correctly:
+>
+> "Zero memory at the point required by each arm64 sharing implementation."
+> - that sounds like some ARM requirement.
+>
+> So you're adding alloc_cc_shared() and basically making it a rule that if some
+> sort of memory encryption is in use, then memory should always be zeroed.
+> I fail to find an explanation why, maybe there is one.
+>
+> Oh and caller should be careful not to zero it twice.
+>
+> Why twice? Because you're basically saying, oh well, set_memory_decrypted() is
+> a good place to unconditionally clear memory - the name is fitting </irony>
+> - so let's do it there. You're basically dancing around a bad choice
+> - something I've been trying to explain so many times already - by toggling
+>  the GFP flags.
+>
+> Dunno, I would've done the straight-forward thing:
+>
+> void *alloc_cc_shared_node(int nid, gfp_t gfp
+>
+> ...
+>
+> 	if (encrypted && cc_make_shared(addr, size)) {
+> 		...
+> 	}
+>
+> 	if (gfp &= __GFP_ZERO)
+> 		memset()
+>
+> That's it. Plain and simple. Clear the memory when the caller requests it.
+>
+
+
+But pKVM needs to zero the memory in cc_make_shared() before marking it shared.
+
+>
+> No hijacking of existing interfaces, no adding of a _nozero() new ones.
+> Setting memory to decrypted did not really have anything to do with clearing
+> that memory.
+>
+> But maybe I'm missing an aspect and this needs to be that unnecessarily
+> confusing for some reason.
+>
+
+From the SME host memory encryption point of view, I agree that there is
+no requirement for zeroing, and we are overloading that API.
+
+For pKVM, memory needs to be scrubbed before sharing to avoid exposing
+private data to the host. For other CoCo implementations, a page that
+was zeroed before conversion may not remain zeroed afterwards, because
+the conversion can modify its contents. Callers needing zero-filled
+shared memory therefore need a memset() after conversion.
+
+The conclusion from the earlier discussion was that the API converting
+memory from private to shared state would also ensure that the memory is
+zeroed on return. Having this clear guarantee lets callers in different
+parts of the code avoid doing memset() multiple times. The architecture
+backend handles zeroing at the appropriate point in the conversion.
+
+As I mentioned in the other email thread, I can switch this to
+arch_cc_make_shared() for CoCo private-to-shared conversions and leave
+set_memory_decrypted() untouched.
+
+Catalin/Jason, any opinion on adding arch_cc_make_shared() with this
+zeroing guarantee and using that for CoCo private-to-shared conversion?
+
+-aneesh
