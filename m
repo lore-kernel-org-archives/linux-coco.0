@@ -1,92 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522362;
-	b=sT1vfrq5bYmwJdc6uY2p7YvGUCP6ycAI5ReFwDaIqRVYAhL3szd7Il5kTtBQxFDk3d76
-	 YL7qtvFuJI54p3GEOIC3HOLEhenlQUU51rP/vhw9WQ/fegcvBme21YwDsIybeBLDxsiHi
-	 rbg5+OR3AmcSTJ5Dgl2zJx9XgXsYPrv4rXNc4TcWdX7MM8HxuN7M4777WzgzxPh6XS0Oz
-	 /UMoGuCKtQ/x8lGC2dxPic+dktJDILOb9vzgvJJ28CTWGgbWPl/Zu+Mp4N1143UIknx3q
-	 DyeXw2lry3VDV0ZAegRG4T00mw988RpKHQdwKbrOve8+KnevgVOlyRap2dUOLIzEn3g==
+	t=1797524198;
+	b=ZxIjfAJnQ4eGjWYtCPgaB3tx+mtmNKxBFIHMGA54up2vJ6tNpy9VzMNnrO5DXypPaRrl
+	 UK/WGc+PoyQ+QzW2Wf9Kelqh3MCWF+SYQq1Ht4g0WVp0elgd/XSHscfYYsE1hh2xzlhK5
+	 Dja5oWdtkA+jW5G60FAIQ6kGH1mhmqXpxSXJSgbv2iFERCQ6f+GIQTWREV3vxsGAihjkN
+	 ApPxOSCoYiS9hxUDU8kI2N1rS264xpto1s1m62qbgpw+chtTyB5Bgq2vS9rP5k442pXBa
+	 5H9xn44jZgGGQtLD1UgIv/Jv8rk/xDb2O4lGFLkjshL2nrVial3sVTZ6M8rFfeGJaCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522362;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=heunJ5Xv6UVzC5guhstnr4glj8rpCgDTKmDU/ZrW6hY=;
-	b=BYgIqbkfzjuAKABRK416wCujgtKTMe75qF6/MYhwq/w/3wlux6hGzYUVa6dCSVzWDkR3
-	 aPyzh+apEt+T+PL4ygbEkqYSK+tTo7g+Bd/JCeUWjBBcUiVmLoaP8WLYtH83Qygzsspeo
-	 KPh4zUf1r14TIoi7waKVZzxywrUk7HWhbgC6SgKQDXB8NNkpkgiG0sGTJdhmv4uXhI3Rn
-	 K5pkzsG9HNqw+x2jQMZl0twBrL0GvHqiOoW+2vwAhi2tKE1QFvueSggiHMWu6G9nv+EuA
-	 LrQsmPBpZBF/fP4VStkAVgkkGUB0X1NuIwKGElCp17EGT7MYY7UzMH3SObzcNXY1dyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524198;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=g6FrbNJT0CMIdvdmKb7i9m2AHVSpopaOxWiOZUCAgsI=;
+	b=xFEFc9bqGGYB7A8VFY0R5CEurIq/GRuhIHa0mYFhvwaxyrHHXLiwpbiBriYiiVl3nJ/x
+	 hJTIUi40sO2u99PkKFbIjLLgTwgE7ohZp34V9/5LeCaLLIvnrf0uk0pdNBZhUZlweqBqT
+	 kHXjV3fiUSvH//NGNihcQ/QAQmQrxM97oPA8BDc4xKOXMq5gunlZb45oTxikJzE0oIhOa
+	 iMBkDDtqzPHfySW2YNpUxe+Vv0Vw/J2z663qTewIKH628H48NccGrhVheNYLcydA175tN
+	 UqzYe5fwosbXA0MV8MAjzskyXQR7heU8oRmFj3govs5KQs6cbKlSf9GKdjI74OWyIqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D68P1CIj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 356E7606A323;
-	Thu, 17 Dec 2026 15:46:01 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=iHSRqQR4;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 083C8606A32D;
+	Thu, 17 Dec 2026 16:16:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 083C8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D68P1CIj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D4861F000D9;
-	Thu, 17 Dec 2026 15:45:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797522361;
-	bh=heunJ5Xv6UVzC5guhstnr4glj8rpCgDTKmDU/ZrW6hY=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=D68P1CIjikHHoRqMD55VBriixpjr9W+eMXKaWt1IoSIxBienPYrtWOHGjKN8EaWxd
-	 Q8v0Nr4o9TnQS/Siie8gDX+D+o4a0JPf3pPp8JiyvmjYDhpI2nEU9fGjlE1k6wOAko
-	 9tVG3ukhN2LPK8knPdUoCzPgflhXTNFQd6ZWy2xDOjuBufUGCTYUN8/tI25ZXohIvU
-	 D1FLZqfjBYRuOa9bAJtn+I5vkpAqXHTMJt7/SHBuEXSzjYYnzloBQXUp4wBs0oWNk3
-	 3+Ch5ubSEtNqplLpbc7QNfLnPvVuATv8TO0E4sVUKowz9p7LSunuajhkitwxwnomsH
-	 zUOBe+W4X/ZAA==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
-	linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 00/37] coco: guest: Add a shared-granule allocator
- for host-shared memory
-In-Reply-To: <00e6c54c-3529-426d-9b1e-e122a8a6de20@kernel.org>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <00e6c54c-3529-426d-9b1e-e122a8a6de20@kernel.org>
-Date: Thu, 17 Dec 2026 21:15:45 +0530
-Message-ID: <yq5av74rj4gm.fsf@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=iHSRqQR4
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7E608143D;
+	Thu, 17 Dec 2026 08:16:34 -0800 (PST)
+Received: from [10.0.128.178] (e122027.cambridge.arm.com [10.0.128.178])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 00DBD3F628;
+	Thu, 17 Dec 2026 08:16:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797524197; bh=GolL4fGOgMW4X9B0tsrML1wwLK3Udf69Yab2zoRcm+I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=iHSRqQR4oGn5xz5sDmTtAo8uXanUUsKNEGmSb8pGK80GSmB2r0FhP1QaTBZqSTO8Y
+	 Jtyl7Yr3Nr8EvzKqVcYdT0+nQgXOH9R2xC8Iuk+GRIzlBUdryfzlgLVZWp/6Enfz7n
+	 VUj1CXEyUVuWI603IrdUEyHCB2MXkZOlNvHZ4h2s=
+Message-ID: <6df3a9c6-6b59-415b-8459-15d6c3546e0a@arm.com>
+Date: Thu, 17 Dec 2026 16:16:29 +0000
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -96,29 +53,147 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 07/12] KVM: arm64: CCA: Destroy RTTs
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, kvm@vger.kernel.org,
+ kvmarm@lists.linux.dev
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>,
+ Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+References: <20261216161749.161009-1-steven.price@arm.com>
+ <20261216161749.161009-8-steven.price@arm.com>
+ <b5105b8e-b122-4764-9695-1948bfdf36ef@arm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <b5105b8e-b122-4764-9695-1948bfdf36ef@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-"David Hildenbrand (Arm)" <david@kernel.org> writes:
+On 17/12/2026 11:11, Suzuki K Poulose wrote:
+> Hi Steven
+> 
+> On 16/12/2026 16:17, Steven Price wrote:
+>> The RMM owns the stage 2 page tables for a realm, and KVM must request
+>> that the RMM creates/destroys entries as necessary. The physical pages
+>> to store the page tables are delegated to the realm as required, and can
+>> be undelegated when no longer used.
+>>
+>> Creating new RTTs is the easy part, destroying them is a little more
+>> tricky. The result of realm_rtt_destroy() can be used to effectively
+>> walk the tree and destroy the entries (undelegating pages that were
+>> given to the realm).
+>>
+>> REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. During
+>> stage-2 teardown, mark a NEW or ACTIVE Realm DYING and unmap the
+>> protected
+>> IPA half. Also unmap it when failed activation has already marked the
+>> Realm DEAD. After the RECs have been destroyed, use REALM_TERMINATE to
+>> move the Realm to ZOMBIE, then destroy non-root RTTs before destroying
+>> the RD. Unprotected entries are not live and need no explicit unmap.
+>> On successful teardown, undelegate the root RTTs only after the RD has
+>> gone away. If teardown fails, retain references to root RTT pages that
+>> may still be delegated while releasing host bookkeeping.
+> 
+> The patch looks good to me overall. Since we have to repost this in the
+> next cycle, one minor nit below.
+> 
+> 
+>>
+>> Signed-off-by: Steven Price <steven.price@arm.com>
+>> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+>>
+> 
+> ...
+> 
+>> +
+>>   void kvm_uninit_stage2_mmu(struct kvm *kvm)
+>>   {
+>> -    kvm_free_stage2_pgd(&kvm->arch.mmu);
+>> +    if (kvm_realm_is_created(kvm))
+>> +        kvm_realm_uninit_stage2(&kvm->arch.mmu);
+>> +    else
+>> +        kvm_free_stage2_pgd(&kvm->arch.mmu);
+> 
+> 
+> ^^^ Could we free the stage2 pgd for Realm in a single place, in
+> kvm_destroy_realm() ? See below.
+> 
+>     if (kvm_vm_is_realm(kvm))
+>         kvm_realm_uninit_stage2(&kvm->arch.mmu);
+>     else
+>         kvm_free_stage2_pgd(&kvm->arch.mmu);
+> 
 
-> On 12/16/26 06:37, Aneesh Kumar K.V (Arm) wrote:
->> 
+That doesn't handle the cases where kvm_arch_init_vm() can fail after
+allocating the stage2 tables (but before kvm_init_realm()) - in that
+case we don't call kvm_destroy_realm() and it would seem a little odd to
+do so.
 
- [ ... 300 lines skipped ... ] 
+Obviously we could further special case in kvm_arch_init_vm(), but what
+I've got seems neater overall.
 
->>  mm/Makefile                                   |   1 +
->>  mm/cc_shared.c                                | 245 ++++++++++++++++++
->
-> Looking at the diff ... this feels misplaced in core-mm.
->
-> As discussed off-list, it's just a coco-specific wrapper around the basic page
-> allocator interface.
->
-> Is there maybe some place in drivers/virt/coco ? Or if that's for some reason
-> not doable, something new in virt/coco ?
->
-> Long story short: I don't think core-mm should be involved in this :)
->
+>>       kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
+>>   }
+>>   
+> 
+> ...
+> 
+>> @@ -351,26 +484,58 @@ void kvm_destroy_realm(struct kvm *kvm)
+>>   {
+>>       struct realm *realm = &kvm->arch.realm;
+>>       size_t pgd_size = kvm_pgtable_stage2_pgd_size(kvm->arch.mmu.vtcr);
+>> +    phys_addr_t pgd_phys;
+>> +    phys_addr_t phys;
+>> +
+>> +    /*
+>> +     * Serialize final Realm destruction with Realm creation and
+>> stage-2 unmapping,
+> 
+> minor nit: s/stage-2 unmapping/stage-2 tear down/ ?
+> 
+> This could be confused with stage2 unmapping triggered by other things
+> (e.g., conversions)
 
-How about moving the allocator code to drivers/virt/coco/page_alloc.c?
+Ack.
 
--aneesh
+Thanks,
+Steve
+
+> 
+>> +     * which also access Realm state under config_lock.
+>> +     */
+>> +    mutex_lock(&kvm->arch.config_lock);
+>>         if (!kvm_realm_is_created(kvm))
+>>           goto out_free_sro;
+> 
+> goto out_free_pgd;
+> 
+> ...
+> 
+>> +out_free_pgd:
+>> +    /* Release host bookkeeping and any unreferenced root RTT pages. */
+>> +    kvm_free_stage2_pgd(&kvm->arch.mmu);
+>>   out_free_sro:
+>>       kfree(realm->sro);
+>>       realm->sro = NULL;
+>> +    mutex_unlock(&kvm->arch.config_lock);
+>>   }
+>>     int kvm_init_realm(struct kvm *kvm)
+> 
+> With that
+> 
+> Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> 
+
