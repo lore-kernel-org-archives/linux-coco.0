@@ -1,93 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501490;
-	b=kXG6xDOafSsaFzVWVzP97dNeelVe5XijA9F0sCJkOXVgw5MQpf1pKmUf+VHkmQXJHUSu
-	 MzHI9OiqaHRRxVcpjfWNQRAzCdrqoTo7SDikZokNOovFeGjizb4HduBiipBZR+W1vD8MK
-	 eZkKzYWX7UeIkCxOydoo1YssrxGJPw+jWFiJzUAIbg5oxeP4FvWk4+4XkgLJVNBGMMPuK
-	 T7l7X+I0AUy9gN+6AP8Ts8BuOD/9eQpjth+c2fF5gVy0iGXLeOdKK3L1tHpFtzfmPe2qW
-	 uhouvYjSVpvILWLiE1LkVIovYZ3znAqqc3Y9gD3geLsqvERQ6A4Pi3iOtuMVq18RB2Q==
+	t=1797504621;
+	b=YYLBlRh+70ucHQQkbyfdW5I26FEMdIoTQ2RnRxDBUTcRSA4qtFCK4mTPrM8bfnuhwmXp
+	 zhUzEEHPZQGqhEX9Y4IrWbYj9BWg2U8R9ZjRPKg9dlUXXVFUvztrHJSCqLFkaL1DyxXeP
+	 Qt5ma31ndcrXA+qsmtdF48KjeG0soCRH9gnvP4GKMeizqBSg7tg2eXKq5QjdXeUeU9U/J
+	 mItfDVAMxhtshNRaLUzoMMmLYZcwWHvcgjpLUF8/hRgulr3D3RSteYB1psttPfbdVJ4nM
+	 T3z7iKPiiR5zHK6h+yN9mnlc1suQCRRU8OshAOvVEJ3xV/KHRPeLV7Xl2tGjW+eBM6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501490;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=owKnw823MAJuOa5xEwGSSLsROWebfyoNOWCVvilG0pY=;
-	b=1kGXxnzm/xQYxCbl9ZAto50+224OA3ego4xXOwonPIoAPnrCsj/XjRz+QYJPK3tdIwCj
-	 upj97/rkF3xg1MTKIlQnCIi4JdxKm80HQ7UtQcyBeyMoI8jWkvxhMq8RyH8S9gYmNAMHK
-	 doPXmX2h+Q3odCF95BwJ/6gaoBU03JkHVpoCRPUrMi26gAXMvDQGb9Y9CPD4k+A5NG0BF
-	 Sk8ngsoJGiH5d1Hoqkb8MZ9kZ+OOz28fhwQFwVwEcoXoqpkNQ5IqMi5CNAPEMAGqd+lU2
-	 gaA8uq59EgBbnIu2uU2yovQFQoEsPfi7VGsNlhpV8w+DaGK0O+gf5rSqB+Qi47ckTiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504621;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=tPgVAVG4tUVOL1R4ihKDDdr4aDvyObTA6Pax0yNc16Y=;
+	b=xaK2RxkWEv7xV74siznjggBwhMc5eh5q8f3E2E8YBf12fmfLUTFCwYWnbIl0Bo4QI3zy
+	 yDBgKxWcMeDAqIfEvhwKpCL4G1ebWDhnGLwA5j/NmAgXvIiqp6u3E7K5nAHUrYrI4DL7k
+	 hM2+RmvRJi6EDJTm6jC4a/S3BbWk1iI8O3zgV6nZ5fEEBG3z1nQIOyTVoLhrUZys/MTu7
+	 bkOzrnBguyMpdB8xLdTGpn2UUhRErC5zG6jDaSH5iaW+YCW0uBNGSsxxuyYRNrTG7L0t+
+	 7MtTDlV9d+uxpGon6o7cbhbLW047A/oR51l+g4rprfkvY+hnhxyrrJ0HGlE15cz508w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LHWpZruk;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED37606A32C
-	for <linux-coco@lists.linux.dev>; Thu, 17 Dec 2026 09:58:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ED37606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ZD3cjA+z;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D8696606A329;
+	Thu, 17 Dec 2026 10:50:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8696606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LHWpZruk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797501489; x=1829037489;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=bt7EN8VXR1zQK1lUg0auNDTEX5E4nGxPkCsDNN3lkGc=;
-  b=LHWpZrukJ2HqhiZcJoQHXsu36AoxX6xRbtFjqKSIQExHjQJ2Jx2+4dfh
-   bFM6QLxZKwY4NX1HYLat/Ekj+winAt6OaVQIwAQYDUNkVS5jiOi2vFzxQ
-   JuSogljd4FOZleX16TOx1JGfC3cQPwYUcJQuzUp7kghlfBbJS1ZN2oRMu
-   +CbSPAf5EpFdsvuHM5LTK/MTpauiPOx8eo90r3o6j5/a5LVGFjgQt7kPo
-   Eo5xcwkk8MTi49a/oaTJR4AuCF9c41dkX0IliPDOC0zNsp4HXCDIJAuFN
-   jDjCreA+qG5hQiBAF6F683HuLouL8XEnTBiCPM30Z9a3Oc9J4jo1b9m2f
-   A==;
-X-CSE-ConnectionGUID: 4OwiL+s6T7+uGJLe8JMNrA==
-X-CSE-MsgGUID: t6h4KyMzSqePzWBtcOxXwA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="1377890"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="1377890"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 01:57:57 -0800
-X-CSE-ConnectionGUID: 5/wiF4/jRjqowJxd/j2SFg==
-X-CSE-MsgGUID: 8ftBmKOmRyqTsVM3jCtMIg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17493528"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by orviesa008.jf.intel.com with ESMTP; 17 Dec 2026 01:57:54 -0800
-Date: Thu, 17 Dec 2026 17:44:52 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>
-Cc: "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"x86@kernel.org" <x86@kernel.org>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
-	"Hansen, Dave" <dave.hansen@intel.com>,
-	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
-	"baolu.lu@linux.intel.com" <baolu.lu@linux.intel.com>,
-	"Hunter, Adrian" <adrian.hunter@intel.com>,
-	"tony.lindgren@linux.intel.com" <tony.lindgren@linux.intel.com>,
-	"kas@kernel.org" <kas@kernel.org>, "Xu, Yilun" <yilun.xu@intel.com>,
-	"artem.bityutskiy@linux.intel.com" <artem.bityutskiy@linux.intel.com>,
-	"nik.borisov@suse.com" <nik.borisov@suse.com>,
-	"Mehta, Sohil" <sohil.mehta@intel.com>,
-	"Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
-	"Gao, Chao" <chao.gao@intel.com>,
-	"Fang, Peter" <peter.fang@intel.com>,
-	"Maloor, Kishen" <kishen.maloor@intel.com>
-Subject: Re: [PATCH v6 4/6] x86/virt/tdx: Don't enable any add-on feature
- when DPAMT is on
-Message-ID: <ayOvFD6WGHvsjFMH@yilunxu-OptiPlex-7050>
-References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
- <20261202-tdx-module-ext-v6-4-f6d8510fe498@linux.intel.com>
- <c9b9bb654c2f72cafa27cf539b7ba99c929652f2.camel@intel.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ZD3cjA+z
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 670DE1476;
+	Thu, 17 Dec 2026 02:50:17 -0800 (PST)
+Received: from [10.0.128.178] (e122027.cambridge.arm.com [10.0.128.178])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8796E3F628;
+	Thu, 17 Dec 2026 02:50:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797504620; bh=VmcwisQULRxHj0BEd9eO9EBh9fVfuHTEBAefw5Jf8G4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=ZD3cjA+zUU4y54kANldM8AVnnRcVLDsQzny6nL2G7mBM1io1Maoma7Vds41VEPy4v
+	 pGcng6Ijqw6frs3pH2SIYFIfP7gsvlYRlMFV3dw0oQETetOoYrZ3RC9/X0mO4HPCmn
+	 QLzgSfZoqb4YYv8mYwJn+YpC6YBIPWEAUuisAZdY=
+Message-ID: <9d06e764-d0ba-44d6-b6c9-c492dbf2a467@arm.com>
+Date: Thu, 17 Dec 2026 10:50:12 +0000
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -97,56 +53,68 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <c9b9bb654c2f72cafa27cf539b7ba99c929652f2.camel@intel.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 00/12] KVM: arm64: CCA: Prepare Realm memory management
+To: Kohei Enju <enju.kohei@fujitsu.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+ <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
+ Alexandru Elisei <alexandru.elisei@arm.com>,
+ Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
+ linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>
+References: <20261216161749.161009-1-steven.price@arm.com>
+ <ayNvXadIuzzLMNSP@FCCLS0092175.localdomain>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <ayNvXadIuzzLMNSP@FCCLS0092175.localdomain>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-> Change looks good. But there shouldn't really be much needed to explain this
-> patch. I think the only things to know are:
->  - extension memory needs pamt backing
->  - Skip supporting the dpamt combo for simplicity
->  - Not enabling any extensions prevents needing to add any memory for them.
+On 17/12/2026 05:17, Kohei Enju wrote:
+> On 12/16 16:17, Steven Price wrote:
+>> This series adds the memory management plumbing for CCA, building on the
+>> basic RMM support [1]. Thanks to everyone who reviewed and tested the
+>> earlier versions. Because of the changes to the teardown paths I
+>> haven't kept the Tested-by tags and I'd appreciate it if you could double
+>> check everything still works.
+>>
+>> The first patch is new and rejects unexpected stage-2 access-flag faults
+>> for both pKVM and CCA Realms. The remaining patches introduce internal
+>> Realm VM state, prepare Realm stage-2 setup and teardown, and provide
+>> RTT mapping and invalidation helpers.  Realm memslots are restricted to
+>> the lower half of the IPA space because the protected and shared halves
+>> alias each other. The final patch connects the helpers to KVM's stage-2
+>> MMU operations.
+>>
+>> This is the memory management portion of the larger Realm host series.
+>> Realm descriptor creation, REC entry and exit, activation, and the new
+>> uAPI follow in the integration stack. This series alone does not enable
+>> Realm creation.
+>>
+>> The integration branch [2] includes Realm creation, REC entry and exit,
+>> and the remaining host support on top of this series. The MM branch [3]
+>> contains just this series.
 > 
-> It is sufficient to understand the change I think? How about something like this
-> for a log then:
+> Hi Steve, thanks for updating the series.
 > 
-> x86/virt/tdx: Don't enable any add-on feature when DPAMT is on
+> I tested the v8 integration branch, booted Realm VMs, and ran some
+> workloads inside them on our real hardware. I haven't encountered any
+> issues so far.
 > 
-> Like other memory handed to the TDX module at runtime, the TDX module tracks
-> extension memory with the PAMT. This means when Dynamic PAMT (DPAMT) is enabled,
-> the kernel could need to provide DPAMT backing memory to cover the extension
-> memory it gives to the module.
+> For the series:
+> Tested-by: Kohei Enju <enju.kohei@fujitsu.com>
 
-I want to keep the 4KB page statement for DPAMT.
+Thanks once again for testing!
 
-> 
-> Simplify the initial implementation of extensions by skipping that DPAMT
-> maintenance work. Just don't enable any TDX extensions when DPAMT is in use,
-> which is currently whenever supported. Rely on that the TDX module will not
-> request any memory for extensions when none are configured and just force the
-> supported list to zero in that case.
-> 
-> Don't worry about bisectability because the extensions can't
-> be enabled yet until some subsequent kernel change enables a feature
-> that uses them.
-> 
-> ---
-> Please consider edits. It was just a quick attempt to cut it down.
+Steve
 
-Generally good to me, thanks for writing up the log!
-
-Edited a little:
-
-    Like other memory handed to the TDX module at runtime, the TDX module
-    tracks extension memory with the PAMT. Moreover, the TDX module manages
-    this memory as a list of 4KB pages. This means when Dynamic PAMT (DPAMT)
-    is enabled, the kernel needs to provide DPAMT backing memory to cover
-    the extension memory it gives to the module.
-
-    Simplify the initial implementation of extensions by skipping that DPAMT
-    maintenance work. When DPAMT is in use, just don't enable any TDX
-    extensions so that the TDX module will not request any memory of this
-    type, avoiding DPAMT-missing errors. For simplicity, force the supported
-    add-on feature list to zero in that case.
-
-    Don't worry about bisectability...
