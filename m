@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524198;
-	b=ZxIjfAJnQ4eGjWYtCPgaB3tx+mtmNKxBFIHMGA54up2vJ6tNpy9VzMNnrO5DXypPaRrl
-	 UK/WGc+PoyQ+QzW2Wf9Kelqh3MCWF+SYQq1Ht4g0WVp0elgd/XSHscfYYsE1hh2xzlhK5
-	 Dja5oWdtkA+jW5G60FAIQ6kGH1mhmqXpxSXJSgbv2iFERCQ6f+GIQTWREV3vxsGAihjkN
-	 ApPxOSCoYiS9hxUDU8kI2N1rS264xpto1s1m62qbgpw+chtTyB5Bgq2vS9rP5k442pXBa
-	 5H9xn44jZgGGQtLD1UgIv/Jv8rk/xDb2O4lGFLkjshL2nrVial3sVTZ6M8rFfeGJaCg==
+	t=1797548114;
+	b=2UVRv8DUReBiwmMrwSQuNw3+Ww6EmZkoBjchaB2kBtuaR3kkjr9JadnyI+NGL9PdJMPN
+	 OI681Ay4avR1CgFQsbpJK9jdJYAniU2TSsZI3tzPytjozag8ifY0eGslynyvOTPhS18cI
+	 AahT0iKxH/SK19MokjOz5lvziuNUsSyxX1WOx0WQlx6aWZQeo0x4AXhuKPvWPFoLV/svO
+	 Z1N4ercUk+G9rop1drdKxv0a2UGytc+gPS9rgcsMREX2SrXJjNDeYO9dCoCi7o4cS969P
+	 kUDbRtT2h9XuDMY4E2otLM0A8qemJPuDVyPqSdXz90rlOZETBTwdFJ7N8pLsw+ndFEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797548114;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=g6FrbNJT0CMIdvdmKb7i9m2AHVSpopaOxWiOZUCAgsI=;
-	b=xFEFc9bqGGYB7A8VFY0R5CEurIq/GRuhIHa0mYFhvwaxyrHHXLiwpbiBriYiiVl3nJ/x
-	 hJTIUi40sO2u99PkKFbIjLLgTwgE7ohZp34V9/5LeCaLLIvnrf0uk0pdNBZhUZlweqBqT
-	 kHXjV3fiUSvH//NGNihcQ/QAQmQrxM97oPA8BDc4xKOXMq5gunlZb45oTxikJzE0oIhOa
-	 iMBkDDtqzPHfySW2YNpUxe+Vv0Vw/J2z663qTewIKH628H48NccGrhVheNYLcydA175tN
-	 UqzYe5fwosbXA0MV8MAjzskyXQR7heU8oRmFj3govs5KQs6cbKlSf9GKdjI74OWyIqw==
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=++4TmwHw1xPtx64Ol+HvwIbg1aQY+HbZBsXXjk7dYAA=;
+	b=2UBYi32JgK4zWXsAXOJSyfdpleVQMiXo1J5bfPuBj1DQhCBsVfYmpQaF6/zJsxeAb09R
+	 o99XNwM7zxLUzIqw+EdacyuHUnHA1QK9C1bReeTXz0Aut9cLo8xzrzenF1n6CmjgXJRQb
+	 iodY4+ZGd5NgHxAFOqY/BENleprXOL1YD33ZBRbiqZP8UN6qsGfW9AB836AH2sKFxPWJS
+	 mMcxZ2N2et56Lql8tzDCDhi/VOi8DeqJGj346Oo+LTB1tq4EHac5+ppcQZB1ROWyFZcMt
+	 j75+oQ0Vbgmc0iI4jZtcw3AaNhfmuL6Ehitxwt05KDGfA+5pPl2alJbXPz9uYMEp3PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=iHSRqQR4;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CsTqHcNS;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 083C8606A32D;
-	Thu, 17 Dec 2026 16:16:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 083C8606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1114E606A323;
+	Thu, 17 Dec 2026 22:55:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1114E606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=iHSRqQR4
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CsTqHcNS
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7E608143D;
-	Thu, 17 Dec 2026 08:16:34 -0800 (PST)
-Received: from [10.0.128.178] (e122027.cambridge.arm.com [10.0.128.178])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 00DBD3F628;
-	Thu, 17 Dec 2026 08:16:31 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5FC3C143D;
+	Thu, 17 Dec 2026 14:55:09 -0800 (PST)
+Received: from [10.57.32.195] (unknown [10.57.32.195])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3B8AC3F628;
+	Thu, 17 Dec 2026 14:55:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797524197; bh=GolL4fGOgMW4X9B0tsrML1wwLK3Udf69Yab2zoRcm+I=;
+	t=1797548112; bh=UPkBRB6PHnSyJCShk0Jz6f0r6ZyFkqEyOuwQoU52fNg=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=iHSRqQR4oGn5xz5sDmTtAo8uXanUUsKNEGmSb8pGK80GSmB2r0FhP1QaTBZqSTO8Y
-	 Jtyl7Yr3Nr8EvzKqVcYdT0+nQgXOH9R2xC8Iuk+GRIzlBUdryfzlgLVZWp/6Enfz7n
-	 VUj1CXEyUVuWI603IrdUEyHCB2MXkZOlNvHZ4h2s=
-Message-ID: <6df3a9c6-6b59-415b-8459-15d6c3546e0a@arm.com>
-Date: Thu, 17 Dec 2026 16:16:29 +0000
+	b=CsTqHcNSMib3fIHPuyRBYBfiHnyB72sdbCvDyTo6KxZTDPcaZKyXXfa4N2KkcyP++
+	 k7bn63QNShI2EtwI2nK3y/E9mMnJpCpKtjwvLXSxrhvxGAs+i0KQAvWJDQTBccDnPz
+	 UdxFaq5BbrujSLshwxc2UIJhPio2mASy37XhACFU=
+Message-ID: <6bea8903-d3e9-49b3-8fa9-d1859a2dc3f0@arm.com>
+Date: Thu, 17 Dec 2026 22:55:06 +0000
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -55,7 +55,8 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v8 07/12] KVM: arm64: CCA: Destroy RTTs
-To: Suzuki K Poulose <suzuki.poulose@arm.com>, kvm@vger.kernel.org,
+Content-Language: en-GB
+To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org,
  kvmarm@lists.linux.dev
 Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
  Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
@@ -75,125 +76,82 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
 References: <20261216161749.161009-1-steven.price@arm.com>
  <20261216161749.161009-8-steven.price@arm.com>
  <b5105b8e-b122-4764-9695-1948bfdf36ef@arm.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <b5105b8e-b122-4764-9695-1948bfdf36ef@arm.com>
-Content-Type: text/plain; charset=UTF-8
+ <6df3a9c6-6b59-415b-8459-15d6c3546e0a@arm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <6df3a9c6-6b59-415b-8459-15d6c3546e0a@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On 17/12/2026 11:11, Suzuki K Poulose wrote:
-> Hi Steven
-> 
-> On 16/12/2026 16:17, Steven Price wrote:
->> The RMM owns the stage 2 page tables for a realm, and KVM must request
->> that the RMM creates/destroys entries as necessary. The physical pages
->> to store the page tables are delegated to the realm as required, and can
->> be undelegated when no longer used.
+On 17/12/2026 16:16, Steven Price wrote:
+> On 17/12/2026 11:11, Suzuki K Poulose wrote:
+>> Hi Steven
 >>
->> Creating new RTTs is the easy part, destroying them is a little more
->> tricky. The result of realm_rtt_destroy() can be used to effectively
->> walk the tree and destroy the entries (undelegating pages that were
->> given to the realm).
+>> On 16/12/2026 16:17, Steven Price wrote:
+>>> The RMM owns the stage 2 page tables for a realm, and KVM must request
+>>> that the RMM creates/destroys entries as necessary. The physical pages
+>>> to store the page tables are delegated to the realm as required, and can
+>>> be undelegated when no longer used.
+>>>
+>>> Creating new RTTs is the easy part, destroying them is a little more
+>>> tricky. The result of realm_rtt_destroy() can be used to effectively
+>>> walk the tree and destroy the entries (undelegating pages that were
+>>> given to the realm).
+>>>
+>>> REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. During
+>>> stage-2 teardown, mark a NEW or ACTIVE Realm DYING and unmap the
+>>> protected
+>>> IPA half. Also unmap it when failed activation has already marked the
+>>> Realm DEAD. After the RECs have been destroyed, use REALM_TERMINATE to
+>>> move the Realm to ZOMBIE, then destroy non-root RTTs before destroying
+>>> the RD. Unprotected entries are not live and need no explicit unmap.
+>>> On successful teardown, undelegate the root RTTs only after the RD has
+>>> gone away. If teardown fails, retain references to root RTT pages that
+>>> may still be delegated while releasing host bookkeeping.
 >>
->> REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. During
->> stage-2 teardown, mark a NEW or ACTIVE Realm DYING and unmap the
->> protected
->> IPA half. Also unmap it when failed activation has already marked the
->> Realm DEAD. After the RECs have been destroyed, use REALM_TERMINATE to
->> move the Realm to ZOMBIE, then destroy non-root RTTs before destroying
->> the RD. Unprotected entries are not live and need no explicit unmap.
->> On successful teardown, undelegate the root RTTs only after the RD has
->> gone away. If teardown fails, retain references to root RTT pages that
->> may still be delegated while releasing host bookkeeping.
-> 
-> The patch looks good to me overall. Since we have to repost this in the
-> next cycle, one minor nit below.
-> 
-> 
+>> The patch looks good to me overall. Since we have to repost this in the
+>> next cycle, one minor nit below.
 >>
->> Signed-off-by: Steven Price <steven.price@arm.com>
->> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+>>
+>>>
+>>> Signed-off-by: Steven Price <steven.price@arm.com>
+>>> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+>>>
+>>
+>> ...
+>>
+>>> +
+>>>    void kvm_uninit_stage2_mmu(struct kvm *kvm)
+>>>    {
+>>> -    kvm_free_stage2_pgd(&kvm->arch.mmu);
+>>> +    if (kvm_realm_is_created(kvm))
+>>> +        kvm_realm_uninit_stage2(&kvm->arch.mmu);
+>>> +    else
+>>> +        kvm_free_stage2_pgd(&kvm->arch.mmu);
+>>
+>>
+>> ^^^ Could we free the stage2 pgd for Realm in a single place, in
+>> kvm_destroy_realm() ? See below.
+>>
+>>      if (kvm_vm_is_realm(kvm))
+>>          kvm_realm_uninit_stage2(&kvm->arch.mmu);
+>>      else
+>>          kvm_free_stage2_pgd(&kvm->arch.mmu);
 >>
 > 
-> ...
+> That doesn't handle the cases where kvm_arch_init_vm() can fail after
+> allocating the stage2 tables (but before kvm_init_realm()) - in that
+> case we don't call kvm_destroy_realm() and it would seem a little odd to
+> do so.
 > 
->> +
->>   void kvm_uninit_stage2_mmu(struct kvm *kvm)
->>   {
->> -    kvm_free_stage2_pgd(&kvm->arch.mmu);
->> +    if (kvm_realm_is_created(kvm))
->> +        kvm_realm_uninit_stage2(&kvm->arch.mmu);
->> +    else
->> +        kvm_free_stage2_pgd(&kvm->arch.mmu);
-> 
-> 
-> ^^^ Could we free the stage2 pgd for Realm in a single place, in
-> kvm_destroy_realm() ? See below.
-> 
->     if (kvm_vm_is_realm(kvm))
->         kvm_realm_uninit_stage2(&kvm->arch.mmu);
->     else
->         kvm_free_stage2_pgd(&kvm->arch.mmu);
-> 
+> Obviously we could further special case in kvm_arch_init_vm(), but what
+> I've got seems neater overall.
 
-That doesn't handle the cases where kvm_arch_init_vm() can fail after
-allocating the stage2 tables (but before kvm_init_realm()) - in that
-case we don't call kvm_destroy_realm() and it would seem a little odd to
-do so.
+Oh, I see. i.e., if the kvm_arch_init_vm() fails, we don't get a 
+kvm_arch_destroy_vm() call and thus no kvm_destroy_realm(). Instead
+there is only kvm_uninit_stage2_mmu() from the cleanup path.
 
-Obviously we could further special case in kvm_arch_init_vm(), but what
-I've got seems neater overall.
+Yep, I agree, what we have is the cleaner one.
 
->>       kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
->>   }
->>   
-> 
-> ...
-> 
->> @@ -351,26 +484,58 @@ void kvm_destroy_realm(struct kvm *kvm)
->>   {
->>       struct realm *realm = &kvm->arch.realm;
->>       size_t pgd_size = kvm_pgtable_stage2_pgd_size(kvm->arch.mmu.vtcr);
->> +    phys_addr_t pgd_phys;
->> +    phys_addr_t phys;
->> +
->> +    /*
->> +     * Serialize final Realm destruction with Realm creation and
->> stage-2 unmapping,
-> 
-> minor nit: s/stage-2 unmapping/stage-2 tear down/ ?
-> 
-> This could be confused with stage2 unmapping triggered by other things
-> (e.g., conversions)
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 
-Ack.
-
-Thanks,
-Steve
-
-> 
->> +     * which also access Realm state under config_lock.
->> +     */
->> +    mutex_lock(&kvm->arch.config_lock);
->>         if (!kvm_realm_is_created(kvm))
->>           goto out_free_sro;
-> 
-> goto out_free_pgd;
-> 
-> ...
-> 
->> +out_free_pgd:
->> +    /* Release host bookkeeping and any unreferenced root RTT pages. */
->> +    kvm_free_stage2_pgd(&kvm->arch.mmu);
->>   out_free_sro:
->>       kfree(realm->sro);
->>       realm->sro = NULL;
->> +    mutex_unlock(&kvm->arch.config_lock);
->>   }
->>     int kvm_init_realm(struct kvm *kvm)
-> 
-> With that
-> 
-> Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-> 
 
