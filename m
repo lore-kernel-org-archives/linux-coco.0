@@ -1,92 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.139.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797485792;
-	b=RoTmATA8ZmwO0rGRAv/pxbyiPB9LCc8RrxgCppGyqGTpGGDwp+AXnyyRtsMdUzQzjuz0
-	 F5/oJGPkEv2cXaBivxrEgN9GCGmoxqsSfWaS41APb//77VhkvVlkloiWQFMfusTaMg4o4
-	 3GoeHj0LnJ804yGsFms8IEG6Ctm4ttOpF66HTEK76vsxc/xmkkCeh3SAvB1XlGOuA5dIu
-	 /orbXyYuOpWvuVgsCiQvLJXtZRIsBmHR0V9zcj4GpVBUGMPsBHCZHeew19rCTmt6KZl5X
-	 XIJ0k3ug+1K97Y6josx1TTdstnsooed+uEtg3NUYeoF2qdRM2G2+iDLW5LM4kp41pyw==
+	t=1797490236;
+	b=Qi4NAHg+Ng754bTcd2VgfAbyBE+MjPNAXmcXygjGn4MHcI0KOnzdVzPhUG6jc4DgCG7e
+	 xcBKMYPxhIBEnCJCMRz++nqZWvs3pnANyjbkxEsBJQR+HIxlq+B1d8gVzHNxBi+afCxeq
+	 LSRsNo7TjWKxgczbJnm2+mtywP8SFyiouQ9INcIh2E0lIK9GOAAoirFsB8wbpL7nvyY35
+	 OeRWTWPSSk1KghEcJHep0LQ2fSHC/t1tQRfEmhm3lrnOFqjDOYWk1Dr9osiO64sNu0Yd0
+	 vAOi7G8XLEYZGqibNUf4p2Ih9LqY/d8+AmxmlU8DaUF+wlFdi7QClZdd4wIw86KpPlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797485792;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=7b4oDNfhGnogR/JSM9B2VPOdjKrPLZ2mwMJOsyTRXhA=;
-	b=TvEBlYmLeA5vG7X8cXllbFPdEYCuvQ7lsJA5S65lXLdI+585ZUq+PHggal1vFtLV0J7P
-	 r5zkI1Mm7wuinOejN9SkvOP8ECw6bxOZpZY1rtyDpW99opCRPdwmzEhaFgsR024O7+Ftk
-	 SJ+5i939qaw5ToRxXHrzgkN/VFEzpxRhEdYmgF6b4XWm6PAN2kdWFYyaWss/W0Y0cIvli
-	 UyOIvZja15guPUrK5ff0Lv+4TjdPLBCwpinRwfM82VK779H9iXT58fI4zQJaU8llDDIgJ
-	 RdYnDcDgeIEkvbgREZLcI1wU9kY5s+qcU9EYsaoheMlwI6o2B3qUd7z2piGUZvk+8vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797490236;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xHWIDBigPTOlHkNcGh+loDRTfdEpQqgTogyTQ0I1F8Y=;
+	b=fSxIysYTqgE/qB6/IXOaXeszR4VhBYBM0ZcAe4cSkWiK94C4/oTshszc4qiqGGLVE/+8
+	 MCXdrT056rzkz2ffcSrMyRJHZtFcdwBjBiIuCA+o4dmpNc1B7D8UlMi510DGRMrfET/EE
+	 WCRle0Lua6BOGhbtARTi4rapveOaemRTDu9QS6sDNiXc4ttej91Ay3xsRPPtGDKLJq0l1
+	 hobmDwE7e/ihg0+ILvymFSoqGJ0w55FOkvZIUSrjaBMOJRzDe9LDn12Qyj/p7dfHHjfMG
+	 xWFR/558zkAW3c2p+xMhkbNKYM8MiAD5ruHrPQdzH1zO2SwRj73vTWbZCTK8tH5YRsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=eqA5xLXn;
-	arc=none smtp.remote-ip=68.232.139.139
-Received: from esa6.hc1455-7.c3s2.iphmx.com (esa6.hc1455-7.c3s2.iphmx.com [68.232.139.139])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SM5Ukexv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 675DB606A32A;
-	Thu, 17 Dec 2026 05:36:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 675DB606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE80B606A31D;
+	Thu, 17 Dec 2026 06:50:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=eqA5xLXn
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1797485791; x=1829021791;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=1GXZw8pv1WMUzuHOD3Nr0ZifGIaFYGwq0PPIAKwwJOU=;
-  b=eqA5xLXn78thW3+1N8085p26pvCZIy1qXQY/tQqon0B9dCwqP8VZHdvm
-   6P3sE/PXVOcSbU7k+kaZ2WwJNOI9ekc+TucCR3bCspFFjM2VLve+CAxom
-   T6CYPgxPahvoF3qI844n2jZXG4rzUziqKpFwRusElls97xEW3egrcz0c5
-   cIFhiY7Jo22StHxM2NOVmdwrcW1ihFK0EYRR1m1H2czcUo59CevwKg/62
-   BZ6UmtpIa3RePxuq2oxm/JzWbUFCmJ/4lZ6wuw0mIFssVMBfi7YH+vztS
-   CL6j8O4pFFQrPdMryA8L0BkvjFv5M0hGa8xidcQZJSDV7cwb3WZ90W2q9
-   Q==;
-X-CSE-ConnectionGUID: w2QcZy5kQDK0jH2Jpbbsyg==
-X-CSE-MsgGUID: 5sGyVyJ7SzikwRQWMZldEQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="269947432"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794841200"; 
-   d="scan'208";a="269947432"
-Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
-  by esa6.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 14:36:24 +0900
-Received: from az2nlsmgm4.fujitsu.com (unknown [10.150.26.204])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id 6693010000ED;
-	Thu, 17 Dec 2026 05:36:24 +0000 (UTC)
-Received: from az2nlsmom1.o.css.fujitsu.com (unknown [10.150.26.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2nlsmgm4.fujitsu.com (Postfix) with ESMTPS id 241C9100594B;
-	Thu, 17 Dec 2026 05:36:24 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.8.239.116])
-	by az2nlsmom1.o.css.fujitsu.com (Postfix) with SMTP id C6E92826C99;
-	Thu, 17 Dec 2026 05:36:15 +0000 (UTC)
-Date: Thu, 17 Dec 2026 14:36:10 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
-	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
-	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>
-Subject: Re: [PATCH v8 01/12] KVM: arm64: Reject stage-2 access flag faults
- for protected VMs
-Message-ID: <ayN0tPPxHtYEQ9Zm@FCCLS0092175.localdomain>
-References: <20261216161749.161009-1-steven.price@arm.com>
- <20261216161749.161009-2-steven.price@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SM5Ukexv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A7941F00936;
+	Thu, 17 Dec 2026 06:50:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797490236;
+	bh=xHWIDBigPTOlHkNcGh+loDRTfdEpQqgTogyTQ0I1F8Y=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=SM5UkexvV52ABcKDkpZLyH531b53Zgokw/Zx1eUZcTSaUxUctwIDLvrsSmwj7dXzV
+	 GtwGHj8rB1RqhupX3vgDq7lvlS05SpM34cYI2PPEWDwF6NcoWCOJvPRooqFtfo09tN
+	 e2kgj5TMfNZQKYSNFFvqc1N6jqiaTROImqL/3x0p6qKXDYpTvbosDCUDGct78DrusR
+	 EQavonyrmsHI2MkVHcFnbw+YcitmQqus10jhjkzM4BXCCM3SSk/SgjFAsyhGptcslq
+	 GLpUswy7cYLteEu4on9ynr0+lUz5zGOmblzvgN7qLX/vLXVBTxKgW+UT3Vd7L8leA7
+	 muy81IfN4N6gQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+Date: Thu, 17 Dec 2026 12:20:20 +0530
+Message-ID: <yq5a4iccjt8z.fsf@kernel.org>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -97,44 +100,38 @@ List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216161749.161009-2-steven.price@arm.com>
+Content-Transfer-Encoding: quoted-printable
 
-On 12/16 16:17, Steven Price wrote:
-> Protected VMs do not use stage-2 access flags. Reject an unexpected
-> access flag fault before calling handle_access_fault(), which cannot
-> make the mapping young for pKVM and would otherwise report the fault as
-> handled.
-> 
-> This applies to both pKVM and CCA realms, so establish the common
-> behavior before introducing realm stage-2 MMU operations.
-> 
-> Signed-off-by: Steven Price <steven.price@arm.com>
+Borislav Petkov <bp@alien8.de> writes:
 
-Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
+> On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
+>> I meant the CoCo firmware stack. As you can see from the existing x86
+>> callers that need zeroed memory, they do memset() after a
+>> private-to-shared conversion because the conversion can modify the
+>> contents.
+>
+> What CoCo firmware stack and what does that have to do with zeroed memory?
+>
 
-> ---
-> New patch for v8
-> ---
->  arch/arm64/kvm/mmu.c | 5 +++++
->  1 file changed, 5 insertions(+)
-> 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 1db10d8d6db7..0607ee9dc5d2 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -2562,6 +2562,11 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
->  	VM_BUG_ON(ipa >= kvm_phys_size(mmu));
->  
->  	if (esr_fsc_is_access_flag_fault(esr)) {
-> +		/* Protected VMs have no stage-2 access flags. */
-> +		if (WARN_ON_ONCE(kvm_vm_is_protected(kvm))) {
-> +			ret = -EFAULT;
-> +			goto out_unlock;
-> +		}
->  		handle_access_fault(vcpu, fault_ipa);
->  		ret = 1;
->  		goto out_unlock;
-> -- 
-> 2.43.0
-> 
+By =E2=80=9CCoCo firmware stack=E2=80=9D, I meant the entity that assists w=
+ith the
+private-to-shared conversion. The connection to zeroing is that the
+contents seen through the shared mapping need not match what the guest
+wrote through the private mapping. I guess for both SEV-SNP and TDX, if
+the allocator needs to return zero-filled memory, we need an explicit
+memset() after conversion to shared, right? Clearing the private page
+before conversion doesn't guarantee that the resulting shared mapping
+contains zeros.
+
+BTW, I am reworking the series to leave set_memory_decrypted() unchanged
+and split the series into two parts:
+
+1. Add the shared-memory allocator and convert its direct users,
+   including ITS and dma-buf. Zeroing follows __GFP_ZERO.
+
+2. Convert DMA and SWIOTLB allocations, including shared CMA handling,
+   pool allocation sizes, and sharing-granule alignment.
+
+Optimizing away multiple clears can be handled in a future series.
+
+-aneesh
