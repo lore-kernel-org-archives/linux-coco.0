@@ -1,69 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519082;
-	b=np+Zz71rXdIQuJg6SNxIqUmX4rvPE+19Pl4ftTnQGmKaI711R77nGKEgbFwrvYz/ZYj8
-	 K/7RVfBvXlHt7kuu1WCBfekOAf3Lb+hdw8LoOi1+VTRqi0SsbIDl2URId1AwEXlnHS/CV
-	 ORJlnRhCCiMqvEBn22lP+LTeyYyVLAYpMEaCflwwtaZTyauUE2u1pL6bOeJ+WaKkTbiSw
-	 5GPUKAMPOv5mFdPYzf1zlZrlObGdhqrgbZEFcYdS7ZNQE3aA0oqxjlD9YNJ5Zg/4rNSQ8
-	 OVsu0TB0RYfmxC8rRmXVjAgrD3bxni5nMaSBLjgQyYsNlajDKqeZzsg3Qfr4+9sNf5g==
+	t=1797519455;
+	b=OCAd5Zc+PF8KjayJ/W0ekVLPzqiZ/11fKTAuSnAgvRqIxm+HqzFBx+0URWGbw7o/Szm0
+	 nNXNE77f+wd6i9lwyZXhcJCSPC4f92ZW9dO/IsapV6g6G/uQUJ7zfWeWpC/WAVqCvgU03
+	 sohvtjf6+DgFN7xruGrhJMXR9N3hpXK+Cd6GMbz77PTVmrwrior0VNz+ppiLEFHWau79H
+	 Lpjj+eGup0w1+UXepMFiGeuR05NL1ARtEpXSb55D9zQIBInWT1svJ2Wnyw4PqYcUf/bi+
+	 0UUEElQz+oQ6iV3kdbW60qlbW5Eoo4Hk9lI/H0BhWE3zdGgBCoHOefMXV53IoVw3PfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519082;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519455;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=NLyJDCrQWzj35Ic2yB54sQstlDsy6pZPdqsdTQT07Lc=;
-	b=OV2PE14yVSTLc3FCRtJbgENyaJHfOdNv8UjNS7CtAifl1QKG6SVZnlqLn7JpEROHdIf9
-	 +rytu7yYGuqoxAt1BnVQslyExbAzhXkj2oeCX3scwtOfRFnnS/uQB94ILmbDfy8/UJxB0
-	 r5OyrtDq0kJ6LrSNEHUXtjze06MwsxWWtriBEpfFnoQiTSza7dNKlNAr/aW/am20B21Gy
-	 1agBiJ+1p/y+CFiuBjiBmpzcHNOWfnil7S8t8CHzhibpl/dCXmX6M7BT2naIP/EY5lR/k
-	 iZdGaEWM9N3pyv7D8rqQarUi/o9LfayZ8kSqN+KKa64Gkd//8JkXYURl8FDGjX1Lejg==
+	bh=jacYF+NNgVjcBLT3BhG7MUKMVERD1yZ8LswJRQCLjdc=;
+	b=gqhuhuI70irCATDLH84w1MqslI6/8r1z/Od65P0amGZ34uHmTGEJdbhUDl4mPqrULuk9
+	 RiZasNFjGmj3Eeij1SHDLUJZOI0aROPoLH5yec/ei62m0Z/51bg++xbPjoI0AlxcIfr9A
+	 1ix5POOCVSSygFCXSvPJu/GwRaogf6jSWj43KObKQvPdoPsw4ZH+u8fkNIQLQKrp//KNr
+	 Dvnou/BeuMJjkHXMGopx94u5pujpT9krOTc0Vt39ef1T0uPtjJm3UyBXCeNgJv1nfS37N
+	 yf2pPcW2hBD4avX+tiHljsFQx8OEnIBL64gTUtcz2s1YSE9RQUvcqX1h9aj6dEDqdEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VYNgRuKb;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LO6TFrKy;
+	arc=none smtp.remote-ip=209.85.215.199
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CBA5606A323;
-	Thu, 17 Dec 2026 14:51:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CBA5606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E6F606A329
+	for <linux-coco@lists.linux.dev>; Thu, 17 Dec 2026 14:57:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95E6F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VYNgRuKb
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LO6TFrKy
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdb8e8bccdeso531092a12.0
+        for <linux-coco@lists.linux.dev>; Thu, 17 Dec 2026 06:57:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797519082; x=1829055082;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=NLyJDCrQWzj35Ic2yB54sQstlDsy6pZPdqsdTQT07Lc=;
-  b=VYNgRuKb2lvNuBO5U/msoshab8BpxVRYggPvSL9te1KpJ7qkOhN+dq0l
-   NV8WjIVe5NOKx9IveOjkte1eA6qAvmqTZTZFVyluVCUK1zRIr/y8yzuPK
-   bKphcNkm4BSt5/4Yj+X13Kp/0Q8uNMonGQljyzrYIvqesOJ06oEwj1n8D
-   5ySq853TPLDljBtt14R+yfZ41jS37Zm7CQYQSo06I8Jo8YI+8GNZuK5wF
-   0JI+c3Qa5wWB90IPiYyGqycSUjCaTp0/TsK547JORkIe2X6Lv/CrQBinV
-   G4wBFRPWyC7few8/NYij2163GAivc8JiApKcPeKxEjGOlAmGre6kvqryo
-   A==;
-X-CSE-ConnectionGUID: DflkxxhbR8O2xLDVoqoQvQ==
-X-CSE-MsgGUID: QRC4963lSLySENnYl0cURA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6532168"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6532168"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 06:51:21 -0800
-X-CSE-ConnectionGUID: EgsYphWMRPG2t8pBM5nfUQ==
-X-CSE-MsgGUID: ICZa4hJNTvyuX9lpNGBgLg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17549546"
-Received: from iherna2-mobl4.amr.corp.intel.com (HELO [10.125.110.135]) ([10.125.110.135])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 06:51:20 -0800
-Message-ID: <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
-Date: Thu, 17 Dec 2026 06:51:12 -0800
+        d=google.com; s=20260707; t=1797519454; x=1798124254; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jacYF+NNgVjcBLT3BhG7MUKMVERD1yZ8LswJRQCLjdc=;
+        b=LO6TFrKyAJ+eQtmEwfyiD0TFJf4dWSEF4ONs/mEwiiUhTsySVUeJJWS/Khek3ppCo7
+         Y7qeuIVsVaz6bnkNseKpNmNkKC4ClsYyWDtw6HDSdkPxpY0xjBvLNe+NfTgDXxgTkeHU
+         Ee2ZYMIcR0/T55bdj12XWvC8SdBLFzBqmvwBK1VnssiasZnLynHWhGjIkr72h+Vaa/zO
+         PbNCOI+GMHgpzHJka1UESVPJzFfdY1LLYN1PhyiSQ+8gkQKMl1UnviN+JnHHkNDiO/fN
+         aXpzfBhgjfQINr0EFyBvIjTqr+7QLLEk15odMUm4FWDJsfuOaK/OXsE0EeviN/3HoatL
+         grIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797519454; x=1798124254;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jacYF+NNgVjcBLT3BhG7MUKMVERD1yZ8LswJRQCLjdc=;
+        b=Ed/doRSGkEuyekHX0e/H8hFXniaHVXIF8irKWWsOFO6PBf5Y/3A9ya63ei1EfQmMTt
+         +XxSFJNPnUQPnDbIJShrhQ1+wyEtaOjvFav8pnUB5ZL9IgRszlvr6r+O+WMdXUL6TNeB
+         m/FrEw3iHmJfO7qR3DgHfrD2GjmJs9Qe9XcR73K4iDGmK2x4Rhd+/+K1qYadeZPYmobx
+         uAgDiwpKA6FKTuExljDV81kyNoLMKWIkMPAjMnpYyO6uxS3z2PoExoga6j09l4QzCNfc
+         0jBfU0q0yY9h4fKIoGWxcjH5OMwR6qDdb88/fAYgFJ8uErje/uuUr3QQkhQSGU3TsHUo
+         /4Iw==
+X-Forwarded-Encrypted: i=1; AL+hErFqYzMvfAsF+WHlNdGXpwWwH9kC6Hdv4kGXgZCKXq/pb27L0j+5gTjU2H55Jb7x4EYjQIYxxvSLpagC@lists.linux.dev
+X-Gm-Message-State: AB4q+uEc3OEql2QXsuJom7OuvBzAp50rw0+nFUtDOhVRurjm3xz6S8SA
+	BEfhGOgRMXFZdyXhlKTRAOouEJkf/tj4xQZT5lEOsesQnVudl1RDyLz3LD97fQxLVpEjW+/NnQY
+	rP2f/OA==
+X-Received: from pjua17.prod.google.com ([2002:a17:90a:cb91:b0:3b9:5ddf:638f])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3c4d:b0:3b9:5cdf:685c
+ with SMTP id 98e67ed59e1d1-3b970216292mr1630618a91.66.1797519453657; Thu, 17
+ Dec 2026 06:57:33 -0800 (PST)
+Date: Thu, 17 Dec 2026 06:57:32 -0800
+In-Reply-To: <672767b22275e8af5c61a689edf9551611f79ef4.camel@intel.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -72,112 +79,163 @@ List-Subscribe: <mailto:linux-coco+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-To: Borislav Petkov <bp@alien8.de>, "Aneesh Kumar K.V"
- <aneesh.kumar@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
- Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
- Andrew Morton <akpm@linux-foundation.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
- Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
- patches@lists.linux.dev
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20260806233609.212337-1-seanjc@google.com> <20260806233609.212337-11-seanjc@google.com>
+ <17e4a8d3-a25e-4939-b3cc-9ac82bce9aa1@intel.com> <672767b22275e8af5c61a689edf9551611f79ef4.camel@intel.com>
+Message-ID: <ayP4XF2qiXDj3C1d@seanjc-mac.roam.internal>
+Subject: Re: [PATCH v6 10/51] x86/tdx: Force TSC frequency with CPUID-based
+ info provided by the TDX-Module
+From: Sean Christopherson <seanjc@google.com>
+To: Rick P Edgecombe <rick.p.edgecombe@intel.com>
+Cc: "tglx@kernel.org" <tglx@kernel.org>, "longli@microsoft.com" <longli@microsoft.com>, 
+	"luto@kernel.org" <luto@kernel.org>, 
+	"alexey.makhalov@broadcom.com" <alexey.makhalov@broadcom.com>, Dave Hansen <dave.hansen@intel.com>, 
+	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>, 
+	"ajay.kaher@broadcom.com" <ajay.kaher@broadcom.com>, "jstultz@google.com" <jstultz@google.com>, 
+	Jan Kiszka <jan.kiszka@siemens.com>, "haiyangz@microsoft.com" <haiyangz@microsoft.com>, 
+	"kas@kernel.org" <kas@kernel.org>, "pbonzini@redhat.com" <pbonzini@redhat.com>, 
+	"kys@microsoft.com" <kys@microsoft.com>, Dexuan Cui <decui@microsoft.com>, 
+	"peterz@infradead.org" <peterz@infradead.org>, "wei.liu@kernel.org" <wei.liu@kernel.org>, 
+	"daniel.lezcano@kernel.org" <daniel.lezcano@kernel.org>, "jgross@suse.com" <jgross@suse.com>, 
+	"mlichvar@redhat.com" <mlichvar@redhat.com>, 
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>, Boris Ostrovsky <boris.ostrovsky@oracle.com>, 
+	"mhklinux@outlook.com" <mhklinux@outlook.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>, 
+	"thomas.lendacky@amd.com" <thomas.lendacky@amd.com>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"bcm-kernel-feedback-list@broadcom.com" <bcm-kernel-feedback-list@broadcom.com>, 
+	"dwmw@amazon.co.uk" <dwmw@amazon.co.uk>, "tglx@linutronix.de" <tglx@linutronix.de>, 
+	"dwmw2@infradead.org" <dwmw2@infradead.org>, "nikunj@amd.com" <nikunj@amd.com>, 
+	"xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, 
+	"linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>, "vkuznets@redhat.com" <vkuznets@redhat.com>, 
+	"virtualization@lists.linux.dev" <virtualization@lists.linux.dev>, "sboyd@kernel.org" <sboyd@kernel.org>, 
+	"x86@kernel.org" <x86@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/16/26 18:42, Borislav Petkov wrote:
-> On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
->> I meant the CoCo firmware stack. As you can see from the existing x86
->> callers that need zeroed memory, they do memset() after a
->> private-to-shared conversion because the conversion can modify the
->> contents.
-> What CoCo firmware stack and what does that have to do with zeroed memory?
+On Wed, Dec 16, 2026, Rick P Edgecombe wrote:
+> On Wed, 2026-12-16 at 11:08 -0800, Dave Hansen wrote:
+> > I'll also freely admit I'm resorting to bikeshedding because I don't
+> > deeply understand the claims in the changelog here. I need to spend som=
+e
+> > more quality time with it.
+>=20
+> Limiting to the first 10 patches, it seems the gap being addressed for TD=
+X is
+> that when no-kvmclock is *not* set, the host can make the guest's clock=
+=C2=A0run at a
+> constant wrong rate. If the guest is relying on kvmclock, then there are =
+of
+> course lots of ways to mess with the clock. But if the guest has kvmclock
+> configured, they should usually still be using a different clock. In whic=
+h case,
+> the host could theoretically lengthen timeouts on a constant basis for th=
+e whole
+> boot, etc for this other clock.
 
-IIRC, there are SEV (or maybe it was SME) variants that don't hide
-ciphertext. They change the memory encryption key on conversions. Reads
-after this see the old contents, but decrypted with the wrong key.
+Or make time go backwards or jump forwards.  I'm guessing AI can come up wi=
+th a
+way to exploit that to compromise the guest.
 
-It's not quite right to say that the conversion modifies the contents,
-though. It _looks_ that way, but there was no actual write to memory.
+> There are a few hardening guides that suggest setting no-kvmclock for TDX
+> guests. So, this patch wouldn't change anything under that scenario.=20
 
-TDX also _must_ write to the memory as a part of the private=>shared
-conversion process. You get machine checks without them because TDX
-endeavors to hide ciphertext.
+Expecting users to rely on hardening guidelines to workaround a blatant ker=
+nel
+flaw is all kinds of ridiculous.
 
-Aneesh, I also think it would be a valuable exercise to collect all of
-the "encryption" users you are targeting here and explain what their
-properties and constraints are. That seems like excellent cover letter
-fodder.
+Disabling kvmclock also forces the guest to fall back to an emulated RTC fo=
+r wall
+time, which is fine since kvmclock's wall time is obviously coming from the=
+ same
+source, but it's still gross.
+
+> Sean, can you share anything more about what problems you have seen in pr=
+actice
+> with TDX guests? I'm imagining you would have encountered an issue from t=
+he KVM side.
+
+I haven't seen problems in practice with TDX, because we don't run a malici=
+ous
+hypervisor that mucks with kvmclock.
+=20
+The problems I *have* seen in practice, and others have seen and reported[1=
+][2][3],
+are that it's impossible to get Linux-as-a-guest to use TSC for all its clo=
+cks,
+with the right frequency, when running under KVM.
+
+The biggest issue is that even if the TSC is enumerated as constant and non=
+stop,
+the kernel still treats it as potentially unreliable, and so sets up a watc=
+hdog
+on the TSC.  That backfires spectacularly because the watchdog is orders of
+magnitude *less* reliable than the TSC, and so the kernel ends up marking t=
+he
+TSC as unreliable and uses a less reliable clocksource.
+
+That causes problems to various degrees, and can even be fatal for all inte=
+nts
+and purposes.  E.g. falling back to a poor clocksource can break TrueTime[4=
+] and
+render the VM useless.
+
+That's addressed by:
+
+  x86/kvm: Mark TSC as reliable when it's constant and nonstop
+ =20
+  Mark the TSC as reliable if the hypervisor (KVM) has enumerated the TSC
+  as constant and nonstop.  Like most (all?) virtualization setups, any
+  secondary clocksource that's used as a watchdog is guaranteed to be less
+  reliable than a constant, nonstop TSC, as all clocksources the kernel use=
+s
+  as a watchdog are all but guaranteed to be emulated when running as a KVM
+  guest.  I.e. any observed discrepancies between the TSC and watchdog will
+  be due to jitter in the watchdog.
+ =20
+  This is especially true for KVM, as the watchdog clocksource is usually
+  emulated in host userspace, i.e. reading the clock incurs a roundtrip
+  cost of thousands of cycles.
+ =20
+  Marking the TSC reliable addresses a flaw where the TSC will occasionally
+  be marked unstable if the host is under moderate/heavy load.
+
+As for explicit problems with kvmclock, if kvmclock is enabled, the guest u=
+ses
+it for sched_clock with no way to force a switch to TSC.
+
+Running with no-kvmclock to try to force using TSC for sched_clock ends up =
+being
+a net *negative* because then the kernel stops using kvm_get_tsc_khz() to g=
+et
+the TSC frequency, which runs smack dab into the same problem as the watchd=
+og.
+The kernel ends up using a timekeeping source that is significantly less ac=
+curate
+than the TSC to try and guess the frequency of the TSC.
+
+Even worse, if the VM is a PV/micro VM (or maybe even just a modern VM?), a=
+nd
+the VMM advertised HW_REDUCED_ACPI, then the VM won't have an HPET or PIT, =
+and
+so has to fall back to the ACPI PM timer to guesstimate the TSC frequency.
+
+But wait, there's more.  If calibration fails (because the ACPI PM timer is=
+ a
+terrible source of "truth"),
+
+  [    0.000000] tsc: Unable to calibrate against PIT
+  [    0.000000] tsc: HPET/PMTIMER calibration failed
+  [    0.000000] tsc: Marking TSC unstable due to could not calculate TSC k=
+hz
+
+then the guest won't even boot because calibrate_delay_converge() ends up
+spinning forever on jiffies with no legacy timer tick.
+
+And even when the stars align and the kernel manages to calibrate the TSC
+from the PM timer, the calibration is often poor and again breaks TrueTime.
+
+[1] https://lore.kernel.org/all/al_J8wAVEpZlns2X@google.com
+[2] https://lore.kernel.org/all/asTzx4qJ0QbPfbdy@google.com
+[3] https://lore.kernel.org/all/axrJ1cqPON3l743y@seanjc-mac.roam.internal
+[4] https://docs.cloud.google.com/spanner/docs/true-time-external-consisten=
+cy
