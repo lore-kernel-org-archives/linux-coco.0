@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517007;
-	b=5eTu9VbBE3d/mi1l+jSpbmd2O6IYW+P6r2ExbGuX/tVb8vmSWZx4T/gN/7c43hOnf/K2
-	 XLLIeCMPflaHmq11oFgcqNUVcnAb9sBpSL3l00rbriVDywE6jE12YXEQgMrzHm9HQdK0Z
-	 wt+ABx5itlrEnaP/Ni+jwaIJOkPIhqy3NyqEx+GwXPLzLggnKIsf838+1VoRlkkoBIHaz
-	 gYeJWOChbRMAO8rKdBSdT61X6SLKfBfnceND37htHx7F25MOn+xjb2492o/759RPsnUkP
-	 i64WjLwhiBneWgzONsHd3wypaNHyOZbyAvxoHEkhJKzeXGULL3bwvztdShvZfRAjY4Q==
+	t=1797519082;
+	b=np+Zz71rXdIQuJg6SNxIqUmX4rvPE+19Pl4ftTnQGmKaI711R77nGKEgbFwrvYz/ZYj8
+	 K/7RVfBvXlHt7kuu1WCBfekOAf3Lb+hdw8LoOi1+VTRqi0SsbIDl2URId1AwEXlnHS/CV
+	 ORJlnRhCCiMqvEBn22lP+LTeyYyVLAYpMEaCflwwtaZTyauUE2u1pL6bOeJ+WaKkTbiSw
+	 5GPUKAMPOv5mFdPYzf1zlZrlObGdhqrgbZEFcYdS7ZNQE3aA0oqxjlD9YNJ5Zg/4rNSQ8
+	 OVsu0TB0RYfmxC8rRmXVjAgrD3bxni5nMaSBLjgQyYsNlajDKqeZzsg3Qfr4+9sNf5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519082;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=boYZ2FB+eqry/hp3vZKomt3Oh1kPCh+8J1K5NTzes2w=;
-	b=mt8Ww/qcbYqhUJNxdMI10lnhBpqnu2t66x0W1ToLYldWaZU6MGqYbqpqihy1Rt8DjePT
-	 SqNU53VajAWHe7kGt9RZLTMBZ42lRk2p2RzEREItkFVWGSZ/j9THh21Yr2hpXo3h1fY4Y
-	 uocrnA8QBuJLxdD6s9bgVzb4kvasffnaar/Ob+F6jPkEJlpTkAufCqVBk+W6eZJHF/RVe
-	 IjuuWtaSTrsElVvNce3bh35PR2E8O/dlWV+5HTa1JcPJm1txU6wCOXb6ubCjYu4mwXCp/
-	 DNFXOToklm1/bg+iPYs5yLuHXukNC1N6S4gsvrw2vf1o4iXnvG3svSmiXmsynjzyi6g==
+	bh=NLyJDCrQWzj35Ic2yB54sQstlDsy6pZPdqsdTQT07Lc=;
+	b=OV2PE14yVSTLc3FCRtJbgENyaJHfOdNv8UjNS7CtAifl1QKG6SVZnlqLn7JpEROHdIf9
+	 +rytu7yYGuqoxAt1BnVQslyExbAzhXkj2oeCX3scwtOfRFnnS/uQB94ILmbDfy8/UJxB0
+	 r5OyrtDq0kJ6LrSNEHUXtjze06MwsxWWtriBEpfFnoQiTSza7dNKlNAr/aW/am20B21Gy
+	 1agBiJ+1p/y+CFiuBjiBmpzcHNOWfnil7S8t8CHzhibpl/dCXmX6M7BT2naIP/EY5lR/k
+	 iZdGaEWM9N3pyv7D8rqQarUi/o9LfayZ8kSqN+KKa64Gkd//8JkXYURl8FDGjX1Lejg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U6ab5ZKW;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VYNgRuKb;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3C1C606A31D
-	for <linux-coco@lists.linux.dev>; Thu, 17 Dec 2026 14:16:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3C1C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CBA5606A323;
+	Thu, 17 Dec 2026 14:51:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CBA5606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U6ab5ZKW
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VYNgRuKb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797517007; x=1829053007;
+  t=1797519082; x=1829055082;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=boYZ2FB+eqry/hp3vZKomt3Oh1kPCh+8J1K5NTzes2w=;
-  b=U6ab5ZKW/hD8fnxAitano5BUxvYJ3lF1B8+ZL8toeWa8+FREx8n4rPT8
-   C0niw0tjQ/PHOHOiniUupoGQcXemIIFWYsGZsEeBOYYqQ6wnZXf3fkltp
-   h0h8V+aKzScdjgrOu0b78z4vy06NDoNEo7rxOvI/VPOpTe5LPRAtvWrLt
-   BeYkggzZKsTxbttPfwfZwr29yZptBIzh/ajVo5U246Cg6gktO5v8wy/eR
-   dXUPnwtJAdvc6EaEh/N+PMbSexU4lKgQXdTJskQtPBVH7RshKZ8T2mXGw
-   iHxzIootABSqvAR2R6w4Ox8L2jggTJff3G5gLb5afj3HelTG/lzLdajx+
-   Q==;
-X-CSE-ConnectionGUID: LR5YVO/HR9mmpBi7wuLpdg==
-X-CSE-MsgGUID: t0fLGKqkRVOE1QlbSbli4w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6519660"
+  bh=NLyJDCrQWzj35Ic2yB54sQstlDsy6pZPdqsdTQT07Lc=;
+  b=VYNgRuKb2lvNuBO5U/msoshab8BpxVRYggPvSL9te1KpJ7qkOhN+dq0l
+   NV8WjIVe5NOKx9IveOjkte1eA6qAvmqTZTZFVyluVCUK1zRIr/y8yzuPK
+   bKphcNkm4BSt5/4Yj+X13Kp/0Q8uNMonGQljyzrYIvqesOJ06oEwj1n8D
+   5ySq853TPLDljBtt14R+yfZ41jS37Zm7CQYQSo06I8Jo8YI+8GNZuK5wF
+   0JI+c3Qa5wWB90IPiYyGqycSUjCaTp0/TsK547JORkIe2X6Lv/CrQBinV
+   G4wBFRPWyC7few8/NYij2163GAivc8JiApKcPeKxEjGOlAmGre6kvqryo
+   A==;
+X-CSE-ConnectionGUID: DflkxxhbR8O2xLDVoqoQvQ==
+X-CSE-MsgGUID: QRC4963lSLySENnYl0cURA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6532168"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6519660"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 06:15:53 -0800
-X-CSE-ConnectionGUID: 2FrD14cRTW2y6Au8cpZNpg==
-X-CSE-MsgGUID: srak7tn2S8yvIEQ3kn4MtA==
+   d="scan'208";a="6532168"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 06:51:21 -0800
+X-CSE-ConnectionGUID: EgsYphWMRPG2t8pBM5nfUQ==
+X-CSE-MsgGUID: ICZa4hJNTvyuX9lpNGBgLg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17928167"
+   d="scan'208";a="17549546"
 Received: from iherna2-mobl4.amr.corp.intel.com (HELO [10.125.110.135]) ([10.125.110.135])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 06:15:51 -0800
-Message-ID: <44e37a60-3bee-4411-a097-3baf60e81ed7@intel.com>
-Date: Thu, 17 Dec 2026 06:15:45 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 06:51:20 -0800
+Message-ID: <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
+Date: Thu, 17 Dec 2026 06:51:12 -0800
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -74,29 +74,41 @@ List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 4/6] x86/virt/tdx: Don't enable any add-on feature when
- DPAMT is on
-To: Xu Yilun <yilun.xu@linux.intel.com>,
- "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>
-Cc: "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "x86@kernel.org" <x86@kernel.org>, "kvm@vger.kernel.org"
- <kvm@vger.kernel.org>, "Li, Xiaoyao" <xiaoyao.li@intel.com>,
- "dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
- "baolu.lu@linux.intel.com" <baolu.lu@linux.intel.com>,
- "Hunter, Adrian" <adrian.hunter@intel.com>,
- "tony.lindgren@linux.intel.com" <tony.lindgren@linux.intel.com>,
- "kas@kernel.org" <kas@kernel.org>, "Xu, Yilun" <yilun.xu@intel.com>,
- "artem.bityutskiy@linux.intel.com" <artem.bityutskiy@linux.intel.com>,
- "nik.borisov@suse.com" <nik.borisov@suse.com>,
- "Mehta, Sohil" <sohil.mehta@intel.com>,
- "Duan, Zhenzhong" <zhenzhong.duan@intel.com>, "Gao, Chao"
- <chao.gao@intel.com>, "Fang, Peter" <peter.fang@intel.com>,
- "Maloor, Kishen" <kishen.maloor@intel.com>
-References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
- <20261202-tdx-module-ext-v6-4-f6d8510fe498@linux.intel.com>
- <c9b9bb654c2f72cafa27cf539b7ba99c929652f2.camel@intel.com>
- <ayOvFD6WGHvsjFMH@yilunxu-OptiPlex-7050>
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+To: Borislav Petkov <bp@alien8.de>, "Aneesh Kumar K.V"
+ <aneesh.kumar@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+ Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
+ Andrew Morton <akpm@linux-foundation.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
 From: Dave Hansen <dave.hansen@intel.com>
 Content-Language: en-US
 Autocrypt: addr=dave.hansen@intel.com; keydata=
@@ -142,30 +154,30 @@ Autocrypt: addr=dave.hansen@intel.com; keydata=
  MTsCeQDdjpgHsj+P2ZDeEKCbma4m6Ez/YWs4+zDm1X8uZDkZcfQlD9NldbKDJEXLIjYWo1PH
  hYepSffIWPyvBMBTW2W5FRjJ4vLRrJSUoEfJuPQ3vW9Y73foyo/qFoURHO48AinGPZ7PC7TF
  vUaNOTjKedrqHkaOcqB185ahG2had0xnFsDPlx5y
-In-Reply-To: <ayOvFD6WGHvsjFMH@yilunxu-OptiPlex-7050>
+In-Reply-To: <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/17/26 01:44, Xu Yilun wrote:
->     Like other memory handed to the TDX module at runtime, the TDX module
->     tracks extension memory with the PAMT. Moreover, the TDX module manages
->     this memory as a list of 4KB pages. This means when Dynamic PAMT (DPAMT)
->     is enabled, the kernel needs to provide DPAMT backing memory to cover
->     the extension memory it gives to the module.
+On 12/16/26 18:42, Borislav Petkov wrote:
+> On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
+>> I meant the CoCo firmware stack. As you can see from the existing x86
+>> callers that need zeroed memory, they do memset() after a
+>> private-to-shared conversion because the conversion can modify the
+>> contents.
+> What CoCo firmware stack and what does that have to do with zeroed memory?
 
-The 4k detail is going a bit too far. Point to Documentation/ if you
-think someone would care.
+IIRC, there are SEV (or maybe it was SME) variants that don't hide
+ciphertext. They change the memory encryption key on conversions. Reads
+after this see the old contents, but decrypted with the wrong key.
 
-Also, a nit. The Documentation says:
+It's not quite right to say that the conversion modifies the contents,
+though. It _looks_ that way, but there was no actual write to memory.
 
-> Dynamic PAMT is an add-on feature that allows a VMM to dynamically
-> allocate the part of the PAMT which tracks 4KB pages. This reduces the
-> amount of memory that TDX consumes while TDs are not in use.
+TDX also _must_ write to the memory as a part of the private=>shared
+conversion process. You get machine checks without them because TDX
+endeavors to hide ciphertext.
 
-Calling DPAMT an "add-on feature" is unfortunate because that
-nomenclature is used in this series for TDX Module Extensions which are
-a _very_ different beast.
-
-Second, the doc talks about TDs being in use or not determining how much
-PAMT memory is needed. That needs a tweak to be consistent with
-extension memory.
+Aneesh, I also think it would be a valuable exercise to collect all of
+the "encryption" users you are targeting here and explain what their
+properties and constraints are. That seems like excellent cover letter
+fodder.
