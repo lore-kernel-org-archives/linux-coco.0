@@ -1,111 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619599;
-	b=ZzFqlU6kau2Dp6qIRG2N23ZtRbdBaSVfOCfb9+ms3UYQcbqOS3/23uw5mxTFByvqE0Po
-	 GLZipRl8B5V6FffgkkahNiuCYqbxYSRzghEimPFfa56mkPemfIhbunYSV1yvsJxflb6Z5
-	 rXpEJPga4MIxXytJsQp7nAunFcRukDVLAmPSdn8s0GzsVzsUn73eG+rJH+L3v/WdNiQEy
-	 x0JdRebEmmQNbL/DdWTTF3PsA8BYoL/OoPA07ti1PgGK9WyTlgnBRtcMym6BU0+e9Xu/Q
-	 fbqHuu6RbXSjKsqStyZ+WAm4LMk9J1J54/Qwv97f3zVmajBmuxrwOWU/vyMhHwLOy2w==
+	t=1797638135;
+	b=IElrMwR8OvY/AsJt1CFcSHVqcbHegbWjDgSplxrLUIQSCop2opqSJiVbyyF9zEqmS5x/
+	 3gSUx+SIWlV1O9KvTCu1fex9W5PmzzBuIn2qDYf7WZUmWP2RVp5KMZbkdYYD7Ln+F5JyE
+	 aZSzntXde4B7WhO3iuWtU/sVlGKOtEOboRj7l1bp8srsh64pEO2r+ZpPd5LgNPdpC9cbo
+	 Td6dvZA5g6CdsKtMFolwu76gkbCBf4mU+m+RlChSYSlqNoWTfGEu1gGGEXa1ONTZIkCF1
+	 zI48nVRXqRNvswai/lWdLnh9CLwUbPHbUTKE2zkjLrdWF9w6k5kiUpyLssbW9YPkjWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619599;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:
-	 Content-Transfer-Encoding;
-	bh=on/P2y0P2uSAETY1psYak54A6Sih9jGNhtLy+S9uBaI=;
-	b=Ybi6ZSDS7YIL5Sk+Cc+iBH9HQYWyVZARMC6Y+PVsYtVnuBVzf5yfPcIJEGZ5A0BQZhgN
-	 QYUWusfUW14fNm3ANud9kxY2m9ZbXK5ZoPJ3xXNmMkdYNkR9g02gaBC7K/NdQfx7L8VPz
-	 mFGXOA2asO9Udddno9KzmmcTaGhPdARsNjgJMBT2RzauOhQmKPTpMIgdJ5IgIO3s9nQFQ
-	 bsaM9x+1R0bVp0WuDxifBwHgOBJhP4xghKRIMu0oLmP6AHx8tRqnS5yuYrHR3Run9nGX6
-	 Y2MrmfLK9xASujvGc4g5H212rhBxgj738oAVKXjcRWSChzzsnuYcro34rQgTa9d9nFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797638135;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=yo+2TTZjk0XHBl/HWvGaD3YFkiqYCKinasj5Sw0zyYQ=;
+	b=Og6/AwWZ4TfIsoYrgJpKOItsSPATgSuG/YN/ecFoxhuOzedNtbw5+19Bu01E02JwkiMZ
+	 yug9zY2n8XqYcaB9rylZpXnYExKl2RQ40TUPXe9s3NzAxaoteKfbc+51FRu/z6O36uxZ0
+	 aZkZvuD6hXhK4u+cIOX48KX0q3zWgMyxEOxTH+KNL8/Hxw0Yi4WXG7ZmozW0ps0zM5ANQ
+	 xf5PlJgiBLoaXMyP5MR0K4nLv8iJpezwaCCTVnn3/52+fLTgvuDrfsIMyjHnw5yOsmYBV
+	 lNt44yUg9VlZZCkFVIcze7uRuhqCsOUatGuCynlC5FrPShQf/JGOrTYnLRISjnvBQKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=fail reason="signature verification failed" header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=k1HSVaGj;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--afranji.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="L/3GWUdY";
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 970EB606A336;
-	Fri, 18 Dec 2026 18:46:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 970EB606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD2C606A334
+	for <linux-coco@lists.linux.dev>; Fri, 18 Dec 2026 23:55:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACD2C606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--afranji.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=k1HSVaGj
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id BB71A40E00C2;
-	Fri, 18 Dec 2026 18:46:35 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id kz_bqBqb6V_i; Fri, 18 Dec 2026 18:46:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797619592; bh=YhXQh4C3ups0WAttcX/G1osdpeoHG3FxzNZPQ1tWEng=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=k1HSVaGjWBI58CYBpaPs/Y21aX0qEXbBNeoCeHT5F3Lc5GfDL9YE1InTEuLRtj/Lf
-	 iuIxcFOvLvAom6HvlUqz0iXMnvp9LbCMaeK5uWxLPMs1jhTwWGpjdMrazPKGNCx2J9
-	 YvyY03snNcY9CbF1aFCGspUfqgudGj8ehPtifZkj9rjM/DqGmCBl5jK1M4Lr2AxIDU
-	 tgPiyP+Tm061LSHKh3ZToIRAHkQhGwahx4JPGX9lpFT88bO3t1sMM3NRXCX7jGwmN2
-	 sTMw6OEFEEhxuLk6eSdhiFFw3Gj5fXPaLTT+jgqOlC1EezrXHw6RodgHLfI7XJ2swW
-	 GrlIKKRQKwp6JOoQr4NQE5FhZcDHdd/dAvDm59llCJcQtaIJbfC7xAoLyWjGZUaUXw
-	 YV466U7d+EpaPo/gwCr808Fs8G9aJWj+YgArA5yzsdoWhIHOTjCYeVkTGPjb/P0kms
-	 16y88yJ1QdDW9WHKIcnHOCC45PckLnThE7wzX1gX7merXqNQndNPgCnI9ynlZ1mx45
-	 Ys/lUyoi6DVfveIdIflY7ic/ASIJy4Y/S5OqTCzy9cwv0sjXxAIprSKzg81la/XfQ7
-	 gBAsk7mvt79kXKlHPL02WnQ9TnOLWaeJrGwXqHH/rIaolB7VFJ4oEbYh3C6rviLRWk
-	 Lth1qBlTa7PUVA6H9pyTrHWs=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 9AA2540E01B4;
-	Fri, 18 Dec 2026 18:45:48 +0000 (UTC)
-Date: Fri, 18 Dec 2026 10:45:45 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <20261218184545.GGayV_WW4WhTcAQoC6@fat_crate.local>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
- <yq5a4iccjt8z.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L/3GWUdY
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-341eff9e381so4107812eec.1
+        for <linux-coco@lists.linux.dev>; Fri, 18 Dec 2026 15:55:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797638134; x=1798242934; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yo+2TTZjk0XHBl/HWvGaD3YFkiqYCKinasj5Sw0zyYQ=;
+        b=L/3GWUdYTasYEGbq5y7+xiNl6VaxW3weYRExrlH8qWJJYIUNeMC8bwDmftp9jj60mI
+         FCtEqzNJ2JXWJcFZUm+GxOtLlHQzaOzdovbkcLmqpA/2+gd4Xg8ZrzewZ3gOLZPUBX/A
+         3Shx0iDFmuYp4HxkBq0ZAVrp2tVgzh7GrCe1uPI2Pb7/seZwq/idNQbTim9sNt/80UYW
+         UIksT64cG9jF/kfyAtxFveO2fqbc2AkcXR+hrYcjNf1EIoQe2bWbIcPCu3EGMU1eK7gG
+         W01/ikA4ankHyU4NuqzGMdtNtWtTW8mhwfDnjbrIa+2mnXVo7v+f0f6FHypFgiW9DAlf
+         p6qQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797638134; x=1798242934;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yo+2TTZjk0XHBl/HWvGaD3YFkiqYCKinasj5Sw0zyYQ=;
+        b=EHwEpfO32RhSSawmYZxqqe/MlH8cMmPnBPMj22mppCdCXAsxPFTD+DXzA8vdLmz4c1
+         wc3wlsSXPN3A2zudgIYlN6OPP9q7ipSyCDZvXiJtmMB/8hqtNRYV7xVSmecIa7U7H2LU
+         i+pfCYk90UfZwq6bgy13t1VMO2lSfgtplBz1aVYDgiF2S6YKP/veCNhzgrYpsOk2tSIG
+         7/7yLHXfYyPaIRnPE5t60e4itdKYfeE2IgFhTmPoUEkoeNL4ye7FPYIsF5sosz6TdWiZ
+         EDqDa/ENyWkgrlv7MkPyMH0uyVRkL7GiYz8koXG5p217rugCNxla/D9ykmnrWve8F9x1
+         wyZQ==
+X-Forwarded-Encrypted: i=1; AL+hErFGJFRn1LVxqodWcq378ejgt4JYswvS+IpJzNm8pdsuruE2hD5v1rOzVx6LihclIcRpA390ojdt7/gU@lists.linux.dev
+X-Gm-Message-State: AB4q+uEQLVVP43C18VhdwkvZ16upVm9+XvmuW+MdQ77cTqxR93zGaOXA
+	S+/9tdleS+U4aaYxRDMPNcBD7IVwgBkPWMH0NUZmk/GLev/8FsZHrtTA7l5zp1D2Gy7hL9nWWOS
+	wvKUFwtMXbg==
+X-Received: from dloo28-n1.prod.google.com ([2002:a05:7023:a5c:10b0:1b6:27c4:9f76])
+ (user=afranji job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cb8b:20b0:1b5:4b48:b9ee
+ with SMTP id a92af1059eb24-1c14fc1ba56mr299671c88.26.1797638133484; Fri, 18
+ Dec 2026 15:55:33 -0800 (PST)
+Date: Fri, 18 Dec 2026 23:55:30 +0000
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -114,29 +75,124 @@ List-Subscribe: <mailto:linux-coco+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <yq5a4iccjt8z.fsf@kernel.org>
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261218235530.2249181-1-afranji@google.com>
+Subject: [PATCH] KVM: x86: Don't accept ExtINT for protected APICs
+From: Ryan Afranji <afranji@google.com>
+To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>, 
+	Rick Edgecombe <rick.p.edgecombe@intel.com>, Isaku Yamahata <isaku.yamahata@intel.com>, 
+	Binbin Wu <binbin.wu@linux.intel.com>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-coco@lists.linux.dev, 
+	Ryan Afranji <afranji@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Dec 17, 2026 at 12:20:20PM +0530, Aneesh Kumar K.V wrote:
-> By =E2=80=9CCoCo firmware stack=E2=80=9D, I meant the entity that assis=
-ts with the
-> private-to-shared conversion.
+Never accept PIC interrupts, i.e. ExtINT, for a vCPU with a protected
+APIC, regardless of how the guest has programmed LVT0.  KVM can't inject
+an ExtINT into a TDX vCPU, currently the only user of protected APICs, as
+KVM can't directly inject events into a TD, e.g. vt_inject_irq() is a nop
+for TDX.
 
-No entity like that on SEV. Only for some special handling.
+Because kvm_apic_accept_pic_intr() looks only at LVT0, KVM claims it can
+deliver ExtINT to any TDX vCPU whose guest has configured LVT0 as unmasked
+ExtINT, e.g. as is typical for the BSP.  For such a vCPU, KVM sets
+ready_for_interrupt_injection, exits to userspace with
+KVM_EXIT_IRQ_WINDOW_OPEN if userspace requested an IRQ window, and consumes
+the vector provided via KVM_INTERRUPT.  kvm_check_and_inject_events() then
+calls kvm_queue_interrupt(), which sets vcpu->arch.interrupt.injected, and
+vt_inject_irq(), which silently does nothing.
 
-> The connection to zeroing is that the contents seen through the shared
-> mapping need not match what the guest wrote through the private mapping=
-.
+Nothing in the TDX code ever clears interrupt.injected, e.g.
+vt_cancel_injection() is a nop for TDX, and so
+kvm_event_needs_reinjection() is true from then on.  As a result, every
+subsequent NMI takes the -EBUSY path in kvm_check_and_inject_events(),
+which requests an immediate exit and trips the WARN_ON_ONCE(run_flags) in
+tdx_vcpu_run(), and the NMI is never injected into the guest.
 
-I get the feeling you're making assumptions without looking at everyone e=
-lse
-and imposing some of your rules on them. Stop it already.
+Rejecting ExtINT in kvm_apic_accept_pic_intr() covers all of the above as
+every ExtINT decision in KVM funnels through that helper:
+kvm_cpu_has_extint() returns 0 for a PIC interrupt, so KVM never queues an
+ExtINT, and kvm_cpu_accept_dm_intr() returns 0, so KVM never sets
+ready_for_interrupt_injection and never exits with
+KVM_EXIT_IRQ_WINDOW_OPEN.
 
---=20
-Regards/Gruss,
-    Boris.
+Note, KVM_INTERRUPT still succeeds and stashes the vector in
+pending_external_vector, but the vector is only ever consumed via
+kvm_cpu_get_extint(), which is guarded by kvm_cpu_has_extint(), i.e. the
+vector is never queued for injection and so NMIs are injected normally.
 
-https://people.kernel.org/tglx/notes-about-netiquette
+There is no change in guest-visible behavior, as TDX guests have never
+received ExtINT; vt_inject_irq() has always dropped them.
+
+To reproduce the bug, have a TDX guest software-enable its local APIC and
+program LVT0 as unmasked ExtINT, then have userspace issue KVM_INTERRUPT,
+KVM_RUN, KVM_NMI, and KVM_RUN on that vCPU.  The second KVM_RUN hits the
+WARN in tdx_vcpu_run(), and the NMI is never delivered to the guest.
+
+Fixes: 24c12911160e ("KVM: TDX: Implement non-NMI interrupt injection")
+Signed-off-by: Ryan Afranji <afranji@google.com>
+---
+Testing: on a TDX-capable Intel host (TDX module 1.5.36), using a TDX
+selftest (not included here) in which the guest programs LVT0 as unmasked
+ExtINT and the host requests an IRQ window, then issues KVM_INTERRUPT
+followed by KVM_NMI.
+
+Without this patch, KVM sets ready_for_interrupt_injection and opens an IRQ
+window, interrupt.injected is stuck at 1 after KVM_INTERRUPT, the NMI is
+never delivered, and the WARN in tdx_vcpu_run() fires.  With this patch,
+none of that happens, the NMI is delivered exactly once, and there are no
+WARNs.
+
+Also run, both with and without this patch:
+
+ - KVM selftests: with this patch, 90 pass, 25 skip (SVM/SEV, SMM, Xen,
+   forced emulation, etc. not available in my setup), 0 fail.  Without
+   this patch the results are identical, except that the TDX test
+   described above fails.
+
+ - KVM-unit-tests (x86_64, QEMU with a split irqchip): 70 pass, 17 skip
+   (SVM, forced emulation, PMU, 32-bit, and tests that need non-default
+   module params), 1 fail, with identical results with and without this
+   patch.  The failure is hyperv_connections ("receive pending message:
+   0/2"), which fails only when QEMU uses a split irqchip; it passes with
+   kernel-irqchip=on and with QEMU's default.
+
+Tool use: the fix and changelog were drafted with the help of an LLM coding
+assistant.
+
+ arch/x86/kvm/lapic.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
+index dd9e195db6b0..e006386cbfba 100644
+--- a/arch/x86/kvm/lapic.c
++++ b/arch/x86/kvm/lapic.c
+@@ -3203,7 +3203,19 @@ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_apic_has_interrupt);
+ 
+ int kvm_apic_accept_pic_intr(struct kvm_vcpu *vcpu)
+ {
+-	u32 lvt0 = kvm_lapic_get_reg(vcpu->arch.apic, APIC_LVT0);
++	u32 lvt0;
++
++	/*
++	 * Never accept PIC interrupts for a vCPU with a protected APIC, e.g. a
++	 * TDX vCPU, as KVM can't inject ExtINT into such a vCPU.  Accepting the
++	 * interrupt would let userspace "inject" an IRQ that is never
++	 * delivered, leaving a stale interrupt.injected that blocks all
++	 * subsequent NMIs.
++	 */
++	if (vcpu->arch.apic->guest_apic_protected)
++		return 0;
++
++	lvt0 = kvm_lapic_get_reg(vcpu->arch.apic, APIC_LVT0);
+ 
+ 	if (!kvm_apic_hw_enabled(vcpu->arch.apic))
+ 		return 1;
+
+base-commit: f03e9a4f0579f53cb258933107a4788bc67c98b5
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
+
