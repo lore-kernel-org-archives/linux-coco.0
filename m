@@ -1,89 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583582;
-	b=fbpNTF0tGkgRLKXD6IyBGU9hpvfP8G3mTaYYk1GeaYPJ3bvgFlznbk0mDHFmHMhWAkIC
-	 lv3nZq/sS8Aqt4b/Q81emHZbMSztVjlaq9wF3vT3TP2burssBiff6oicY3JfL4OHY4tb3
-	 yNtiym60yiLOC2qLz9i3qmDZXTLwvcEvkY0I7260paYFV/5pmE1gUK+/Q6q2VfqrdArhp
-	 hFYR2emHns/Gm0OVm82yoFAuvriFppXvJI4VbfBhNOg9MK6G6VrCpOtIbK2D6Xh7uZihN
-	 qKjcR1FAmhmrwWG2dPl8Od4qS6hcBcLuzHxAV0t3GoFEp22NDzdB52jZdJMYLbqQSrQ==
+	t=1797589547;
+	b=EddoroMd9R2p95fGsWuUAHIqjjIn2VoUKh0ffYeHIDGsa0Dx+3QPKNqhFnQj2Uk2KlNX
+	 DGMDr7VL+HtqN3ADlLfb/zBZU9VwkVKC9YB6PryPZDTM2Oh/SFjbiqHR8I3YMQUgEv32I
+	 Ww6QBJPAYv0dlSfVhBAup/PQRLjUr8Xy4swxFY8meMogsNzasiynvwYhNyiKE/baMHwkK
+	 hhgLGpygc3cKwvMYT1Xlb+hJbObUkXQixI0ZcXWA27rx87k86UhRBtrA62iGAhncj9lFi
+	 FOfns62epEeXQL6IEmebA4d1DF9ZP6gDFpdQqfMC7s6FsEKNcRCTL+5L/NkM7d7tSyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589547;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=w0m5BFkO4ayOz1mqjEogooqF6UcIgT8IDi3c0a/WyfI=;
-	b=bWUO4nSjUBgHDySCSjbH+iQH6mSzWxEPpaw29n5/amnppKc1sRdMDXmEWm78FOk6rziS
-	 E9AdF0ljl52ptosQumHl5Dd7SeMwGhm05g4RiOevOsgWe85e4zdNi/Fg/ueuUgbGHCt6f
-	 ljwrtWdgk2Yq+You6jCJa2yTYeka/tzu1m63l/IKg5kjBGivoaEmNm+xDkj9hE9R0A4kg
-	 1FtCIX1e/sEGED3VNHG4P1xU6+QFAUu2AvptCOTB/0EbpiU0heXc6BFpQmXhX2mIrKemN
-	 TXGAjij2YTgI29ZKhrUaxSOK7ouOJcfZJEoT9lx9epQt1C1z79ISpRI+WAQ7Az6glSg==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=cHDQIO3EwOJu+nfjkcXBeVvPP+Jz61sgelksTC/TJZQ=;
+	b=DDKjHundutTm9fscW1GhwhunqmLucVmy72qvhoq++zJvxllCP7r8xtTiTQAOzXtWkHo3
+	 Ddv3SOTzUPORojyCW/ZfnS/6X/kLim/zAwhCwQ3m9Lt+llWCu+X8YrFUbIs5h9eHW8USu
+	 vLdKlTAwK27MKyUePJZaqbKR8OFaRxnlulAYz1MYq7LG03gKOfGVt3K6HcMkVZRTp/0mK
+	 rKfrAOl9ulCQ7KIqMtOp1wLNfYBdWQiGN+1+NorNwe9hSv2kmNBSV/y1DW12e9wa1Agy0
+	 Mc03QLL7ZzIvD30xCPEtwnoFm6qvn36DrL/Okhaj2SOv8c2CSyo6S5fZfEbCmcgq+tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AAIIcXN3;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B7WzNUso;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3972C60A3814
-	for <linux-coco@lists.linux.dev>; Fri, 18 Dec 2026 08:46:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3972C60A3814
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D79606A32E
+	for <linux-coco@lists.linux.dev>; Fri, 18 Dec 2026 10:25:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87D79606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AAIIcXN3
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B7WzNUso
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797583582; x=1829119582;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=w0m5BFkO4ayOz1mqjEogooqF6UcIgT8IDi3c0a/WyfI=;
-  b=AAIIcXN3dkykWZCEAD4EcfTc0/7Q8rMeK9ttfz/4f6uqEcNrxPG0SzGX
-   Bfpz4RJ1VE9kLwfjyGV/KTeVxzH6086m2n95KsdBwMT3gzBtAkvxEsKIv
-   L/P7cy/0ikkdT+kLSlaA6v6rgHiaAzpv5SOouZeKsBBG+Q1arJeU2Wf+W
-   0KWU55lbaCFhIqTd2/oh7O0ff+PyC1qwmwIYPTy42SWHAqcT3syNl8D4O
-   vdyMV7eeCIjVF1kM70ufOOFL041tKalqATEXlC3mpg+AXjhnpbaI4fuRd
-   sYYMbFbbmAn5n9/+lfy7iUiX0fL2sryC0oxc5fKA4e02FJk1TL0inXNNW
-   w==;
-X-CSE-ConnectionGUID: O3blZOkiQtegqzkDgWsE9A==
-X-CSE-MsgGUID: L5ZxPrbbTGChqof6cjZRVA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6654521"
+  t=1797589546; x=1829125546;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=cHDQIO3EwOJu+nfjkcXBeVvPP+Jz61sgelksTC/TJZQ=;
+  b=B7WzNUsoDGNzPmEBB5XlZGhZ+JofUBSj4I7/Vh3HxpiHXBX/dZemd1SN
+   gF++P67KH7E7CW9Gw8BK4DBQeotgn6g+rlN9Dn0619mkXszyAtAM8Gfie
+   UBs9ri+83X+ag6Z8TI9YFX+x9lLOcUJkLRFw042MOEnjpz8SMDUtw7bxB
+   ZV/W87N1ukXep1nJ2fOZu08ljugIOCXInhm92nEBcOqP5P1ikw0tthGSd
+   AnCafMcHhEZLqfARVpTdFPopX1YuJoTwYg0oY0yd2nCn033hqLyBhnBzD
+   SQRN+2gCzeLB3J8Z8cmze5b/JUJnIxUV7l+htSiGJo4DPY6+rPo41h9sT
+   g==;
+X-CSE-ConnectionGUID: wd22VBEgRr6CxuVCDuxBsw==
+X-CSE-MsgGUID: kQR1egvbQs+FCRIN3D5rYw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6761471"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6654521"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:46:22 -0800
-X-CSE-ConnectionGUID: gbGbaRc6S5igvr/jKfBpDQ==
-X-CSE-MsgGUID: fzKTZo8tTQiGTVHvGHWrOw==
+   d="scan'208";a="6761471"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 02:25:46 -0800
+X-CSE-ConnectionGUID: LZyqWD9ZQNeEy9lA8/JM+w==
+X-CSE-MsgGUID: ikYogyoCSU27jdsld4vIkg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18103403"
-Received: from 984fee019967.jf.intel.com ([10.23.153.244])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:46:22 -0800
-From: Chao Gao <chao.gao@intel.com>
-To: linux-kernel@vger.kernel.org,
-	linux-coco@lists.linux.dev,
-	kvm@vger.kernel.org
-Cc: yilun.xu@linux.intel.com,
-	chao.gao@intel.com,
-	binbin.wu@linux.intel.com,
-	tony.lindgren@linux.intel.com,
-	rick.p.edgecombe@intel.com,
-	nik.borisov@suse.com,
-	kas@kernel.org,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>
-Subject: [PATCH v5 11/11] x86/virt/tdx: Verify structure member sizes against metadata field IDs
-Date: Fri, 18 Dec 2026 00:43:15 -0800
-Message-ID: <20261218084334.21974-12-chao.gao@intel.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261218084334.21974-1-chao.gao@intel.com>
-References: <20261218084334.21974-1-chao.gao@intel.com>
+   d="scan'208";a="17984016"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by fmviesa004.fm.intel.com with ESMTP; 18 Dec 2026 02:25:22 -0800
+Date: Fri, 18 Dec 2026 18:12:13 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: "Tian, Kevin" <kevin.tian@intel.com>
+Cc: "Hansen, Dave" <dave.hansen@intel.com>,
+	"Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"x86@kernel.org" <x86@kernel.org>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
+	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
+	"baolu.lu@linux.intel.com" <baolu.lu@linux.intel.com>,
+	"Hunter, Adrian" <adrian.hunter@intel.com>,
+	"tony.lindgren@linux.intel.com" <tony.lindgren@linux.intel.com>,
+	"kas@kernel.org" <kas@kernel.org>, "Xu, Yilun" <yilun.xu@intel.com>,
+	"artem.bityutskiy@linux.intel.com" <artem.bityutskiy@linux.intel.com>,
+	"nik.borisov@suse.com" <nik.borisov@suse.com>,
+	"Mehta, Sohil" <sohil.mehta@intel.com>,
+	"Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
+	"Gao, Chao" <chao.gao@intel.com>,
+	"Fang, Peter" <peter.fang@intel.com>,
+	"Maloor, Kishen" <kishen.maloor@intel.com>
+Subject: Re: [PATCH v6 4/6] x86/virt/tdx: Don't enable any add-on feature
+ when DPAMT is on
+Message-ID: <ayUG/eQMHYZ4i5HQ@yilunxu-OptiPlex-7050>
+References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
+ <20261202-tdx-module-ext-v6-4-f6d8510fe498@linux.intel.com>
+ <c9b9bb654c2f72cafa27cf539b7ba99c929652f2.camel@intel.com>
+ <ayOvFD6WGHvsjFMH@yilunxu-OptiPlex-7050>
+ <44e37a60-3bee-4411-a097-3baf60e81ed7@intel.com>
+ <ayTgn9RSsZr70OHT@yilunxu-OptiPlex-7050>
+ <CO1PR11MB4835384A9A76DED2E7C05BB88C5C2@CO1PR11MB4835.namprd11.prod.outlook.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -93,109 +102,40 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CO1PR11MB4835384A9A76DED2E7C05BB88C5C2@CO1PR11MB4835.namprd11.prod.outlook.com>
 
-Bits 33:32 of a metadata field ID encode the size of the field.
-TDH.SYS.RD returns every field as a u64, and the table-driven reader
-copies as many bytes into the structure member as the member is wide.
+On Fri, Dec 18, 2026 at 08:22:12AM +0000, Tian, Kevin wrote:
+> > From: Xu Yilun <yilun.xu@linux.intel.com>
+> > Sent: Friday, December 18, 2026 3:29 PM
+> > 
+> > OK, how about I add an Documentation patch in the end:
+> > 
+> > ----8<----
+> > -Dynamic PAMT is an add-on feature that allows a VMM to dynamically
+> > +Dynamic PAMT is an optional feature that allows a VMM to dynamically
+> >  allocate the part of the PAMT which tracks 4KB pages. This reduces the
+> > -amount of memory that TDX consumes while TDs are not in use.
+> > +amount of memory that TDX consumes while TDs or some add-on features
+> > are
+> > +not in use.
+> 
+> what is the difference between 'optional' and 'add-on'?
 
-The size encoded in the field ID is never checked against the member
-size, so a mismatch goes unnoticed. For example, a u32 member for a
-64-bit field silently stores only the low 4 bytes.
+I see. They are still confused with each other.
 
-Add a build-time check which compares the encoded size against the
-member size. BUILD_BUG_ON() cannot be used in a structure initializer,
-so add the zero result of BUILD_BUG_ON_ZERO() to the .size initializer
-in FIELD_MAP().
+> 
+> Can we say "TDX module extension features" to represent what add-on
+> features imply in this series,
 
-The CPUID arrays are not read via FIELD_MAP(), so open-code the check
-for them.
+I haven't used "TDX module extension features" across this series. I
+think add-on is generally understandable? And some features require
+memory but are not backed by the extensions. DPAMT also benifits them.
 
-Signed-off-by: Chao Gao <chao.gao@intel.com>
-Reviewed-by: Binbin Wu <binbin.wu@linux.intel.com>
-Reviewed-by: Xu Yilun <yilun.xu@linux.intel.com>
----
-v5:
-- Check the CPUID array field IDs too, as they are not read via
-FIELD_MAP() [Binbin]
-- Collect Reviewed-by tags [Binbin, Yilun]
+> then "Dynamic PAMT is a feature that allows..."?
 
-An alternative would be to leave the size bits out of the field ID
-definitions and construct the IDs from the member sizes, which makes a
-mismatch impossible. But the TDX module ABI definitions list the full field
-IDs, and definitions with the size bits stripped would match nothing in the
-docs, making them harder to verify. Keep the IDs exactly as documented and
-check the size they encode against the C type instead.
----
- arch/x86/virt/vmx/tdx/tdx.c | 19 ++++++++++++++++++-
- arch/x86/virt/vmx/tdx/tdx.h | 13 +++++++++++++
- 2 files changed, 31 insertions(+), 1 deletion(-)
-
-diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
-index 587e1e0ba49a..3a001d89ebcd 100644
---- a/arch/x86/virt/vmx/tdx/tdx.c
-+++ b/arch/x86/virt/vmx/tdx/tdx.c
-@@ -427,11 +427,21 @@ static int __read_sys_metadata_table(const struct field_mapping *mappings,
- #define read_sys_metadata_table(_mappings, _data)	\
- 	__read_sys_metadata_table(_mappings, ARRAY_SIZE(_mappings), _data)
- 
-+/*
-+ * The size encoded in the field ID and the size of the structure
-+ * member must agree.
-+ */
-+#define TDX_FIELD_SIZE_CHECK(_field, _type, _member)		\
-+	BUILD_BUG_ON_ZERO(((_field) & TDX_FIELD_SIZE_MASK) !=	\
-+		TDX_FIELD_SIZE_CODE(sizeof_field(_type, _member)))
-+
- #define __FIELD_MAP(_field, _type, _member)			\
- {								\
- 	.field_id	= _field,				\
- 	.offset		= offsetof(_type, _member),		\
--	.size		= sizeof_field(_type, _member),		\
-+	.size		= sizeof_field(_type, _member) +	\
-+			  TDX_FIELD_SIZE_CHECK(			\
-+				_field, _type, _member),	\
- }
- 
- #define FIELD_MAP(_field, _class, _member)	\
-@@ -490,6 +500,13 @@ static __init int get_tdx_sys_info_td_conf(struct tdx_sys_info_td_conf *td_conf)
- 	if (ret)
- 		return ret;
- 
-+	(void)TDX_FIELD_SIZE_CHECK(TDX_FIELD_CPUID_CONFIG_LEAVES,
-+				   struct tdx_sys_info_td_conf,
-+				   cpuid_config_leaves[0]);
-+	(void)TDX_FIELD_SIZE_CHECK(TDX_FIELD_CPUID_CONFIG_VALUES,
-+				   struct tdx_sys_info_td_conf,
-+				   cpuid_config_values[0][0]);
-+
- 	if (td_conf->num_cpuid_config > ARRAY_SIZE(td_conf->cpuid_config_leaves))
- 		return -EINVAL;
- 	for (i = 0; i < td_conf->num_cpuid_config; i++) {
-diff --git a/arch/x86/virt/vmx/tdx/tdx.h b/arch/x86/virt/vmx/tdx/tdx.h
-index e41fc5e4925e..54ba8f1527a0 100644
---- a/arch/x86/virt/vmx/tdx/tdx.h
-+++ b/arch/x86/virt/vmx/tdx/tdx.h
-@@ -91,6 +91,19 @@
- /* Class "TDX Module Handoff" */
- #define TDX_FIELD_MODULE_HV			0x8900000100000000ULL
- 
-+/*
-+ * Bits 33:32 of a field ID hold the field size code. See
-+ * "Metadata Field Identifier" in the Intel TDX Module ABI Specification.
-+ */
-+#define TDX_FIELD_SIZE_MASK		GENMASK_ULL(33, 32)
-+
-+#define TDX_FIELD_SIZE_CODE(_size)		\
-+	((_size) == 1 ? 0 :			\
-+	 (_size) == 2 ? BIT_ULL(32) :		\
-+	 (_size) == 4 ? BIT_ULL(33) :		\
-+	 (_size) == 8 ? TDX_FIELD_SIZE_MASK :	\
-+	 ~0ULL)
-+
- /* TDX page types */
- #define	PT_NDA		0x0
- #define	PT_RSVD		0x1
--- 
-2.52.0
-
+This is good. With this change, I assume it is clear to call others
+add-on features, is it?
+> 
+> 
