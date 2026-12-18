@@ -1,98 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617422;
-	b=M+85kINKdkaCj0nbl1seqsLDTQhfxYetkbNWwTssbiC+OUsMKsT9pzDP6cPlflAwOx9m
-	 sVSltt7qvlivRhvpzu+SoWZ8jjsQbARXwvYpC/EfSIqiJFX/ynUp8MObSI4WErJZa9AWR
-	 CCOfR/u7Y/G9aNg/4cSmOvKXLlKJlvHadotZI1KXqK6vIEKCzXO7bPct8CRbED6s+T6wh
-	 M7wmtD8zq0joMMGmWcByrx8q5UErTS7X4N5FFJM2xQDZKjlE9AkX6o0RUcMzATSpmuE1D
-	 vs0syOH3xykVgI2OJsSAfmmpI/cEnirdEAND2HLQKoJ/DnYlRWci/gAQrG+S2HCYF+Q==
+	t=1797617690;
+	b=sP6nAhTLg7bjWsKYz5FPotWDS2+wvMPXddY4/hKf+nTGywosXB3hV1PwQB+dNIIBAizM
+	 OdDflvwjV6/Ctwqf5FBDU34/pSX+PfsitSYJU4s/8JjzgsDKOoYQqn7jKVvaqod079vd1
+	 C/xnMhJAjEaM/DfpyxJShAxu4eqc5b2lqgd89yTLj6yfcp5CmKVs8pFSWDpanw2JrSAaD
+	 2OdN8AMb5Jh+zTn68Mld1ziNA/V2VXRFP4vDeEv68+ECkJqx9ACDSLj9jCuLjCkLqhJwe
+	 3RzTahNmWNqkv1m27aCTVrGgirMuD3Y0mh7ea1iv3+oriQrzOkjsgT/BISPyoDSQ1Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617422;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617690;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=k9ukoLGI1SBaWyox8HcnZD4gsLJisVi1NTZYu41IF9A=;
-	b=ivpF01XltYMLV10gg/2yGRxFQqw6taQC0mCNo/JLY3g50ZlPxRSnWqlv9FmheT4S7LIT
-	 A5W7VL5f7z+t5mSKP9gU5wf2ynnjxuMW6J5LXE0kl/t/mKY2ZrT0jeTCT0QPpcRLSw942
-	 Anlxngy0eMHpTJDDL0uMkKKTHzsM79zBGagImdwAR77x3tjX9BDlhi7Cui791JfRvRKoa
-	 P9x7XtdQaxQqlyCa3yu8GNOpJIgwOAof+3KwL0YUcQPb6J5pvibOsvK9SaWGpULAcrhOE
-	 ZGqvjkaAXHEO2ZrT1Zh2IXEkERPK+lC5bVwrtG9wJaj1VrTscb2CbJCEfNgQeeBX6Sg==
+	 Content-Disposition:In-Reply-To;
+	bh=dpLDq0qaACdWmTMD6yXLfTmO5mU8h1WpMGD+bDo/b2c=;
+	b=GqSgIi45+G6HJdTPv1I03MNtcE6cSjhBMQfyd9mc72b7vDbtiv80I7QIZU6jlOMxvcjK
+	 9uvODIYQ4cUBBVdCs72S6/u5jsoW/yyohnglyfswqNBivgU+j1U8PXoMq2yyDql+Ny9wi
+	 6RzQjOTez6vXHqdBBTBHZ2fmfwTZTII0Akn16fmwPAjAa1qaeMRVUvQC2tWfaXqNNFpbk
+	 yjJopLlsI31nktqAfy6HmqhM5nCblbLCIjksz0MGj43iuHNMCvgsosqTo+QcLDZGi5UzB
+	 C7z+wrH09lImxYlknPjoxPW8wQNJ7YyfJ25gUtEevuMyb+bGPOfYhy2S/bK8rEryvBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dhSmPpUL;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F1F6606A32E;
-	Fri, 18 Dec 2026 18:10:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F1F6606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dhSmPpUL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797617422; x=1829153422;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=k9ukoLGI1SBaWyox8HcnZD4gsLJisVi1NTZYu41IF9A=;
-  b=dhSmPpULJcEALRfJ+Iz82vTjwTPr0zrvJIAP253eSTayiTwOrvIhD/sP
-   doIFoNT/b2SrVnp+WIGBwBRRzOwlOcu/wxBesSM70EGeMGoNGLL+7BFe5
-   sb2ml29FfCTh+j6oLe0poQeJiipOw1N91wkuDrZl7VeD6WTGPxMvdAkbo
-   3TOoPijhmUHfos9j/u/MXGXdIZXVNQLx3VSPju/AlIdF6zGcdAZqHDd9E
-   7eI/KnDHvpJ16CquU+JNCHpYcXtAVlT+nJJ6twjbABV718i/ZK5VT8KR3
-   kwAOaalW16IdwmJxvb2J8KuGJkbK7SMZDhbns+U7zrLhrBWwgp5DzVakJ
-   Q==;
-X-CSE-ConnectionGUID: t2fIQvhuQFKHoSI7FgB4JQ==
-X-CSE-MsgGUID: 9cxhAvNJThWpxW2Zi9yA4Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6676576"
-X-IronPort-AV: E=Sophos;i="6.29,113,1794902400"; 
-   d="scan'208";a="6676576"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 10:10:21 -0800
-X-CSE-ConnectionGUID: kMxY6hPgQAyrQjietM1kng==
-X-CSE-MsgGUID: 9dVtJhu/TI6A0+NCv9hCCw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,113,1794902400"; 
-   d="scan'208";a="18003176"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by fmviesa008.fm.intel.com with ESMTP; 18 Dec 2026 10:10:14 -0800
-Date: Sat, 19 Dec 2026 01:57:02 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>
-Cc: "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
-	"Hansen, Dave" <dave.hansen@intel.com>,
-	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
-	"robin.murphy@arm.com" <robin.murphy@arm.com>,
-	"baolu.lu@linux.intel.com" <baolu.lu@linux.intel.com>,
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 90B30606A32E;
+	Fri, 18 Dec 2026 18:14:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90B30606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EC33A1476;
+	Fri, 18 Dec 2026 10:14:39 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8755C3F628;
+	Fri, 18 Dec 2026 10:14:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797617682; bh=MyVD6wWbAVblpOmMCVJPUPSSzwDXi10S6Tl+LeQbAJ4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Dff5z/AqloCwNAoM7tkBJKCoskWJRp1b19gnz2KXHyWVckIaA2t3ueoiUa9fsRA3f
+	 umz99GIHxjrJRmX3QRPDhg9S0LEFb04F8OXTJKcsxmXxCPkQHZcTzdTE47h2ZiDg4i
+	 zi0nIXKZNDg2S9UYprt1/7DrOx6Susf2iyrHqzus=
+Date: Fri, 18 Dec 2026 18:14:37 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Suzuki K Poulose <suzuki.poulose@arm.com>
+Cc: sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev,
+	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>,
 	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"binbin.wu@linux.intel.com" <binbin.wu@linux.intel.com>,
-	"mingo@redhat.com" <mingo@redhat.com>,
-	"kas@kernel.org" <kas@kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"Tian, Kevin" <kevin.tian@intel.com>,
-	"joro@8bytes.org" <joro@8bytes.org>,
-	"will@kernel.org" <will@kernel.org>,
-	"hpa@zytor.com" <hpa@zytor.com>,
-	"tglx@kernel.org" <tglx@kernel.org>,
-	"Gao, Chao" <chao.gao@intel.com>, "bp@alien8.de" <bp@alien8.de>,
-	"jgg@ziepe.ca" <jgg@ziepe.ca>, "x86@kernel.org" <x86@kernel.org>
-Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
- stack setup
-Message-ID: <ayVz7vTG8lGPJsrp@yilunxu-OptiPlex-7050>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-4-baolu.lu@linux.intel.com>
- <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
- <732aae60-24d7-4425-8580-3411437ce315@linux.intel.com>
- <d6f53817380cf149684937097cc8b4d527464031.camel@intel.com>
- <ayIMB+bbJw+jVQ4a@yilunxu-OptiPlex-7050>
- <51b1dbc373ef477cb65b57eec5aac6e458ac593b.camel@intel.com>
+	Will Deacon <will@kernel.org>, Gavin Shan <gshan@redhat.com>,
+	linux-arm-kernel@lists.infradead.org, linux-coco@lists.linux.dev,
+	Steven Price <steven.price@arm.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Sudeep Holla <sudeep.holla@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>
+Subject: Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation
+Message-ID: <ayV4DSrCOVzC3G-n@arm.com>
+References: <20261203190500.429721-1-suzuki.poulose@arm.com>
+ <20261203190500.429721-2-suzuki.poulose@arm.com>
+ <sashiko-outbox-248492@kernel.org>
+ <b58dd64c-58fa-47e8-b9f5-649b806e890c@arm.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -102,51 +66,68 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <51b1dbc373ef477cb65b57eec5aac6e458ac593b.camel@intel.com>
+In-Reply-To: <b58dd64c-58fa-47e8-b9f5-649b806e890c@arm.com>
 
-On Wed, Dec 16, 2026 at 02:32:53PM +0000, Edgecombe, Rick P wrote:
-> On Wed, 2026-12-16 at 11:56 +0800, Xu Yilun wrote:
-> > > 
-> > > So struct tdx_iommu_mt_param can be broken up into two registers that point
-> > > at
-> > > different page array lists.
-> > 
-> > Compared to "x pages of 4K", does "x pages of order y" have much use
-> > cases?
+(replying to sashiko is annoying because it drops linux-arm-kernel and
+other recipients, then my filters move this into different mailboxes; we
+might as well get sashiko subscribed to linux-arm-kernel since these
+messages are cross-posted to other lists anyway)
+
+On Thu, Dec 03, 2026 at 10:51:14PM +0000, Suzuki K Poulose wrote:
+> On 03/12/2026 19:23, sashiko-bot@kernel.org wrote:
+> >> +/*
+> >> + * rmm_activate - Activate the RMM if it is usable.
+> >> + *
+> >> + * Returns 0 on success. i.e., when the RMM has been activated (or is already
+> >> + * ACTIVE).
+> >> + */
+> >> +int rmm_activate(void)
+> >> +{
+> >> +	int ret;
+> >> +
+> >> +	guard(mutex)(&rmm_mutex);
+> >> +
+> >> +	if (!READ_ONCE(rmm_ready_for_activation))
+> >> +		return -ENXIO;
+> >> +	if (READ_ONCE(arm64_rmi_is_available))
+> >> +		return 0;
+> >> +	if (READ_ONCE(arm64_rmm_active))
+> >> +		return -ENXIO;
+> >> +	ret = rmm_do_activate();
+> >> +	if (ret)
+> >> +		rmm_ready_for_activation = false;
+> >> +	return ret;
+> >> +}
+> >> +EXPORT_SYMBOL_GPL(rmm_activate);
+> >
+> > [Severity: High]
+> > Can rmm_activate() bypass the kexec and kdump guard when an image is
+> > preloaded before RMM activation?
 > 
-> It was intended to address this tdx_iommu_mt_param, where the length is encoded
-> the page list elements. Basically it can cover the case of passing larger
-> physically contiguous chunks of variable length.
-> 
-> >  At least the kernel doesn't have helpers of this kind. So I doubt
-> > if we really need to define an ABI like that.
-> > 
-> > TDH.IOMMU.SETUP is the only case that requires 2 pages of order y. As
-> > the starter, can we just use 2 registers, instead of one register pointing
-> > to one container page?  something like:
-> > 
-> > 	rdx:	invalidation queue,		a page of order y
-> > 	r8:	invalidation queue metadata,	a page of order y
-> > 	r9:	other IOMMU metadata,		HPA_LIST_INFO
-> 
-> Hmm, yea that works too. But as a "one struct to meet every use case" thing, it
-> might be worth making it flexible. Or at least mark some bits reserved so we
-> could make it flexible in the future.
+>  We expect the users, KVM to activate at boot. On arm64,
+> KVM is always builtin. The PCI TSM IDE driver, not sure if that can
+> be built as a module and can be used without KVM. Anyways, I can
+> make this safe by using something like a refcount on RMM activation
+> "blockers"
 
-OK. I think we can extend the HPA_LIST_ENTRY. Define some
-now-reserved0-bits to indicate the page order, so that it is a superset
-of the current order-0 HPA_LIST_ENTRY, and can hold future ord-y pages.
+Could we instead block kexec and hibernation based on kvm-arm.mode=rmm,
+similar to what we do for pKVM via cpus_are_stuck_in_kernel()? We can
+combine it with the boot-time probe so that we don't block kexec on a
+host without an RMM and save it to a ro-after-init flag. kexec,
+hibernation and rmm_activate() would all check this flag. It is fixed
+before user space starts. Interestingly, TDX goes the other way, it
+requires "nohibernate" on the command line before activating it.
 
-The IOMMU_MT is already heading this way, but it defines the bits as
-"number pages", not page-order:
+For PCI TSM IDE, I guess we could refuse it without the kvm mode. When
+actually needed without kvm-arm.mode=rmm, we can make sure proper
+tear-down of delegated pages and RMM deactivation is possible. At that
+point we can also reduce the restrictions on kexec.
 
-	HPA and size of the 1st contiguous buffer page:
-	Bits 0-11: NUM_PAGES
-	Bits 12-N: HPA
+My proposal was deferred activation thinking it's the easiest but the
+actual problem to address was blocking kexec and hibernate simply
+because the firmware advertises the RMM even if no-one was using it.
 
-Change the NUM_PAGES fields to PAGE_ORDER (maybe 5 bits are enough),
-make it the generic HPA_LIST_ENTRY definition. Then TDH.IOMMU.SETUP
-could use HPA_LIST_INFO as the argument too.
+-- 
+Catalin
