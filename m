@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583579;
-	b=F+DL4yeWREkpLAxIqCwUrkVMatqPhyP3aL3oK9F4zf8j8oizf8Ymenk953dOVN3TDm1c
-	 GXbfMtnJotWa+c+vW75Vxn69WwQ6DLS40d+JugNibp0x4Izf7wi5oRxFT0oU1jiJWTL2t
-	 qumWlWYbOafXh224oafjk9PCVzJVX1gi/ortQe16UEm2h6L/KfV8Ej+HhmrczmXhz8cHa
-	 MWMYNzjHl8v2lWh7vpNHWsgZIzWoFSqiYs/uAE4/AjKcQyaouYPlA/E7sms4R/4fxwurc
-	 fqY6gDnBGI+rGGjZqTjFWjzXIbgxmxLikbq7+vW2GJl1bAJnHvc2cUAaI8vqkqPX3Tw==
+	t=1797583580;
+	b=G92tvd9pZ5tjwoKEER8OyLv35pZloTLJ/FSYlaNXNVzBW7+beHLdsxZJaZGSUWcyzc65
+	 d7J4Ju514XYEnnuSul6/j//4ZX2M6vvqYh7ETF69y6F/0wdYFFZFFmI9or36ZKPfm+0Ui
+	 3ep1repi31MyQa7zZE0YnVXV3bm3tOh3wxxYaM5CLQtORzxyU5vslLziLSZVp7xlIR/YH
+	 QU5EVmc5e4/8Vj8bf6YjU5cd2J5Ec/MsbtcWNttwkOQG0woFERDmIk41QemHImk/Tw65E
+	 XizwFik2UkA4WNfp5C4d/KrdTKPZ/D6PslMGe85G8dvi7Q3EqmTqf6xDglO55lOT3QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797583580;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=d1QOqINoGDj7UGGp1iiZ2YiSFif70vMzQjySlTPfSfA=;
-	b=H6WEUtpXEzGzIfn3Yb+tD7nzGfUWCS1V/Nh0xASma7g593IH3tenlXBGycGIRq7uxZ5j
-	 4QuivTI/z2tyL2AkHZDfp8/WM+C0OD3zUCOV7Nu3RFcubpA/WZ3fhrZvtzCBEQD/b+Daf
-	 1boO2dSOHp3SZNZ627a9083ijQTiYYaxENncbfNsAWhJy1gMXjfwmkRKtxXSP/enC6mzH
-	 N7krXpcNuI/jAPlHHMpaRfY1mB8v5YJc+EbKYTH4i3rb9KeUdyalqtRF1R1yh95vLqjRG
-	 g8iwm1oXUsqop1409GJtrNEIg26Zq3jM39d/pHFIFd3O3tLVyDa1gXY0VnPkAEWu19A==
+	bh=1O3BtcYwuUZxt6ClQYqCGXRJ0qn8Ts2ctC61sUcDaTY=;
+	b=QkSnP/shLb5JVjZuk/EHG8AfGpQCHpjT4blzSquZ7cmD9LE1eqWuVeMZ/4pHwrhw7NFV
+	 i46I/DDKncsbg5Zz2+NL/CRWqfo9pu+ANr1p7PWZL3373CIvv+clvHgHNmEezcIU6Y3Wz
+	 P5encjnVCnBT7H3fkde6ZCGUffVSNkE0kID2CTaNME7LaTxatBrfERJqtMrvq/n2yWhRm
+	 ABdZb2FFp467/YlBCfOEos33e3+u+LJaZuM6cibPil0vMZW4PaW5BQNqU3sj5xqWQjW0f
+	 78yHT5iDPJLw0cRq0xLrin3y81Zj7IvsA2ZiSx+1OUimBAyJK8ArVDcIXJlzMHfknyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jMYv6Z+y;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nVD8K3VE;
 	arc=none smtp.remote-ip=192.198.163.11
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF8BD606A6BB
-	for <linux-coco@lists.linux.dev>; Fri, 18 Dec 2026 08:46:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF8BD606A6BB
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BDF2606A331
+	for <linux-coco@lists.linux.dev>; Fri, 18 Dec 2026 08:46:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BDF2606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jMYv6Z+y
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nVD8K3VE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1797583579; x=1829119579;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=d1QOqINoGDj7UGGp1iiZ2YiSFif70vMzQjySlTPfSfA=;
-  b=jMYv6Z+y/nZQo2Uy08ENCvp+0Dgi22bAKkDbvkUzQYisGz4Uhtpzbm/K
-   6Jz0jEQHqPdTKldleoJYN30uS8wIXUhd7O2FF5E8ALTyyx4LLv/wPseWa
-   Fh1zQLfEMKWy83dzqkhJhQpQ1wAmMQ1nBiF6TPgTJ+ZdtUoReoMy2k9XR
-   8kz+/o036bi/gx77e+cas+USP/eDNGZ548Hg56TOvk9SdQKeCvay2lZ98
-   5Iqo93nwkvDwUSICA0b4T7Zzb1kvOswGAGA432QRLBqGp9e3ZxentI5de
-   1WK76BD3mxvgBfLsgGPuG6/pnjWC33F9fj41rfq8hZi8c2ylPxCVo65qV
+  bh=1O3BtcYwuUZxt6ClQYqCGXRJ0qn8Ts2ctC61sUcDaTY=;
+  b=nVD8K3VE9AhoxC5TjoP4jrvJ1KG1Q4AqEPolIBK0n1Eg4dUbURGxc/qg
+   OJimD0fVTv2Ui+9KM/FItlkrj31qBuOh8Wdibdb0fciCiCf2XSSvXBLF5
+   RmrXjMW3f/g6ri1bYvxX9MSMQW3WBqY5ghB8BEXYrahRLxANwfQMxLxpC
+   OueU3K8Iq9aYgAL8FSBPmgeoVt/osQXg2mEuuwbmLmYKkJBHOX44Ng08y
+   T1QdGaEClLs9YsagwcffKmn8e2aGK7JHmXGj5xnDBdqU4FQb5aXN8nzYs
+   G74o9EiZjLlogLwDSQwGjK9aURY5USnEFd5tQSwXs4gfB6IA2kJ5/j6O2
    w==;
-X-CSE-ConnectionGUID: Du+3bZzGQZSykjXXM6TbnQ==
-X-CSE-MsgGUID: GG90Ll81TzexaqkAfcVmJw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6654482"
+X-CSE-ConnectionGUID: lA38UZKhRoiPCVaNhT55lw==
+X-CSE-MsgGUID: ZMo5XMx6S7iKUMk+kUpnrg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6654489"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6654482"
+   d="scan'208";a="6654489"
 Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:46:18 -0800
-X-CSE-ConnectionGUID: ep8FWnSQR9u3RQVqJ7gFBg==
-X-CSE-MsgGUID: BBUWw69eSkuP/5MXXryWAA==
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:46:19 -0800
+X-CSE-ConnectionGUID: nyHElQwUTTy7g8fbnKSlFg==
+X-CSE-MsgGUID: ChnXAlgkTD+DUf/CrwTYCw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18103383"
+   d="scan'208";a="18103387"
 Received: from 984fee019967.jf.intel.com ([10.23.153.244])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:46:19 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:46:20 -0800
 From: Chao Gao <chao.gao@intel.com>
 To: linux-kernel@vger.kernel.org,
 	linux-coco@lists.linux.dev,
@@ -78,9 +78,9 @@ Cc: yilun.xu@linux.intel.com,
 	Dave Hansen <dave.hansen@linux.intel.com>,
 	x86@kernel.org,
 	"H. Peter Anvin" <hpa@zytor.com>
-Subject: [PATCH v5 06/11] x86/virt/tdx: Convert the handoff metadata reader
-Date: Fri, 18 Dec 2026 00:43:10 -0800
-Message-ID: <20261218084334.21974-7-chao.gao@intel.com>
+Subject: [PATCH v5 07/11] x86/virt/tdx: Convert the td_conf metadata reader
+Date: Fri, 18 Dec 2026 00:43:11 -0800
+Message-ID: <20261218084334.21974-8-chao.gao@intel.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261218084334.21974-1-chao.gao@intel.com>
 References: <20261218084334.21974-1-chao.gao@intel.com>
@@ -97,89 +97,100 @@ Content-Transfer-Encoding: 8bit
 
 Continue converting the metadata readers to the table-driven helper.
 
-Add a mapping table for the 'struct tdx_sys_info_handoff' and walk
-the table to read all its fields.
+The 'struct tdx_sys_info_td_conf' has several scalar fields plus two
+CPUID arrays. The arrays have a fixed capacity, but the number of
+entries to read is variable and reported by the num_cpuid_config field.
+A mapping table reads a fixed set of fields, so it cannot read the
+arrays.
 
-Even though the structure has only one field, add a table anyway for
-symmetry with the other classes. Adding a field later then becomes a
-one-line change.
+Add a mapping table for the scalar fields and walk the table to read
+them. Leave the arrays as they are.
+
+Annotate the table as __initconst as it is referenced only during init.
 
 Signed-off-by: Chao Gao <chao.gao@intel.com>
-Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
-Reviewed-by: Binbin Wu <binbin.wu@linux.intel.com>
-Reviewed-by: Xu Yilun <yilun.xu@linux.intel.com>
 ---
 v5:
-- Collect Reviewed-by tags [Binbin, Yilun]
-- Explain why a table is used for a single-member structure
+- Move the CPUID array rework into the next patch
+- Drop Binbin's and Yilun's Reviewed-by tags due to the split
+- Shorten the changelog
 ---
- arch/x86/virt/vmx/tdx/tdx.c                 |  6 +++++-
- arch/x86/virt/vmx/tdx/tdx.h                 |  3 +++
- arch/x86/virt/vmx/tdx/tdx_global_metadata.c | 13 -------------
- 3 files changed, 8 insertions(+), 14 deletions(-)
+ arch/x86/virt/vmx/tdx/tdx.c                 |  9 +++++++++
+ arch/x86/virt/vmx/tdx/tdx.h                 |  8 ++++++++
+ arch/x86/virt/vmx/tdx/tdx_global_metadata.c | 18 +++++-------------
+ 3 files changed, 22 insertions(+), 13 deletions(-)
 
 diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
-index 8dac851699e7..73f0d5df9d77 100644
+index 73f0d5df9d77..4b0181ddc855 100644
 --- a/arch/x86/virt/vmx/tdx/tdx.c
 +++ b/arch/x86/virt/vmx/tdx/tdx.c
-@@ -467,6 +467,10 @@ static const struct field_mapping td_ctrl_mappings[] __initconst = {
- 	FIELD_MAP(TDX_FIELD_TDVPS_BASE_SIZE,	td_ctrl, tdvps_base_size),
+@@ -471,6 +471,15 @@ static const struct field_mapping handoff_mappings[] = {
+ 	FIELD_MAP(TDX_FIELD_MODULE_HV, handoff, module_hv),
  };
  
-+static const struct field_mapping handoff_mappings[] = {
-+	FIELD_MAP(TDX_FIELD_MODULE_HV, handoff, module_hv),
++static const struct field_mapping td_conf_mappings[] __initconst = {
++	FIELD_MAP(TDX_FIELD_ATTRIBUTES_FIXED0,	td_conf, attributes_fixed0),
++	FIELD_MAP(TDX_FIELD_ATTRIBUTES_FIXED1,	td_conf, attributes_fixed1),
++	FIELD_MAP(TDX_FIELD_XFAM_FIXED0,	td_conf, xfam_fixed0),
++	FIELD_MAP(TDX_FIELD_XFAM_FIXED1,	td_conf, xfam_fixed1),
++	FIELD_MAP(TDX_FIELD_NUM_CPUID_CONFIG,	td_conf, num_cpuid_config),
++	FIELD_MAP(TDX_FIELD_MAX_VCPUS_PER_TD,	td_conf, max_vcpus_per_td),
 +};
 +
  #include "tdx_global_metadata.c"
  
  static __init int check_features(struct tdx_sys_info *sysinfo)
-@@ -1394,7 +1398,7 @@ int tdx_module_shutdown(void)
- 	int ret;
- 	int cpu;
- 
--	ret = get_tdx_sys_info_handoff(&handoff);
-+	ret = read_sys_metadata_table(handoff_mappings, &handoff);
- 	/*
- 	 * Handoff information is required for proper
- 	 * shutdown. Refuse to shut down without it.
 diff --git a/arch/x86/virt/vmx/tdx/tdx.h b/arch/x86/virt/vmx/tdx/tdx.h
-index 8bd8928c1802..720e301f599e 100644
+index 720e301f599e..ccb899671f5a 100644
 --- a/arch/x86/virt/vmx/tdx/tdx.h
 +++ b/arch/x86/virt/vmx/tdx/tdx.h
-@@ -78,6 +78,9 @@
+@@ -78,6 +78,14 @@
  #define TDX_FIELD_TDCS_BASE_SIZE		0x9800000100000100ULL
  #define TDX_FIELD_TDVPS_BASE_SIZE		0x9800000100000200ULL
  
-+/* Class "TDX Module Handoff" */
-+#define TDX_FIELD_MODULE_HV			0x8900000100000000ULL
++/* Class "TD Configurability" */
++#define TDX_FIELD_ATTRIBUTES_FIXED0		0x1900000300000000ULL
++#define TDX_FIELD_ATTRIBUTES_FIXED1		0x1900000300000001ULL
++#define TDX_FIELD_XFAM_FIXED0			0x1900000300000002ULL
++#define TDX_FIELD_XFAM_FIXED1			0x1900000300000003ULL
++#define TDX_FIELD_NUM_CPUID_CONFIG		0x9900000100000004ULL
++#define TDX_FIELD_MAX_VCPUS_PER_TD		0x9900000100000008ULL
 +
- /* TDX page types */
- #define	PT_NDA		0x0
- #define	PT_RSVD		0x1
+ /* Class "TDX Module Handoff" */
+ #define TDX_FIELD_MODULE_HV			0x8900000100000000ULL
+ 
 diff --git a/arch/x86/virt/vmx/tdx/tdx_global_metadata.c b/arch/x86/virt/vmx/tdx/tdx_global_metadata.c
-index cdf0c648e5b6..87ecb2cc8741 100644
+index 87ecb2cc8741..824fe265c375 100644
 --- a/arch/x86/virt/vmx/tdx/tdx_global_metadata.c
 +++ b/arch/x86/virt/vmx/tdx/tdx_global_metadata.c
-@@ -40,19 +40,6 @@ static __init int get_tdx_sys_info_td_conf(struct tdx_sys_info_td_conf *sysinfo_
- 	return ret;
- }
+@@ -9,22 +9,14 @@
  
--static int get_tdx_sys_info_handoff(struct tdx_sys_info_handoff *sysinfo_handoff)
--{
--	int ret;
--	u64 val;
--
--	ret = read_sys_metadata_field(0x8900000100000000, &val);
--	if (ret)
--		return ret;
--
--	sysinfo_handoff->module_hv = val;
--	return 0;
--}
--
- static __init int get_tdx_sys_info(struct tdx_sys_info *sysinfo)
+ static __init int get_tdx_sys_info_td_conf(struct tdx_sys_info_td_conf *sysinfo_td_conf)
  {
- 	int ret = 0;
+-	int ret = 0;
++	int ret;
+ 	u64 val;
+ 	int i, j;
+ 
+-	if (!ret && !(ret = read_sys_metadata_field(0x1900000300000000, &val)))
+-		sysinfo_td_conf->attributes_fixed0 = val;
+-	if (!ret && !(ret = read_sys_metadata_field(0x1900000300000001, &val)))
+-		sysinfo_td_conf->attributes_fixed1 = val;
+-	if (!ret && !(ret = read_sys_metadata_field(0x1900000300000002, &val)))
+-		sysinfo_td_conf->xfam_fixed0 = val;
+-	if (!ret && !(ret = read_sys_metadata_field(0x1900000300000003, &val)))
+-		sysinfo_td_conf->xfam_fixed1 = val;
+-	if (!ret && !(ret = read_sys_metadata_field(0x9900000100000004, &val)))
+-		sysinfo_td_conf->num_cpuid_config = val;
+-	if (!ret && !(ret = read_sys_metadata_field(0x9900000100000008, &val)))
+-		sysinfo_td_conf->max_vcpus_per_td = val;
++	ret = read_sys_metadata_table(td_conf_mappings, sysinfo_td_conf);
++	if (ret)
++		return ret;
++
+ 	if (sysinfo_td_conf->num_cpuid_config > ARRAY_SIZE(sysinfo_td_conf->cpuid_config_leaves))
+ 		return -EINVAL;
+ 	for (i = 0; i < sysinfo_td_conf->num_cpuid_config; i++)
 -- 
 2.52.0
 
