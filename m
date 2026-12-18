@@ -1,68 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797603521;
-	b=nPgL5BbrjSQOk2fgcQASCeQyRp83peBXT4R7QtpMYmsPf4IkjXaq7iO/xtxirqViw9eI
-	 lzCMhqqPyCRXQ6zqKrdHXdSocEwgW0tgEL63aYJn4dmnvXOdt6ZtSHtvx/bgDTiEnzrOE
-	 ll9m65xMK06RbuzvJ2WSFo1HvqXQRQLIh0SXq9IE8qn0sFx/8PYQ1p92bAX8NACsVAsXV
-	 pVqEDoMjirZxvWdhuUx4cD/GSeTlXJ2m9i86YqfN9HQyDDm29+0wRz30p4X/Z+J5CRxDE
-	 47ExwrqO8pYaEjAIJh9ALPkNjGGhxGWalwQLnHwxIhLEVzxl4g2Pn33MqG8VcGUjjqQ==
+	t=1797612449;
+	b=rpb7N578Fy7/KippnzxCskmwl5e6QZim7Ba0lSMmCXuxSGiY3ehzBoxZV5IamTpIx7qb
+	 7f6ltLl3Ap2i6pJc1ih/2aIQemtnrWbPBwBt5PLQN7vyLTe+McdG5ZokUvk6FVSzkJQuh
+	 4dBhUi7asBdyOtXOg56qBxyXFC//xU0KChYOzqaQ+P/jXUQr7FNVhymZ3aDsQKS48PDhx
+	 v/fsqJl+leFCa8Z7e9fB0HjdkhXThl8wgbf4EFJAdshXGQJoZxc0ZGe1+QjRFR6YYvtOK
+	 xZpL4cRB9fLFgD8jMoKpetAuOjpzSXqXegR1t3iPS74bR2gwki4VYkqYug+EMnrZu5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797603521;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=s/vzgqOhREWYks5A1pX1RdccrgQpAJGV7/IdzctV6UQ=;
-	b=r23/YM2LmaQfIc+m1P1G4Q4ITiITAlYKgAav1VIWPJO/SQDfrYVmvqR1G5SWjpRYn+1N
-	 L9R0l4NrLLOE+Ged2h2J2rBvKV91kBEdcf/ES8DGlfjY+xiA2nsKB0gKVOLR73vUfNBbm
-	 SokXd3T08ck6hfhX465e147Ou4ohLDXr508Wklr4eBuHEOU6VW74hu71fwfOQggmnDF6U
-	 8MmXho9mlE7LEPqMIZmptPOzAM+WnZ8YsYLc4oZPCM4JiGISRGk1ebiHxDOpAQOAln6Ml
-	 r2DHgmeiJJynFeTSauGkBEt61fzefYARhHjSsxhz/T9VLP6s5jdih89gUHuTcYvUZ8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612449;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=8tc4+7SyEao1zpv4SeJhT2+qsndy5bf6BiOrk6hAfJA=;
+	b=EZGH41GAXKKLn+y3skwTYPEk5oMGuy173QRKiWRDPzPzCl6eOLsRma8iQ03V1vvY12Gn
+	 WLpV5d2OQAbsJTQSgCuIv8I7N/2TX8ndSsdAawldiT3yvI+5NAIA+RbNlXOYx+QXvtoma
+	 CwxXX45QxdgunQb90T9W/0QUrjP9cKzoI/Q3NP4f5YoZSNHouCsopXgfWXmVfpcrinPzH
+	 g7DpLpvohGVOFMxt/kJIFohbAm3euiJKGyN8wX6ucQES0/kERZtjnkxXHdey06a135sru
+	 Ah34GTyffi3YhupXzBDMoSNruCcnuUIewljkPP+tUwFb8vJfhgNZweYDNQ4RmsRQoUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YOqwaZ8T;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 172D7606A32D;
-	Fri, 18 Dec 2026 14:18:40 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rS5xUOqL;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32CD6606A69C;
+	Fri, 18 Dec 2026 16:47:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32CD6606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YOqwaZ8T
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id ED79B1F000DB;
-	Fri, 18 Dec 2026 14:18:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797603520;
-	bh=s/vzgqOhREWYks5A1pX1RdccrgQpAJGV7/IdzctV6UQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YOqwaZ8Tkj+ga1AspXASQDSDt5iWkT5ilq1B5CCP39kQJPPkv6Ejd/cHAj/LFDz+F
-	 ECIJzI5FTr/HIj2/9W8q2bvzR41rOxmJ8wdS4rY+MDXuianwpI9dijqCwGJZnYuC32
-	 AtQ0snaOFFtKxk8gJJ77E5kuvVHddXjBAhCE1XuDPu6uDYmHrUSy4mhfWK8fF/pZMl
-	 0R9TeXHEgIM+fSG8BproVSAZuJidTwxPMGZZHEwGhwP/bi9yVBpCii92Xc3A+dPi7p
-	 uH5B7wF55VUy4KxSfULffidpyX7HPWPrXZgkCmq8+FmbziKG2hd0qE3yTIcjj/aMzs
-	 U1RX8yWgvfgTQ==
-Date: Fri, 18 Dec 2026 16:18:36 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Roberto Sassu <roberto.sassu@huaweicloud.com>
-Cc: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
-	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
-	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de,
-	ksinyuk@kernel.org, rodrigo.vivi@intel.com, cedric.xing@intel.com,
-	sameo@meta.com, drdeeglaze@gmail.com,
-	James.Bottomley@hansenpartnership.com, aik@amd.com,
-	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
-	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
-	dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com, linux-integrity@vger.kernel.org,
-	GONG Ruiqi <gongruiqi1@huawei.com>
-Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
- support
-Message-ID: <ayVAvKzixIoeHG9s@kernel.org>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <4a90aeaab09ff623384a55d81d9f156d9f9b25e2.camel@huaweicloud.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rS5xUOqL
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A515D1476;
+	Fri, 18 Dec 2026 08:47:25 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 22DF33F86F;
+	Fri, 18 Dec 2026 08:47:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797612448; bh=F8LmJ2s4MMdO/GIvQYeo6uCAcpfu3y3ABTo4lg8vG1s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=rS5xUOqLb4JmlpzN1kA2pgkntt5dneGzFhDKE/plbr1OF+SQaRaenA8tWdXLJjdk3
+	 2BWl4ndcTm3DNLogrO8uFvVBgLhf8LD224Q7wSIS2+0bVaWdP8Q7/TLEz44fm6dncv
+	 q9IMuRyvvAaA7kq7NHiOCr+hXu5cdTsLYdCq2liw=
+Date: Fri, 18 Dec 2026 16:47:20 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Borislav Petkov <bp@alien8.de>, Jason Gunthorpe <jgg@nvidia.com>,
+	linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <ayVjmAWKF-Bcgvnz@arm.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+ <yq5a4iccjt8z.fsf@kernel.org>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -72,26 +96,66 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <4a90aeaab09ff623384a55d81d9f156d9f9b25e2.camel@huaweicloud.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <yq5a4iccjt8z.fsf@kernel.org>
 
-On Fri, Dec 18, 2026 at 03:05:09PM +0100, Roberto Sassu wrote:
-> Unmapped TPM algorithms (those without an enum hash_algo) must be
-> handled as well: currently, the core accepts only enum hash_algo
-> values, so such banks cannot be described.
+On Thu, Dec 17, 2026 at 12:20:20PM +0530, Aneesh Kumar K.V wrote:
+> Borislav Petkov <bp@alien8.de> writes:
+> > On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
+> >> I meant the CoCo firmware stack. As you can see from the existing x86
+> >> callers that need zeroed memory, they do memset() after a
+> >> private-to-shared conversion because the conversion can modify the
+> >> contents.
+> >
+> > What CoCo firmware stack and what does that have to do with zeroed memory?
+> 
+> By “CoCo firmware stack”, I meant the entity that assists with the
+> private-to-shared conversion. The connection to zeroing is that the
+> contents seen through the shared mapping need not match what the guest
+> wrote through the private mapping. I guess for both SEV-SNP and TDX, if
+> the allocator needs to return zero-filled memory, we need an explicit
+> memset() after conversion to shared, right? Clearing the private page
+> before conversion doesn't guarantee that the resulting shared mapping
+> contains zeros.
 
-Side-note about mapped algorithms.
+Correct, we can't guarantee it universally. The approach here was to
+ensure this happens in the arch backend but I agree with the others that
+it overcomplicates the series with a premature optimisation.
 
-I sliced a subsystem, see patches 17-19:
+> BTW, I am reworking the series to leave set_memory_decrypted() unchanged
+> and split the series into two parts:
+> 
+> 1. Add the shared-memory allocator and convert its direct users,
+>    including ITS and dma-buf. Zeroing follows __GFP_ZERO.
+> 
+> 2. Convert DMA and SWIOTLB allocations, including shared CMA handling,
+>    pool allocation sizes, and sharing-granule alignment.
+> 
+> Optimizing away multiple clears can be handled in a future series.
 
-	https://patchwork.kernel.org/project/keyrings/list/?series=1247312
+Indeed. I think the split goes in the right direction.
 
-For TCG registry, this is really just a sync up job, so:
+As you already mentioned, on pKVM and s390, sharing preserves the
+contents, so the memory must be cleared before the host can access it.
+These should, however, be fixed separately as per your patch 4 for s390
+and Fuad's pKVM (which needs cache maintenance as well):
 
-1. Subsystem makes sense so that everybody is aware when the updates
-   happen.
-2. It makes sense that I just pick them together with rest of the TPM
-   patches when everybody is happy.
+https://lore.kernel.org/r/20261116110549.1863653-1-fuad.tabba@linux.dev/
 
-Br, Jarkko
+Current callers can't rely on __GFP_ZERO for this anyway. DMA direct
+masks the flag before sharing, so we already expose stale data to the
+host on pKVM and s390.
+
+With those fixes in place, the allocator does not need to pass
+__GFP_ZERO to alloc_pages() when memory encryption is active. It can
+mask the flag and clear the shared mapping after the conversion as per
+Boris' email.
+
+If we want to optimise the double clearing later, a backend can tell the
+allocator whether sharing preserves the zeros. But that's for another
+series.
+
+-- 
+Catalin
