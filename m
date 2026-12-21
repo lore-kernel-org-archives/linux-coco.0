@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797822210;
-	b=V3YI115qhKL/28A6eGB6VjH7R4zuzKHljYxLz4kVBp0Q5LBtQxsTnQ3LfGKf/A5wqMdH
-	 RxJnvDhanWbx6kqHbKLMWf+1GOCy6WwzjywkGpic8ywNHWEbqFqEQNbPFL02nrm1A2eOt
-	 pgYUxtTUsiNu17VYQo+Fla7gz+nMGz1CQmL9liUTRIurcEgYrsf//wi8CPN+cZi4SmUn/
-	 iHWDqX1OpWCiilipziJluHsOp/phvVQMQweGBORw2TdrfJl9uSfGeQZsFYeR2Pu/p7XTl
-	 +6HdzCNeoL3ohtIfnIaH8k8pjf+kc/wY8Shgd/bPr/dMX91Vmu3SD+qIqAHNU5J9O4Q==
+	t=1797829492;
+	b=A9gJmdU32hQnSshDMnpUHdroqn4g1zjvrfGFdpXbo2EPMdx8v42u56uaxwQW96/ujMbM
+	 FIFSj5oY9k9TtgeRuzS7w7w1oYbNkeR/5S3Ghiyl8hrvFXyBTrW8QAlXgxr/BwSZ+3Vmu
+	 Y3JonRTTp74FncB37mJ8pv+1Wfa2gwsZnjnpBlme68puTpJvtkIYorAmrxpgfu7/JpZ2n
+	 AfS0+mg/Pz+zHWhqEa+RpF4lnuichBdC+UJQP0W0ngV5bW9F6WLMTtlxdJYRRSI0AbmFT
+	 c2g4mcHi65IePaLeMrPfS14d9gFO3F7/Kuz9TSd+F/rqcULZ8p5sxlxjMqJOnUzrGeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797822210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797829492;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=+CK1rET4QVMZob1e2bAXbwNg7BXZ8hCHsaw61mBC9d8=;
-	b=He9MTpiZ1l/4cpwAL44ZU06EWZL6Ku9oykFEbaKWiVK8Cn9ITKW3viQRTQRwWABJohUy
-	 z4gLfWyi0b73C3aXQgtHOv+Ix6WLDVV30dNd7IVQ/tOodDITtDcvE/SzVXaMKby2/TYBe
-	 fobYh+maQFXVVcstfSQZeJQCvSk5ZJ70xjphGMDsLEwoWoSghQoB9EebvlbJ7vEYk0tHp
-	 Vb0FSJ8vYPZI75F5hIgG9jtHcudKnassmYO48EOMZRLMP0R4JLGrITfVKhAc+WaFOOhY2
-	 pdxIXaE+teRlUhfp5uoGAXe8rqgjE4DLZBrfhNHS1bF137+HVZkrv/eXS6cTvJ10zTQ==
+	bh=HyBIJV9sMmD7GLAxBvIJpi12H2zoE4H97q/ukAguTlI=;
+	b=v/B2/RLrtwnJPEcMpoKCaSi2CId6RWVVmuIz+P0BN3NDNlsgmtOigxti0H/YvR00LyuQ
+	 2+ts1wHRtQOXXT05CmRwE0WrAHzIOJZggnJ3jsxf2lx/xhSpuNmfAC8mdrEh+0ilM76CP
+	 NxAMcGxzQCwL9CAbQM1Yp5Lb3ZQkOkVtK9W7xfkVs88FIJo1YB3A+i3dIBVLosW67N0ue
+	 rrdIexdLEgCqYBfMZKcUMcKGRyIAbeOsD6WXY6fjyGjbJJss1/+egnQPXMe/nr8NFnaN0
+	 0RA4rMSCcQte8pSZheEK0/wAjWiOdxCUu7QjX1/TefzozPutYia2fuCJietMj+UXEdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fjTgktTG;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=loIW0kQr;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB22606A332;
-	Mon, 21 Dec 2026 03:03:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AB22606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A26606A336;
+	Mon, 21 Dec 2026 05:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05A26606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fjTgktTG
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=loIW0kQr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797822210; x=1829358210;
+  t=1797829492; x=1829365492;
   h=message-id:date:mime-version:cc:subject:to:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=+CK1rET4QVMZob1e2bAXbwNg7BXZ8hCHsaw61mBC9d8=;
-  b=fjTgktTGLUW4INGDyGLqah55Ri7YyY7m4Z5TspUlNXxaVF+elHY1/Ki2
-   SJHsRj4TMJTVuzkZmNd8kIEoen2PBEhNTcBTKdCytIcNG6dgH32lPUBWX
-   M67fPwvSAuCdJzvTS/TKmdkEN/jzy5RoxISoW0Q3ktNP34TJJ42vYlTrK
-   Di6c8nsY8XsgaDkfOUULsDAWi/FvQoCZQPnSjlVIsaoi8lW91CaAiVbk8
-   GFQ/BfjfLfN6K4fmzSOrLiEv0Yn1WE0mXxcsHiCiBvBSRc0ZJgf1JGcJz
-   UZkMYThcGRaoe230pg0MKgde2JBWaYtlVi/oYn5BE5N2h6ZFEFka97krG
-   Q==;
-X-CSE-ConnectionGUID: CPPibe4sSJ6zNq69McBEqQ==
-X-CSE-MsgGUID: J2u077DoSNyHtWDSQtatVQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6836369"
+  bh=HyBIJV9sMmD7GLAxBvIJpi12H2zoE4H97q/ukAguTlI=;
+  b=loIW0kQrVeRRMlKe/GB/Ptn2WS5Ahd5LPp+LkVmuXDWucxriKtXJmsQX
+   E2k+AQoPtD2hlb0FqC3E9bZPzOTg0jC6hesGP7MZpxvxY3rViH8Tm0I7S
+   1GroZrbVd5BHetK0UecBOn5I71qSiT+Uei86fyxsImAeOWypjeGmSdMqq
+   CpqNqyUFBwCyONRqyOMJ/Z5Aukif15ncli+ZsXp0BbrWpmHZLockfHPQ3
+   CNiWDxreHeaGE2EXF4W9kce3+OS6V9FTjPGVioJAZXBhFGHiE37M+2WW9
+   Isywe9V+reeTQkqWpkowQMvM+XHwosn+vyYT/MSiljgy9MYxplopUiyif
+   g==;
+X-CSE-ConnectionGUID: v5FWR3RFSf+AtDRexODpWw==
+X-CSE-MsgGUID: 3cDtliduSdO5Oy8uD/EpgQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6767309"
 X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="6836369"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 19:03:29 -0800
-X-CSE-ConnectionGUID: PrKMjrf9SRmqs/tx39BpMw==
-X-CSE-MsgGUID: LqOGKo8SQ9KAVHKEHao3nA==
+   d="scan'208";a="6767309"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 21:04:51 -0800
+X-CSE-ConnectionGUID: w0+xvB8VTgq8YbNJ4qxkOw==
+X-CSE-MsgGUID: t1K/yuvRQ7evtsQ8ffjamw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="18856375"
+   d="scan'208";a="20276917"
 Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 19:03:25 -0800
-Message-ID: <16f7ed4f-5ebe-451b-8eff-b78cc8a53377@linux.intel.com>
-Date: Mon, 21 Dec 2026 11:03:22 +0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 21:04:46 -0800
+Message-ID: <c4f98710-c9be-4837-b187-80ceccb69688@linux.intel.com>
+Date: Mon, 21 Dec 2026 13:04:44 +0800
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -84,171 +84,112 @@ Cc: baolu.lu@linux.intel.com, Jason Gunthorpe <jgg@ziepe.ca>,
  Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
  Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
  Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
-Subject: Re: [PATCH v4 1/6] iommu/vt-d: Add interface for tdx-host trusted DMA
+Subject: Re: [PATCH v4 2/6] iommu/vt-d: Block GCMD and ECMD writes while
+ acquired for TDX mode
 To: "Tian, Kevin" <kevin.tian@intel.com>,
  "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
  "x86@kernel.org" <x86@kernel.org>,
  "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
  "kvm@vger.kernel.org" <kvm@vger.kernel.org>
 References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-2-baolu.lu@linux.intel.com>
- <SA2PR11MB484404DC69229FE5FAD7A13E8C5C2@SA2PR11MB4844.namprd11.prod.outlook.com>
+ <20261212035940.504658-3-baolu.lu@linux.intel.com>
+ <SA2PR11MB48440989E5BC99CC756177D08C5C2@SA2PR11MB4844.namprd11.prod.outlook.com>
 Content-Language: en-US
 From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <SA2PR11MB484404DC69229FE5FAD7A13E8C5C2@SA2PR11MB4844.namprd11.prod.outlook.com>
+In-Reply-To: <SA2PR11MB48440989E5BC99CC756177D08C5C2@SA2PR11MB4844.namprd11.prod.outlook.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/18/2026 3:36 PM, Tian, Kevin wrote:
+On 12/18/2026 3:42 PM, Tian, Kevin wrote:
 >> From: Lu Baolu <baolu.lu@linux.intel.com>
 >> Sent: Saturday, December 12, 2026 12:00 PM
->> Subject: [PATCH v4 1/6] iommu/vt-d: Add interface for tdx-host trusted DMA
+>> Subject: [PATCH v4 2/6] iommu/vt-d: Block GCMD and ECMD writes while
+>> acquired for TDX mode
 > 
-> remove 'tdx-host'
-
-Done.
-
-> 
->>
->> An Intel IOMMU supporting trusted DMA (ECAP.TDXCS) provides a second
->> set
->> of DMA translation resources managed by the TDX module for devices
->> assigned to TDs. The tdx-host driver puts the IOMMU into TDX mode via
->> TDH.IOMMU.SETUP and exits it via TDH.IOMMU.CLEAR.
-> 
-> "An Intel IOMMU reporting the trusted DMA capability introduces a TDX
-> mode in which a new set of DMA translation resources, managed only by
-> the TDX module, control how a device accesses TD private memory securely."
-> 
+> "Block certain host-side operations in TDX mode"
 
 Taken as is.
 
->>
->> Because the VT-d driver holds the IOMMU hardware information and owns
->> the
-> 
-> s/VT-d driver/intel-iommu driver/
-> 
-> as commented before, let's try to minimize terminologies. This series goes
-> beyond the IOMMU sub-system so we really want to be precise with descriptive
-> words for others lacking IOMMU background to understand.
-
-Agreed. I replaced "VT-d driver" with "intel-iommu driver" and dropped
-terms like "DMAR unit" and "ECAP.TDXCS" from the commit message.
-
-> 
->> host hardware state that the second set of DMA translation resources
->> depends on, add an interface for tdx-host to query these parameters,
->> acquire that state before TDH.IOMMU.SETUP, and release it after
->> TDH.IOMMU.CLEAR succeeds:
-> 
-> here we want to say that the tdx mode entry/exit is managed by the
-> tsm driver which needs an interface to connect with the IOMMU instances
-> enumerated by intel-iommu driver. The architecture also imposes certain
-> restrictions on the host-side operations.
-> 
-
-Yes. I rephrased it like this:
-
-Entering and leaving TDX mode is managed by the TSM driver (tdx-host)
-through the TDH.IOMMU.SETUP and TDH.IOMMU.CLEAR calls to the TDX
-module. The TSM driver needs an interface to connect with the IOMMU
-instances enumerated by the intel-iommu driver. The architecture also
-imposes certain restrictions on the host-side operations while an
-IOMMU is in TDX mode. For example, the TDX module owns half of the
-domain ID space, and the hardware ignores some host register writes.
-
 > 
 >>
->> - dmar_tdx_get_params() resolves the DMAR unit for a PCI device and
->>    returns its register base address (used by the TDX module to identify
->>    the IOMMU) and NUMA node (for TDX metadata allocation).
->>
->> - dmar_tdx_acquire() runs before TDH.IOMMU.SETUP. It checks required
->>    preconditions, reserves the upper half of the domain ID space for
->>    the TDX module, and marks the IOMMU acquired.
+>> Once an IOMMU is in TDX mode, hardware ignores host writes to GCMD and
+>> ECMD, so waiting for command completion would hang. Block GCMD and
+>> ECMD
+>> writes while an IOMMU is acquired for TDX mode.
 > 
-> I'd move DID reservation into a new patch.
+> let's list all locked registers then explain why some need special treatment
+> while others don't.
 
-Done. It's now a separate patch.
+Sure. I will explain it in this way:
+
+TDH.IOMMU.SETUP requires the following IOMMU register configuration and
+locks it while the IOMMU is in TDX mode:
+
+- GCMD: Translation and queued invalidation must be enabled, and can't
+   be disabled.
+- RTADDR: The root table must be in scalable mode with no TDX KeyID in
+   its address, and can't be changed.
+- PMEN, PLMBASE/PLMLIMIT, PHMBASE/PHMLIMIT: Protected memory regions
+   must be disabled, and can't be enabled.
+- ECMD: No command may be in progress. All ECMD writes, including
+   performance monitoring commands, are ignored afterwards.
+
+intel_iommu_tdx_acquire() already checks that translation, queued
+invalidation and scalable mode are enabled. The root table is only set
+up during boot and never changes afterwards. Protected memory regions
+are disabled when the intel-iommu driver takes over the IOMMU and are
+never used afterwards, so they always stay disabled in TDX mode. So
+RTADDR, PMEN and the PMR base/limit registers need no handling.
+
+GCMD and ECMD need special handling. The driver waits for hardware to
+complete each GCMD and ECMD write, which never happens when the write is
+ignored.
+
+...
 
 > 
 >>
->> - dmar_tdx_release() undoes dmar_tdx_acquire() if TDH.IOMMU.SETUP fails
->>    or after TDH.IOMMU.CLEAR succeeds.
-> 
-> I still dislike leaking dmar into interfaces consumed by drivers outside of
-> iommu. 'intel_iommu_tdx_" prefix looks a lot cleaner IMHO.
-> 
-> and let's move them into iommu.c.
-> 
-> dmar.c should be really about init/enumeration/hotplug/etc. iommu.c then
-> includes everything about run-time resource/operations around an iommu.
-> 
-> previously we didn't pay much attention on it. but gradually we should make
-> it split more cleanly.
-
-Agreed. The interface is renamed to intel_iommu_tdx_{get_params,acquire,
-release}() and struct intel_iommu_tdx_params, and all of it is moved
-into iommu.c.
-
-> 
+>> Use register_lock to serialize GCMD/ECMD writes with tdx_acquired state
+>> changes, blocking GCMD writes whenever tdx_acquired is set:
 >>
->> Reject DMAR hotplug on units advertising ECAP.TDXCS, as no platform
->> supports both features and this keeps cached DMAR pointers valid for
->> the system lifetime. Export the new symbols only to the tdx-host module.
-> 
-> " Reject DMAR hotplug on units advertising ECAP.TDXCS " should be in a
-> separate patch. It needs nothing new interfaces.
-
-Done. It's now a separate patch.
-
-> 
+>> - Write-buffer flushing is the only GCMD write on the runtime DMA map
+>>    path, and only old hardware needs it. Reject acquisition in
+>>    dmar_tdx_acquire() when write-buffer flushing is needed instead of
+>>    checking on the runtime map path.
 >>
->> Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
->> ---
->>   drivers/iommu/intel/iommu.h |   3 +
->>   include/linux/dmar.h        |  19 +++++
->>   drivers/iommu/intel/dmar.c  | 139
->> ++++++++++++++++++++++++++++++++++++
->>   drivers/iommu/intel/iommu.c |   7 +-
->>   4 files changed, 165 insertions(+), 3 deletions(-)
+>> - intel_iommu_shutdown() is an exception: normal shutdown and kexec exit
+>>    TDX mode earlier via syscore_shutdown() and TDX shutdown, so clear
+>>    tdx_acquired there to let translation shut down.
 >>
-> [...]
->   > @@ -47,9 +47,28 @@ struct dmar_drhd_unit {
->>   	u8	ignored:1; 		/* ignore drhd		*/
->>   	u8	include_all:1;
->>   	u8	gfx_dedicated:1;	/* graphic dedicated	*/
->> +	struct mutex tdx_lock;		/* serializes acquire/release */
+>> - TDX disables S3 after syscore suspend runs, so iommu_suspend() can
+>>    still be reached; return -EBUSY early if any IOMMU is acquired so
+>>    syscore_suspend() aborts before touching hardware.
+>>
+>> - Other GCMD writes only occur during init or hotplug, neither of which
+>>    can run while an IOMMU is acquired. Guard those paths with
+>>    WARN_ON_ONCE().
+>>
+>> The IOMMU PMU is the only ECMD user and issues enhanced commands
+>> from
+>> perf callbacks that cannot fail. Simply rejecting ECMD calls once TDX
+>> mode is active could leave active events stuck or unstoppable. Instead,
+>> dmar_tdx_acquire() unregisters and frees the PMU before
+>> TDH.IOMMU.SETUP (detaching any live events), and ecmd_submit_sync()
+>> guards against unexpected calls with WARN_ON_ONCE() and -EBUSY.
 > 
-> this can be moved to struct intel_iommu once the majority logic is moved there.
-
-Done.
-
-> [...]
+> this should really be split into multiple patches with each fixing a
+> single path, with a clear explanation for each.
 > 
->> +
->> +static struct dmar_drhd_unit *dmar_tdx_find_drhd(struct pci_dev *pdev)
->> +{
->> +	struct dmar_drhd_unit *drhd;
->> +
->> +	if (!intel_iommu_enabled)
->> +		return ERR_PTR(-EOPNOTSUPP);
->> +
->> +	guard(rwsem_read)(&dmar_global_lock);
->> +
->> +	drhd = dmar_find_matched_drhd_unit(pdev);
->> +	if (!drhd || drhd->ignored || !drhd->iommu)
->> +		return ERR_PTR(-ENODEV);
->> +
->> +	if (!ecap_tdxcs(drhd->iommu->ecap))
->> +		return ERR_PTR(-EOPNOTSUPP);
->> +
->> +	return drhd;
-> 
-> can we use device_lookup_iommu() plus a check on ecap_tdxcs()?
+> after all violating paths are fixed then come with the rest of this patch
+> to warn on undesired operations.
 
-Yes. Done.
+Sure. I will split it into the following patches:
+
+- Reject TDX mode if write-buffer flushing is required
+- Remove the IOMMU PMU while in TDX mode
+- Fail suspend while an IOMMU is in TDX mode
+- Clear TDX acquired state on shutdown
+- Block certain register writes in TDX mode
 
 Thanks,
 baolu
