@@ -1,82 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797837512;
-	b=vUBxEANiL1ZWYfF+Z2P+4rnhEvDgtHagZN166f8ITCaadx3U40/BPkFp2G6qjYEt4Ap7
-	 6QWWU+6wOuwHS7FhlMiOmfStzBUhhuEy1FjAcBWpdJ9j7Vpe1spAnQkCdbny/D4Nu7ZIk
-	 dE169rwoefnxjGWRowciTWsAcR+2ikbMZLf96TAtY79l7A62sNLKItKjdb9l6MRtBDvPG
-	 696w5amwQjVBasO0qe4jlMAJ2ronGvW7Is8ALIN0BgwUBftx7d3zs0Hdzc71SOToPaJuo
-	 fO0MF3iM5pu2koIti8s00UroPraHYkKoi1cOH8BJCAp7C1tJGGOM2Zr28QukehNcFQQ==
+	t=1797841657;
+	b=2wNtxcr2iHSwrWbP76RvyntEAtPyT+VBpypz7V5swD71KliGMrmPmILHZAM7TvX1KMD4
+	 m/ks4bNcFeXDsm6R0cjwYaxYOq80Q69c/k8Vc6F9W0ymvBcvaZEmE5HXyE1yzbRMmoi3i
+	 Bs5+n8btYKeX6tApVdaoYqpAA9rBeVt/zuroFIZHnfyW5dJ0lesrCZYIiHgQo8S/9J0dp
+	 8FGzdZTaYl+S5Ufgk+v2CcxdTJVgFWAnLbZwlJWZ0gmsSMymjstfEKJVXEl3jKyDChPAe
+	 zEJ8wJEpuYl3bDcQ69sxk2TFS6rtx4yEtaFbj7lXAPziravp6bBynyfVCKoScrq1zGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797837512;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=AsHfB8/Nz4qu5CGUC+SWSGQbJpfnEV0ljzCYNmER9sc=;
-	b=2UaIreMkeTRoQXeLzqPHGGsBznDhvVZtlvdgbNCZwTSUq12QH9+nU8GC1mIuryMmRC5g
-	 yi1F96gnpz1+RB9IkEmznsO0IxF5d9XsREPHD0N08NTQsZzEapCBN5mGTqnmRl2Q1pHag
-	 4fdEak7mUamOXq9xnNktQTyq/dcljxaE4tpAS7AIj6BnYqLIuozp4l1YrMPIeBhjRt/Rf
-	 SRrQmjrpGbtR4TpWQTekm/HNlAKowPle4rzDTmU/hjtVLIcN80jX+CBv5oBC83jSjVT0x
-	 9RJf0AdFxyCkqqMtw2yBammRxBg39UwvUUdBHKFofwvQVe7RH2am0KclS7I+ir30YeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841657;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=wc5xPg/bMuah15NLU2wAOZDNFI0sv/Xm9826R4i9qrk=;
+	b=cf0OIr+DZbHcpcyMzXbk2lE7U2A8iBzYGEvfTF2bBLScqrmGmrmqk9VDWYn61ZdTdjGC
+	 GrWV98H9FvwERFfhY1MDOIJJThP4iz/AaYeFgzrIDWMVvmiY4I11pSmcnSe52eaMFBOBn
+	 7498wiGZO3yXSfotr6grq5fHXHSP0YvTi7OExO5UDe/Z42IPXquzObVV+6y9cU5SsO4ol
+	 GvJrw2gI/vi+ryuICsN23oPLMH1KDNXntE2NgRWbWECunHOZqpR6BoP1TeGNboLmtjWSn
+	 dg2DQWNMSuEoHd8AwiQZCjH7fvJOxjnsi6IxnctfwpTNro8MqR+gLYNssBWfiDPMJGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=bCAxIYRC;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ToKWlSP5;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 873D3606A31A;
-	Mon, 21 Dec 2026 07:18:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 873D3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 395CA606A31A;
+	Mon, 21 Dec 2026 08:27:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 395CA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=bCAxIYRC
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL50DxC508928;
-	Mon, 21 Dec 2026 07:17:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=AsHfB8
-	/Nz4qu5CGUC+SWSGQbJpfnEV0ljzCYNmER9sc=; b=bCAxIYRC3hDk+Wex2+dv2U
-	p0hybo4rQrlnBYMjut7ZHGhsDLbFemaOt/uHpFs15CVWMxnj9cMVfomoraihc1xZ
-	A2VuIFRrcU2aMwYx+FldKgOHm7STAwOsx6exvzuWwYasWQcZJntXK8bJR6FQDiwB
-	GU7IEa5YR+CLBUCEPMvs/5q3Q5PCInfOv8tSPyP13Hmb13iH1zjnKPaBXbVFFYGL
-	QUxvBVpJzKl+mgP6qr/seQ8sSV6C9SX7rDLXe9wqplc5NrcaPfKx3f3yBFoe6Qfo
-	EtWlqEQuU4N0eTgLtXU+P2xhk2ZDMnQiZBfz++2Sb8P8evIgyS8a9G0+dtlbI/4g
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkusqg1n-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 07:17:54 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4aUBm1774443;
-	Mon, 21 Dec 2026 07:17:53 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6ffun5e-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 07:17:53 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL7Hq3I21365466
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 07:17:52 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 44CF958054;
-	Mon, 21 Dec 2026 07:17:52 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id CCD495805C;
-	Mon, 21 Dec 2026 07:17:41 +0000 (GMT)
-Received: from [9.111.40.169] (unknown [9.111.40.169])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 07:17:41 +0000 (GMT)
-Message-ID: <786914c9-1d5c-499a-91c5-7f77aa97f958@linux.ibm.com>
-Date: Mon, 21 Dec 2026 08:17:40 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ToKWlSP5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797841656; x=1829377656;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=wc5xPg/bMuah15NLU2wAOZDNFI0sv/Xm9826R4i9qrk=;
+  b=ToKWlSP5uR/Q6HzQwunTqU7XWVvJhT7jPeLHTronxTyzaYsUbI3SAL00
+   0AtClwq2jM8LehybHkaRtBjviBeZM0i/0YEQYT3bJBGIBkwgqgwDdCmLz
+   EBNxve13Unhr1zZ72ctLHvPmzyAzP4sCp/82Z88LKw68SJ2WSuV/2p/CA
+   uJshuqn7zQ1e3Eew6Bb4roy6Od2EyB3sTodrMj01afnNSAGZ/P0HsPlcx
+   pIa7qLOXoA8T2rStcO5ZKjHa5OPR6qPAkueIL8SWa4+XO//ohz3odU6F/
+   4L14plWpljVj1R+RnnESpBXM/3Ryp5Y0zf7iHZL07hsW+YbbJMkEphuka
+   g==;
+X-CSE-ConnectionGUID: sYknCU7qQWmHu2G1VwTCsw==
+X-CSE-MsgGUID: Avmx7aF0QiyWiRHrGLBbHg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6922589"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6922589"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 00:27:09 -0800
+X-CSE-ConnectionGUID: Bi51Ib7nRIesppeVVaEl+w==
+X-CSE-MsgGUID: jlZs4ozKQqm2CLXo60EWFw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18383058"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 00:27:05 -0800
+Message-ID: <e9a7f359-5a15-4eca-80cb-d6ec28f02496@linux.intel.com>
+Date: Mon, 21 Dec 2026 16:27:02 +0800
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -87,122 +73,181 @@ List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 04/37] s390/mm: Clear memory before making it shared
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
-        linux-coco@lists.linux.dev, Alexander Gordeev <agordeev@linux.ibm.com>,
-        Vasily Gorbik <gor@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
-        Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
-        Marc Zyngier <maz@kernel.org>,
-        Marek Szyprowski <m.szyprowski@samsung.com>,
-        Robin Murphy <robin.murphy@arm.com>,
-        Steven Price <steven.price@arm.com>,
-        Sumit Semwal <sumit.semwal@linaro.org>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Will Deacon <will@kernel.org>, "T.J. Mercier" <tjmercier@google.com>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Dave Hansen <dave.hansen@linux.intel.com>,
-        Kiryl Shutsemau <kas@kernel.org>,
-        Rick Edgecombe <rick.p.edgecombe@intel.com>,
-        Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
-        Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
-        Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
-        Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
-        Peter Zijlstra <peterz@infradead.org>,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>, x86@kernel.org,
-        dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-        linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
-        linux-media@vger.kernel.org, linux-mm@kvack.org,
-        kvmarm@lists.linux.dev, patches@lists.linux.dev
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-5-aneesh.kumar@kernel.org>
+Cc: baolu.lu@linux.intel.com, Jason Gunthorpe <jgg@ziepe.ca>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
+ "yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>,
+ "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao" <chao.gao@intel.com>,
+ Binbin Wu <binbin.wu@linux.intel.com>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
+Subject: Re: [PATCH v4 6/6] coco/tdx-host: Enable trusted DMA on IOMMUs on TSM
+ connect
+To: "Tian, Kevin" <kevin.tian@intel.com>,
+ "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+ "x86@kernel.org" <x86@kernel.org>,
+ "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+ "kvm@vger.kernel.org" <kvm@vger.kernel.org>
+References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+ <20261212035940.504658-7-baolu.lu@linux.intel.com>
+ <CO1PR11MB48350F2AD935055667E5BB3C8C5C2@CO1PR11MB4835.namprd11.prod.outlook.com>
 Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <20261216053807.127524-5-aneesh.kumar@kernel.org>
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <CO1PR11MB48350F2AD935055667E5BB3C8C5C2@CO1PR11MB4835.namprd11.prod.outlook.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfX3rDygdsBX8Lf
- h3uSWhVeJ50EVpCXYsOq7boA5KtMIVFg7o/4Cf41pzBVZFuHVrHGAAn8QbXVA2UQDCjykz1X2/L
- NELTivOZrWugKH5y+RXzXr8STnTeshyK5cFIjJXFPBF+4FMWkjiNlWOnXxG/Exrdzt7rL7nF3xX
- uJgPN25+SsbE5iAloDaaKDuvIPZmrBfdMaWsOClUF4wlbpDGKgSYcwlAaibix6TXQdEpKuG3TkU
- HbxoVWihLp9tLLSJvIz9szcFYN5JSvxiZaAPY5/7lfjOvRh2oXoe+DWKbqNT5SBq2oVcF2cnFLS
- FTb2JDn/JLUbwvzk/Sz0+Qzo2aOfj424f1/+tBZZPMMhajU1SGueH+O+GCuaIQ2K02KLAyto1x1
- Yyd7mTXewKsoIEbLqze2E4pl607W2Nn0yJRo1rOEbhfqzXhgQxfIPeWMaWrxYDB96ye3kqCeckw
- 4cLIhdDmvDPCvxnwkpA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfXx5RQP9jKd1ti
- EkhHcLhTljlsYUqCzetAr8/C+YbdGAUH1EWOeE8QZl5YORjeIGy/YIZLB1eMGICWjLNMOdkEiVr
- hdVgYngmcFeHLIh7c5EQyz3li210GeE=
-X-Authority-Analysis: v=2.4 cv=U6oHnuru c=1 sm=1 tr=0 ts=6b28d2a3 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=-MS5rGDHTTvJO9OTOZQA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: iQdwN68UTl-dMj8fWcxLdw1BTyg5ifmd
-X-Proofpoint-GUID: U3BXwdVUyLQSgca6TqiKEzVTyqYK1MYN
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 clxscore=1015 phishscore=0 adultscore=0
- malwarescore=0 spamscore=0 suspectscore=0 impostorscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210019
 
-Alexander, Heiko, Vasily,
-
-can you take this via the s390 tree standalone?
-Catalin is right that we should memset before sharing.
-Can you add
-
-Fixes: 64e1f0c531d1 ("s390/mm: force swiotlb for protected virtualization")
-Cc: stable@vger.kernel.org
-
-Am 16.12.26 um 06:37 schrieb Aneesh Kumar K.V (Arm):
-> The comment in share() warns that sharing operates on whole pages and
-> can expose unintended data to the hypervisor. Memory whose previous
-> contents must remain private therefore needs to be cleared before
-> uv_set_shared() makes it accessible to the host.
+On 12/18/2026 4:19 PM, Tian, Kevin wrote:
+>> From: Lu Baolu <baolu.lu@linux.intel.com>
+>> Sent: Saturday, December 12, 2026 12:00 PM
+>>
+>> Assigning a device to a TD for private memory access requires DMA from
+>> that device to be translated by structures controlled by the TDX module.
+>> An Intel IOMMU with trusted DMA support provides a parallel set of
+>> translation and invalidation resources for this purpose, initialized
+>> when TDH.IOMMU.SETUP puts the IOMMU into TDX mode while the host
+>> keeps
+>> the regular translation path.
+>>
+>> Issue TDH.IOMMU.SETUP on demand when the first device behind an
+>> IOMMU
+>> connects through the TSM, rather than for every capable IOMMU at probe
+>> time, to avoid paying the resource cost (TDX metadata pages and half
+>> of the domain ID space) for unused IOMMUs. A mutex serializes setup so
+>> concurrent connects behind the same IOMMU set it up only once.
+>>
+>> Keep an IOMMU in TDX mode until tdx-host unregisters the TSM, then run
+>> TDH.IOMMU.CLEAR for each configured IOMMU. Exiting TDX mode on the
+>> last device disconnect could let the host allocate from the upper domain
+>> ID range before a reconnect (such as after a link error), causing a
+>> subsequent TDH.IOMMU.SETUP to fail.
+>>
+>> The IOMMU_MT parameter page lists two contiguous buffers for the
+>> trusted invalidation queue, followed by the metadata pages. The TDX
+>> module reports how many metadata pages it needs in its global metadata.
+>> All of them are allocated as one physically contiguous block to keep
+>> the bookkeeping simple. The parameter page itself is only read by
+>> TDH.IOMMU.SETUP, so it is freed right after the SEAMCALL.
+>>
+>> If TDH.IOMMU.CLEAR fails, leave the IOMMU_MT pages allocated and keep
+>> the IOMMU acquired in the VT-d driver since the TDX module may still
+>> reference them; later setup attempts (including after module reload)
+>> will fail with -EBUSY.
 > 
-> The common CoCo allocator masks __GFP_ZERO because a private-to-shared
-> transition may modify memory contents, and currently clears the
-> allocation after sharing. On s390, that ordering could expose previous
-> contents before the clear.
+> Patch3 describes the two commands related to I/O stack setup, but the
+> entire description here is only about IOMMU.
 > 
-> Clear the range in set_memory_decrypted() before calling
-> uv_set_shared(). This also establishes the zeroing guarantee that
-> subsequent patches will use to remove redundant caller-side clears.
-> 
-> Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-> Cc: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-> Cc: Heiko Carstens <hca@linux.ibm.com>
-> Cc: Vasily Gorbik <gor@linux.ibm.com>
-> Acked-by: Christian Borntraeger <borntraeger@linux.ibm.com>
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> ---
->   arch/s390/mm/init.c | 7 +++++++
->   1 file changed, 7 insertions(+)
-> 
-> diff --git a/arch/s390/mm/init.c b/arch/s390/mm/init.c
-> index be7e009e7b59..fdacd9380286 100644
-> --- a/arch/s390/mm/init.c
-> +++ b/arch/s390/mm/init.c
-> @@ -129,6 +129,13 @@ int set_memory_encrypted(unsigned long vaddr, int numpages)
->   int set_memory_decrypted(unsigned long vaddr, int numpages)
->   {
->   	int i;
-> +
-> +	/*
-> +	 * uv_set_shared() exposes existing contents to the host; see the data
-> +	 * leakage warning in share() in asm/uv.h. Clear private data first.
-> +	 */
-> +	memset((void *)vaddr, 0, (size_t)numpages << PAGE_SHIFT);
-> +
->   	/* make specified pages shared (swiotlb, dma_alloca) */
->   	for (i = 0; i < numpages; ++i) {
->   		uv_set_shared(virt_to_phys((void *)vaddr));
+> btw the subject line "Enable trusted DMA" is incorrect. trusted DMA is
+> only enabled after a complex sequence. Here is only about initialization
+> or preparation of the I/O stack.
 
+Agreed on both. The subject is now "coco/tdx-host: Initialize the TDX
+I/O stack on first TSM connect", and the description is reworked to be
+consistent with patch 3.
+
+> 
+>>
+>> Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
+>> ---
+>>   drivers/virt/coco/tdx-host/Kconfig    |   1 +
+>>   drivers/virt/coco/tdx-host/tdx-host.c | 209 ++++++++++++++++++++++++++
+>>   2 files changed, 210 insertions(+)
+>>
+>> diff --git a/drivers/virt/coco/tdx-host/Kconfig b/drivers/virt/coco/tdx-
+>> host/Kconfig
+>> index f8c8cc29d46c..285c36e0c68e 100644
+>> --- a/drivers/virt/coco/tdx-host/Kconfig
+>> +++ b/drivers/virt/coco/tdx-host/Kconfig
+>> @@ -2,6 +2,7 @@ config TDX_HOST_SERVICES
+>>   	tristate
+>>   	depends on INTEL_TDX_HOST
+>>   	depends on PCI
+>> +	depends on INTEL_IOMMU
+> 
+> this means firmware update is disabled once CONFIG_INTEL_IOMMU=n.
+> 
+> consider splitting new changes to a new file and conditionally compiled
+> against CONFIG_INTEL_IOMMU?
+
+I will drop the dependency. The intel-iommu tdx interface now has stubs
+for !CONFIG_INTEL_IOMMU, and tdx-host simply doesn't register the link
+tsm in that case, so firmware update keeps working.
+
+> 
+>> +struct tdx_iommu {
+>> +	struct list_head node;
+>> +	struct dmar_tdx_params params;
+>> +	u64 tdx_iommu_id;
+> 
+> s/tdx_iommu_id/id/
+> 
+>> +
+>> +/* Serializes setup so concurrent connects can't set up an IOMMU twice. */
+>> +static DEFINE_MUTEX(tdx_iommu_lock);
+> 
+> the tsm core already serializes concurrent connects via pci_tsm_rwsem
+
+I intend to keep this local lock for tdx_iommu_list. It's tdx-host's own
+internal state, and tdx_iommu_disable_all() walks this list outside of
+any tsm callback.
+
+pci_tsm_rwsem is private to the pci tsm core, and tdx-host can't assert
+that it's held. Therefore, there is no guarantee that upcoming
+operations like bind and unbind will hold pci_tsm_rwsem for writing, and
+they'll probably also need to look up the per-iommu state.
+
+I'll update the comment to clearly explain what this local lock
+protects.
+
+> 
+>> +/* Allocate the IOMMU_MT pages and issue TDH.IOMMU.SETUP. */
+>> +static int tdx_iommu_setup(struct tdx_iommu *tiommu)
+>> +{
+>> +	const struct tdx_sys_info *sysinfo = tdx_get_sysinfo();
+>> +	struct dmar_tdx_params *params = &tiommu->params;
+>> +	struct tdx_iommu_mt_param *mt_param;
+>> +	unsigned int nr_mt_pages;
+>> +	unsigned int mt_order;
+>> +	struct page *page;
+>> +	void *mt_pages;
+>> +	int ret;
+>> +	u64 r;
+>> +
+>> +	if (!sysinfo)
+>> +		return -ENXIO;
+>> +
+>> +	nr_mt_pages = sysinfo->tdx_connect.iommu_mt_page_count;
+>> +	if (!nr_mt_pages || nr_mt_pages > TDX_IOMMU_MT_MAX_PAGES)
+>> +		return -EINVAL;
+>> +
+>> +	/* Only read by TDH.IOMMU.SETUP; the TDX module doesn't keep it.
+>> */
+> 
+> what does it try to convey?
+
+The parameter page is only an input to TDH.IOMMU.SETUP and can be freed
+right after it.
+
+I reworded the comment to say that.
+
+> 
+>> +	mt_param = kzalloc_obj(*mt_param);
+>> +	if (!mt_param)
+>> +		return -ENOMEM;
+>> +
+>> +	/* IOMMU_MT is only a few pages, so a single block is enough. */
+>> +	mt_order = get_order(TDX_IOMMU_MT_IQ_NR * IQ_BUFFER_SIZE +
+>> +			     nr_mt_pages * SZ_4K);
+>> +	page = alloc_pages_node(params->node, GFP_KERNEL | __GFP_ZERO,
+>> mt_order);
+> 
+> probably give an example on the number of pages in the typical case
+
+Done. On the tested platform it's 4 IQ pages + 4 metadata pages, i.e. an
+order-3 allocation.
+
+Thanks,
+baolu
