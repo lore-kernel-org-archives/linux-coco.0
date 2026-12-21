@@ -1,82 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.90.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797814995;
-	b=3hhWOw0Dy/PQuwe1tw4ovW32rj2/bTuIccgKiiKyezVzGFPibG54sEZhYGWaeXMZhz39
-	 5lOr6EhRc6zt8lXlPvtWoFjagCK05M81sYRFXLBp/l3iXwVJ9IUyutXHClyWIAWpPBzyl
-	 TI7NGA3xlERurxMcFfjuvOO6++n1Xz6Zhjpc/u/LNbHu1I3lKnqimDTejYMem3xpjR4sX
-	 YqIYwmXEblK05TOYb4b1eZx8y6WG/Wan+V37KXhksZ1k8oVvLMrrjcemp8UF9BvHdUwTh
-	 ZIYjWXLPgd19G95YfR7FBYbdehM5bz5uf7naDfOd0D70f9YRMTw98Je1t3STWAYLeHQ==
+	t=1797822210;
+	b=V3YI115qhKL/28A6eGB6VjH7R4zuzKHljYxLz4kVBp0Q5LBtQxsTnQ3LfGKf/A5wqMdH
+	 RxJnvDhanWbx6kqHbKLMWf+1GOCy6WwzjywkGpic8ywNHWEbqFqEQNbPFL02nrm1A2eOt
+	 pgYUxtTUsiNu17VYQo+Fla7gz+nMGz1CQmL9liUTRIurcEgYrsf//wi8CPN+cZi4SmUn/
+	 iHWDqX1OpWCiilipziJluHsOp/phvVQMQweGBORw2TdrfJl9uSfGeQZsFYeR2Pu/p7XTl
+	 +6HdzCNeoL3ohtIfnIaH8k8pjf+kc/wY8Shgd/bPr/dMX91Vmu3SD+qIqAHNU5J9O4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797814995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797822210;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=/rC04HlCzZXP5eBtNGN2kqvB1FxJovJoBQSX5LDsV7c=;
-	b=4P+Ld1YSaX7CVknG0QzWkdu1tg1AXzmwqd43bMGOz8cJIFgynixJWqJ5fqH5W5qJQWsu
-	 ufsGaC7TUUpkNXj3QddheSe/RNwCPNWRTefmj6xtD3xnn7zaUsrUCGimxz7p7oIpdjh7X
-	 SqxXKnd6JgRwBtC9oBKFeuJVYbTOHGS9bMz4NaqtbgLWou0w6se9ugeilF49yQhoQGvWB
-	 S5xTQrEknHUFdYfHuwiD+SWJ6XZ+lkDjdt2SUKttsMMCHnF6rc+a+vTfWElaGoab3KsJt
-	 gWOdEXCNzU0heIk1ifZ/g0kTUqfUCAMbjMQv3p6D06h8/AGEUiQd54etvOMtSHHaN7Q==
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=+CK1rET4QVMZob1e2bAXbwNg7BXZ8hCHsaw61mBC9d8=;
+	b=He9MTpiZ1l/4cpwAL44ZU06EWZL6Ku9oykFEbaKWiVK8Cn9ITKW3viQRTQRwWABJohUy
+	 z4gLfWyi0b73C3aXQgtHOv+Ix6WLDVV30dNd7IVQ/tOodDITtDcvE/SzVXaMKby2/TYBe
+	 fobYh+maQFXVVcstfSQZeJQCvSk5ZJ70xjphGMDsLEwoWoSghQoB9EebvlbJ7vEYk0tHp
+	 Vb0FSJ8vYPZI75F5hIgG9jtHcudKnassmYO48EOMZRLMP0R4JLGrITfVKhAc+WaFOOhY2
+	 pdxIXaE+teRlUhfp5uoGAXe8rqgjE4DLZBrfhNHS1bF137+HVZkrv/eXS6cTvJ10zTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b="Gik/ZHyE";
-	arc=none smtp.remote-ip=207.54.90.49
-Received: from esa3.hc1455-7.c3s2.iphmx.com (esa3.hc1455-7.c3s2.iphmx.com [207.54.90.49])
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fjTgktTG;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 749F0606A31A;
-	Mon, 21 Dec 2026 01:03:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 749F0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB22606A332;
+	Mon, 21 Dec 2026 03:03:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AB22606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=Gik/ZHyE
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1797814995; x=1829350995;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   in-reply-to;
-  bh=4DDAkyUpDjNr5m1c7z7EilUN80284PLxaw4VeX/vj9Y=;
-  b=Gik/ZHyEq72I0jV2uk7cTMXVPAcUFId06441+uJhGa2qo6o0S3idW4Mt
-   c8TKjsx3b9laa7OjTUQfbvm5mUdqD9MIX7kPGZ9Is+KQAcTQcpPQxgg2d
-   kabjmk15ateTeWp9toXJSY6AjTbuWIej0fIb1UrD9PxDWAjj/Mh/NCkp6
-   56G3hPRlZ74Zi7wnMKiNIOtXACm24vG5wlOeA/AMaG73+3SvYldS5aSx5
-   IvGvS7EOuRYy/YLyBLhsjUZTFf+iymLJ9E9sBZ+gSD3dsfOxF8ugHtHr9
-   HhCajwU35ptEaiyM4Ny0KDDxuJD7UN+s7udvd3j5SOtkt243yb3CJeB++
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fjTgktTG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797822210; x=1829358210;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=+CK1rET4QVMZob1e2bAXbwNg7BXZ8hCHsaw61mBC9d8=;
+  b=fjTgktTGLUW4INGDyGLqah55Ri7YyY7m4Z5TspUlNXxaVF+elHY1/Ki2
+   SJHsRj4TMJTVuzkZmNd8kIEoen2PBEhNTcBTKdCytIcNG6dgH32lPUBWX
+   M67fPwvSAuCdJzvTS/TKmdkEN/jzy5RoxISoW0Q3ktNP34TJJ42vYlTrK
+   Di6c8nsY8XsgaDkfOUULsDAWi/FvQoCZQPnSjlVIsaoi8lW91CaAiVbk8
+   GFQ/BfjfLfN6K4fmzSOrLiEv0Yn1WE0mXxcsHiCiBvBSRc0ZJgf1JGcJz
+   UZkMYThcGRaoe230pg0MKgde2JBWaYtlVi/oYn5BE5N2h6ZFEFka97krG
    Q==;
-X-CSE-ConnectionGUID: LMTd4v4hTQqPCz9Qfp6Lzg==
-X-CSE-MsgGUID: YBCzr81GSM6m6dfHhzIb+A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="266024455"
-X-IronPort-AV: E=Sophos;i="6.29,117,1794841200"; 
-   d="scan'208";a="266024455"
-Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
-  by esa3.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 10:03:07 +0900
-Received: from az2uksmgm1.o.css.fujitsu.com (unknown [10.151.22.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id C63EA1002B81;
-	Mon, 21 Dec 2026 01:03:06 +0000 (UTC)
-Received: from az2uksmom4.o.css.fujitsu.com (unknown [10.151.22.204])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2uksmgm1.o.css.fujitsu.com (Postfix) with ESMTPS id 861A28D65E4;
-	Mon, 21 Dec 2026 01:03:06 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.9.7.119])
-	by az2uksmom4.o.css.fujitsu.com (Postfix) with SMTP id 41A30404327;
-	Mon, 21 Dec 2026 01:03:01 +0000 (UTC)
-Date: Mon, 21 Dec 2026 10:03:02 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: Alexey Kardashevskiy <aik@amd.com>, catalin.marinas@arm.com, 
-	will@kernel.org, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
-	Kiryl Shutsemau <kas@kernel.org>, linux-coco@lists.linux.dev, Jiri Pirko <jiri@nvidia.com>, 
-	patches@lists.linux.dev, Yeoreum Yun <yeoreum.yun@arm.com>
-Subject: Re: [PATCH tsm v2 0/4] Start building drivers/attestation
-Message-ID: <ayh5eXr_4xWPBQxc@FCCLS0092175.localdomain>
+X-CSE-ConnectionGUID: CPPibe4sSJ6zNq69McBEqQ==
+X-CSE-MsgGUID: J2u077DoSNyHtWDSQtatVQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6836369"
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="6836369"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 19:03:29 -0800
+X-CSE-ConnectionGUID: PrKMjrf9SRmqs/tx39BpMw==
+X-CSE-MsgGUID: LqOGKo8SQ9KAVHKEHao3nA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="18856375"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 19:03:25 -0800
+Message-ID: <16f7ed4f-5ebe-451b-8eff-b78cc8a53377@linux.intel.com>
+Date: Mon, 21 Dec 2026 11:03:22 +0800
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -86,67 +72,183 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <2-v2-f24a29e72636+3bb3-att_start_jgg@nvidia.com>
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Jason Gunthorpe <jgg@ziepe.ca>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
+ "yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>,
+ "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao" <chao.gao@intel.com>,
+ Binbin Wu <binbin.wu@linux.intel.com>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
+Subject: Re: [PATCH v4 1/6] iommu/vt-d: Add interface for tdx-host trusted DMA
+To: "Tian, Kevin" <kevin.tian@intel.com>,
+ "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+ "x86@kernel.org" <x86@kernel.org>,
+ "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+ "kvm@vger.kernel.org" <kvm@vger.kernel.org>
+References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+ <20261212035940.504658-2-baolu.lu@linux.intel.com>
+ <SA2PR11MB484404DC69229FE5FAD7A13E8C5C2@SA2PR11MB4844.namprd11.prod.outlook.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <SA2PR11MB484404DC69229FE5FAD7A13E8C5C2@SA2PR11MB4844.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Jason,
+On 12/18/2026 3:36 PM, Tian, Kevin wrote:
+>> From: Lu Baolu <baolu.lu@linux.intel.com>
+>> Sent: Saturday, December 12, 2026 12:00 PM
+>> Subject: [PATCH v4 1/6] iommu/vt-d: Add interface for tdx-host trusted DMA
+> 
+> remove 'tdx-host'
 
-On 12/09 16:29, Jason Gunthorpe wrote:
-> drivers/virt/coco/arm-cca-guest/main.c is a bit broadly named, but it is
-> the driver for the Root of Trust inside the RMM, which the guest accesses
-> only through RSI calls.
-> 
-> This is commonly called the "Realm Token". It also has 4 measurement
-> registers, but there is no driver for them in Linux yet.
-> 
-> Move it into drivers/attestation/arm/cca-guest.c.
-> 
-> The simple rename takes the arm_smccc_driver for SMC_RSI_ABI_VERSION along
-> with it. This isn't going to work long term, but Yeoreum has some good
-> ideas on how to split multi-function SMCCC interfaces into
-> subsystem-specific drivers that will solve this.
-> 
-> Cc: Yeoreum Yun <yeoreum.yun@arm.com>
-> Reviewed-by: Jiri Pirko <jiri@nvidia.com>
-> Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
-> ---
->  MAINTAINERS                                          |  1 -
->  drivers/attestation/Kconfig                          |  4 ++++
->  drivers/attestation/Makefile                         |  2 ++
->  drivers/attestation/arm/Kconfig                      | 12 ++++++++++++
->  drivers/attestation/arm/Makefile                     |  4 ++++
->  .../main.c => attestation/arm/cca-guest.c}           |  2 +-
->  drivers/virt/coco/Kconfig                            |  2 --
->  drivers/virt/coco/Makefile                           |  1 -
->  drivers/virt/coco/arm-cca-guest/Kconfig              | 11 -----------
->  drivers/virt/coco/arm-cca-guest/Makefile             |  4 ----
->  10 files changed, 23 insertions(+), 20 deletions(-)
->  create mode 100644 drivers/attestation/arm/Kconfig
->  create mode 100644 drivers/attestation/arm/Makefile
->  rename drivers/{virt/coco/arm-cca-guest/main.c => attestation/arm/cca-guest.c} (99%)
->  delete mode 100644 drivers/virt/coco/arm-cca-guest/Kconfig
->  delete mode 100644 drivers/virt/coco/arm-cca-guest/Makefile
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 841e21afde3d82..e1bffcecea65cd 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -4041,7 +4041,6 @@ F:	Documentation/ABI/testing/sysfs-firmware-cca
->  F:	Documentation/arch/arm64/
->  F:	arch/arm64/
->  F:	drivers/firmware/arm_rmm/
-> -F:	drivers/virt/coco/arm-cca-guest/
+Done.
 
-Is it intentional not to add the following entry?
-F:      drivers/attestation/arm/
+> 
+>>
+>> An Intel IOMMU supporting trusted DMA (ECAP.TDXCS) provides a second
+>> set
+>> of DMA translation resources managed by the TDX module for devices
+>> assigned to TDs. The tdx-host driver puts the IOMMU into TDX mode via
+>> TDH.IOMMU.SETUP and exits it via TDH.IOMMU.CLEAR.
+> 
+> "An Intel IOMMU reporting the trusted DMA capability introduces a TDX
+> mode in which a new set of DMA translation resources, managed only by
+> the TDX module, control how a device accesses TD private memory securely."
+> 
 
-If not, it would be great to add the entry so that changes to the file
-would reach the linux-arm-kernel mailing list and arm64 maintainers.
+Taken as is.
+
+>>
+>> Because the VT-d driver holds the IOMMU hardware information and owns
+>> the
+> 
+> s/VT-d driver/intel-iommu driver/
+> 
+> as commented before, let's try to minimize terminologies. This series goes
+> beyond the IOMMU sub-system so we really want to be precise with descriptive
+> words for others lacking IOMMU background to understand.
+
+Agreed. I replaced "VT-d driver" with "intel-iommu driver" and dropped
+terms like "DMAR unit" and "ECAP.TDXCS" from the commit message.
+
+> 
+>> host hardware state that the second set of DMA translation resources
+>> depends on, add an interface for tdx-host to query these parameters,
+>> acquire that state before TDH.IOMMU.SETUP, and release it after
+>> TDH.IOMMU.CLEAR succeeds:
+> 
+> here we want to say that the tdx mode entry/exit is managed by the
+> tsm driver which needs an interface to connect with the IOMMU instances
+> enumerated by intel-iommu driver. The architecture also imposes certain
+> restrictions on the host-side operations.
+> 
+
+Yes. I rephrased it like this:
+
+Entering and leaving TDX mode is managed by the TSM driver (tdx-host)
+through the TDH.IOMMU.SETUP and TDH.IOMMU.CLEAR calls to the TDX
+module. The TSM driver needs an interface to connect with the IOMMU
+instances enumerated by the intel-iommu driver. The architecture also
+imposes certain restrictions on the host-side operations while an
+IOMMU is in TDX mode. For example, the TDX module owns half of the
+domain ID space, and the hardware ignores some host register writes.
+
+> 
+>>
+>> - dmar_tdx_get_params() resolves the DMAR unit for a PCI device and
+>>    returns its register base address (used by the TDX module to identify
+>>    the IOMMU) and NUMA node (for TDX metadata allocation).
+>>
+>> - dmar_tdx_acquire() runs before TDH.IOMMU.SETUP. It checks required
+>>    preconditions, reserves the upper half of the domain ID space for
+>>    the TDX module, and marks the IOMMU acquired.
+> 
+> I'd move DID reservation into a new patch.
+
+Done. It's now a separate patch.
+
+> 
+>>
+>> - dmar_tdx_release() undoes dmar_tdx_acquire() if TDH.IOMMU.SETUP fails
+>>    or after TDH.IOMMU.CLEAR succeeds.
+> 
+> I still dislike leaking dmar into interfaces consumed by drivers outside of
+> iommu. 'intel_iommu_tdx_" prefix looks a lot cleaner IMHO.
+> 
+> and let's move them into iommu.c.
+> 
+> dmar.c should be really about init/enumeration/hotplug/etc. iommu.c then
+> includes everything about run-time resource/operations around an iommu.
+> 
+> previously we didn't pay much attention on it. but gradually we should make
+> it split more cleanly.
+
+Agreed. The interface is renamed to intel_iommu_tdx_{get_params,acquire,
+release}() and struct intel_iommu_tdx_params, and all of it is moved
+into iommu.c.
+
+> 
+>>
+>> Reject DMAR hotplug on units advertising ECAP.TDXCS, as no platform
+>> supports both features and this keeps cached DMAR pointers valid for
+>> the system lifetime. Export the new symbols only to the tdx-host module.
+> 
+> " Reject DMAR hotplug on units advertising ECAP.TDXCS " should be in a
+> separate patch. It needs nothing new interfaces.
+
+Done. It's now a separate patch.
+
+> 
+>>
+>> Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
+>> ---
+>>   drivers/iommu/intel/iommu.h |   3 +
+>>   include/linux/dmar.h        |  19 +++++
+>>   drivers/iommu/intel/dmar.c  | 139
+>> ++++++++++++++++++++++++++++++++++++
+>>   drivers/iommu/intel/iommu.c |   7 +-
+>>   4 files changed, 165 insertions(+), 3 deletions(-)
+>>
+> [...]
+>   > @@ -47,9 +47,28 @@ struct dmar_drhd_unit {
+>>   	u8	ignored:1; 		/* ignore drhd		*/
+>>   	u8	include_all:1;
+>>   	u8	gfx_dedicated:1;	/* graphic dedicated	*/
+>> +	struct mutex tdx_lock;		/* serializes acquire/release */
+> 
+> this can be moved to struct intel_iommu once the majority logic is moved there.
+
+Done.
+
+> [...]
+> 
+>> +
+>> +static struct dmar_drhd_unit *dmar_tdx_find_drhd(struct pci_dev *pdev)
+>> +{
+>> +	struct dmar_drhd_unit *drhd;
+>> +
+>> +	if (!intel_iommu_enabled)
+>> +		return ERR_PTR(-EOPNOTSUPP);
+>> +
+>> +	guard(rwsem_read)(&dmar_global_lock);
+>> +
+>> +	drhd = dmar_find_matched_drhd_unit(pdev);
+>> +	if (!drhd || drhd->ignored || !drhd->iommu)
+>> +		return ERR_PTR(-ENODEV);
+>> +
+>> +	if (!ecap_tdxcs(drhd->iommu->ecap))
+>> +		return ERR_PTR(-EOPNOTSUPP);
+>> +
+>> +	return drhd;
+> 
+> can we use device_lookup_iommu() plus a check on ecap_tdxcs()?
+
+Yes. Done.
 
 Thanks,
-Kohei
-
->  F:	drivers/virt/coco/pkvm-guest/
->  F:	include/linux/arm-rmi-cmds.h
->  F:	include/linux/arm-rsi-cmds.h
+baolu
