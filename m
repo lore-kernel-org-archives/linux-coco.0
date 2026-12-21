@@ -1,68 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797841657;
-	b=2wNtxcr2iHSwrWbP76RvyntEAtPyT+VBpypz7V5swD71KliGMrmPmILHZAM7TvX1KMD4
-	 m/ks4bNcFeXDsm6R0cjwYaxYOq80Q69c/k8Vc6F9W0ymvBcvaZEmE5HXyE1yzbRMmoi3i
-	 Bs5+n8btYKeX6tApVdaoYqpAA9rBeVt/zuroFIZHnfyW5dJ0lesrCZYIiHgQo8S/9J0dp
-	 8FGzdZTaYl+S5Ufgk+v2CcxdTJVgFWAnLbZwlJWZ0gmsSMymjstfEKJVXEl3jKyDChPAe
-	 zEJ8wJEpuYl3bDcQ69sxk2TFS6rtx4yEtaFbj7lXAPziravp6bBynyfVCKoScrq1zGw==
+	t=1797847388;
+	b=k9wfppdSborUxuRCuATD8utgYjjD4bPek8/LvQTwEcFPbz5MPWJmtriDsuyJwaBZ6LRp
+	 fDA7/f8gN5NRMh+jskXVN4dNqe74OFhozYNeZmlBg4Zr8EVubI8UE1pedWekCWj8sdMKD
+	 11XfPTAc/bOQi4GreBjPewl2emvF6nqB/nUItNdwEWvS05/+HuT/XYc4SV/Vv9G9xNo7V
+	 aB2F5sKBRVINT3YWP50icgj+RbjCbBzUKmD8+WSB5VZkpbQmJR+HPpJpaSM6DVJVLMie8
+	 eICn1FCTbUVanQ98Re5COcAQFDEiuasFRgYvCL4Vc1SNwUyxYBG9XI1Bnl8K+/eGRmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841657;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847388;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=wc5xPg/bMuah15NLU2wAOZDNFI0sv/Xm9826R4i9qrk=;
-	b=cf0OIr+DZbHcpcyMzXbk2lE7U2A8iBzYGEvfTF2bBLScqrmGmrmqk9VDWYn61ZdTdjGC
-	 GrWV98H9FvwERFfhY1MDOIJJThP4iz/AaYeFgzrIDWMVvmiY4I11pSmcnSe52eaMFBOBn
-	 7498wiGZO3yXSfotr6grq5fHXHSP0YvTi7OExO5UDe/Z42IPXquzObVV+6y9cU5SsO4ol
-	 GvJrw2gI/vi+ryuICsN23oPLMH1KDNXntE2NgRWbWECunHOZqpR6BoP1TeGNboLmtjWSn
-	 dg2DQWNMSuEoHd8AwiQZCjH7fvJOxjnsi6IxnctfwpTNro8MqR+gLYNssBWfiDPMJGA==
+	bh=iYxkI6mSPJ8KelQLg6PCRHsmvFhiITV2euHLMrXakfw=;
+	b=cNDR1/2n53q2IJ6I/txWibqQY2dUS6gQvrE5fzNJBDPxTITLBZpRGJ+IOUS8I6Dr7S1Y
+	 bwlLiVCchKniLkP3qWPm92ZtJXK1WdacOkoISHX5zUMmFh4SMNSOPw+SgqbhAGZsSuxH5
+	 EWZ4Oe3YNAf3gr7IoVn8lFS3bnGVl87J8+QBEsnPeR0VK1NJ5aBcVH/h4j2xXXrYqzRLW
+	 2EIs4cW2/qRBEs0kXBAEG7WkUZh0Gg9ao84y0tuBa+SX1iWZyULlEqo8h7WKT2ZB1hGoW
+	 IBKduNBOM5hS6za6NnByiH5fu0QHoeWoATBXK1jOvqg2FLBwRZWrl0O2EFQI5A7UQ5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ToKWlSP5;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 395CA606A31A;
-	Mon, 21 Dec 2026 08:27:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 395CA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fsvGwk3M;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5FC57606A31A;
+	Mon, 21 Dec 2026 10:03:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FC57606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ToKWlSP5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797841656; x=1829377656;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=wc5xPg/bMuah15NLU2wAOZDNFI0sv/Xm9826R4i9qrk=;
-  b=ToKWlSP5uR/Q6HzQwunTqU7XWVvJhT7jPeLHTronxTyzaYsUbI3SAL00
-   0AtClwq2jM8LehybHkaRtBjviBeZM0i/0YEQYT3bJBGIBkwgqgwDdCmLz
-   EBNxve13Unhr1zZ72ctLHvPmzyAzP4sCp/82Z88LKw68SJ2WSuV/2p/CA
-   uJshuqn7zQ1e3Eew6Bb4roy6Od2EyB3sTodrMj01afnNSAGZ/P0HsPlcx
-   pIa7qLOXoA8T2rStcO5ZKjHa5OPR6qPAkueIL8SWa4+XO//ohz3odU6F/
-   4L14plWpljVj1R+RnnESpBXM/3Ryp5Y0zf7iHZL07hsW+YbbJMkEphuka
-   g==;
-X-CSE-ConnectionGUID: sYknCU7qQWmHu2G1VwTCsw==
-X-CSE-MsgGUID: Avmx7aF0QiyWiRHrGLBbHg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6922589"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6922589"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 00:27:09 -0800
-X-CSE-ConnectionGUID: Bi51Ib7nRIesppeVVaEl+w==
-X-CSE-MsgGUID: jlZs4ozKQqm2CLXo60EWFw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18383058"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 00:27:05 -0800
-Message-ID: <e9a7f359-5a15-4eca-80cb-d6ec28f02496@linux.intel.com>
-Date: Mon, 21 Dec 2026 16:27:02 +0800
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fsvGwk3M
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 278101477;
+	Mon, 21 Dec 2026 02:03:04 -0800 (PST)
+Received: from [10.57.34.110] (unknown [10.57.34.110])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E91BE3F85F;
+	Mon, 21 Dec 2026 02:03:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797847386; bh=BHVTm6+7QWbA8IxFTD9TpeXd5mNQ/IQxMKxF8su9IV8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=fsvGwk3MvcWxKkne6ixwfpPHfveIz3PqDVIN0S1snuc8XZTVDAPDPVGXMWpTIo8NN
+	 nx7xWsOIEaEcphfYIrdcHcJ+NMAK5g271MPSZmn3T2cdMZ0tyN+ktT0DUQLk0Kxf+g
+	 wFbEbzAkZ0AyvcJtAQ0tELfjisZVa+LCWpxWdQLk=
+Message-ID: <73a62a6c-624a-4cac-bad7-2ffc3188798a@arm.com>
+Date: Mon, 21 Dec 2026 10:03:03 +0000
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -73,181 +54,105 @@ List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Jason Gunthorpe <jgg@ziepe.ca>,
- Kiryl Shutsemau <kas@kernel.org>,
- "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>,
- "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao" <chao.gao@intel.com>,
- Binbin Wu <binbin.wu@linux.intel.com>,
+Subject: Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation
+Content-Language: en-GB
+To: Catalin Marinas <catalin.marinas@arm.com>,
+ Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev,
  "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
-Subject: Re: [PATCH v4 6/6] coco/tdx-host: Enable trusted DMA on IOMMUs on TSM
- connect
-To: "Tian, Kevin" <kevin.tian@intel.com>,
- "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
- "x86@kernel.org" <x86@kernel.org>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-7-baolu.lu@linux.intel.com>
- <CO1PR11MB48350F2AD935055667E5BB3C8C5C2@CO1PR11MB4835.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <CO1PR11MB48350F2AD935055667E5BB3C8C5C2@CO1PR11MB4835.namprd11.prod.outlook.com>
+ Will Deacon <will@kernel.org>, Gavin Shan <gshan@redhat.com>,
+ linux-arm-kernel@lists.infradead.org, linux-coco@lists.linux.dev,
+ Steven Price <steven.price@arm.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Sudeep Holla <sudeep.holla@arm.com>, Mark Rutland <mark.rutland@arm.com>
+References: <20261203190500.429721-1-suzuki.poulose@arm.com>
+ <20261203190500.429721-2-suzuki.poulose@arm.com>
+ <sashiko-outbox-248492@kernel.org>
+ <b58dd64c-58fa-47e8-b9f5-649b806e890c@arm.com> <ayV4DSrCOVzC3G-n@arm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <ayV4DSrCOVzC3G-n@arm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/18/2026 4:19 PM, Tian, Kevin wrote:
->> From: Lu Baolu <baolu.lu@linux.intel.com>
->> Sent: Saturday, December 12, 2026 12:00 PM
+Hi Catlain
+
+On 18/12/2026 18:14, Catalin Marinas wrote:
+> (replying to sashiko is annoying because it drops linux-arm-kernel and
+> other recipients, then my filters move this into different mailboxes; we
+> might as well get sashiko subscribed to linux-arm-kernel since these
+> messages are cross-posted to other lists anyway)
+
+Sorry, I missed adding the whole list back while replying.
+Yes, it is really annoying when the Cc list gets dropped
+and it is not natural, but I will get used to adding the
+CC list back.
+
+> 
+> On Thu, Dec 03, 2026 at 10:51:14PM +0000, Suzuki K Poulose wrote:
+>> On 03/12/2026 19:23, sashiko-bot@kernel.org wrote:
+>>>> +/*
+>>>> + * rmm_activate - Activate the RMM if it is usable.
+>>>> + *
+>>>> + * Returns 0 on success. i.e., when the RMM has been activated (or is already
+>>>> + * ACTIVE).
+>>>> + */
+>>>> +int rmm_activate(void)
+>>>> +{
+>>>> +	int ret;
+>>>> +
+>>>> +	guard(mutex)(&rmm_mutex);
+>>>> +
+>>>> +	if (!READ_ONCE(rmm_ready_for_activation))
+>>>> +		return -ENXIO;
+>>>> +	if (READ_ONCE(arm64_rmi_is_available))
+>>>> +		return 0;
+>>>> +	if (READ_ONCE(arm64_rmm_active))
+>>>> +		return -ENXIO;
+>>>> +	ret = rmm_do_activate();
+>>>> +	if (ret)
+>>>> +		rmm_ready_for_activation = false;
+>>>> +	return ret;
+>>>> +}
+>>>> +EXPORT_SYMBOL_GPL(rmm_activate);
+>>>
+>>> [Severity: High]
+>>> Can rmm_activate() bypass the kexec and kdump guard when an image is
+>>> preloaded before RMM activation?
 >>
->> Assigning a device to a TD for private memory access requires DMA from
->> that device to be translated by structures controlled by the TDX module.
->> An Intel IOMMU with trusted DMA support provides a parallel set of
->> translation and invalidation resources for this purpose, initialized
->> when TDH.IOMMU.SETUP puts the IOMMU into TDX mode while the host
->> keeps
->> the regular translation path.
->>
->> Issue TDH.IOMMU.SETUP on demand when the first device behind an
->> IOMMU
->> connects through the TSM, rather than for every capable IOMMU at probe
->> time, to avoid paying the resource cost (TDX metadata pages and half
->> of the domain ID space) for unused IOMMUs. A mutex serializes setup so
->> concurrent connects behind the same IOMMU set it up only once.
->>
->> Keep an IOMMU in TDX mode until tdx-host unregisters the TSM, then run
->> TDH.IOMMU.CLEAR for each configured IOMMU. Exiting TDX mode on the
->> last device disconnect could let the host allocate from the upper domain
->> ID range before a reconnect (such as after a link error), causing a
->> subsequent TDH.IOMMU.SETUP to fail.
->>
->> The IOMMU_MT parameter page lists two contiguous buffers for the
->> trusted invalidation queue, followed by the metadata pages. The TDX
->> module reports how many metadata pages it needs in its global metadata.
->> All of them are allocated as one physically contiguous block to keep
->> the bookkeeping simple. The parameter page itself is only read by
->> TDH.IOMMU.SETUP, so it is freed right after the SEAMCALL.
->>
->> If TDH.IOMMU.CLEAR fails, leave the IOMMU_MT pages allocated and keep
->> the IOMMU acquired in the VT-d driver since the TDX module may still
->> reference them; later setup attempts (including after module reload)
->> will fail with -EBUSY.
+>>   We expect the users, KVM to activate at boot. On arm64,
+>> KVM is always builtin. The PCI TSM IDE driver, not sure if that can
+>> be built as a module and can be used without KVM. Anyways, I can
+>> make this safe by using something like a refcount on RMM activation
+>> "blockers"
 > 
-> Patch3 describes the two commands related to I/O stack setup, but the
-> entire description here is only about IOMMU.
-> 
-> btw the subject line "Enable trusted DMA" is incorrect. trusted DMA is
-> only enabled after a complex sequence. Here is only about initialization
-> or preparation of the I/O stack.
+> Could we instead block kexec and hibernation based on kvm-arm.mode=rmm,
+> similar to what we do for pKVM via cpus_are_stuck_in_kernel()? We can
+> combine it with the boot-time probe so that we don't block kexec on a
+> host without an RMM and save it to a ro-after-init flag. kexec,
+> hibernation and rmm_activate() would all check this flag. It is fixed
+> before user space starts. Interestingly, TDX goes the other way, it
+> requires "nohibernate" on the command line before activating it.
 
-Agreed on both. The subject is now "coco/tdx-host: Initialize the TDX
-I/O stack on first TSM connect", and the description is reworked to be
-consistent with patch 3.
+That would work too, the only issue is that the kvm-arm.mode patches
+are comin later with the CCA patches, unless Oliver & Marc are happy
+to pull it in as separate patch. I could send something in the next
+cycle.
 
 > 
->>
->> Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
->> ---
->>   drivers/virt/coco/tdx-host/Kconfig    |   1 +
->>   drivers/virt/coco/tdx-host/tdx-host.c | 209 ++++++++++++++++++++++++++
->>   2 files changed, 210 insertions(+)
->>
->> diff --git a/drivers/virt/coco/tdx-host/Kconfig b/drivers/virt/coco/tdx-
->> host/Kconfig
->> index f8c8cc29d46c..285c36e0c68e 100644
->> --- a/drivers/virt/coco/tdx-host/Kconfig
->> +++ b/drivers/virt/coco/tdx-host/Kconfig
->> @@ -2,6 +2,7 @@ config TDX_HOST_SERVICES
->>   	tristate
->>   	depends on INTEL_TDX_HOST
->>   	depends on PCI
->> +	depends on INTEL_IOMMU
-> 
-> this means firmware update is disabled once CONFIG_INTEL_IOMMU=n.
-> 
-> consider splitting new changes to a new file and conditionally compiled
-> against CONFIG_INTEL_IOMMU?
+> For PCI TSM IDE, I guess we could refuse it without the kvm mode. When
+> actually needed without kvm-arm.mode=rmm, we can make sure proper
+> tear-down of delegated pages and RMM deactivation is possible. At that
+> point we can also reduce the restrictions on kexec.
 
-I will drop the dependency. The intel-iommu tdx interface now has stubs
-for !CONFIG_INTEL_IOMMU, and tdx-host simply doesn't register the link
-tsm in that case, so firmware update keeps working.
+Ack
 
 > 
->> +struct tdx_iommu {
->> +	struct list_head node;
->> +	struct dmar_tdx_params params;
->> +	u64 tdx_iommu_id;
+> My proposal was deferred activation thinking it's the easiest but the
+> actual problem to address was blocking kexec and hibernate simply
+> because the firmware advertises the RMM even if no-one was using it.
 > 
-> s/tdx_iommu_id/id/
-> 
->> +
->> +/* Serializes setup so concurrent connects can't set up an IOMMU twice. */
->> +static DEFINE_MUTEX(tdx_iommu_lock);
-> 
-> the tsm core already serializes concurrent connects via pci_tsm_rwsem
 
-I intend to keep this local lock for tdx_iommu_list. It's tdx-host's own
-internal state, and tdx_iommu_disable_all() walks this list outside of
-any tsm callback.
+Agreed
 
-pci_tsm_rwsem is private to the pci tsm core, and tdx-host can't assert
-that it's held. Therefore, there is no guarantee that upcoming
-operations like bind and unbind will hold pci_tsm_rwsem for writing, and
-they'll probably also need to look up the per-iommu state.
+Suzuki
 
-I'll update the comment to clearly explain what this local lock
-protects.
-
-> 
->> +/* Allocate the IOMMU_MT pages and issue TDH.IOMMU.SETUP. */
->> +static int tdx_iommu_setup(struct tdx_iommu *tiommu)
->> +{
->> +	const struct tdx_sys_info *sysinfo = tdx_get_sysinfo();
->> +	struct dmar_tdx_params *params = &tiommu->params;
->> +	struct tdx_iommu_mt_param *mt_param;
->> +	unsigned int nr_mt_pages;
->> +	unsigned int mt_order;
->> +	struct page *page;
->> +	void *mt_pages;
->> +	int ret;
->> +	u64 r;
->> +
->> +	if (!sysinfo)
->> +		return -ENXIO;
->> +
->> +	nr_mt_pages = sysinfo->tdx_connect.iommu_mt_page_count;
->> +	if (!nr_mt_pages || nr_mt_pages > TDX_IOMMU_MT_MAX_PAGES)
->> +		return -EINVAL;
->> +
->> +	/* Only read by TDH.IOMMU.SETUP; the TDX module doesn't keep it.
->> */
-> 
-> what does it try to convey?
-
-The parameter page is only an input to TDH.IOMMU.SETUP and can be freed
-right after it.
-
-I reworded the comment to say that.
-
-> 
->> +	mt_param = kzalloc_obj(*mt_param);
->> +	if (!mt_param)
->> +		return -ENOMEM;
->> +
->> +	/* IOMMU_MT is only a few pages, so a single block is enough. */
->> +	mt_order = get_order(TDX_IOMMU_MT_IQ_NR * IQ_BUFFER_SIZE +
->> +			     nr_mt_pages * SZ_4K);
->> +	page = alloc_pages_node(params->node, GFP_KERNEL | __GFP_ZERO,
->> mt_order);
-> 
-> probably give an example on the number of pages in the typical case
-
-Done. On the tested platform it's 4 IQ pages + 4 metadata pages, i.e. an
-order-3 allocation.
-
-Thanks,
-baolu
