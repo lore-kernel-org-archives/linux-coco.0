@@ -1,71 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797871255;
-	b=5CuvHhN5BBID8JxZPI0i0bwVbVdiQSrSZQUtBc3NHxQmXiyYvE3iOp5exvKQZL8V3qOL
-	 WCSypPN51ZAM0+Ro7OsTMRu053E5SbUrfTr33fi9FM26+InHzGtxE5RdFRjVheB83TPXs
-	 dKLzOdLHqCWw1h1AmxSnghNycMoMsgKiNT517kiuaudMHuHcYIzoDia/EwxBQ3GkYPWsQ
-	 vxjHSsNkJpzbkfUo88NzPNmkUN7D/gqLaJCE/npjq4BMf4JmRn43F2rcK6GDA7B645Dqb
-	 PlIdtzoPpaa+PZBGDhjLBrVhgYTVib3M6a+CjTLRYnlmRPTPhDr+bXYAEO//fh+nI2A==
+	t=1797871260;
+	b=21s8JOwT1keU+wqYBPA1IaT+PDfFRW+kjlOXBSk7MDfxcy9PcHzvICIREvvAgdiDJ5L+
+	 T1w68unfkL8eIgYNd1Yi20yE5KfvuW36tj2HBDvFSKmCxksn9c6Slelat/0VsI8wGVEo9
+	 /ahv3tec2mUwe/zSItGklUVRKU5y/ZB/t+7M8F3uNzUPDjG1Da/tfzZaMvV8NE27XYaFp
+	 19BeEFymCguDY69y+m2qrm+eDr6uZVdSucTGt10vZbuv8mYFfNJp7qUcPU3lItlKgfOrs
+	 R2xTgHw4PuCGNDSsxj+I/yWWKrL+4UDtiZHUr0Ldpzw3n583p1kNBe7XVJp9WL9lq4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797871255;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797871260;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=SDiPK+FHPYwqrHYhT/G7cxUKvhkqQOkfbrB2RcClqHk=;
-	b=emU9LSxK4ET21j8eSk8HazqOnwPM4ico4nDEkRxaRclHPonJW63l9yEuGhJJw+fHtpIv
-	 O5ykkf3bUWsXf/XMlhKZmueJWj6SpX1E/uxg3YFbW+LZ/JYZyU1hhpJGz/B9hYqAaHiZ7
-	 BV+7sbKH1fdq+DUPN2bAPr1izL7bZhNiN0n8IuAQYxe41QU4Li25BrzBaI3+wrNmp00nF
-	 lhyMvotkO6Z2b8AYzX9aEyECeE2mt0yAqUxS2zlYtq+SspKUDjpu3KoFcYE/9Hyi4yL8G
-	 zsnkdDyFWSXzi/xYXTVvtfp7gH9c7nHn6B87C+I/YOqe8bvar0mZJakBOlNWlqrqqIw==
+	bh=uzJSQPGjPTtB4eZLYRLZFbuytAHWZBvSb/fqQXxkVv0=;
+	b=fSMmaflspoLzchY0KZJxgapA2/2QosZ3/gRiH4/BYwlQV/YUuTOqUF5NH++jJetR3gbn
+	 6/eboDFpgKmup5XCMKA7+yOTOB5E7795w2NYn7sth7ggia/2HzMachuksH6TCj+f1oqlw
+	 wq9WXDJOHkHsWAxFbttWffaWDE9vuxs2oyhJHI8RNySWVgP0TyEZrnrwnhi7I+oNcjQTX
+	 PrY0XAbvdrmxfiLqhkrf4CH2uIuoheUc2JLD8cx71Gz216QCoRMhMgEDlZ6o7TrsUfX6/
+	 RXm8n9YgtATC8qjB1IST1WM0+I+/p2N5XLsGpdlPeU/vadmuufyBCctQnU0JRI0WzaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S4mLzHVB;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="cg74Xe/P";
 	arc=none smtp.remote-ip=198.175.65.15
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D4D6606A33C
-	for <linux-coco@lists.linux.dev>; Mon, 21 Dec 2026 16:40:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D4D6606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A12606A334
+	for <linux-coco@lists.linux.dev>; Mon, 21 Dec 2026 16:40:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9A12606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S4mLzHVB
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cg74Xe/P
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797871255; x=1829407255;
+  t=1797871260; x=1829407260;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=SDiPK+FHPYwqrHYhT/G7cxUKvhkqQOkfbrB2RcClqHk=;
-  b=S4mLzHVBzE7W+vH/mGYRd6Za4F8IJosl5jUGqmczxsCGMSJbR6rSl0Eh
-   jcUjj0C6P/k5kfDLes0hE1p9QcfbNBf4luPjG4UgKAqlL5kAwOHyibAcg
-   1KOjy2VDf5RTleIo8miPfmZ0+0kZgJHAbbpY/xBFmWr6Fr16xA7CWrffw
-   8MA3jvHOrbta8SDuGMVu7WrBtzzdc2C3UDQ0FPMxCwBIg/e1NtMvdwWe4
-   DDuH3+lvsuW1q9X1FCQofl1G4Q2i8aWcEJR211ScKhDBw4HnEUD43ii1b
-   seExacgTAztEQpIuvCODzRA+dweEJQuSL9BF358McpYoyW3jN4O6hgLkG
-   A==;
-X-CSE-ConnectionGUID: rxb7VybUS7e08Dcn61gZHQ==
-X-CSE-MsgGUID: 5DsbHZjQScKTFOShOsWB0Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6967024"
+  bh=uzJSQPGjPTtB4eZLYRLZFbuytAHWZBvSb/fqQXxkVv0=;
+  b=cg74Xe/P3OEq146Bc56cbE2N6KBoA7KlkFgC89cm4GFNsKefLy/0w3YD
+   OppZyodFD6+d6dccICSCgVRLTcdHByH1RWUhtV6NjETKRU9k2upcTgppM
+   5Hy2GSvvvXl589PNeM3tTg6r2OWm3C+ond3smwdapeLtLI+q1klAY/7bT
+   tmqLtdOdrC7Eyk8kCULoUCAPTY/+p7vPcNaK2xYSiXqiXQ0pzJJ/lBH+k
+   yWWMMKg8wRQvEBoDYD7M+nzIIQMms+r6/W7NL2sMXfZyrFFwUUxhse7KR
+   jzk0WOqtsNqNHXjXnn/IY4lojOy1NA42O08h10g4fSX30dSSNSU/zrV6C
+   g==;
+X-CSE-ConnectionGUID: /+MJsWbmQMedymdlPFDzKg==
+X-CSE-MsgGUID: Dq8Dkmt7TK+WGCJQwZmryQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6967035"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6967024"
+   d="scan'208";a="6967035"
 Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 08:40:55 -0800
-X-CSE-ConnectionGUID: QFOlcysVRtyA5aMPQXVjoA==
-X-CSE-MsgGUID: fUr2mmyzSI+GJc+Np8+pyQ==
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 08:41:00 -0800
+X-CSE-ConnectionGUID: KVcJxs6hSnGmRNB91f5R/g==
+X-CSE-MsgGUID: VxxBfuL2SKuWO0pv+xdsCw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="20483111"
+   d="scan'208";a="20483126"
 Received: from yilunxu-optiplex-7050.sh.intel.com (HELO [127.0.1.1]) ([10.239.47.46])
-  by fmviesa011.fm.intel.com with ESMTP; 21 Dec 2026 08:40:50 -0800
+  by fmviesa011.fm.intel.com with ESMTP; 21 Dec 2026 08:40:55 -0800
 From: Xu Yilun <yilun.xu@linux.intel.com>
-Date: Tue, 22 Dec 2026 00:26:15 +0800
-Subject: [PATCH v7 5/7] x86/virt/tdx: Make TDX module initialize the
- extensions
+Date: Tue, 22 Dec 2026 00:26:16 +0800
+Subject: [PATCH v7 6/7] x86/virt/tdx: Re-initialize the extensions on
+ runtime TDX module update
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -77,7 +77,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-tdx-module-ext-v7-5-712075981c3c@linux.intel.com>
+Message-Id: <20261222-tdx-module-ext-v7-6-712075981c3c@linux.intel.com>
 References: <20261222-tdx-module-ext-v7-0-712075981c3c@linux.intel.com>
 In-Reply-To: <20261222-tdx-module-ext-v7-0-712075981c3c@linux.intel.com>
 To: x86@kernel.org, linux-coco@lists.linux.dev, 
@@ -91,119 +91,123 @@ Cc: Kiryl Shutsemau <kas@kernel.org>,
  peter.fang@intel.com, baolu.lu@linux.intel.com, zhenzhong.duan@intel.com, 
  chao.gao@intel.com, artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3437;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3749;
  i=yilun.xu@linux.intel.com; h=from:subject:message-id;
- bh=sIL7WYRrygkspju+TnHxCDjYcdxKWYgA1LlsPmDDpas=;
- b=owGbwMvMwCH2Zztz45IFPbcYT6slMWRrBnu8OLxL5sGnRlf13qDj/axmQUvn1c0XVgpm2XaN1
- UDI6KRQRycLgxgHg6GYIssCj1lOU9pnMW39tPMazBxWJpAhwjKVmTmleXoVpQ6ZeSWpOXrJ+bkM
- XJwCMFWTgxn+2bYccPszhf8dV4TiRT9Nl4WhcdH7mELWbpboyJ7waeGE5wz/LKe/CGu98/GHQOF
- vlYjpzOft1zZ/XRwW/pNNkuPb7sCzvAA=
+ bh=pZmpw7p1hU/COrEY/rfgujlGiX5DvW8FhWrtbnArNTI=;
+ b=owGbwMvMwCH2Zztz45IFPbcYT6slMWRrBns+yr91Qv0GO2/3Kosq1miRutzlD9r5Fr7VN3yUu
+ kh4RcTUjk4WBjEOBkMxRZYFHrOcprTPYtr6aec1mDmsTCBDhGUqM3NK8/QqSh0y80pSc/SS83MZ
+ uDgFYKqi9jIybPGIc+x5/IJ7ttbPEGbm65UXD7R+ipks9dNtz+Q9ilHnpjH8rxLpc9t29jxPx9c
+ 6rtTwiNjJXU8uHzwlmfPv02bp3Xp9TAA=
 X-Developer-Key: i=yilun.xu@linux.intel.com; a=openpgp;
  fpr=A612D44FA98BA699FECC642BE2C8D72186AC3949
 
-Continue fleshing out the extension initialization process. At this
-point the kernel has provided all memory and the TDX module is ready to
-initialize the extensions on the memory.
+Runtime TDX module update introduces a mechanism to update the module
+firmware while preserving and restoring TDX operations. The extensions
+functionalities should also be re-initialized as part of the restoration
+process.
 
-Initialize TDX module extensions via TDH.EXT.INIT. This process takes on
-the order of 100's of milliseconds, during which the TDX module loads
-its internal extension image into this memory and builds the execution
-environment. Once initialized, those add-on features can use their
-SEAMCALL leafs normally.
+The TDX architecture supports an update flow which allows updated
+extensions to consume more memory than their original boot-time
+requirement. So the arch defines the extensions re-initialization flow
+the same as boot-up initialization: the host queries TDX module how much
+additional memory needed, allocates it, adds it to the module via
+TDH.EXT.MEM.ADD, then re-initializes the extensions via TDH.EXT.INIT.
 
-Note that TDH.EXT.INIT builds all configured extensions. The SEAMCALL
-leaf fails if any extension fails to initialize. The kernel does simple
-error handling: just fails the whole TDX initialization on any error.
-This aligns with the kernel's expectation that all configured extensions
-are essential to TDX runtime. If a nice-to-have extension appears in the
-future, this can be revisited. A potential solution is to have a new
-metadata field indicating which extensions get enabled/failed, then the
-kernel decides whether to continue or abort.
+Linux runs the updates in stop_machine() context, which prevents memory
+allocation. So for Linux, a compatible update must not install updated
+extensions that require additional memory.
+
+Given that the memory for the extensions must not increase, the
+re-initialization skips the memory adding steps. It is simplified as:
+
+  - Check if the extensions are supported via TDX_FEATURES0_EXT. If not,
+    skip the extensions re-initialization.
+
+  - Re-initialize the extensions via TDH.EXT.INIT. The SEAMCALL leaf
+    will fail if the updated extensions require more memory, which
+    indicates the update image is not compatible.
 
 Signed-off-by: Xu Yilun <yilun.xu@linux.intel.com>
-Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
 Reviewed-by: Tony Lindgren <tony.lindgren@linux.intel.com>
-Reviewed-by: Adrian Hunter <adrian.hunter@intel.com>
 Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
-Reviewed-by: Nikolay Borisov <nik.borisov@suse.com>
+Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
 ---
 v6:
- - s/cause/because (Rick)
- - Refactor the log explaining the simple error handling. (Elena)
  - Remove the AI usage in the log (Rick)
 
 v5:
- - A new paragraph to describe the error handling.
- - Refactor the existing changelog.
- - Better clarify the AI usage.
+ - Better clarify the AI usage
 
 v4:
- - Specify what TDH.EXT.INIT is doing in the changelog (Rick)
  - Collect Reviewed-by tags
 
+v3:
+ - Add this patch back because the latest discussion decides the
+   re-initialization won't be integrated in TDH.SYS.UPDATE, a dedicated
+   TDH.EXT.INIT call is still needed (Dave & Rick)
+ - Drop the ext_required check (Rick)
+ - Rename the reinit function as reinit_tdx_module_extensions() (Tony)
+ - Move the reinit function right under tdh_sys_update() (Rick)
+
+v2:
+ - Removed this patch because the TDX module is expected to
+   re-initialize the extensions on TDH.SYS.UPDATE
+
 v1:
- - Fix return value for SEAMCALL wrappers (Chao)
- - Print SEAMCALL error code for SEAMCALL wrappers (Xiaoyao)
+ - Don't update the extensions metadata any more, only check the
+   metadata originated at boot time.
+ - Remove memory_pool_required_pages check, let TDH.EXT.INIT fail if
+   more memory required.
  - Changelog & code comments
 ---
- arch/x86/virt/vmx/tdx/tdx.h |  1 +
- arch/x86/virt/vmx/tdx/tdx.c | 25 ++++++++++++++++++++++++-
- 2 files changed, 25 insertions(+), 1 deletion(-)
+ arch/x86/virt/vmx/tdx/tdx.c | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/virt/vmx/tdx/tdx.h b/arch/x86/virt/vmx/tdx/tdx.h
-index 57aaea606ed6..2e9c26375db1 100644
---- a/arch/x86/virt/vmx/tdx/tdx.h
-+++ b/arch/x86/virt/vmx/tdx/tdx.h
-@@ -50,6 +50,7 @@
- #define TDH_SYS_UPDATE			53
- #define TDH_PHYMEM_PAMT_ADD		58
- #define TDH_PHYMEM_PAMT_REMOVE		59
-+#define TDH_EXT_INIT			60
- #define TDH_SYS_MEM_ADD			61
- #define TDH_SYS_DISABLE			69
- 
 diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
-index 12c4fe66c3a6..5e00a6f8d013 100644
+index 5e00a6f8d013..c560dfb1d38d 100644
 --- a/arch/x86/virt/vmx/tdx/tdx.c
 +++ b/arch/x86/virt/vmx/tdx/tdx.c
-@@ -1344,12 +1344,35 @@ static __init int tdx_ext_mem_setup(void)
+@@ -1344,7 +1344,7 @@ static __init int tdx_ext_mem_setup(void)
  	return ret;
  }
  
-+static __init int tdx_ext_init(void)
+-static __init int tdx_ext_init(void)
++static int tdx_ext_init(void)
+ {
+ 	struct tdx_module_args args = {};
+ 	u64 ret;
+@@ -1375,6 +1375,19 @@ static __init int init_tdx_module_extensions(void)
+ 	return tdx_ext_init();
+ }
+ 
++/*
++ * Don't update the memory requirement metadata or try memory allocation in
++ * stop_machine(). If an incompatible update requires more memory, let the
++ * extensions re-initialization fail.
++ */
++static int reinit_tdx_module_extensions(void)
 +{
-+	struct tdx_module_args args = {};
-+	u64 ret;
++	if (!(tdx_sysinfo.features.tdx_features0 & TDX_FEATURES0_EXT))
++		return 0;
 +
-+	do {
-+		ret = seamcall(TDH_EXT_INIT, &args);
-+	} while (ret == TDX_INTERRUPTED_RESUMABLE);
-+
-+	if (ret != TDX_SUCCESS) {
-+		pr_err("TDH.EXT.INIT failed: 0x%016llx\n", ret);
-+		return -EIO;
-+	}
-+
-+	return 0;
++	return tdx_ext_init();
 +}
 +
- static __init int init_tdx_module_extensions(void)
+ static __init int init_tdx_module(void)
  {
-+	int ret;
-+
- 	if (!(tdx_sysinfo.features.tdx_features0 & TDX_FEATURES0_EXT))
- 		return 0;
+ 	int ret;
+@@ -1558,6 +1571,10 @@ int tdx_module_run_update(void)
+ 	if (ret)
+ 		return ret;
  
--	return tdx_ext_mem_setup();
-+	ret = tdx_ext_mem_setup();
++	ret = reinit_tdx_module_extensions();
 +	if (ret)
 +		return ret;
 +
-+	return tdx_ext_init();
- }
- 
- static __init int init_tdx_module(void)
+ 	ret = get_tdx_sys_info_version(&tdx_sysinfo.version);
+ 	/*
+ 	 * Only fails if there is something unexpected
 
 -- 
 2.25.1
