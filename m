@@ -1,132 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797882478;
-	b=bLDQVvQLYSXyM/oiu/V/zE3D4/Lk8Ljw3qCj79vjf2txJ8tbZfCMkCgMasRVdgypbUJI
-	 KuPPJAD8OB4gl73zKei2UfvRUeunxTyCG2VFkzDFRyWNqXsViFhatlbAPRvmSXWkDHTPO
-	 TZaSj4fgwT0BtCosuYra28V4q1FbzV+/FilSprUell4WASa9nXS3geOoxZN0TheZoQg2C
-	 d+Fxnw2znM0epSreBRSdPw9Dv2+UZyW2ipeNwYOd6zUwgc0E7N0frSsrMVw8Wr2Bnjqvi
-	 M94l+8I4htzrTmDZJg/3cAQCPUCKCQEypvhFDcFYKep9hNjocKf2ir0XG2O2lbTroMw==
+	t=1797883119;
+	b=wEjD37aqJ7xem/O3SaP8ChoUlZbfGc3i3cyyGK/i4etKQQs/CgB4ZTzUVWuVYbzdoD27
+	 jFcvA7aSNs+Sh4tJtau8LjeL2cX6HqtpTduCIXCREoi7t5j0Zz+PDFHSf6ovU8/rqNA/M
+	 ymx/3NWLot9LB6W+YQwhLTnh+gvvzMbMtIS12X4peIMmC6BZzWaDecCtviVLtx6GKnVJ2
+	 mmVSIzaBl9kF1tMQ88AuaEElnwKRR0NWJTQWJpf/IsgsSLyQVc3NzXGkuzoxCmpK8DanP
+	 aWA3wvR7anZPW4M/k5wuaCdyVrBITaVQj9/LEPYlZywaqJ8PGNZGRtOz5tUlUwVmJvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797882478;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797883119;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=vdbTJBcUHD/1HB3MPjBUEkIBFy8NhXmFpUVkZ+jJgLU=;
-	b=Bn+YtqluC+CkiZ/zqc4C7avvSxSgAsqr4o6tLIkE36S3J32dkzYgIqfM2hzuMAIAMIKW
-	 t0NfgZh5GUVUBk+x4bzzEUQaFY36/a90igyWs7rUpl8wIw9LgA1C0o7WDfYsvTVPcrhyh
-	 Q5B+cWPkIcsVp+XfHyVCwO0g+lU58pJ++uzwCLu4sG9o5WvlqkIkLFt0hOlc4KHI/NiGj
-	 l5sh9QJr+avxKustgBQr7MqDLwOBlIgictx7wts8dkcr4WAUlFeYpgeFNV24wsm8O1SPB
-	 yC3aFBEF6MQjnAuGlx6RZx9i4VF4ifSz7kaH+tLQucXXcRVnaJhs8X6MPimLnsmjZXA==
+	bh=T4nEK/x1/jxSFObF6QvMENWhYvTrnDbZR58cTJdmFnw=;
+	b=oaO7hV+lS5rjerWNlHA3oFadiDCGi9ztdn0E2Puu91GKWd/L4XG4YQL3i8zELrCKMAbu
+	 uJbHlhNlrUKBArGewox4DuFIAo88LrtR/G7K+vrnwMmWXoL85wBV4kFnNb3Dfcnb9CqbK
+	 8idOuaitK2+8QXqp0eyBnd2QPNBhK5kzEhGDcM3O87XMhoV31yv2rLNApbOGsHgT3H8Tx
+	 UO3J0FyCd2UqrZYhhvmtT+M1hOSMAM/9rhA6MrEMXqkZp/pXBpbc+axehqxLUe0leNnwP
+	 fhVXCnwk/gjvvlj2vIdyWNn5vNFe3CsTN1Wz/kenVZfdRDroB9ByPU93nv7fQUqfrSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=ziepe.ca;
 	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=nw+z3u2l;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=atehiBGz;
+	arc=none smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80C0B606A330
-	for <linux-coco@lists.linux.dev>; Mon, 21 Dec 2026 19:47:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80C0B606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EEB1606A338
+	for <linux-coco@lists.linux.dev>; Mon, 21 Dec 2026 19:58:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EEB1606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=nw+z3u2l
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-953020da262so236876685a.2
-        for <linux-coco@lists.linux.dev>; Mon, 21 Dec 2026 11:47:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=atehiBGz
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-9247e3ea98cso108566d6.1
+        for <linux-coco@lists.linux.dev>; Mon, 21 Dec 2026 11:58:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1797882476; x=1798487276; darn=lists.linux.dev;
+        d=ziepe.ca; s=google; t=1797883118; x=1798487918; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=vdbTJBcUHD/1HB3MPjBUEkIBFy8NhXmFpUVkZ+jJgLU=;
-        b=nw+z3u2lRDa2O+SnVH09qq77cfVVPQN720874OSFJmTHdmtm15r8wGxSVdE+ZEB0XA
-         eUuNZdCixqq74tSmwahRUgFNCKo8NxhAaLzIs3uAumtzwS/Pr4AIsntJ2LocbI3R6/dS
-         MQ0mAOqpHhMFaOQOistihl0nZuJRV5KIfpyT6EncsH3U2oUOkvhNTAwm3CrlH9pBGTUi
-         OsOG7wTqgN1nFyiN8C+vffK4gBN3iXNfrdZaQAMVRwV8+Vw7TdmsyOmBnBQPr1QR6h5c
-         JL3dMV1zF8QcqfGInnwx86LBZQko0HNPiR8NnQQw7ZD0rAl+qBjOh/Q4ym3IO35uLULT
-         OX7A==
+        bh=T4nEK/x1/jxSFObF6QvMENWhYvTrnDbZR58cTJdmFnw=;
+        b=atehiBGzNwzjPsC7Es0gms/ZNoElArghQmxblVtD4atU6R+7ril31JFVT1zIelIV8f
+         +NxAjfUUZ4+QIIJImYjoMCkw8Xo/pMX8UWjNpsMnYW4aQZ+gmjFU3bQdlWnBMCWu5sWy
+         NgHIrwIFhiqbXOT09fI7VjnfR3Eho70XPNuAM4ro0VLCQ60mXyaaLWv0AJkPOuHCXUMV
+         kXMcs5mxcCAMQm3Vsn7TUV9wgwVDU35EmVmrSOU645nCOgjpcHMt5IqJKVdfHAy+R6+C
+         RQDfqdWuywTkHPS/mLgxlJMj8tAVXjfDwY1++sjZhZH3qf1SZKm5uDXPCg8IhMta+F/W
+         YSzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797882476; x=1798487276;
+        d=1e100.net; s=20260707; t=1797883118; x=1798487918;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vdbTJBcUHD/1HB3MPjBUEkIBFy8NhXmFpUVkZ+jJgLU=;
-        b=AUlBdJhFjs5SwWc/+jZGF9vrqOzy317ChX0nQYOz03VJGqWgPR6+O4Fq8RTFiZ6D8T
-         khInbZN9r8cxfcBSHvPzWYRpszE0kyUl/lfhXxR1RVcdonPk4LG3wJ0DmOfJMpgEe9NV
-         Mp+gcY9JX+xWKpWtqAZwuAhsCJjI7IW2oe2zcrGQ3L1jderRMCbTzKMV5cixqDmgKreB
-         VI8QWNDE8KH1WFzWhgwlGJAFe+oTpSJ1qEGopPpDr9Dk2k4seCgZ+jYAvQqsabLNSgOj
-         QTUcad8d7Ds56x3IdbmYyRrbNNhtY29xYr1sF5ZqO1uvBThK2mq0pUzRjf79ndqUlLuq
-         ASag==
-X-Forwarded-Encrypted: i=1; AL+hErF7dsT/UHcn4xr4Ptm9iOgSwB6hHkAv/pTzSq7o2yXHvu6E4xpmQ12Epv19iXUiEQRgXZPwosQE8o3T@lists.linux.dev
-X-Gm-Message-State: AB4q+uHAqiF9q1Bl3ZbOEVBZJyVzhaodgNt0jVl+pe2xcYnpxL5gukY6
-	LlqWgngLA5ugy7xiDVv3JKWULr9hb6HGlCxDWRPl55yhxlFZeZceZBx3j9BhVroowJA=
-X-Gm-Gg: AZFdTZdCNpGnmV6ZozhLfkuD6y/J6h7TH7w9mBqSSoY/OSpPL+6ibl+fc4D0TkIh5Vp
-	IM574Ff/aHa81pdc0XO5EW6FxTrJjjsWPaT4Gzil+kHjoO8MVJmrGpG2FYxT5ZOZXoE0TC9zoIp
-	fWZE/UCj/xWmSHSeeeIqsXvRPDLLy/cPZ/KfmsFf79B1ttyqEI/krfuq5YoC914rV/Rc8/jtKEo
-	SJffSFxvT+ybqC8mTCrrJ6wl+o6CBfuRtp6SwDdPoWz7oyDUXfHYA+zC/NAVoF2f8pZhMevy0K9
-	YIri/xWfDxW0dwtwrw4opU+xdUmiNb2ZXih5L07VDOWAmQegHwlKuN2zFruCkd7KlZ3J/5AGw7T
-	aEhAAX1Zl6Lnk7L/ZWZnQ7MI0iN8I0NbBiIH+4PdkLExTQS0Q6blqO8ZDZyLrM8eWGXT9bStXN3
-	arg0t12ozh/2Kwc3Cy6H1liYn6sAo+gXz6eKlgbIuNmf1o9JrRE7rFoZYtKt/8Fsju9QYp9l3ES
-	JhWPOdkfrCeiBrZiCEAQijXzFZWkZs/k0V4Fmges+JQ3Iv0xTpirEJfp8iIAH3g0JFZI5mJV4zy
-	gRfl46P1BqISqUs2iT3Isi1VRRNHP/wFLjPdcRiDLHju7A6PDT42vEqFqC2I0+lydGOZDlGpZWM
-	1emhlOrF99wiFUR0ODiImI3TacJhUduM=
-X-Received: by 2002:a05:620a:44cc:b0:955:7112:6f8 with SMTP id af79cd13be357-95571121151mr329571385a.71.1797882476362;
-        Mon, 21 Dec 2026 11:47:56 -0800 (PST)
+        bh=T4nEK/x1/jxSFObF6QvMENWhYvTrnDbZR58cTJdmFnw=;
+        b=ijkkQTnVW9gfSDxddhPLNdm9fmg3SwDIjxYect8JqzaIzPxdGNDphkXUw2VYnz0ePL
+         3bNIvLpwu5zIEWwLWm5RJYSI8e8yMWpFGwGWp4eEvhW5R8yNu58hyx14VVQhcrhyDEdi
+         qHJ52NfQj5ttHB9uSSD0tiekhv9NShJ5fnWdPKHI62KgPKJ3RVuy/QwPCmaLOc3uefJE
+         TwbOrCyJtUpHnFVUiOTxjcj8HO5rhQK1HLE8O/tEGCss4vvzeoQi1aScU+y1mm9ITYN4
+         vmKPwUTteEZtqIaTVc8FBzMep391mKMDjUCfo8Njf6Njhd9m/GyPw3QydmKro7/qdzEg
+         2hbQ==
+X-Forwarded-Encrypted: i=1; AL+hErFNBMch98ZjZSBWrM1aR0E5tnjvZTgC4rioVYYZKvdJcDeMwxSFdiuAzyz2yBLljmbQJ5gfpm73r5xq@lists.linux.dev
+X-Gm-Message-State: AB4q+uFzbGk6muGHTxp8N2ogDyV2PNAAiUaT6qlEXhvhR6d16LwKYg9k
+	CJnk/W2aPPSv0g7CZR1y8xfp7sk+kQPavvYh1XyvDm+jHuyoETjOXjuIymElsoOkMOU=
+X-Gm-Gg: AZFdTZci9IUpCcgbCio+wsZovlkrpnAMZwyfnhkjUlQKkt+GlCevgw7PO4EiuQuQzpw
+	W8Z2/V7KsTeiRPj5mhVEZ/yz8Oo2ivTOLD+RWO7vOFv9BzFMYaUz9Der/DxNVvAiFeYvnDgxXUB
+	heu9qby7X5KB7jghwoxZRijDJNjhM6Ge2wVa3bBGJ4HgJX7QmjYGHAOKwXfc/IimnSlFbTMBxT4
+	NDHo6+DOoFulTEaP9ssM9Kf3GDflSLe5ifoeR6DnEbc+nfdQSEvWyajM6EZEYf5m6oHaQ9Vk8x9
+	gbmrwss15vyXs+Asyb6+GWRIro6APTPaztrusSxirK6EdixVp+St2OMziWS0yqNHG74DoB2uWat
+	brsQ0K+tNE3hVWY/zsecrwVPYHEfU0ryWmPNbcYOieLgT0EeZpEeSUD8XOgRekW2eZ3phfwErqr
+	gDB+P9s8e6emCgM7y+/YkkLv3Tys9Mw3WZ22gjGwvQlsT7+NaRcST9l7sWNGPy/kDbhd2aKHyAZ
+	r9eJ3Q1dJIFj9jXyrbfabkHXzTpgj10NCgXR3lC42/lCBojGVrCTRDdSOYsvFaT76KPM0P/dxGJ
+	4JGF7Xx3c7Sp+Gx35oKT4dHUquKTEqgUxQg9m/cwSIFmJIiEw4ouhZ+YKtCEcx7ZOccKKhSHA3y
+	u0Y6KWwH+zYvOpWHnbZFJcFW7vw3I9Hw01484ekKmoNIAxAwNt6vB
+X-Received: by 2002:a05:6214:2507:b0:924:97ff:b26c with SMTP id 6a1803df08f44-92497ffb2e0mr46599386d6.50.1797883118414;
+        Mon, 21 Dec 2026 11:58:38 -0800 (PST)
 Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951def4cfb0sm626413585a.13.2026.12.21.11.47.55
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92495da04ecsm19621256d6.26.2026.12.21.11.58.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:47:55 -0800 (PST)
+        Mon, 21 Dec 2026 11:58:37 -0800 (PST)
 Received: from jgg by wakko with local (Exim 4.97)
 	(envelope-from <jgg@ziepe.ca>)
-	id 1xfjMR-00000001OJT-1BBs;
-	Mon, 21 Dec 2026 15:47:55 -0400
-Date: Mon, 21 Dec 2026 15:47:55 -0400
+	id 1xfjWn-00000001Ogz-1Pgd;
+	Mon, 21 Dec 2026 15:58:37 -0400
+Date: Mon, 21 Dec 2026 15:58:37 -0400
 From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
-	linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 00/37] coco: guest: Add a shared-granule allocator
- for host-shared memory
-Message-ID: <20261221194755.GF134039@ziepe.ca>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <00e6c54c-3529-426d-9b1e-e122a8a6de20@kernel.org>
- <yq5av74rj4gm.fsf@kernel.org>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
+	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
+	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
+	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
+	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
+	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
+	dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com, linux-integrity@vger.kernel.org,
+	GONG Ruiqi <gongruiqi1@huawei.com>
+Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
+ support
+Message-ID: <20261221195837.GG134039@ziepe.ca>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <4a90aeaab09ff623384a55d81d9f156d9f9b25e2.camel@huaweicloud.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -138,34 +119,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <yq5av74rj4gm.fsf@kernel.org>
+In-Reply-To: <4a90aeaab09ff623384a55d81d9f156d9f9b25e2.camel@huaweicloud.com>
 
-On Thu, Dec 17, 2026 at 09:15:45PM +0530, Aneesh Kumar K.V wrote:
-> "David Hildenbrand (Arm)" <david@kernel.org> writes:
-> 
-> > On 12/16/26 06:37, Aneesh Kumar K.V (Arm) wrote:
-> >> 
-> 
->  [ ... 300 lines skipped ... ] 
-> 
-> >>  mm/Makefile                                   |   1 +
-> >>  mm/cc_shared.c                                | 245 ++++++++++++++++++
-> >
-> > Looking at the diff ... this feels misplaced in core-mm.
-> >
-> > As discussed off-list, it's just a coco-specific wrapper around the basic page
-> > allocator interface.
-> >
-> > Is there maybe some place in drivers/virt/coco ? Or if that's for some reason
-> > not doable, something new in virt/coco ?
-> >
-> > Long story short: I don't think core-mm should be involved in this :)
-> 
-> How about moving the allocator code to drivers/virt/coco/page_alloc.c?
+On Fri, Dec 18, 2026 at 03:05:09PM +0100, Roberto Sassu wrote:
 
-It seems weird to put an allocator that alot of built in code will use in a
-drivers/ directory..
+> First, a RoT needs to be registered very early, before IMA starts or
+> in general before the first measurement arrives. Requiring the core
+> to be built-in is not enough: the providers must be guaranteed to be
+> registered before IMA initializes too (tdx-guest can still be a
+> module). Currently, if the selected RoT is not registered yet, IMA
+> initialization fails.
 
-So I'd go to virt/lib/ probably
+Sure, I think if anyone wants to use this configuration they are going
+to need to built-in alot of the attestation drivers. DRTM needs them
+too, and it will need them even earlier than IMA.
+
+I don't know if there is a need to further try to split them into
+smaller non-modular portions, but that is an optimization we can
+examine with data when we get an idea how much size we are talking
+about here.
+
+Maybe there is some merit in trying to split the uapi into its own
+modules so less has to be built in but I don't know how complicated
+that would make things. We did some of that in rdma, but I don't think
+it was that useful in the end as we never split the drivers..
+
+> Unmapped TPM algorithms (those without an enum hash_algo) must be
+> handled as well: currently, the core accepts only enum hash_algo
+> values, so such banks cannot be described.
+
+How do you propose to handle them?
+
+> The next step is the unified log. I understand the need to coordinate
+> PCR extends on shared PCRs, so that the log can be verified. But
+> coordination requires everyone to use the same interface, agree on the
+> log format, etc. That removes a lot of the current flexibility, and
+> every attestation solution probably already has its own mechanism to
+> achieve the same goal.
+
+I think we can push a shared log even further out, if at all. I think
+it will be hard to fit everything into 4 MRs like TDX has, but perhaps
+things will work out.
+
+> I think only maintaining the ordered list of RoT/PCR #/digests extended
+> should be in the kernel (along with an option to stage it to user
+> space, like IMA does now), and the rest should be moved to user space.
+
+This seems like it would work to me if need it.
+
+But this series has dropped all the IMA bits and we are working on the
+ROT framework, particularly the uapi side with an eye to having things
+in a shape that can get to the above.
 
 Jason
