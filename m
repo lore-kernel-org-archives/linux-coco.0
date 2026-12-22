@@ -1,42 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797926278;
-	b=x6kKkLt65wihEPPBJkCd4DcpwoqonjkdILgJk9j9h+dqy2dTtsaUFGhYyk1gLQCdjoql
-	 shmz1f/3dm7guOHOrAK1bmI+l6bngnFnuPMfyyMZ9eOWTgDUERhdoF7lH0olddfx0aAvW
-	 tDIPJyaZMKdJs2RfNA+FqyRY+bsFR/A5b6Zt6QIrquxBelpxG0e1MHM92/GEfiT2H3RF0
-	 3+121EmDb1vVHvCBz1EmT2vpb50Zc/daK+DiEAz5lyczus0wqE6vCKJL95G6RrYgCNIqR
-	 mu3cC/6GPo7H00o4iUU2k8kQpRZOwoo+JGn+/WwQRD6hxUVbrRmVHVwN66nbw29Lx6w==
+	t=1797928080;
+	b=KiE2e7OXurZwHublRHghq1UAKKWYMz+aNlAs7SNpaEq2uhuSD+amFC9u5ElfL6RjRng+
+	 YxMOwpKdBHLCuHAemfbF36o7tA2q2vcWW0Wuq8K9/bzRYf+DKqGoEfuprprXd2xoojs9V
+	 wpVX0fVKo0rexciAksWTavuFfEkwVZ/C85SaXndMIMVXAz/Z8zR5Jtgy4crytl3wkCyQQ
+	 0ayBCpZr/CuEUIk89CMxiZgzBzwBMld2yTeXpLdw6+MyM9GFg8fXm1XnTAyC2CTzjBkGv
+	 BkuDLpD/4eDBH1c/RvRtXYVUgBNLImclUElNF7vjHdYpkyFFAgzpQFUgvkEzp+ADBvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797926278;
-	h=DMARC-Filter:Received:Date:From:To:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
-	bh=6umytudPuNSLFU4rLlEldT6tki4p9tDmWDlmSJ/fhZc=;
-	b=K+Ikx1Uuo7733hiw7EUxvzDjyMlZq4y2boQ0Kz+ToPPEOsWdPWwyYd12hwMPxtdcZAwB
-	 Xj6yOe/Dj2wpKaITcjGDVv0qARE/0j+9F5t+pVdb68x+ebKoybZ7QzFQjC2o1vxP3k+Jc
-	 dNQKPKxaokwKc3dSlIcgvtwTcyp84SM+qExYp0a2AOOkS3kjzpSG750WgeFbvnGa4kjmz
-	 7gwIYeGipMauYCpX7WMnJHcp9g+4wr923BcO7n6VxsIlsW+EMpiTTBGVpTWtDgxgNHKab
-	 xo7ozHtHsjmkewz4iwXHBpe8M7o2psBudW32ERm1/Xsa7R4AxQcc8sxx6wGIMstIp3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928080;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Qs62AiRWjhzpjuc3Le1EEVxDWW0CIh1sITIw4oOhqb0=;
+	b=DOrR2KIa3T5RV+SPaUNO9odSzAC/7hh0pXkqfFdne1KIJfhZydyWtblRUtVgbpBNeiTv
+	 Rd7V6mv0IYiytr02s0yut/OesQVd1rRiToQMmnCZJI0nqPLRUAwdkJf6TdDt/nWB0Twq+
+	 p/UQpk+oJS1AJQcvgOvMyDdpXJx2kWrnno69lqzc6rvrFGkl6YH5eds5ntdLAFhs5+ywt
+	 6nBCDDFvamd0TaHkzp8A/cgNpkFQCEe2Hq94JPkWgNWyGUc96lgREd4SDLGHRe4eneHmi
+	 gTHBfV762q412lc2rF2oy2dJtpD04GaTpg/ciFjuVwgmslxaCkPOglTempQzFfmHXRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=8bytes.org;
-	spf=pass smtp.mailfrom=8bytes.org;
-	arc=none smtp.remote-ip=85.214.250.239
-Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0069E606A334;
-	Tue, 22 Dec 2026 07:57:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0069E606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
-Received: from 8bytes.org (p200300f6af176eecf44aa7d07d771b04.dip0.t-ipconnect.de [IPv6:2003:f6:af17:6eec:f44a:a7d0:7d77:1b04])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="PnL/yNNO";
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by mail.8bytes.org (Postfix) with ESMTPSA id 6C3F71C8316;
-	Tue, 22 Dec 2026 08:57:51 +0100 (CET)
-Date: Tue, 22 Dec 2026 08:57:50 +0100
-From: =?utf-8?B?SsO2cmcgUsO2ZGVs?= <joro@8bytes.org>
-To: coconut-svsm@lists.linux.dev, linux-coco@lists.linux.dev
-Subject: COCONUT-SVSM Development Release v2026.12-devel
-Message-ID: <ayotfqL9v4pM0F3K@8bytes.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E01606A334
+	for <linux-coco@lists.linux.dev>; Tue, 22 Dec 2026 08:27:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55E01606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PnL/yNNO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797928080; x=1829464080;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Qs62AiRWjhzpjuc3Le1EEVxDWW0CIh1sITIw4oOhqb0=;
+  b=PnL/yNNOrim/2sI8m1MxKgCXoBQzntngHr6I5v2/yhByxAhxxMh3CzLd
+   D4V8oDTU+HPK5lWplY3c5zHq86zfAPuDBZbrLPsqFeSCAt2K6vNTM4hA2
+   cWDhHEfz7RsoGGEHOl/O4xiHDPVn9+pEAMvUngie6DV1z1Rp086GRsxr1
+   7VGYTjTKpZ3WV/vc98RDyn/mLHXPCL30GjfEH5GgzjAm+ILc2GnYglqNc
+   hh7AikztFBEtxjPA0/TyCFksuiI4rrnrTreQ8mD3mIWw/S8A2Ze75VukW
+   a/Ykl/++d01OB+k3E6bY308Qc44kz6a6NrrLGph0p8sKZKk5fcYuze6yA
+   g==;
+X-CSE-ConnectionGUID: 72sNIFv/QPiPMfMY4WfKyA==
+X-CSE-MsgGUID: QNrz1kTxQfuhOXt59UrWqQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7052770"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="7052770"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 00:27:59 -0800
+X-CSE-ConnectionGUID: hZtG+Rg+RUiFsRJYT3tVPg==
+X-CSE-MsgGUID: xWwTCXehQMW5UV/n2rLNBw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="19154006"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by orviesa007.jf.intel.com with ESMTP; 22 Dec 2026 00:27:55 -0800
+Date: Tue, 22 Dec 2026 16:14:11 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: Binbin Wu <binbin.wu@linux.intel.com>
+Cc: x86@kernel.org, linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org, Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>, dave.hansen@intel.com,
+	kvm@vger.kernel.org, yilun.xu@intel.com, xiaoyao.li@intel.com,
+	sohil.mehta@intel.com, adrian.hunter@intel.com,
+	kishen.maloor@intel.com, tony.lindgren@linux.intel.com,
+	peter.fang@intel.com, baolu.lu@linux.intel.com,
+	zhenzhong.duan@intel.com, chao.gao@intel.com,
+	artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
+Subject: Re: [PATCH v7 4/7] x86/virt/tdx: Don't enable any add-on feature
+ when DPAMT is on
+Message-ID: <ayoxUzX0p65Vsoj2@yilunxu-OptiPlex-7050>
+References: <20261222-tdx-module-ext-v7-0-712075981c3c@linux.intel.com>
+ <20261222-tdx-module-ext-v7-4-712075981c3c@linux.intel.com>
+ <04e70962-3bbd-4a92-a576-af3f7e284875@linux.intel.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -46,176 +89,40 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <04e70962-3bbd-4a92-a576-af3f7e284875@linux.intel.com>
 
-Hi,
+On Tue, Dec 22, 2026 at 01:07:15PM +0800, Binbin Wu wrote:
+> On 12/22/2026 12:26 AM, Xu Yilun wrote:
+> > Like other memory handed to the TDX module at runtime, the TDX module
+> > tracks extension memory with the PAMT. This means when Dynamic PAMT
+> > (DPAMT) is enabled, the kernel needs to provide DPAMT backing memory to
+> > cover the extension memory it gives to the module.
+> > 
+> > Simplify the initial implementation of extensions by skipping that DPAMT
+> > maintenance work. When DPAMT is in use, just don't enable any TDX
+> > extensions so that the TDX module will not request any memory of this
+>       ^
+> Nit: add-on features ?
 
-I am happy to announce the final COCONUT-SVSM development release of 2026! The
-v2026.12-devel release is tagged and pushed out. It marks the end of a year
-that brought really good progress to the project. The release contains 103
-commits, with 17 merges and 86 non-merge commits. The highlights of this
-release are:
+No, the original sentence explains our purpose, it is accurate. The next
+sentence...
 
-	* Linux-compatible filesystem calls. SVSM now uses Linux syscall
-	  numbers and conventions for 'openat', 'mkdirat', 'unlinkat',
-	  'getdents64', 'lseek', and 'ftruncate'. RAMFS gains atomic appends, a
-	  64 MiB per-file limit, and a 255-byte filename limit.
+> 
+> > type, avoiding DPAMT-missing errors and TDX initialization failure. For
+> > simplicity, force the supported add-on feature list to zero in that
+> > case.
 
-	* Fixed per-CPU mappings. Fixed slots replace the former 1 GiB per-CPU
-	  mapping region, with dedicated windows for temporary 4 KiB and 2 MiB
-	  mappings.  This marks the end of the ongoing per-CPU infrastructure
-	  rework.
+... specifies disabling all add-ons is an implementation for simplicity.
 
-	* More reliable SEV-SNP memory handling. Firmware startup uses 2 MiB
-	  pages for validation where possible and checks all firmware memory
-	  for overlap with the kernel.
-
-	* SVSM now resumes incomplete GHCB page-state changes. It restores
-	  private page validation after a failed transition to shared memory,
-	  and fixes a race in guest vCPU deletion.
-
-	* Dependency and verification updates. Updated virtfw-varstore fixes an
-	  unexpected UEFI “reset or continue” prompt. The release also updates
-	  serde_json and ecdsa to patched versions and moves fixed formal
-	  verification with Verus.
-
-My personal highlight of the year was that COCONUT-SVSM is now feature complete
-for the SVSM mode of operation. With support for persistent vTPM state it
-offers runtime attestation and persistent key storage to CVMs.
-
-We also made good progress towards an upstream virtualization stack that can
-host COCONUT-SVSM. The KVM Planes patches are on their way to be merged
-upstream, although there remains quite some work to do to make it happen next
-year.
-
-Overall I am very happy and like to congratulate and thank the community for
-everything that we achieved this year! Take some time to relax and see you all
-refreshed in 2027.
-
-Happy holidays!
-
--Joerg
-
-Carlos López (18):
-      kernel: cpu/percpu: make PerCpuKey::new() unsafe
-      kernel: cpu/percpu: store the GS relocation delta in the per-CPU header
-      kernel: address: add Address::saturating_sub()
-      kernel: utils/memory_region: fix sign-extension for lower end half addresses
-      kernel: utils/memory_region: add MemoryRegion::page_align()
-      kernel: boot_params: fix guest memory map region size
-      kernel: mm/validate: remove unused validate_mapped_region()
-      bootimg: include the IDT page in the boot image
-      kernel: platform/snp_fw: use rmp_grant_guest_access()
-      kernel: utils/memory_region: derive PartialEq and Eq for MemoryRegion
-      kernel: platform/snp_fw: add merge_regions()
-      kernel: platform/snp_fw: validate firmware memory through the platform
-      kernel: platform/snp_fw: factor out svsm_validated_fw_regions()
-      kernel: platform/snp_fw: validate guest memory map with other firmware memory
-      kernel: platform/snp_fw: check all firmware memory against kernel region
-      kernel: platform/snp_fw: grant access to firmware memory in a single pass
-      kernel: sev/utils: add rmp_grant_guest_access_page()
-      kernel: platform/snp_fw: prepare firmware memory in 2 MiB pages
-
-Joerg Roedel (21):
-      deps: Update pin-project-lite to 0.2.19
-      kernel/mm: Restore validation after a failed shared page transition
-      kernel/protocols: Check VMSA registration under the delete lock
-      deps: Update ecdsa to 0.17.1
-      kernel/mm: Add a shared kernel VMR for bulk mappings
-      kernel/boot: Move bulk boot buffers to the shared kernel VMR
-      kernel/mm: Copy guest buffers through one temporary page at a time
-      kernel/mm: Make temporary mapping page sizes explicit
-      kernel/mm: Replace per-CPU virtual ranges with fixed mapping slots
-      kernel/task: Initialize task stacks through per-CPU mappings
-      kernel/task: Attach CPU-local mappings from the initial page table
-      kernel/cpu: Use GS-backed shared state in runtime callers
-      kernel/percpu: Give each linker section copy a fixed address
-      kernel/sev: Map guest VMSA and CAA at CPU-indexed addresses
-      kernel/percpu: Implement try_this_cpu() with readiness flag
-      kernel/smp: Move CPU startup operations into CpuLaunch
-      kernel/mm: Remove the per-CPU VMR and PerCpu
-      kernel/smp: Release the AP launch box after initialization
-      kernel/mm: Validate physical ranges when constructing mappings
-      kernel/mm: Define the per-CPU virtual layout in one place
-      COCONUT-SVSM Release 2026.12-devel
-
-Jörg Rödel (14):
-      Upgrade Verus to 11-29-2026 (#1283)
-      deps: Update pin-project-lite to 0.2.19 (#1286)
-      kernel: cpu/percpu: simplify `PerCpuKey` accesses (#1269)
-      kernel: utils/memory_region: fix sign-extension for lower end half addresses (#1287)
-      workspace: update serde_json to 1.0.157 (#1296)
-      kernel: syscall: follow the Linux ABI for the file system calls (#1284)
-      doc: fix broken intra-doc links (#1303)
-      kernel: platform/snp_fw: simplify firmware page validation (#1265)
-      kernel: Fix SharedBox rollback and the vCPU deletion race (#1297)
-      CODEOWNERS: Update Stefano Garzarella's email address (#1309)
-      scripts/check-spdx: skip TCG TPM configuration files (#1307)
-      Kernel/ghcb: Check PSC errors reported through SW_EXITINFO2 (#1248)
-      CONTRIBUTING.md: clarify the scope of a pull request (#1306)
-      kernel/mm: Replace the per-CPU VMR with fixed mappings (#1285)
-
-Luigi Leonardi (2):
-      cargo: update virtfw-varstore and virtfw-libefi
-      global: fix broken intra-doc links
-
-Mahmoud Nagy Adam (33):
-      kernel: fs: free the pages of a failed ramfs allocation
-      kernel: fs: limit the size of a file
-      kernel: syscall: follow Linux lseek()
-      kernel: fs: let truncate extend a ramfs file
-      kernel: syscall: follow Linux ftruncate()
-      kernel: fs: report the kind of entry a path got wrong
-      kernel: fs: add lookup_root()
-      kernel: fs: add create_file_root()
-      kernel: fs: add atomic appending
-      kernel: fs: add the directory of an FsObj
-      kernel: mm: report a user path longer than PATH_MAX as its own error
-      kernel: syscall: follow Linux for I/O on a directory
-      kernel: syscall: follow Linux openat()
-      kernel: fs: remove the seek functions that limit the offset
-      syscall: open directories with openat()
-      kernel: syscall: remove the opendir system call
-      kernel: syscall: follow Linux mkdirat()
-      kernel: syscall: follow Linux unlinkat()
-      kernel: syscall: remove the rmdir system call
-      kernel: fs: keep the position of a directory object under a lock
-      kernel: fs: add the position accessors of a directory object
-      kernel: fs: let lseek() work on a directory
-      syscall: add the header of a getdents64 record
-      syscall: remove the file size of a directory entry
-      kernel: fs: remove the position and size of an FsObj
-      kernel: syscall: follow Linux getdents64()
-      kernel: syscall: add the legacy open, mkdir, rmdir and unlink calls
-      kernel: fs: limit the length of a name
-      kernel: syscall: follow Linux for paths that end with a slash
-      kernel: syscall: support SEEK_DATA and SEEK_HOLE in lseek()
-      kernel: fs: lock the entries and the position of a directory together
-      kernel: fs: list a directory again when seeking to its start
-      syscall: move the Linux system calls to class0
-
-Oliver Steffen (2):
-      workspace: update serde_json to 1.0.157
-      CI: run apt update
-
-Stefano Garzarella (6):
-      CI: run apt update (#1300)
-      cargo: bump virtfw-varstore (#1277)
-      deps: Update ecdsa to 0.17.1 (#1304)
-      scripts/check-spdx: skip TCG TPM configuration files
-      CONTRIBUTING.md: clarify the scope of a pull request
-      CODEOWNERS: Update Stefano Garzarella's email address
-
-Ziqiao Zhou (6):
-      verus: add a tighter requirement for bool::then in get_virt_offset
-      verus: Fix proofs that broke due to upgrade to Z3 4.16.0
-      verus: Upgrade to 11-29-2026 version.
-      verus: fix nonlinear arithmetic proof timeouts
-      verus: speed up arithmetic proofs with vstd lemmas
-      scripts/vinstall: fix the z3 installation missing.
-
-sidneychang (1):
-      sev/ghcb: Retry incomplete PSC requests
-
+> > 
+> > Don't worry about bisectability because the extensions can't be enabled
+> > yet until some subsequent kernel change enables a feature that uses
+> > them.
+> > 
+> > Signed-off-by: Xu Yilun <yilun.xu@linux.intel.com>
+> > Reviewed-by: Chao Gao <chao.gao@intel.com>
+> > Link: https://lore.kernel.org/all/20261126005417.976523-1-rick.p.edgecombe@intel.com/ # [1]
+> 
+> Reviewed-by: Binbin Wu <binbin.wu@linux.intel.com>
