@@ -1,219 +1,42 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=192.198.163.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797920122;
-	b=fj4EtzkWf/1VEi9aqXDbZ6/Vb90p9624w/5hwrD8wolc4064jZEFWmfsMaxaoAOe4jIJ
-	 zV4UO9Caynp/6cGd/UONBEmGWVfEjUXl6iqeXt4E1mFUzkp3AsjqY+U4piKzQ0/cyRBS3
-	 e+DTilLTu1ptAg0L4aESnvRUEhd3GP6OzE+5W5XdeiHafM7rBeOx5iMyfYDx5EIJx1/fQ
-	 RUDcWAVWGuk57iT63gaNj3j9XxIDnvz6uCL1YMtS1GnYU5GTgwmGJx0QsDlOmCmj83nJv
-	 gg3wFb9aCU4jEadSmZbM7OAPGPEulzk7Kuo0EtghIJHFQ51ePVij1TBZ4wT44nE0tDQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797920122;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ld-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:
-	 x-ms-exchange-antispam-messagedata-1:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=LG2hFPT86a8xNKi953jk3Fpdk5AsUCoe5nbRaOhhQ8E=;
-	b=e44SuQLSMUVLL6sAs+bk4FBhTT5PRDGbWrmfLY3Aaw61ihlt+7oTepUa0g2Rf+LRItNl
-	 OeQrNadrplZNYGYGOf7P25SrSkkp4utaRBu8457Sq2umvqIV8BXweGoOsG2fljqyOFvrY
-	 czB7WXf5v3PYAapF7rQgV4uzekArOUUVeLUd+OKvIqZRbGgvHgReza7vdmnVXpg9equ1C
-	 fruMwsPJjIMDy/rJFr8ttao06JyKsdoSQLwbE9lp2kJcRW7o0vKSUD43qAzO/OMIe8/yz
-	 Gg5hDlCBQmy+uMzhC7549x3L7ZBmhYPNvR6OyNvaODxpoDbV/kjfbAyirSxQLzbNWwA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RZzI0aJu;
-	arc=fail smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797926278;
+	b=x6kKkLt65wihEPPBJkCd4DcpwoqonjkdILgJk9j9h+dqy2dTtsaUFGhYyk1gLQCdjoql
+	 shmz1f/3dm7guOHOrAK1bmI+l6bngnFnuPMfyyMZ9eOWTgDUERhdoF7lH0olddfx0aAvW
+	 tDIPJyaZMKdJs2RfNA+FqyRY+bsFR/A5b6Zt6QIrquxBelpxG0e1MHM92/GEfiT2H3RF0
+	 3+121EmDb1vVHvCBz1EmT2vpb50Zc/daK+DiEAz5lyczus0wqE6vCKJL95G6RrYgCNIqR
+	 mu3cC/6GPo7H00o4iUU2k8kQpRZOwoo+JGn+/WwQRD6hxUVbrRmVHVwN66nbw29Lx6w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797926278;
+	h=DMARC-Filter:Received:Date:From:To:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
+	bh=6umytudPuNSLFU4rLlEldT6tki4p9tDmWDlmSJ/fhZc=;
+	b=K+Ikx1Uuo7733hiw7EUxvzDjyMlZq4y2boQ0Kz+ToPPEOsWdPWwyYd12hwMPxtdcZAwB
+	 Xj6yOe/Dj2wpKaITcjGDVv0qARE/0j+9F5t+pVdb68x+ebKoybZ7QzFQjC2o1vxP3k+Jc
+	 dNQKPKxaokwKc3dSlIcgvtwTcyp84SM+qExYp0a2AOOkS3kjzpSG750WgeFbvnGa4kjmz
+	 7gwIYeGipMauYCpX7WMnJHcp9g+4wr923BcO7n6VxsIlsW+EMpiTTBGVpTWtDgxgNHKab
+	 xo7ozHtHsjmkewz4iwXHBpe8M7o2psBudW32ERm1/Xsa7R4AxQcc8sxx6wGIMstIp3w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=8bytes.org;
+	spf=pass smtp.mailfrom=8bytes.org;
+	arc=none smtp.remote-ip=85.214.250.239
+Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0069E606A334;
+	Tue, 22 Dec 2026 07:57:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0069E606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
+Received: from 8bytes.org (p200300f6af176eecf44aa7d07d771b04.dip0.t-ipconnect.de [IPv6:2003:f6:af17:6eec:f44a:a7d0:7d77:1b04])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBAD0606A333;
-	Tue, 22 Dec 2026 06:15:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBAD0606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RZzI0aJu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797920123; x=1829456123;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=LG2hFPT86a8xNKi953jk3Fpdk5AsUCoe5nbRaOhhQ8E=;
-  b=RZzI0aJuC2Vm7uUsVwBkWmIwiZcMAX6yEKtbFu4u2wJXhrIMfSgEZZnt
-   hsi1zSNGUhi+HOkXaPW8X2yTzhdQ4gB8oVmvhlby+uiuDzJMAjDjXA3kf
-   h80Io5Ie/3wlqQ4KKYmc+5IAsVBs7E/nBsBTQL6r+fjz1bXE2nfbKRcEc
-   D9uKZON7FaLx3jphwRLUOe8zKSolMjlPQY3cyC8NhgcX5craWn4cCHccb
-   vvX9gezm/YnhF0Q8zP+8kttGy+CHJAqphCVNaVV8CAIT2/WX/gJ1Bq9VO
-   pZSTj7O1m1r092JBRbNDIYgAaz2wsT2LI5b8dyCNWP2NYbVXGCzVapRyk
-   A==;
-X-CSE-ConnectionGUID: p6w2JGlPS7qsZ7I3Aoq63Q==
-X-CSE-MsgGUID: rDDBDTSiTAmnIEoIt8JyMw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6882896"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6882896"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 22:15:19 -0800
-X-CSE-ConnectionGUID: FjCXMlzgRmmW0DQew7u2BA==
-X-CSE-MsgGUID: 8/BUgCluT7u8ENU5gIEhJw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="19003916"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 22:15:15 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 22:15:15 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 21 Dec 2026 22:15:15 -0800
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.26)
- by edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 22:15:13 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=RhhaJVT5T2B7090y83pFaQ3b6QEPCQcpVqVYc/p3pdB4OyV+I90MjtqiVGCPQmrMA1k6Yd9F98WZR+R3X90+WrhGwPb4Mlo2gb4dlTN0hnXWee5kXuuVAYLm7ZLSz2y8SWRduQRHtDf1900ALw9QubJLvfV5C7FIJr23UpmjMCVAAU1puYduzKUGTP3+bknYj4x8J3c4Nou7E6T7/WAjiToppTxrHcR917/mqJzHMnAnOLSdQ0rJJ9PhwcgQjiiBE/hU473kbAMa+ML7AsLUdJ1KDWt000IPIr3sG+Y+2qFzn+2jtUrrpqwIrBq+vv2+lEJHLmiCK1SQNoHwrvA/xw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LG2hFPT86a8xNKi953jk3Fpdk5AsUCoe5nbRaOhhQ8E=;
- b=wHeGreUl4FhmJUBh4S2/nfQviXyBbkY+UNFuNV5uehDoWjijoQxYogBQp0wFIYEz4X9q4jxK8tujoSKURD6WFSz7/N1wntP7RVH7Xz17qKHV7uDtQ/OmU16Gf0aYihLe1EWc4+kUjTEOxdvlRPd6CU54047FL7hIeukhQsw076Ez35DsUd+v53S9Z7dSZ8l3EbscdqP1UDrS/SgwyzFHbebJb4OFLEuAoNztsyIiqVvE0s6IQbfTDykErJIZ8X0fQW5+uw/OoUgb5I8HUbihj/3g4G6DpNQkP/SNNDwpxKGZrlK92g8nXqwq9NrJjM80VPanhoGpbfTujz/67bvdrw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from IA0PR11MB8302.namprd11.prod.outlook.com (2603:10b6:208:482::10)
- by SN4PR11MB9967.namprd11.prod.outlook.com (2603:10b6:806:4fe::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Tue, 22 Dec
- 2026 06:15:04 +0000
-Received: from IA0PR11MB8302.namprd11.prod.outlook.com
- ([fe80::26a4:25ce:2ec1:26fd]) by IA0PR11MB8302.namprd11.prod.outlook.com
- ([fe80::26a4:25ce:2ec1:26fd%3]) with mapi id 15.21.0731.005; Tue, 22 Dec 2026
- 06:15:04 +0000
-From: "Reshetova, Elena" <elena.reshetova@intel.com>
-To: Jason Gunthorpe <jgg@nvidia.com>, Alexey Kardashevskiy <aik@amd.com>
-CC: "Hansen, Dave" <dave.hansen@intel.com>, Borislav Petkov <bp@alien8.de>,
-	Aneesh Kumar K.V <aneesh.kumar@kernel.org>, Catalin Marinas
-	<catalin.marinas@arm.com>, "linux-coco@lists.linux.dev"
-	<linux-coco@lists.linux.dev>, Andrew Morton <akpm@linux-foundation.org>,
-	=?utf-8?B?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, Joerg Roedel
-	<joro@8bytes.org>, Marc Zyngier <maz@kernel.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>, Steven Price
-	<steven.price@arm.com>, Sumit Semwal <sumit.semwal@linaro.org>, "Suzuki K
- Poulose" <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>, "T.J.
- Mercier" <tjmercier@google.com>, Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>, Christian Borntraeger
-	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Dave Hansen
-	<dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>, "Edgecombe,
- Rick P" <rick.p.edgecombe@intel.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, "Haiyang
- Zhang" <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, "Cui, Dexuan"
-	<decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>, Peter Zijlstra
-	<peterz@infradead.org>, Alexander Gordeev <agordeev@linux.ibm.com>, "Gerald
- Schaefer" <gerald.schaefer@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-	"x86@kernel.org" <x86@kernel.org>, "dri-devel@lists.freedesktop.org"
-	<dri-devel@lists.freedesktop.org>, "iommu@lists.linux.dev"
-	<iommu@lists.linux.dev>, "linaro-mm-sig@lists.linaro.org"
-	<linaro-mm-sig@lists.linaro.org>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-media@vger.kernel.org"
-	<linux-media@vger.kernel.org>, "linux-mm@kvack.org" <linux-mm@kvack.org>,
-	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>, "patches@lists.linux.dev"
-	<patches@lists.linux.dev>
-Subject: RE: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-Thread-Topic: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-Thread-Index: AQHdjSAG90KZJYtJAEOjSWU/vXDvf7dfQXKAgAAVEYCAAS/LAIAAy48AgAW8lgCAAJQnAIAA+TgQ
-Date: Tue, 22 Dec 2026 06:15:03 +0000
-Message-ID: <IA0PR11MB83027546D22CB22D699D4710E758A@IA0PR11MB8302.namprd11.prod.outlook.com>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
- <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
- <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
- <20261221151744.GD130723@nvidia.com>
-In-Reply-To: <20261221151744.GD130723@nvidia.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: IA0PR11MB8302:EE_|SN4PR11MB9967:EE_
-x-ms-office365-filtering-correlation-id: 06d79f5f-772d-443b-8650-08df5ff2eafd
-x-ld-processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|7416014|376014|1800799024|10070799003|366016|23010399003|18002099003|22082099003|38070700021|10067099003|261021121427099003|261026121527099003|261026140227099003|261022105027099003|261102123227099003|261028144727099003|261022075727099003|56012099006|4143699003|11063799006;
-x-microsoft-antispam-message-info: qTVBOPlAoHRF/Bztv6SxwAWFyrhNMH+HB+iCJjdLYLFEkMaHl1iN2NoDkWVfCYTMwzaaC3dz7P8e+Pyrwcq6ZzQvtgd2a5XowWyfteZsg6M95jbb1uYkcZZyXhXSqnsV7ujtwyGw/clNL8fZaCiZCopt6M1s6x7HvjXHGcrWdC2979CS/BmyG+2DrWI20kSeTEcz8yY2uGft5Q6OGpT7clOxr9IHyGI/iHn+OzFoOHMVP77QrpeOxrSTSK1vbvFmmKJ+FdG56RGWBZnBqjis19RX1wDLKCC9kR4E+bvO36vfz+16f+E2JN5SFpxwzb8lNoeC+VCuvrECyILj/CYqdZfoRQDryoTetKpJL0F/K93H9m2dfr9Wo3yww/c2iWHy/GwaN5BauL/P8kmSkgpMYp6LS8rzIRrdjbpiv0st3ViwNSiowFwt52hGzpkgME79rKSrfyqrmkdJsj+7eHHiqQ4g0Tirqc4WFXKs6blkmR9vGpjg9j7HaNq7Oe9VKC5QHtskTBlp0u9EZZdaS0E0q+9WUBh77znQ5QCDOIZpAYD4JsAUZgcyJ1ofz5QNy7TFLxYP2MatmodVi31x7dpbus2byB+SNIlqf6t1NgodzG272Vij8DWc1ff4K9nh4s+IGJWihyRhYZiari0OI2Ym7XjTe0fPT/msltL22EtxyCLU5Sed3JkZiMdf79gPcMCAMGerXa9f/SWaJY8mA/OFYqol8IGP5QrZdhe00XDq6js=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR11MB8302.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(10070799003)(366016)(23010399003)(18002099003)(22082099003)(38070700021)(10067099003)(261021121427099003)(261026121527099003)(261026140227099003)(261022105027099003)(261102123227099003)(261028144727099003)(261022075727099003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 2
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?eGlnNmp1RFdFajVKN2ZUMkVEclZxR1NUZmdidVBxRkxmVEJ6MEljaCt1b2dj?=
- =?utf-8?B?R2FrNVBnRlZEeFlwZzB4RGV4Z1Z6N3VsNnJNMlo4ZTQxZ0p4c3FEQmxzRTRV?=
- =?utf-8?B?dHo4b2Q1aFArMU5kdFVXZTFwTVhyb0I4NjBqMGlwZXBhU1VWRUtnRjVzMlE5?=
- =?utf-8?B?U1VFWXZoc0lmdGRXOTBQMEhDcFI4K3NqMGZlQ3ZDamZ1R0F4RGJPMzdhT2JH?=
- =?utf-8?B?YkJhOGN6eEVMTlpjWmFucU93ZjI5UmpHa2J6VFhyblRicSsxKzVLanBiVXhL?=
- =?utf-8?B?bFRBUGEyL1hWcXc0dVNMUU44cnVSYndkQUR3b3c1TE1HNzNCc1c1YS9tN0hE?=
- =?utf-8?B?eHNsMjd2VDJ6bHV3eURKeHlDLzJBcFhzcGxaQldjeE1ZU1dMTFdiSTJWNW5W?=
- =?utf-8?B?aWdHYnlmN05pWW9QajFRZ1piY3VFelNIdFpxR1hId21oQVRYSENnczZoZWp0?=
- =?utf-8?B?U24zNllxUThxVW9EdW9HMXNiRFRYa3l2WEEzbjJRUys1L1ExcitoV09VVWp6?=
- =?utf-8?B?TzUvcDg5VjN2OHNHZHg0Vlp2T24vQTdqbXU0bjdFY1JvalZsYThxRHU4aXFm?=
- =?utf-8?B?QmVWcy8vWEJlbEs4SVJsM1AxbzNGS1l3dHZ1S2Yyalg1OC9KZktmNjJoSy9q?=
- =?utf-8?B?RGV2aHdaQWJBbUVuT05WSVJOMnVMVk9vUUpuSEluamRZdjIvOGd1dXdqNTdS?=
- =?utf-8?B?RVdYdm9TenZvYmhNOHBubDQ5RytuUk94NHdpUHl4ZllMU2JzZTZmL2lLV1Ar?=
- =?utf-8?B?eUtLcnlPaFQxZjZpUG5oZTdRdkN2S1J6UHYrc3kxOHdIRFRDTDVIRjJZVGNu?=
- =?utf-8?B?SEdkK0tzMlJPSzVvalZodTN3MEs5QS9sQVZtUldEejZJU3I1TURtc1hTT0pM?=
- =?utf-8?B?alptUHhNdENKRGRHZGZudDRiNmJxYVZPRHJJaHZGQmQ1RzRGdGRnU1VYQUgz?=
- =?utf-8?B?cFFiUFRiMW4rMEdod25JV213RFJsOW5Tang2cmg5Q0VpeEhWRmV5dzBYTmls?=
- =?utf-8?B?U0sreHZjRnpIVXFhbVdIUEJkSHdINVdiRFFRQXVzNElldTBGYkd0RWtEeHVN?=
- =?utf-8?B?TWw4U0NIaTZsbjFHbmVBcUdpUCtWM1BGNlJFUkFwS0g1MExzVWV6UjlDY1BI?=
- =?utf-8?B?ZzNkb1hxRC9VZUVxWW51dzJFemdaZE4yakh3cmlTa2g5UXpqY01qTkJNQmI0?=
- =?utf-8?B?MU9LQ0VhMlNSNk94RVkyU2tXVk1aWmRrbXkvQkpWM0MvRU5nWHJBVkNzanIy?=
- =?utf-8?B?U21aNEFlaXZiOUw4cUFDa0pDTXU0cGxMSmdSVkt3QkRkUVo0ZW1yMDUrNEtt?=
- =?utf-8?B?ODdmUmFJdlc4RjVEd1FUanhHSE9qd25XWEF6bkJacVUrOWw0TmFqT2wvdnNZ?=
- =?utf-8?B?OStVM3BMQ01Jd2JjL01pSVFYK3hvKzNYU3hOK3RFcWRwMVl1M1QvV3ZkYXE1?=
- =?utf-8?B?V1FCRnVCL3JHYVh4aVNVSUludy93eWhDTFRKeFR4V3pvTjZkZ3V1b09XYngv?=
- =?utf-8?B?bjRlOGNlekRzNW5FWEdYNitSekRmazdmZFppNXdxRWx2WW54SU1nb3NiMlpa?=
- =?utf-8?B?VFVBTnIyM1N6eGp6QTZia2ZlVU82THVpSmdyc0swUmFBY3NxUnV0MHkwa0ZX?=
- =?utf-8?B?cThtZ082WHY2NTZkakw2eE9Ddy9uRXB4bVlqa3pQOGw5dmhUUnl6SXZsQnpQ?=
- =?utf-8?B?TU96UHRJcThjcCtycTNMazV1WXRDS2ozMTNIWGdxQnVOcXBCWFNRSDRNQzFY?=
- =?utf-8?B?Q0VvVXdYa0Z0RkthaHE0N3VLcVF4TXFkbUNCZzR6QXJqSzdlTFNodjNQYlgr?=
- =?utf-8?B?Skl1bnJjZXVvSmMzTk1FbG1vOG9HcDVBa0tlcG5IUGpUZDc1cTdOWnpVeXY3?=
- =?utf-8?B?TTNvSGhkZ2FlZExIVFllV2h1aExWT01xUUppalpHck1IelE2bHdBOHVTS3l1?=
- =?utf-8?B?anorbHRqMXpUcGlCMmEyM0lqWXBwbEZCMSs4L3I2ZktWYkJCVGk2TThaYS9P?=
- =?utf-8?B?TUFWTlVqbEo0cWNEbVBjUGwwb3ZEbW5hbkJQaUpXNktYeGwrTzFrbDJuMlBB?=
- =?utf-8?B?cmhlZ08zVVQ5Um5TaXJ2ck91Q3VYak1lWDlVYVZFMjRjSmxTOHNIQy94M09k?=
- =?utf-8?B?VmpaM1pnaDRPQ09aVXd5WGdCcVM1UHBwanFxMVZ4Tno4b3k4TklwdVIyM0Mz?=
- =?utf-8?B?YlVzUkhJU3cxL3NBazdGNFBscG9XMjg5UEx2QjJxbElkbnIrK3ZPQXNsUEhZ?=
- =?utf-8?B?bEpyamdwcThkT2xBc2hmUFRrdU9MdnBWMnpTRitvZEFmcjB4YnhwNXoxaEhM?=
- =?utf-8?B?cHFCUjRFVjNjM0lab0doL0N2dStrVWgzK05zTTBES0NPUXE3MDlQMVozWmxS?=
- =?utf-8?Q?iA+PeKU64NjoFHnbNZ8SiAIg2VmmMUYQhPMarvl68xaO5?=
-x-ms-exchange-antispam-messagedata-1: wkbFGEngv88IDw==
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	by mail.8bytes.org (Postfix) with ESMTPSA id 6C3F71C8316;
+	Tue, 22 Dec 2026 08:57:51 +0100 (CET)
+Date: Tue, 22 Dec 2026 08:57:50 +0100
+From: =?utf-8?B?SsO2cmcgUsO2ZGVs?= <joro@8bytes.org>
+To: coconut-svsm@lists.linux.dev, linux-coco@lists.linux.dev
+Subject: COCONUT-SVSM Development Release v2026.12-devel
+Message-ID: <ayotfqL9v4pM0F3K@8bytes.org>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -223,36 +46,176 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: WCerIVwEPtrj8GhOJhIuWelDgYWo51PBlzvkrZ+7YwAlx4nEUTXNPGC2mAPCnBZ3UafYEvyBf0KrYg4Vvhz7fX9eQ/cr5F7lT8ZDrsfTcwIRMzpWNZMGDKYiuOIPdOBWy+msCnEQwRM70+2VyORPNLCnr4vQhpIoCbNdQrG97wbzPRA9gbeYXlaWxvn8e59dGfSLUWe8o64QljmtNfs2mN5LDq5GCebxzBpYVuikHbWlEGzI97GQzJLybd9OcpF+fJpV15uhNbeP6oqgfYUvKRaPrOQ4u79PvKPmAAXD/hfPncQSaCHwbKv8H321Qd7SDTiSGUfA+drBFu5Q6UfrDA==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR11MB8302.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 06d79f5f-772d-443b-8650-08df5ff2eafd
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 06:15:03.8886
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: SuH5b5QYkWqJ/sE1uu+OykPvk7FiTjulT+7d2HqLHn9+/qjXJhpa8Kdrlvy/NJJncYFclytwSMKMuHT2/+7oEoeHyon9lV2EC2x5u884soI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN4PR11MB9967
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-IA0KPiBPbiBNb24sIERlYyAyMSwgMjAyNiBhdCAwNToyNzoyOFBNICsxMTAwLCBBbGV4ZXkgS2Fy
-ZGFzaGV2c2tpeSB3cm90ZToNCj4gPiBJJ2QgYWRkIHRoYXQgdGhlcmUgYXJlIHR3byBkaXN0aW5j
-dCBjYXNlcyBmb3IgemVyb2luZyAxKSBoaWRpbmcNCj4gPiBzZWNyZXRzIG9yIDIpIGdldHRpbmcg
-Z3VhcmFudGVlZCB6ZXJvZWQgbWVtb3J5LiBBbmQgMikgZGlkIG5vdA0KPiA+IHJlYWxseSB3b3Jr
-IGJ1dCBldmVyeW9uZSBrbm93cyB0byBub3QgdHJ1c3QgX19HRlBfWkVSTyBzbyB3ZSBoYXZlDQo+
-ID4gbWVtc2V0KDApIHJpZ2h0IGFmdGVyIGNvbnZlcnNpb25zIGFsbCBvdmVyIHRoZSBwbGFjZS4N
-Cj4gDQo+IFdoYXQ/IFRoYXQncyBub3QgdHJ1ZSBhdCBhbGwuIEdGUF9aRVJPIHdvcmtzIGluIHRo
-ZSBrZXJuZWwuDQo+IA0KPiBXaGVuIHdlIGhhdmUgYW4gcHJvcGVyIGFsbG9jYXRvciBBUEkgRm9y
-IHNoYXJlZCBtZW1vcnkgcGxhY2VzIHdpbGwgdXNlDQo+IGl0IHdpdGggR0ZQX1pFUk8gYW5kIGl0
-IGJldHRlciByZXR1cm4gMCdkIG1lbW9yeSBiYWNrLiBXZSBjYW4gaGlkZSBhbnkNCj4gYXJjaCBv
-cHRpbWl6YXRpb25zIGhlcmUgYWJvdXQgaG93IG1hbnkgemVyb2luZ3MgYXJlIHJlcXVpcmVkIGlu
-c2lkZQ0KPiB0aGUgYWxsb2NhdGlvbi4gRm9yIG5vdyB3ZSBzaG91bGQgemVybyBkdXJpbmcgYWxs
-b2NhdGlvbiBhbmQgemVybw0KPiBhZnRlciBzZXRfbWVtb3J5X2RlY3J5cHRlZCBpbiBjb21tb24g
-Y29kZS4gRG9lcyBURFggcmVxdWlyZSB6ZXJvaW5nDQo+IGFmdGVyIHNldF9tZW1vcnlfZW5jcnlw
-dGVkIHRvbz8gT3IgaXMgaXQgc2FmZSB0byByZWFkIGZyb20gdGhhdCBraW5kDQo+IG9mIG1lbW9y
-eT8NCg0KT24gY29udmVyc2lvbnMgZnJvbSBzaGFyZWQgdG8gcHJpdmF0ZSwgVERYIE1vZHVsZSB3
-aWxsIHplcm8gdGhlIG1lbW9yeQ0KZHVyaW5nIFRESC5NRU0uUEFHRS5BVUcgc28gdGhhdCBndWVz
-dCBhbHdheXMgZ2V0cyBhIHplcm8gcGFnZSB3aGVuDQppdCBhY2NlcHRzIGl0LiBTbyB6ZXJveWlu
-ZyBpdCBub3QgbmVlZGVkIGluIHRoaXMgY2FzZS4gDQoNCkJlc3QgUmVnYXJkcywNCkVsZW5hLg0K
-DQo=
+Hi,
+
+I am happy to announce the final COCONUT-SVSM development release of 2026! The
+v2026.12-devel release is tagged and pushed out. It marks the end of a year
+that brought really good progress to the project. The release contains 103
+commits, with 17 merges and 86 non-merge commits. The highlights of this
+release are:
+
+	* Linux-compatible filesystem calls. SVSM now uses Linux syscall
+	  numbers and conventions for 'openat', 'mkdirat', 'unlinkat',
+	  'getdents64', 'lseek', and 'ftruncate'. RAMFS gains atomic appends, a
+	  64 MiB per-file limit, and a 255-byte filename limit.
+
+	* Fixed per-CPU mappings. Fixed slots replace the former 1 GiB per-CPU
+	  mapping region, with dedicated windows for temporary 4 KiB and 2 MiB
+	  mappings.  This marks the end of the ongoing per-CPU infrastructure
+	  rework.
+
+	* More reliable SEV-SNP memory handling. Firmware startup uses 2 MiB
+	  pages for validation where possible and checks all firmware memory
+	  for overlap with the kernel.
+
+	* SVSM now resumes incomplete GHCB page-state changes. It restores
+	  private page validation after a failed transition to shared memory,
+	  and fixes a race in guest vCPU deletion.
+
+	* Dependency and verification updates. Updated virtfw-varstore fixes an
+	  unexpected UEFI “reset or continue” prompt. The release also updates
+	  serde_json and ecdsa to patched versions and moves fixed formal
+	  verification with Verus.
+
+My personal highlight of the year was that COCONUT-SVSM is now feature complete
+for the SVSM mode of operation. With support for persistent vTPM state it
+offers runtime attestation and persistent key storage to CVMs.
+
+We also made good progress towards an upstream virtualization stack that can
+host COCONUT-SVSM. The KVM Planes patches are on their way to be merged
+upstream, although there remains quite some work to do to make it happen next
+year.
+
+Overall I am very happy and like to congratulate and thank the community for
+everything that we achieved this year! Take some time to relax and see you all
+refreshed in 2027.
+
+Happy holidays!
+
+-Joerg
+
+Carlos López (18):
+      kernel: cpu/percpu: make PerCpuKey::new() unsafe
+      kernel: cpu/percpu: store the GS relocation delta in the per-CPU header
+      kernel: address: add Address::saturating_sub()
+      kernel: utils/memory_region: fix sign-extension for lower end half addresses
+      kernel: utils/memory_region: add MemoryRegion::page_align()
+      kernel: boot_params: fix guest memory map region size
+      kernel: mm/validate: remove unused validate_mapped_region()
+      bootimg: include the IDT page in the boot image
+      kernel: platform/snp_fw: use rmp_grant_guest_access()
+      kernel: utils/memory_region: derive PartialEq and Eq for MemoryRegion
+      kernel: platform/snp_fw: add merge_regions()
+      kernel: platform/snp_fw: validate firmware memory through the platform
+      kernel: platform/snp_fw: factor out svsm_validated_fw_regions()
+      kernel: platform/snp_fw: validate guest memory map with other firmware memory
+      kernel: platform/snp_fw: check all firmware memory against kernel region
+      kernel: platform/snp_fw: grant access to firmware memory in a single pass
+      kernel: sev/utils: add rmp_grant_guest_access_page()
+      kernel: platform/snp_fw: prepare firmware memory in 2 MiB pages
+
+Joerg Roedel (21):
+      deps: Update pin-project-lite to 0.2.19
+      kernel/mm: Restore validation after a failed shared page transition
+      kernel/protocols: Check VMSA registration under the delete lock
+      deps: Update ecdsa to 0.17.1
+      kernel/mm: Add a shared kernel VMR for bulk mappings
+      kernel/boot: Move bulk boot buffers to the shared kernel VMR
+      kernel/mm: Copy guest buffers through one temporary page at a time
+      kernel/mm: Make temporary mapping page sizes explicit
+      kernel/mm: Replace per-CPU virtual ranges with fixed mapping slots
+      kernel/task: Initialize task stacks through per-CPU mappings
+      kernel/task: Attach CPU-local mappings from the initial page table
+      kernel/cpu: Use GS-backed shared state in runtime callers
+      kernel/percpu: Give each linker section copy a fixed address
+      kernel/sev: Map guest VMSA and CAA at CPU-indexed addresses
+      kernel/percpu: Implement try_this_cpu() with readiness flag
+      kernel/smp: Move CPU startup operations into CpuLaunch
+      kernel/mm: Remove the per-CPU VMR and PerCpu
+      kernel/smp: Release the AP launch box after initialization
+      kernel/mm: Validate physical ranges when constructing mappings
+      kernel/mm: Define the per-CPU virtual layout in one place
+      COCONUT-SVSM Release 2026.12-devel
+
+Jörg Rödel (14):
+      Upgrade Verus to 11-29-2026 (#1283)
+      deps: Update pin-project-lite to 0.2.19 (#1286)
+      kernel: cpu/percpu: simplify `PerCpuKey` accesses (#1269)
+      kernel: utils/memory_region: fix sign-extension for lower end half addresses (#1287)
+      workspace: update serde_json to 1.0.157 (#1296)
+      kernel: syscall: follow the Linux ABI for the file system calls (#1284)
+      doc: fix broken intra-doc links (#1303)
+      kernel: platform/snp_fw: simplify firmware page validation (#1265)
+      kernel: Fix SharedBox rollback and the vCPU deletion race (#1297)
+      CODEOWNERS: Update Stefano Garzarella's email address (#1309)
+      scripts/check-spdx: skip TCG TPM configuration files (#1307)
+      Kernel/ghcb: Check PSC errors reported through SW_EXITINFO2 (#1248)
+      CONTRIBUTING.md: clarify the scope of a pull request (#1306)
+      kernel/mm: Replace the per-CPU VMR with fixed mappings (#1285)
+
+Luigi Leonardi (2):
+      cargo: update virtfw-varstore and virtfw-libefi
+      global: fix broken intra-doc links
+
+Mahmoud Nagy Adam (33):
+      kernel: fs: free the pages of a failed ramfs allocation
+      kernel: fs: limit the size of a file
+      kernel: syscall: follow Linux lseek()
+      kernel: fs: let truncate extend a ramfs file
+      kernel: syscall: follow Linux ftruncate()
+      kernel: fs: report the kind of entry a path got wrong
+      kernel: fs: add lookup_root()
+      kernel: fs: add create_file_root()
+      kernel: fs: add atomic appending
+      kernel: fs: add the directory of an FsObj
+      kernel: mm: report a user path longer than PATH_MAX as its own error
+      kernel: syscall: follow Linux for I/O on a directory
+      kernel: syscall: follow Linux openat()
+      kernel: fs: remove the seek functions that limit the offset
+      syscall: open directories with openat()
+      kernel: syscall: remove the opendir system call
+      kernel: syscall: follow Linux mkdirat()
+      kernel: syscall: follow Linux unlinkat()
+      kernel: syscall: remove the rmdir system call
+      kernel: fs: keep the position of a directory object under a lock
+      kernel: fs: add the position accessors of a directory object
+      kernel: fs: let lseek() work on a directory
+      syscall: add the header of a getdents64 record
+      syscall: remove the file size of a directory entry
+      kernel: fs: remove the position and size of an FsObj
+      kernel: syscall: follow Linux getdents64()
+      kernel: syscall: add the legacy open, mkdir, rmdir and unlink calls
+      kernel: fs: limit the length of a name
+      kernel: syscall: follow Linux for paths that end with a slash
+      kernel: syscall: support SEEK_DATA and SEEK_HOLE in lseek()
+      kernel: fs: lock the entries and the position of a directory together
+      kernel: fs: list a directory again when seeking to its start
+      syscall: move the Linux system calls to class0
+
+Oliver Steffen (2):
+      workspace: update serde_json to 1.0.157
+      CI: run apt update
+
+Stefano Garzarella (6):
+      CI: run apt update (#1300)
+      cargo: bump virtfw-varstore (#1277)
+      deps: Update ecdsa to 0.17.1 (#1304)
+      scripts/check-spdx: skip TCG TPM configuration files
+      CONTRIBUTING.md: clarify the scope of a pull request
+      CODEOWNERS: Update Stefano Garzarella's email address
+
+Ziqiao Zhou (6):
+      verus: add a tighter requirement for bool::then in get_virt_offset
+      verus: Fix proofs that broke due to upgrade to Z3 4.16.0
+      verus: Upgrade to 11-29-2026 version.
+      verus: fix nonlinear arithmetic proof timeouts
+      verus: speed up arithmetic proofs with vstd lemmas
+      scripts/vinstall: fix the z3 installation missing.
+
+sidneychang (1):
+      sev/ghcb: Retry incomplete PSC requests
+
