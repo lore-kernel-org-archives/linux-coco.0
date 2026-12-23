@@ -1,105 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.222.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798063912;
-	b=Lbu86ShPfzSaDJPegKU0YNyqTV+tOysf42x0SnEZR7YiF1cEw7CauJN++Sk61gLoLB7U
-	 fK1whYqHlZFY7WYN5VIR27HHNWwXaAMZcxbH6euWbwWp4ajLcdTHZfh+KtssIL5W/6NCX
-	 mDjC6BVfHXkwQw7Iwgdqf2qcQqa+J1y/k8fUVFaOG4Ugu+LdhqGSAu17+EOy/lowG9kAj
-	 9F+QE5resptmPEoU+daGsdzV3nmXBUpvjq+3/YbDqo6qPsz4aoxJbD6zLFpkjTeGrssfy
-	 gy2E30LPRQuVxtrJxWXeisNS03sfHSqK7Yq7ge/aq4PPnehctYfJPKcXBd7KCvKEMXg==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798070106;
+	b=S5wP3PPip3LxXy4zmPeesbXlBjlexuYZf/ZK1Kye3eO6cvqwSfL52HnVrBS2ODHPLhnv
+	 drbjmjdjtrZB0CdOorS3rpxgrVa/TeHWcUGE3JTyttmV1UsXPhCurnX3M8IksVUik4JTg
+	 sf7rYTLvjf+PRT3jWXIsmPjbyJ7Ir/XTWI6c3OoTiIx9l0PiDbz02TuF27mvK+mSfdHCO
+	 L6MMyODLDpj+IutI9mSMRjypsUMHS2IvXK6EoTfOZoAQBCHuXmUPPJFhwmS3UF/+UyEx1
+	 yq1QH1nnxwnmV0f6qVzy9ibU3CJnEsNilTG73j/yZhYvho2AU8+/5h4UXE+ATiL5/GA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798063912;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=ku17TKyk56bdPx3kOqFli7196Hbnyl7VG5Fa+5jX9TM=;
-	b=5gx8jbT1JRPb5/P+rnvcpKI9tHJummVuumicbXo392lPw0XKjWmS3Ip6wSB12pt0vvHV
-	 GgeYwvPVYYK0+9/fyJU3dsOmFgkIY53NByOfelw6TaR5VY8x4rDGvqcQxiT9dyxQAl8Ut
-	 V6mAQgF17NUI3Li2qSK+97M30tCZQm5wblESeiz9GrV3Tdy9PAfSI9dmAwj2ppmgP0tWt
-	 eKm1Mh6ycZVgZ8OiJUCvK+iixxyEEKm0EOHN/YCUUVfbmUjX4T5AZxrAGisn2VoR4lqVr
-	 F2kgJP/OdRgtNSk9vUO3DUibjFiB3aPu40vzNH34KQP0sZ6TGsC8EMY8k9xYYh6ubbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798070106;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=gtu2cSRpHtePKTHfqY6JiCtMo3Fggs171luWLxF4LMw=;
+	b=T6VYA8EZQrfQ6sGLiPMDqDJTjG7ldQ3FxyxwPSYIiSBFKXZ4uUgU5mdHHgBnAi17kaSq
+	 4cw/XVwkeSBTLWGHQKUtS3WFMho1D3ltBOqOoQSRpkT+ZBV1leJxOaD9P1/i9O2UdhgDb
+	 Hu5ftxbDl/gEZomU00pcIK0WWiJYgworPGxJBzPwv8Fb6EfGdbLxwOF4rPgHSSGRIKkps
+	 AKJVk6gT69dXdOanCd3Hqb8J429lD73I0UJPVkm65VGY3h6zmFvX5Ybgffv3uLVAWCATk
+	 j/L/YH7RT0dRJgkc5ybzBrAyL+Iz55VDEwxnh6lXfo5fo03Qi2Oj+NfsmBx1kLMYezA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UyvNhAnM;
-	arc=fail smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Ec0tvxrX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.44
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012044.outbound.protection.outlook.com [40.93.195.44])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 176E1606A31F
-	for <linux-coco@lists.linux.dev>; Wed, 23 Dec 2026 22:11:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 176E1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79347606A333
+	for <linux-coco@lists.linux.dev>; Wed, 23 Dec 2026 23:55:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79347606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UyvNhAnM
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-952e66f8555so254433985a.1
-        for <linux-coco@lists.linux.dev>; Wed, 23 Dec 2026 14:11:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798063911; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MODadrxn5gVwaGoECaWkBHA62FkJKq1mcj032AmynlDNLBIhL7SRQyRwWiztNx+6dL
-         S1ug0g8yHyXgE352oszLNFKIRlLLz7o8LDOLM8s2MU/FxIV0CVC7uLn04KD7zGZUk7FK
-         PfdAF5Hz4LvmmpEO+8h3hmFbNp5zV/9u3eQOhlqhjeMeCdn89NWUOLifihtg89sIrCJj
-         fRdVJYU+X7yC+HHpWZDeV26OWYAD0zTqOzVFINtsAeqEIeJ0hWD5D76LOUdd2bkq4IMz
-         Rj2vya6oJArGXbg9p7NeIrjaNDyuxM9K5f9f7qaHNYvHmq2Wxq2ZZKmx5sybv6PrjuAh
-         bxAA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=ku17TKyk56bdPx3kOqFli7196Hbnyl7VG5Fa+5jX9TM=;
-        fh=UlzsPTBDFbZZJRZTF2o+0FIYKMkL4CfRbAHUw+Zwe7c=;
-        b=pFQ2rBMCXSeF/JSNCwM/LdgkFnQ8z7mna4gJYv3eQnNkaYl/SpkzWTjc3v8KplhzM6
-         Jij8vlVSqsuMnCdqRYyNzsDhU6oEN77iI1OI07NQXmGNvIJjzB/iAH0nXCnvlXTR2pQn
-         RMPl8/eOkQwtij1c9YyTRCjBxva3YS9H2Cf7dQfgXJ+eTwTDgvlK0RJ3Q8JZ91otaOPc
-         PcBs3MGo7+In2/XfiQ4ohvj4/7Gnao3tTtHdwb64+Qc53zsQ2deguahTai5iO0bBHdeg
-         BNp5/ECDFRqw3cxByBAMWvuy6BYNBOHhKzPpTF4qG7EbqDGt8bcxQyTxMmdih0d3htC8
-         jOKg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798063911; x=1798668711; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ku17TKyk56bdPx3kOqFli7196Hbnyl7VG5Fa+5jX9TM=;
-        b=UyvNhAnMsrB7u31L8l8p6yN6joQ6TLd+UzWwPPMaQ9PoFjSrP1tpKRj4ZDSLTv0tm3
-         TB95F6++n/7jv1bWHZSazIu8soCXPy+Mm65o8vZWeiJWtH//AMaBZrbTPkzT/G8ECQvg
-         UTb1hkxGDrQTg44MOBYsfO/NC9VjVAAsZo8EUwjNA4oyTiofhGKJ4OSKEwSNDICiWtCx
-         JlPahdDGFH5/Dk6b+I+THUI93UFm6vtbd4GlnU3dTxSDwfCdTGydslRTmC9JG8K+2hCk
-         GDiJvYHKbrG0dbFHYPspjKoyqdQMX3lsiEi+CNZy/vE+UiMqZbypi/TMCpHgaWcq28ft
-         CxjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798063911; x=1798668711;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ku17TKyk56bdPx3kOqFli7196Hbnyl7VG5Fa+5jX9TM=;
-        b=H/P/sz+9AsGjUiPoLB0nVXeVwcyjxCvX7cqEfTXM9h0dhaN3ESxpAHOaog++o3ObSW
-         /lED+B+WblIEy4UHHJOOO8+Ja9aoQDD3id2Q0UjP1wmntdehZMeemmPHRTZ1OYqpGyge
-         xAPIgxoRo3CSJBGEeiKWxqdnvm4WoNbkC0uBKX04sBPtdng+x+fTcgtwpX6lOXYW6Sn6
-         qx148ICH6ld6GWB4/shpOlw8Mrdjin/qklpElgvsCR4IxSDUo9uDFhLU8+EvskUrYyde
-         R5t2+rzx6ZMv2U2xidxidhVzjGFhDvFL2Sp21yNbtv41OEsWO/49wxkJQjcePQYXR4Te
-         6LXA==
-X-Forwarded-Encrypted: i=1; AL+hErGvZxehpi83z73KxlAyiOgwuc6Fua1H3jSaCbd+J64Fb8eWgk1RVKxCJpDvlfaIj50YKI0fZF1M6CmY@lists.linux.dev
-X-Gm-Message-State: AB4q+uF0Xd4nSEsTWK/VpLU9Rr8Gy9T32USSqf0wvsX85/Dyg7NxnRIr
-	hA/MNVTn2tHxtKZOrkPpEX34X+zT8j1irUTDAdFbwjhS+DTTJsr79Kp+2pWBJiecuGY9G13AKbF
-	s4R+g7wP3S0je4RCCutUGYYqPA9sPggMrDVVeVKis
-X-Gm-Gg: AZFdTZe4Zn2ARvsOQQy8RKT+vegmprjCIHEOeDhIWNpb4zftC2vKRdpRFwe6Cqhwhp+
-	cK8EFyllDbxJ4+8929QaSx7SPh6uHdkax6IVWGNJYf7hBZrwLexAnTlBDUtwGEmKzrpOcrY4Z44
-	DxYtNa8z9L/xHIVnT8HkEeIxA6MAkjQUFD/+JzVDjzVmkO0T/6dUdg9nigW6/vBdQWMe4NermYF
-	ZsjUFaJc5NohTg42Q5A7g07WbNp7Mrn7wSs6wDnVEDlG9jku7DAuWtn/CJc+CoJd8/Hs214y6ra
-	WjgtMVlNtgcm8wBkJo1AE9R1gRMBGDPiWKEwXrh7zIGAWruvTEZq8vFkcR2Zc9joHeDW/tRncdn
-	Q9FqOFWuoGLv2JX7UW9ZQUBgngvZ+N7kSBroG+sZC63wx67lvW/NbrbDKpc8MqDyZ3iFDLpDFTH
-	gaBs9WHF5oKMN8088yDvbcsRru1gtKBdMT9+Mw92QvqjnZ
-X-Received: by 2002:a05:620a:3193:b0:953:a388:7d17 with SMTP id
- af79cd13be357-9559e611e01mr1538689985a.5.1798063910393; Wed, 23 Dec 2026
- 14:11:50 -0800 (PST)
-Received: from 176938342045 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 23 Dec 2026 14:11:49 -0800
-From: Ackerley Tng <ackerleytng@google.com>
-In-Reply-To: <20261216161749.161009-7-steven.price@arm.com>
-References: <20261216161749.161009-1-steven.price@arm.com> <20261216161749.161009-7-steven.price@arm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Ec0tvxrX
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=HaC+VBysBFNQeS5f31LzDBnA47qg39QzVYMj4h31JIEiNVmeOy5FXBdRY/tuhC9o5bWjlN21wWULdL3KegM+l14B2jbLAVtv2if1Tl0hAzGwUTFHiwsOc6PyJsIRALtgbcoobtThH9JIB1q/tpzwAILfHuxhzmQSg8vOc3e0Y4bNH+aRKOCIKejCNkah5ZuSrR6prRcUYP8fsDiKFbT0+cPRd3f5yTxhqHX6a+FiiqT5J/sg33YVojTGvZPpOQyof/jqZFW4em1Rfrm9jjmHTHYqFBrMtn1F/wDMgowFVvzAvsYtE1aLqfhUdWT2UmetCZRJNiYf2SJGSOIHMDf75Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=gtu2cSRpHtePKTHfqY6JiCtMo3Fggs171luWLxF4LMw=;
+ b=sOtFxm0QA6w2aKeS/aOhHI1sEIGzJYmGh/kmBVTa1eJimd1zpCldzlz8gkmglxN8uGb6BVY4+pXNJWj4333eQ0w7XcFkuL1+sIjuW+HQmkUOeQcfniR9GUhIHm8ttMNtlB6TLtgFPj3jkbZoDW4I/r/5RKU5Jv5rFqQAPpoPO+LkcpIp8pYeDLq3mOeWtp4todksC7QdJLSyxS8AHoPps97p3alrwr4u1ayLhbLExJHgZJSMmPSMcWAQiYOiWUWZ0PbmYvPVKmw8s2ZpYDPTer3m0erJ8lNlajuOBkCQwnkYQJOXDItuqB7o9HMFUzIJFIwUp9p8VeWKAa/e4j8Kow==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=gtu2cSRpHtePKTHfqY6JiCtMo3Fggs171luWLxF4LMw=;
+ b=Ec0tvxrXGTIuApm/14mscbBaS6ku1xMRGxmmWEIiAW3no6hCvpWO54WxPoM5QJAjW2VFjSMxzyjCyDFhKeCJj17waP6mfa1bYiLzw1umA3bontjv5rb1bMHTk6xYHGiMnAv7ZZczieRgphVCCV/GKH3W0zpD1tse+qBr9tujpzo=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by PH8PR12MB999274.namprd12.prod.outlook.com
+ (2603:10b6:510:40d::16) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Wed, 23 Dec
+ 2026 23:55:01 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
+ 23:55:01 +0000
+Message-ID: <3a596cda-88a0-4e76-b813-a5f8a0add4d5@amd.com>
+Date: Thu, 24 Dec 2026 10:54:47 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH kernel 4/4] crypto/ccp/tio: Move the SEV-TIO host TSM to
+ drivers/attestation/amd/host as a module
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: x86@kernel.org, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+ linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ "H. Peter Anvin" <hpa@zytor.com>, Sean Christopherson <seanjc@google.com>,
+ Paolo Bonzini <pbonzini@redhat.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, Lukas Wunner
+ <lukas@wunner.de>, Jiri Pirko <jiri@resnulli.us>,
+ Tom Lendacky <thomas.lendacky@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Ashish Kalra
+ <ashish.kalra@amd.com>, "Steven Rostedt (VMware)" <rostedt@goodmis.org>,
+ Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>,
+ Vincent Donnefort <vdonnefort@google.com>,
+ Randy Dunlap <rdunlap@infradead.org>, "Tycho Andersen (AMD)"
+ <tycho@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
+ Eric Biggers <ebiggers@kernel.org>, Michael Roth <michael.roth@amd.com>,
+ Liam Merwick <liam.merwick@oracle.com>, Pavan Kumar Paluri
+ <papaluri@amd.com>, Joerg Roedel <jroedel@suse.de>,
+ "Pratik R. Sampat" <prsampat@amd.com>, linux-coco@lists.linux.dev,
+ Santosh Shukla <santosh.shukla@amd.com>,
+ Scott Soule Cheloha <scott.cheloha@amd.com>,
+ Ackerley Tng <ackerleytng@google.com>, Fuad Tabba <tabba@google.com>,
+ Xu Yilun <yilun.xu@linux.intel.com>, aik@ozlabs.ru
+References: <20261211103813.3880585-1-aik@amd.com>
+ <20261211103813.3880585-5-aik@amd.com> <20261211203031.GJ2497031@ziepe.ca>
+ <73832d0f-7da9-4135-960c-4a123ab134af@amd.com>
+ <20261221200153.GH134039@ziepe.ca>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <20261221200153.GH134039@ziepe.ca>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY6PR01CA0107.ausprd01.prod.outlook.com
+ (2603:10c6:10:111::22) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -109,301 +121,122 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 14:11:49 -0800
-X-Gm-Features: Aa3M54oBUjrgom8Q1VOk89i_rFyJdnHSXEFaOZ-6CK5YCWHZaNyTj0BPPYmX_N4
-Message-ID: <CAEvNRgE4HaAnNLw6y19O57J-0BeiCAcg6sH8Y7DkLp9KvyuhLQ@mail.gmail.com>
-Subject: Re: [PATCH v8 06/12] KVM: arm64: CCA: Add Realm RTT mapping and
- invalidation helpers
-To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org, kvmarm@lists.linux.dev
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, 
-	Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>, 
-	Oliver Upton <oliver.upton@linux.dev>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Zenghui Yu <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
-	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Kohei Enju <enju.kohei@fujitsu.com>, 
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|PH8PR12MB999274:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4e7a12f5-7a53-4ff4-56e1-08df6150284d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|1800799024|23010399003|376014|366016|4143699003|56012099006|11063799006|22082099003|18002099003|6133799003|3023799007|10067099003|261028144727099003|261009223027099003|261022105027099003|261021121427099003|261102123227099003|261026140227099003|261026121527099003|261102130727099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info:
+	x3o2ihmQSD+Ya1hn8k5XOBdKlpe3ov5POhW6K8q8DXS90gRXTebYVnpqFsf83DxRaUQTPqbsPQAoGfDhUmo6VqOL2DfCAlqf6Qlzwv9RFV9QxBSHetqX0YUuIhZpy1Ti1DirSU/Kw8CY9ZAxV3XyX4jEUZow5/q7x50k95fSycdTxR850CKgJwhNXD1rB2C3l0uALbIoWQ7AfZmWZDu5CcS0kgyK1rg6ZAD3dYDC6WBHGW6zVj6ubBff+w3Pfpx7E7Qyu0yIsh/hzZXoqWVhLX2PAZvkMbwWzlTCQhnV67sVr/BSjH+54/PbtgcUJSTUwEPqWVLx7hvgejmxepPlZJRG7QLeyvXQoR5Pm8tjdfv3imiFJAcL2dVReFkeoOEF8QdG3ljz2bhXBqlPyLu81yohV8sPYY2EcTRo8hhNudyc79liyWTjg7CVRqAuqwn+sNxKttcuMb/cAjgkE5Iut9DdKnL2pxALkwCRwKQuMM8XwSqfakPS9JCzjj936g/u+8WHZ3URBg9KTQCNxxPl7vZ6QH1WLq8gIc0tBO7cJeYtjvO6ecBx1ifSXklwuN4f433OsbcRVJYrpmty/Vx7XEbaUViQF4+4XXwAnyueWcRdfch3pJE1fRb1CaN2hzP4WAYwd50h5ln5Fzx8SJ4nQ/n+Nm/K0f43x5woPZ+FJug=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(23010399003)(376014)(366016)(4143699003)(56012099006)(11063799006)(22082099003)(18002099003)(6133799003)(3023799007)(10067099003)(261028144727099003)(261009223027099003)(261022105027099003)(261021121427099003)(261102123227099003)(261026140227099003)(261026121527099003)(261102130727099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?aFZCamxaek42YWZFU3JxY1dDTEFXU3c1MlNFTzFIbGVVKy9GaWRoNWMrQjho?=
+ =?utf-8?B?Ly9uNDR0VkgxK3NDSmdQblZUTWlRL3JlV0ZnR2I1emVWK2s4eCs5YTFldURI?=
+ =?utf-8?B?TnlzR2N1cmpSSmlRUSttM3B5MkdDamNvaEwvbUFDRGQyYk51QVQxd21uQVEx?=
+ =?utf-8?B?V0ErWWN5Nlpha2RWTXlwUHBXZUhrai8xZ05MV0hnU0U0cHlTZkFEUGY0Rm9w?=
+ =?utf-8?B?M3huRE9WZE1mTU5QeGtodzJ5RjdYVzVBa00wOWZMQ0ZIQkJPRmtXQ0NwWEo0?=
+ =?utf-8?B?RmZvS1dVOS9tR0h6VEtpSkFoTXgySlFzanRYaEpzM3BoYUhCS0xjVUVwRzRH?=
+ =?utf-8?B?VElNRTdubDVSOTB4YllGcmpGSzJLVllha0srUHk4elcxT0dxN1RhTVJzT21k?=
+ =?utf-8?B?bEV5MWlMOVcrUHlRZkNhNndYWTFuU1ZmRGdXUzNWbG5vTHlJUWNQMWZncmtn?=
+ =?utf-8?B?clpGWXNQTWM1eUtSOVlpMWZpMEcrTWJLdHpKeG9DVHMrZTlTNWlLODd3aVlS?=
+ =?utf-8?B?aXYvT1dzQlVpOHlUeitXOXgzdkhoZkM4K1R6azVmd3hZSWJPNGVMVCtoeXZI?=
+ =?utf-8?B?OWlkbWl0cTFFK0tzUUpTUFdJdDVHckZTT0gvM3IveTFrR0NkZ05ydDQ0Y3JM?=
+ =?utf-8?B?ZmdTeE90ZmorMlBPc3dlbzNaekZacnNIN05VUFpNOVBiZVQ5NWF6akgrd3Bo?=
+ =?utf-8?B?MTY1bE1VemxtR3NGU0o3L3VZM1RObkptWEUwTlpyT2JUNFBsQWJZN2ZKNWlj?=
+ =?utf-8?B?N2dhYTVXcFJBNGRCRkZ0RmdxVWJSbk44QXI3c0Z4K0QxRDhzSWVEWE9ySWJG?=
+ =?utf-8?B?WExsUVU0Z3pDbFQxL1U5WkxKeWZnbWVqTFlNK1VOc29RUnowQXlTUVFHbitQ?=
+ =?utf-8?B?SWpKdnZDY1FFQ3VBSVpHcmliVFcwdmF3Uk9OQW9yWU9VcmxHeUZjbVFMRjJp?=
+ =?utf-8?B?aTNRd1E5NlBFOG5TYkFOVTlHc29FV2NrbzRHWHB2dWJUN0c4VHVTOHkwZWxp?=
+ =?utf-8?B?dE9KOEVEem4rQkVoMDdMZHYzOHpYZEwydmptMEJsWlhDN3IrQXp3SW1udkph?=
+ =?utf-8?B?S2JndDIrNWtVVGJyUm1WandXelliWVB0cGxJbUVPSkxIYVlVcGpEUzZ5N2pI?=
+ =?utf-8?B?TDQvOGJxVWxqTUZyUTZqdy8ra0RtMWdOOUpTcld5SDV6aDR0NTlLZTlBMVA5?=
+ =?utf-8?B?M0lIa3liUkVVdnFFb0lWRU42aUN5aldKTzBXQ0h0cFVNY0dkWTdrQXVvNDVk?=
+ =?utf-8?B?TGlUdXBEUVcxdU9WVi9vdzFiMVFuRzFIVEdiOEEyU3NPNi8vSzB2Vy9MTEFt?=
+ =?utf-8?B?bU9Bb0xWcVk5SkQzb05EdURJS3d3N2FrSm9PVVd6QlZZRVF1b1dHWmpBcmZV?=
+ =?utf-8?B?YWp4MEJmSHBRenJrZENYZVdBY29RNTFiMHlLRk9lWWhOTWwyNzNURXBzeU9O?=
+ =?utf-8?B?ZzVLZitJeEpYRnVzSTFybkZaQWgrdDdiM01xNGY4LzlOMmNhbXNhNFRvRlFG?=
+ =?utf-8?B?YmlnTjVMMHVDbmtkSU9FRmJxUWNhYzRZcHNtVzRYNVgvNGVjMGM0ellEV2lB?=
+ =?utf-8?B?RTRKMjg0MGlSa0JtMnRsVzNlV0ZrdmRmMXovRnVKcDhmNDhGUFdMVWxpRHZL?=
+ =?utf-8?B?eVZNRW9JWWcxbk5UMTVmL1hJQXFwVFB2QXJYM1lGaWFuZUxFRE1jaXoxYzF5?=
+ =?utf-8?B?OWlNdjJvYzE2ckJidjNvWWk2K3RNSkVrOG9FaWRIbHpEN0daaTY2RmkyWDNC?=
+ =?utf-8?B?dFYrRmRYcnhRTVNSTWJicFZBYmVXN2cwam5CdXcvd0ZKNGcwa216cFhFVVVp?=
+ =?utf-8?B?RmgwZTRncWwyUlRuSUI2YmdPZ2lHUk1DcTNkUStwOFpNWnE0NmlKaEc0d0ZR?=
+ =?utf-8?B?enhIMUd2YS9kaDdENWtTZjBzQmVqdXQxOXkxbVZ1ejA5bWFmQkROc2JscVU5?=
+ =?utf-8?B?YmM0bTB0NzJwU3BtNjNMN2RPN1RBcDVscTA4SEM5b1BQVDk5M3locGRFRHNo?=
+ =?utf-8?B?QnFDdThqdExCeS9oSlRnTWJMMUtPUkduRk9STmJyMnNTa1pwNmxGeDBuVEhr?=
+ =?utf-8?B?NytqeTZacyswSGMzMW1aRVJzdHBxZk40bWdiVURqSFRxVDRhc1lFK3VBYjZj?=
+ =?utf-8?B?dkhFNHd5OWc2b2RtaVlXYU9xTHFxRVhWWVhiT2ZiVEg3NnQxMDlZN0dqQndy?=
+ =?utf-8?B?QXVSb0I1b1Q1aUkzY0NxM2JSTmZWN1lSZi9nT280TUNSR0VWRWZHTDBBWW9s?=
+ =?utf-8?B?emN2RlQvMUVzVWI4MnRGaTBxWEQzaXYvV2oyTWsybmkyME5ia3ZLK2M3dkoz?=
+ =?utf-8?B?N2xiakpkS3lQdlllM2xUem5nU2J6WG55MXgvWGVEWUhRWkt3UWdmdz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4e7a12f5-7a53-4ff4-56e1-08df6150284d
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 23:55:01.2544
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: hB11VIrwI/ZWmjTRq9tu6L+xSan7m0YX+Zvf8FN5emTuIW5gp2TXinL4tJ1civDT2mNOLzHphIqPtr7BeXUwFQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB999274
 
-Steven Price <steven.price@arm.com> writes:
+On 22/12/26 07:01, Jason Gunthorpe wrote:
+> On Mon, Dec 14, 2026 at 08:00:52PM +1100, Alexey Kardashevskiy wrote:
+>> On 12/12/26 07:30, Jason Gunthorpe wrote:
+>>> On Fri, Dec 11, 2026 at 09:38:13PM +1100, Alexey Kardashevskiy wrote:
+>>>> Move the SEV-TIO host TSM sources (sev-dev-tio.c, sev-dev-tsm.c and their
+>>>> headers) out of crypto/ccp to drivers/attestation/amd/host/ and build them
+>>>> as a separate module, sev-tio-host, instead of linking the objects into
+>>>> ccp. ccp does not know about the TSM anymore.
+>>>>
+>>>> The module calls what ccp exports: sev_do_cmd(), snp_alloc_firmware_page(),
+>>>> snp_free_firmware_page() and sev_get_device() which is exported now.
+>>>> SEV-TIO commands start with the length of the command buffer, ccp uses it
+>>>> so it does not have to know the structure of every command.
+>>>>
+>>>> sev_tio_host_init() and sev_tio_host_uninit() are exported by the module,
+>>>> KVM calls them as before. The module also tries to create the TSM device
+>>>> when it is loaded, and destroys it when it is unloaded. The state of the
+>>>> host TSM is the driver data of the TSM device, the module finds it there,
+>>>> it does not keep it in a global.
+>>>
+>>> The module init/exit functions seem really weird, can this exist
+>>> independently of KVM or not? If we have to wait for kvm then kvm
+>>> should be the only one to init. If we don't then kvm shouldn't be
+>>> involved..
+>>
+>> The module init/exit for the built-in KVM (which is allowed),
+>> otherwise not needed. I moved the setup calls to KVM to make the
+>> cross module calls simpler (like that now dropped
+>> __sev_do_cmd_locked).
+> 
+> You can't have built in kvm calling a function in a module, so this is
+> impossible.
 
->
-> [...snip...]
->
-> +static void undelegate_range_desc(unsigned long desc)
-> +{
-> +	unsigned long size = rmi_addr_block_size_to_bytes(RMI_ADDR_RANGE_BLOCK_SIZE(desc));
-> +	unsigned long count = RMI_ADDR_RANGE_COUNT(desc);
-> +	unsigned long addr = RMI_ADDR_RANGE_ADDR(desc);
-> +	unsigned long state = RMI_ADDR_RANGE_STATE(desc);
-> +	unsigned long phys, top;
-> +
-> +	if (state == RMI_OP_MEM_UNDELEGATED)
-> +		return;
-> +
-> +	if (size * count == 0)
-> +		return;
-> +
-> +	top = addr + size * count;
-> +	if (WARN_ON(rmi_undelegate_range(addr, top - addr))) {
-> +		/* Progress is unknown, so pin the whole range. */
-> +		for (phys = addr; phys < top; phys += PAGE_SIZE)
-> +			get_page(phys_to_page(phys));
+I could make the SEV TSM module register itself in the TSM code with init/uninit hooks though.
 
-Would like to discuss this, coming from the guest_memfd angle.
+>> In general we do not init SNP in the PSP until KVM asks for it, and
+>> TIO is initialized by the same SNP_INIT_EX call. Which would not be
+>> really needed if we wanted baremetal IDE without SNP but this is
+>> what it is now.
+> 
+> So what happens if I want to do SPDM but I don't start KVM? I think
+> that's going to be the expected flow from the initrd?
 
-get_page() here will be bad for conversions, even on an error path. In
-the case where this does happen, the pinning here will prevent
-guest_memfd from being able to clean up properly.
+It was not expected like that before as we were aiming to support the virtualization case only so the host did not rely/require IDE setup. Not anymore :-/
 
-For now, conversions back to shared will keep failing due to the
-elevated refcount, and gmem doesn't have any way to know if this
-elevated refcount was due to an unmap failure or if it was just some
-other thing in the kernel holding some temporary refcount.
+> It sounds backwards to me, you should have the shared cross-functional
+> SNP parts in their own stuff and TSM can init SNP, or KVM depending on
+> need.
 
-When we have huge pages, the huge pages can't be returned properly to
-the system due to the elevated refcount and the rest of the huge page is
-wasted.
+> 
+> Jason
 
-On TDX, this was discussed in the mega long thread at [1]. Also see [1]
-from Sean, that summarizes the stand for TDX. (Please also see below)
+-- 
+Alexey
 
-[1] https://lore.kernel.org/all/53ea5239f8ef9d8df9af593647243c10435fd219.camel@intel.com/
-[2] https://lore.kernel.org/all/20251030200951.3402865-9-seanjc@google.com/
-
-> +	}
-> +}
-> +
->
-> [...snip...]
->
-> +static void realm_unmap_shared_range(struct kvm *kvm, unsigned long start,
-> +				     unsigned long end, bool may_block,
-> +				     struct kvm_mmu_memory_cache *mc)
-> +{
-> +	struct realm *realm = &kvm->arch.realm;
-> +	unsigned long next_addr, addr;
-> +	unsigned long shared_bit = BIT(realm->ia_bits - 1);
-> +
-> +	if (start >= end)
-> +		return;
-> +
-> +	/*
-> +	 * Callers may pass either an IPA range or its shared alias. Add the
-> +	 * shared bit only for the former. Use addition so an exclusive end at
-> +	 * shared_bit advances to the end of the IPA space.
-> +	 */
-> +	if (start < shared_bit) {
-> +		start += shared_bit;
-> +		end += shared_bit;
-> +	}
-> +
-> +	for (addr = start; addr < end; addr = next_addr) {
-> +		long ret;
-> +
-> +		ret = rmi_rtt_unprot_unmap(realm->rd_phys, addr, end,
-> +					   RMI_ADDR_TYPE_NONE, 0,
-> +					   &next_addr, NULL, NULL);
-> +		if (WARN_ON(ret < 0))
-> +			return;
-> +
-> +		switch (RMI_RESULT_STATUS(ret)) {
-> +		case RMI_SUCCESS:
-> +			break;
-> +		case RMI_ERROR_RTT: {
-> +			int err_level = RMI_RESULT_DATA_LEVEL(ret);
-> +			int level = find_map_level(realm, addr, end);
-> +
-> +			if (WARN_ON(err_level < realm->start_level ||
-> +				    err_level > KVM_PGTABLE_LAST_LEVEL))
-> +				return;
-> +
-> +			if (err_level >= level) {
-> +				/* Nothing present, so skip */
-> +				next_addr = ALIGN(addr + 1,
-> +						  kvm_granule_size(err_level));
-> +				break;
-> +			}
-> +
-> +			ret = realm_create_rtt_levels(realm, addr, err_level,
-> +						      level, mc);
-> +			if (ret) {
-> +				WARN_ON(ret != -ENOMEM);
-> +				/* Splitting failed; unmap the entire existing block. */
-> +				next_addr = ALIGN_DOWN(addr, kvm_granule_size(err_level));
-> +				end = max(end, next_addr + kvm_granule_size(err_level));
-> +				break;
-> +			}
-> +
-> +			/* Retry with the RTT levels in place. */
-> +			next_addr = addr;
-> +			break;
-> +		}
-> +		default:
-> +			WARN_ON(1);
-> +			return;
-> +		}
-> +
-> +		if (may_block)
-> +			cond_resched_rwlock_write(&kvm->mmu_lock);
-> +	}
-> +}
-> +
-> +static void realm_unmap_private_range(struct kvm *kvm, unsigned long start,
-> +				      unsigned long end, bool may_block,
-> +				      struct kvm_mmu_memory_cache *mc)
-> +{
-> +	struct realm *realm = &kvm->arch.realm;
-> +	unsigned long next_addr, addr;
-> +	bool try_topup = may_block;
-> +	long ret;
-> +
-> +	for (addr = start; addr < end; addr = next_addr) {
-> +		unsigned long out_range;
-> +		unsigned long flags = RMI_ADDR_TYPE_SINGLE;
-> +		/* TODO: Optimise using RMI_ADDR_TYPE_LIST */
-> +
-> +		ret = rmi_rtt_data_unmap(realm->rd_phys, addr, end, flags, 0,
-> +					 &next_addr, &out_range, NULL);
-> +		if (WARN_ON(ret < 0))
-> +			return;
-> +
-> +		switch (RMI_RESULT_STATUS(ret)) {
-> +		case RMI_SUCCESS:
-> +			undelegate_range_desc(out_range);
-> +			break;
-> +		case RMI_ERROR_RTT: {
-> +			int err_level = RMI_RESULT_DATA_LEVEL(ret);
-> +			int level = find_map_level(realm, addr, end);
-> +
-> +			if (WARN_ON(err_level < realm->start_level ||
-> +				    err_level > KVM_PGTABLE_LAST_LEVEL))
-> +				return;
-> +
-> +			if (err_level >= level) {
-> +				/* Nothing present, so skip this RTT entry. */
-> +				next_addr = ALIGN(addr + 1, kvm_granule_size(err_level));
-> +				break;
-> +			}
-> +
-> +			if (try_topup) {
-> +				bool lock_dropped;
-> +
-> +				if (realm_unmap_cache_topup(kvm, mc,
-> +							    level - err_level,
-> +							    &lock_dropped))
-> +					try_topup = false;
-> +				if (lock_dropped) {
-> +					/* Retry the RTT walk with mmu_lock held. */
-> +					next_addr = addr;
-> +					break;
-> +				}
-> +			}
-> +
-> +			ret = realm_create_rtt_levels(realm, addr, err_level,
-> +						      level, mc);
-> +			if (ret) {
-> +				/* A failed split cannot leave the backing pages mapped. */
-> +				KVM_BUG_ON(1, kvm);
-> +				next_addr = ALIGN_DOWN(addr, kvm_granule_size(err_level));
-> +				end = max(end, next_addr + kvm_granule_size(err_level));
-> +				break;
-> +			}
-> +
-> +			next_addr = addr;
-> +			break;
-> +		}
-
-TDX's approach to this is to trim down the possible ways that unmapping
-can fail to KVM or TDX module bugs, and then let unmapping be a pure
-unmap process that kills the TDX VM.
-
-I know this might be looking a little ahead since gmem doesn't have huge
-page support upstream, but would that work for ARM as well so that the
-conversions can align within gmem?
-
-Here's the possible errors from unmapping and what I think we can do to
-trim it away:
-
-* RMI_BUSY/RMI_BLOCKED: KVM should take locks or kick the vCPUs to
-  prevent this from happening (see tdh_do_no_vcpus()) so this can be
-  trimmed away too.
-
-* Range larger than or misaligned with the request or ENOMEM when
-  splitting: Have the conversion-to-shared process first split (unfold)
-  the mappings in the gmem _prezap() handler see Yan's series at [2]
-  then call realm_unmap_private_range(). realm_unmap_private_range()
-  shouldn't handle splitting at all, just KVM_BUG_ON() the VM.
-    * TDX's _prezap() handler is failable, so fail at an earlier stage.
-
-* RMI_ERROR_INPUT, RMI_ERROR_DPT: is a KVM bug, shouldn't hit these
-  cases
-
-[2] https://lore.kernel.org/all/20260928091227.15727-1-yan.y.zhao@intel.com/
-
-I guess since gmem doesn't have huge page support, perhaps all the
-fold/unfolding stuff could be dropped from this series and handed to a
-later series like Yan's [2] vs TDX base series so that this series is
-more focused as the base series.
-
-> +		default:
-> +			WARN_ON(1);
-> +			return;
-> +		}
-> +
-> +		if (next_addr > addr)
-> +			try_topup = may_block;
-> +
-> +		if (may_block)
-> +			cond_resched_rwlock_write(&kvm->mmu_lock);
-> +	}
-> +}
-> +
-> +void kvm_realm_unmap_range_filter(struct kvm *kvm, unsigned long start,
-> +				  unsigned long size, bool may_block,
-> +				  enum kvm_gfn_range_filter attr_filter)
-> +{
-> +	/*
-> +	 * MMU notifier callbacks only invalidate shared mappings, which can
-> +	 * fall back to unmapping a larger block if an atomic split fails.
-> +	 * Private invalidation uses a local cache instead of the eager split
-> +	 * cache protected by slots_lock.
-> +	 */
-> +	struct kvm_mmu_memory_cache cache = { .gfp_zero = __GFP_ZERO };
-> +	unsigned long end = start + size;
-> +	struct realm *realm = &kvm->arch.realm;
-> +
-> +	if (!kvm_realm_is_created(kvm))
-> +		return;
-> +
-> +	end = min(BIT(realm->ia_bits - 1), end);
-> +
-> +	if (attr_filter & KVM_FILTER_SHARED)
-> +		realm_unmap_shared_range(kvm, start, end, may_block, NULL);
-> +	if (attr_filter & KVM_FILTER_PRIVATE)
-> +		realm_unmap_private_range(kvm, start, end, may_block, &cache);
-
-If we go with split granular functions, like splitting (unfolding) being
-a different operation before unmapping where unmapping assumes properly
-split pages and wrongly split pages just over-zaps or is a KVM bug,
-can unmap shared and unmap private be simplified into one common function?
-
-> +
-> +	if (cache.objects) {
-> +		write_unlock(&kvm->mmu_lock);
-> +		kvm_mmu_free_memory_cache(&cache);
-> +		write_lock(&kvm->mmu_lock);
-> +	}
-> +}
-> +
->  void kvm_destroy_realm(struct kvm *kvm)
->  {
->  	struct realm *realm = &kvm->arch.realm;
->
-> [...snip...]
->
