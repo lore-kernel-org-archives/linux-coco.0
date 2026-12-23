@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797992641;
-	b=A2984oD7ljaS/1jnS6Mn/w/y7dK9zh0q2mv8htfPtslAp8zKNChjDeLCEHsKdVoPmB6P
-	 xOewS6Y0tZ6UpOrP0N05dT91zaJ2M2WlogM+hYdMvH+3jBcGShjBRoOSCPkI7h9snIwrE
-	 R/0Cm+8mtO1kCsETmcdzeizY6xuIpO0L0pQI7Hu1YWNYslDHrGvUhf8BKLRO6dUy83meW
-	 /CDbs6W77wT6h+qMlvGGo02LyKua5N5h7IAxho4WTa2F5Y1UxL+uFVSmkXWyNeKKDbuXo
-	 9X7M4m8vPO8byDkK1IHuDrd/MgGjNihDDHap6c5xZPmQkjBrf1SQBKOYhsqWVj2Z8vA==
+	t=1798014110;
+	b=MuYEoQbUjMiepyc9NfmCAY1VVOqkh2YTwXxn8CC8O10MPHnMXltpcNzD3RHYS8xx/sNK
+	 +5QNFRegwHcehQlapkwSUd1nogvotBWhnHWxtPD+h6djoeEOQsWlzg6fXvwFbKtEFjWTz
+	 OrOvwW2p5YHsDZns+8M7hLbda+ERcWn0UGg5ay2wMi99uEb92Fzo7QMuZmZohyLY56anl
+	 SAk7j48LvD6D0HCoehzbG6sMx34T2bRx9JTihTl1iYNmJ6F75viTAiIcluh5gSDpVKNZn
+	 6/RspkGlvGJsxFF1R6iXCmwtNIu/Pkp5iWpMZlpgQ7ro2lA2YuVAY3WQ2/idEMfIw/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797992641;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014110;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Cao/pXJSjemLQJlm7Bjj/lxKKeQI07lKNo389admets=;
-	b=XethiNCGueDwap9bRTQinE0p3lWF44j9RC/nFhOLWSN8LD+qDwHVtlRGFJ4PV4lPEw9d
-	 WuNjb3JnovUWpZvNFvuyRon8fGKdC4ivnWkWGkncS65dwCcR2WJClfz7pZXa3yU/DU2c9
-	 fbn4RHWxeECMYNomuoqCorjzI4yKomzsvPhI+aXHX6b3MzQj4wXD3UFBctxWXsTCD4uGD
-	 9aIY9OjFIKpzpsUJr5S7J8Tm8DwzOzYbvKYZUmXMzsI/B8sLOuQQVbx4yFdhymRB6VzKN
-	 khoVNdRaziOf1/ZqTfDgTB84H+uI0oXxDFfI/vueKT7zhn3u+BZMmBbh6jQvnzGMjWA==
+	bh=ZzFnVUz90jKcb2QTTrDTunUyRZ3vGVw9fq8bxOMgkLI=;
+	b=DNJR96FdfeaDgaPJz1E1rUBPGcyNs3tO85KgvbJtwP2vbnTFB+Q4JtnVTmYeW4q/o6He
+	 3y9wevZb7MynEdvi3DQeLFx2j+3dgFMsFCFSFdF1Dn3AN+a1Gnf1ivl1QU4P+ylo9nVYA
+	 w3hbbw/QvN/ZeX0Kfw2CRDz4kdmjRbx7H4Xs24Dq+UkVHWAHSlO8T4YAibKgf5OILFfCd
+	 4ZVLI5Y6ts6kXWgUDMJFVDNzQDCblE9bGBRkkU/XBaO65YZfXS4YF8tPNKYyBA45HIGaa
+	 E33uxkMPpfquEGWJqXtiJpPl4kbKjUV+AAdeO/DUCvpH0CYd3bhbYha/2jB9DcjyRAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cro6NJXb;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WVU2iSeq;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6365606A333;
-	Wed, 23 Dec 2026 02:23:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6365606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12B59606A333;
+	Wed, 23 Dec 2026 08:21:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12B59606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cro6NJXb
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WVU2iSeq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797992640; x=1829528640;
+  t=1798014109; x=1829550109;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=Cao/pXJSjemLQJlm7Bjj/lxKKeQI07lKNo389admets=;
-  b=cro6NJXbO64xkgPl3bMKAt8nJbemGYLx/lG+UAbFtQwkslpo7ZI0jyPS
-   wrIth2xYczDCIMOwXa0jUQib7/jwiW0L2+EobjIY9+uIaVZquV5boiuU2
-   S2gvYjZDcLmRYCL3yru+M4Hiq74qIoENAfhDbIaCgoJGmJOt+R+zNyQwj
-   Wa4OAPmFzr4t28wvCXoNMyUQCB3WJfNhjSuJ/nfJloOn3qoUY/OfdSVij
-   XMkTS+BP8Z1+rWUw0jAH/aJblqqH2yWtgpJTJPrBKXRIcRMW8edyHJKuD
-   No4fi3NkkvNEYzl5EG/YdsXQqAUMqyX/9t93tK4fr87V1wwsK4oFcPYZY
-   w==;
-X-CSE-ConnectionGUID: xOAEPEBaSTmKnYBsKpPZWw==
-X-CSE-MsgGUID: w6U0aq5bR1mFPtp3zO4ksg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7009214"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7009214"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:23:59 -0800
-X-CSE-ConnectionGUID: HRE40rcST+O/McQHHkDeTA==
-X-CSE-MsgGUID: E1R1ZWqgRaak6HOphd0e7g==
+  bh=ZzFnVUz90jKcb2QTTrDTunUyRZ3vGVw9fq8bxOMgkLI=;
+  b=WVU2iSeqjHg4fpKUUiXNjGCOBaK9HJmsrLptGftjKOtetRgMjTq3g9rE
+   ZQpXr/1M97erJ8NofPD/GMfqzkcEYvbQK0lNzIkcaXmNwvgPjtAUeYBJg
+   zKUG7F3gmyg8mcVu/z3BOXB7wR0fpSiPmCx4pAwi/xMeedmaYQhM2b6J2
+   3cgnNSKHEqNkRGCiusb+WydaLVrMH20a0BQ3/OMQNzoXcld89z3ub7K7x
+   jktpKmpULZC4oI9MeyPfN4RRfZtANb6VabUWffLPUCLAqtzYB/Swf3uMH
+   nz7+jpE1pRKEF0KQSq4TCl3JewndpVmHetxauPUXfKg2r42em5KbxLx46
+   A==;
+X-CSE-ConnectionGUID: hYYB1IVATx+T/r2CNUzLJA==
+X-CSE-MsgGUID: k5I4evnvTnGsths+67HAvA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7100309"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7100309"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 00:21:47 -0800
+X-CSE-ConnectionGUID: SwlT04kpQbmHV/INoPtCpA==
+X-CSE-MsgGUID: W4gSPF79S8G0rZwRyA1jiQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="18948475"
-Received: from jma5-mobl1.ccr.corp.intel.com (HELO [10.124.240.62]) ([10.124.240.62])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:23:53 -0800
-Message-ID: <07dee1be-5b97-47ed-b053-332e9e22328b@linux.intel.com>
-Date: Wed, 23 Dec 2026 10:23:48 +0800
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19330448"
+Received: from xiaoyaol-hp-g830.ccr.corp.intel.com (HELO [10.124.240.8]) ([10.124.240.8])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 00:21:38 -0800
+Message-ID: <ec5fa10b-21e1-4a04-a28f-998a2aa9aec8@intel.com>
+Date: Wed, 23 Dec 2026 16:21:35 +0800
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -73,188 +73,204 @@ List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
- stack setup
-To: Xu Yilun <yilun.xu@linux.intel.com>, Baolu Lu <baolu.lu@linux.intel.com>
-Cc: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Hansen, Dave"
- <dave.hansen@intel.com>,
- "dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
- "robin.murphy@arm.com" <robin.murphy@arm.com>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "mingo@redhat.com" <mingo@redhat.com>, "kas@kernel.org" <kas@kernel.org>,
- "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
- "Tian, Kevin" <kevin.tian@intel.com>, "joro@8bytes.org" <joro@8bytes.org>,
- "will@kernel.org" <will@kernel.org>, "hpa@zytor.com" <hpa@zytor.com>,
- "tglx@kernel.org" <tglx@kernel.org>, "Gao, Chao" <chao.gao@intel.com>,
- "bp@alien8.de" <bp@alien8.de>, "jgg@ziepe.ca" <jgg@ziepe.ca>,
- "x86@kernel.org" <x86@kernel.org>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-4-baolu.lu@linux.intel.com>
- <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
- <732aae60-24d7-4425-8580-3411437ce315@linux.intel.com>
- <d6f53817380cf149684937097cc8b4d527464031.camel@intel.com>
- <ayIMB+bbJw+jVQ4a@yilunxu-OptiPlex-7050>
- <51b1dbc373ef477cb65b57eec5aac6e458ac593b.camel@intel.com>
- <ayVz7vTG8lGPJsrp@yilunxu-OptiPlex-7050>
- <fbc2dc00-ff1d-4a8e-86c4-a4be987bd1e4@linux.intel.com>
- <ayo9W7w2W2Yq9s0M@yilunxu-OptiPlex-7050>
+Subject: Re: [PATCH v6 01/51] x86/apic: Provide helpers to set local APIC
+ timer frequency in hz and khz
+To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
+ <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
+ Ajay Kaher <ajay.kaher@broadcom.com>,
+ Alexey Makhalov <alexey.makhalov@broadcom.com>,
+ Jan Kiszka <jan.kiszka@siemens.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>
+Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
+ <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
+ linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+ linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
+ linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
+ Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
+ <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
+ David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
+ Thomas Gleixner <tglx@linutronix.de>
+References: <20260806233609.212337-1-seanjc@google.com>
+ <20260806233609.212337-2-seanjc@google.com>
 Content-Language: en-US
-From: Binbin Wu <binbin.wu@linux.intel.com>
-In-Reply-To: <ayo9W7w2W2Yq9s0M@yilunxu-OptiPlex-7050>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+From: Xiaoyao Li <xiaoyao.li@intel.com>
+In-Reply-To: <20260806233609.212337-2-seanjc@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 12/22/2026 5:05 PM, Xu Yilun wrote:
-> On Tue, Dec 22, 2026 at 10:07:10AM +0800, Baolu Lu wrote:
->> On 12/19/2026 1:57 AM, Xu Yilun wrote:
->>> On Wed, Dec 16, 2026 at 02:32:53PM +0000, Edgecombe, Rick P wrote:
->>>> On Wed, 2026-12-16 at 11:56 +0800, Xu Yilun wrote:
->>>>>>
->>>>>> So struct tdx_iommu_mt_param can be broken up into two registers that point
->>>>>> at
->>>>>> different page array lists.
->>>>>
->>>>> Compared to "x pages of 4K", does "x pages of order y" have much use
->>>>> cases?
->>>>
->>>> It was intended to address this tdx_iommu_mt_param, where the length is encoded
->>>> the page list elements. Basically it can cover the case of passing larger
->>>> physically contiguous chunks of variable length.
->>>>
->>>>>    At least the kernel doesn't have helpers of this kind. So I doubt
->>>>> if we really need to define an ABI like that.
->>>>>
->>>>> TDH.IOMMU.SETUP is the only case that requires 2 pages of order y. As
->>>>> the starter, can we just use 2 registers, instead of one register pointing
->>>>> to one container page?  something like:
->>>>>
->>>>> 	rdx:	invalidation queue,		a page of order y
->>>>> 	r8:	invalidation queue metadata,	a page of order y
->>>>> 	r9:	other IOMMU metadata,		HPA_LIST_INFO
->>>>
->>>> Hmm, yea that works too. But as a "one struct to meet every use case" thing, it
->>>> might be worth making it flexible. Or at least mark some bits reserved so we
->>>> could make it flexible in the future.
->>>
->>> OK. I think we can extend the HPA_LIST_ENTRY. Define some
->>> now-reserved0-bits to indicate the page order, so that it is a superset
->>> of the current order-0 HPA_LIST_ENTRY, and can hold future ord-y pages.
->>>
->>> The IOMMU_MT is already heading this way, but it defines the bits as
->>> "number pages", not page-order:
->>>
->>> 	HPA and size of the 1st contiguous buffer page:
->>> 	Bits 0-11: NUM_PAGES
->>> 	Bits 12-N: HPA
->>>
->>> Change the NUM_PAGES fields to PAGE_ORDER (maybe 5 bits are enough),
->>> make it the generic HPA_LIST_ENTRY definition. Then TDH.IOMMU.SETUP
->>> could use HPA_LIST_INFO as the argument too.
->>
->> Agreed. That requires some small tweaks to the current HPA_LIST support:
->> moving struct tdx_hpa_list into asm/tdx.h so that users outside the TDX
->> core can build such lists, and adding tdx_hpa_list_entry() to encode an
->> entry with its page order.
->>
->> What do you think of the following change?
+On 8/7/2026 7:35 AM, Sean Christopherson wrote:
+> Add and use APIs to set the local APIC timer period (given a frequency)
+> instead of open coding the subtle HZ math in all external callers, and
+> make lapic_timer_period local to apic.c.  Provide APIs to specify the
+> frequency in both hertz and kilohertz so that Hyper-V and VMware code
+> aren't forced to lose precision.
 > 
-> Oh, there are some more unreleased patches to make the HPA_LIST_INFO
-> public and use it for more SEAMCALL leafs, mainly for SPDM/IDE. If the
-> IOMMU part requires the same structure, maybe we need some adjustment?
+> Opportunistically take the frequency as a u64 to harden against the
+> possibility that the frequency (in Khz) is greater than 4294967, i.e. if
+> the APIC timer runs at ~4.29 GHz.  As pointed out by Sashiko,
+> 4294968 * 1000 == 0x1_000002c0, and thus a Khz period of 4294968 would
+> silently overflow the 32-bit unsigned integer used by most callers.
 > 
+> Print out who set the period to maintain equivalent Hyper-V and VMware
+> functionality, and in general to make it easier to triage/debug issues.
+> 
+> Cc: Michael Kelley <mhklinux@outlook.com>
+> Signed-off-by: Sean Christopherson <seanjc@google.com>
 
-Agree. If the iommu setup also reuses HPA_LIST_INFO (new proposal), then
-the structure/helpers prepared for SPDM/IDE should be done earlier based 
-on the order of these patch series.
+Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
 
->>
->> diff --git a/arch/x86/include/asm/tdx.h b/arch/x86/include/asm/tdx.h
->> index 69ad796d13b3..c0b80bedd63b 100644
->> --- a/arch/x86/include/asm/tdx.h
->> +++ b/arch/x86/include/asm/tdx.h
->> @@ -163,6 +163,25 @@ struct tdx_td {
->>   	int tdcx_nr_pages;
->>   };
->>
->> +#define TDX_HPA_LIST_MAX_NR_PAGES	(PAGE_SIZE / sizeof(u64))
-
-I prefer to use TDX_HPA_LIST_MAX_NR_ENTRIES, which is less confusing.
-
->> +#define TDX_HPA_LIST_ENTRY_ORDER	GENMASK_U64(4, 0)
->> +
->> +/*
->> + * TDX module in-memory ABI to specify the memory being added to the TDX
->> + * module. An array of HPAs, each element points to a naturally aligned
->> + * chunk of 2^order 4K pages, with the order in the low bits.
->> + */
->> +struct tdx_hpa_list {
->> +	u64 phys[TDX_HPA_LIST_MAX_NR_PAGES];
->> +};
->> +
->> +static_assert(sizeof(struct tdx_hpa_list) == PAGE_SIZE);
->> +
->> +static inline u64 tdx_hpa_list_entry(phys_addr_t pa, unsigned int order)
->> +{
->> +	return pa | (order & TDX_HPA_LIST_ENTRY_ORDER);
->> +}
->> +
->>   #define TDX_IOMMU_MT_IQ_NR	2
->>   #define TDX_IOMMU_MT_MAX_PAGES	(PAGE_SIZE / sizeof(u64) -
->> TDX_IOMMU_MT_IQ_NR)
->>
->> diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
->> index 293a37041373..a55709015921 100644
->> --- a/arch/x86/virt/vmx/tdx/tdx.c
->> +++ b/arch/x86/virt/vmx/tdx/tdx.c
->> @@ -1218,28 +1218,16 @@ static __init int init_tdmrs(struct tdmr_info_list
->> *tdmr_list)
->>   	return 0;
->>   }
->>
->> -#define TDX_HPA_LIST_MAX_NR_PAGES	(PAGE_SIZE / sizeof(u64))
->> -
->> -/*
->> - * TDX module in-memory ABI to specify the memory being added to the TDX
->> - * module. An array of HPAs, each element points to a 4K page.
->> - */
->> -struct tdx_hpa_list {
->> -	u64 phys[TDX_HPA_LIST_MAX_NR_PAGES];
->> -};
->> -
->> -static_assert(sizeof(struct tdx_hpa_list) == PAGE_SIZE);
->> -
->>   #define HPA_LIST_INFO_FIRST_ENTRY	GENMASK_U64(11, 3)
->>   #define HPA_LIST_INFO_PFN		GENMASK_U64(51, 12)
->>   #define HPA_LIST_INFO_LAST_ENTRY	GENMASK_U64(63, 55)
->>
->> -static __init u64 to_hpa_list_info(struct tdx_hpa_list *hpa_list,
->> -				   unsigned int nr_pages)
->> +static u64 to_hpa_list_info(struct tdx_hpa_list *hpa_list,
->> +			    unsigned int nr_entries)
->>   {
->>   	return FIELD_PREP(HPA_LIST_INFO_FIRST_ENTRY, 0) |
->>   	       FIELD_PREP(HPA_LIST_INFO_PFN, PFN_DOWN(__pa(hpa_list))) |
->> -	       FIELD_PREP(HPA_LIST_INFO_LAST_ENTRY, nr_pages - 1);
->> +	       FIELD_PREP(HPA_LIST_INFO_LAST_ENTRY, nr_entries - 1);
->>   }
->>
->>   static __init int tdx_ext_mem_add(struct tdx_hpa_list *hpa_list,
->> @@ -1327,7 +1315,8 @@ static __init int tdx_ext_mem_setup(void)
->>   		unsigned int i;
->>
->>   		for (i = 0; i < chunk_pages; i++)
->> -			hpa_list->phys[i] = page_to_phys(chunk + i);
->> +			hpa_list->phys[i] =
->> +				tdx_hpa_list_entry(page_to_phys(chunk + i), 0);
->>
->>   		ret = tdx_ext_mem_add(hpa_list, chunk_pages);
->>   		if (ret) {
->> -- 
->> 2.53.0
->>
->> Thanks,
->> baolu
+> ---
+>  arch/x86/include/asm/apic.h    |  3 ++-
+>  arch/x86/kernel/apic/apic.c    | 19 ++++++++++++++++++-
+>  arch/x86/kernel/cpu/mshyperv.c |  5 +----
+>  arch/x86/kernel/cpu/vmware.c   |  4 +---
+>  arch/x86/kernel/jailhouse.c    |  2 +-
+>  arch/x86/kernel/tsc.c          |  2 +-
+>  arch/x86/kernel/tsc_msr.c      |  2 +-
+>  7 files changed, 25 insertions(+), 12 deletions(-)
+> 
+> diff --git a/arch/x86/include/asm/apic.h b/arch/x86/include/asm/apic.h
+> index 9cd493d467d4..6946220a6008 100644
+> --- a/arch/x86/include/asm/apic.h
+> +++ b/arch/x86/include/asm/apic.h
+> @@ -63,7 +63,6 @@ extern int apic_verbosity;
+>  extern int local_apic_timer_c2_ok;
+>  
+>  extern bool apic_is_disabled;
+> -extern unsigned int lapic_timer_period;
+>  
+>  extern enum apic_intr_mode_id apic_intr_mode;
+>  enum apic_intr_mode_id {
+> @@ -138,6 +137,8 @@ void register_lapic_address(unsigned long address);
+>  extern void setup_boot_APIC_clock(void);
+>  extern void setup_secondary_APIC_clock(void);
+>  extern void lapic_update_tsc_freq(void);
+> +extern void apic_set_timer_frequency_hz(u64 freq_hz, const char *source);
+> +extern void apic_set_timer_frequency_khz(u64 freq_khz, const char *source);
+>  
+>  #ifdef CONFIG_X86_64
+>  static inline bool apic_force_enable(unsigned long addr)
+> diff --git a/arch/x86/kernel/apic/apic.c b/arch/x86/kernel/apic/apic.c
+> index 90025451ace2..9239dca91c41 100644
+> --- a/arch/x86/kernel/apic/apic.c
+> +++ b/arch/x86/kernel/apic/apic.c
+> @@ -37,6 +37,7 @@
+>  #include <linux/smp.h>
+>  #include <linux/mm.h>
+>  #include <linux/kvm_types.h>
+> +#include <linux/units.h>
+>  
+>  #include <xen/xen.h>
+>  
+> @@ -176,7 +177,7 @@ static struct resource lapic_resource = {
+>  };
+>  
+>  /* Measured in ticks per HZ. */
+> -unsigned int lapic_timer_period = 0;
+> +static unsigned int lapic_timer_period;
+>  
+>  static void apic_pm_activate(void);
+>  
+> @@ -796,6 +797,22 @@ bool __init apic_needs_pit(void)
+>  	return lapic_timer_period == 0;
+>  }
+>  
+> +void apic_set_timer_frequency_hz(u64 freq_hz, const char *source)
+> +{
+> +	u32 f_remainder;
+> +	u64 f_khz = div_u64_rem(freq_hz, HZ_PER_KHZ, &f_remainder);
+> +
+> +	lapic_timer_period = div_u64(freq_hz, HZ);
+> +
+> +	pr_info("Local APIC Timer Frequency set to %llu.%03u KHz (from '%s').\n",
+> +		f_khz, f_remainder, source);
+> +}
+> +
+> +void apic_set_timer_frequency_khz(u64 freq_khz, const char *source)
+> +{
+> +	apic_set_timer_frequency_hz(freq_khz * HZ_PER_KHZ, source);
+> +}
+> +
+>  static int __init calibrate_APIC_clock(void)
+>  {
+>  	struct clock_event_device *levt = this_cpu_ptr(&lapic_events);
+> diff --git a/arch/x86/kernel/cpu/mshyperv.c b/arch/x86/kernel/cpu/mshyperv.c
+> index 185d4f677ec0..cadc7f872b4f 100644
+> --- a/arch/x86/kernel/cpu/mshyperv.c
+> +++ b/arch/x86/kernel/cpu/mshyperv.c
+> @@ -646,10 +646,7 @@ static void __init ms_hyperv_init_platform(void)
+>  		u64	hv_lapic_frequency;
+>  
+>  		rdmsrq(HV_X64_MSR_APIC_FREQUENCY, hv_lapic_frequency);
+> -		hv_lapic_frequency = div_u64(hv_lapic_frequency, HZ);
+> -		lapic_timer_period = hv_lapic_frequency;
+> -		pr_info("Hyper-V: LAPIC Timer Frequency: %#x\n",
+> -			lapic_timer_period);
+> +		apic_set_timer_frequency_hz(hv_lapic_frequency, "Hyper-V hypervisor");
+>  	}
+>  
+>  	register_nmi_handler(NMI_UNKNOWN, hv_nmi_unknown, NMI_FLAG_FIRST,
+> diff --git a/arch/x86/kernel/cpu/vmware.c b/arch/x86/kernel/cpu/vmware.c
+> index 34b73573b108..22842bf5b59e 100644
+> --- a/arch/x86/kernel/cpu/vmware.c
+> +++ b/arch/x86/kernel/cpu/vmware.c
+> @@ -424,9 +424,7 @@ static void __init vmware_platform_setup(void)
+>  
+>  #ifdef CONFIG_X86_LOCAL_APIC
+>  		/* Skip lapic calibration since we know the bus frequency. */
+> -		lapic_timer_period = ecx / HZ;
+> -		pr_info("Host bus clock speed read from hypervisor : %u Hz\n",
+> -			ecx);
+> +		apic_set_timer_frequency_hz(ecx, "VMware hypervisor");
+>  #endif
+>  	} else {
+>  		pr_warn("Failed to get TSC freq from the hypervisor\n");
+> diff --git a/arch/x86/kernel/jailhouse.c b/arch/x86/kernel/jailhouse.c
+> index f58ce9220e0f..615a1f25c83a 100644
+> --- a/arch/x86/kernel/jailhouse.c
+> +++ b/arch/x86/kernel/jailhouse.c
+> @@ -65,7 +65,7 @@ static void jailhouse_get_wallclock(struct timespec64 *now)
+>  
+>  static void __init jailhouse_timer_init(void)
+>  {
+> -	lapic_timer_period = setup_data.v1.apic_khz * (1000 / HZ);
+> +	apic_set_timer_frequency_khz(setup_data.v1.apic_khz, "Jailhouse hypervisor");
+>  }
+>  
+>  static unsigned long jailhouse_get_tsc(void)
+> diff --git a/arch/x86/kernel/tsc.c b/arch/x86/kernel/tsc.c
+> index 723347e2cf7f..63e26805f8dd 100644
+> --- a/arch/x86/kernel/tsc.c
+> +++ b/arch/x86/kernel/tsc.c
+> @@ -717,7 +717,7 @@ unsigned long native_calibrate_tsc(void)
+>  	 * lapic_timer_period here to avoid having to calibrate the APIC
+>  	 * timer later.
+>  	 */
+> -	lapic_timer_period = crystal_khz * 1000 / HZ;
+> +	apic_set_timer_frequency_khz(crystal_khz, "CPUID 0x15/0x16");
+>  #endif
+>  
+>  	return crystal_khz * ebx_numerator / eax_denominator;
+> diff --git a/arch/x86/kernel/tsc_msr.c b/arch/x86/kernel/tsc_msr.c
+> index d74743c8d2a4..4bd5f2ae656b 100644
+> --- a/arch/x86/kernel/tsc_msr.c
+> +++ b/arch/x86/kernel/tsc_msr.c
+> @@ -212,7 +212,7 @@ unsigned long cpu_khz_from_msr(void)
+>  		pr_err("Error MSR_FSB_FREQ index %d is unknown\n", index);
+>  
+>  #ifdef CONFIG_X86_LOCAL_APIC
+> -	lapic_timer_period = (freq * 1000) / HZ;
+> +	apic_set_timer_frequency_khz(freq, "MSR_FSB_FREQ");
+>  #endif
+>  
+>  	/*
 
