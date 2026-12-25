@@ -1,123 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.23
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798110323;
-	b=QqDvVhmgG+79Rt4NVP/ULOZOCxlhgWF9Twr02gHlJT8M4XXJpTPTpCUKgBI3Zv9hRdLS
-	 YlibZMbr8uiwEHKG9GaOabH06fmrQsSdYV5q3mR5xHrD+DSC9Uf/qZsU+ijwizKfoWWoU
-	 9fdCwlavSAuvdkikEL2V7XtyzwhXe8m3M8T15UYYdX1t9GRNKDou9AlH/SukH6S4M4Quv
-	 ILglSWzCWGg1kJXibT49ISzQx6/ZMaGCaNrTYZC9k8Hv7flG2lA/EoRs6VBAr2dSffUqu
-	 tuYIJz+8+DvUZWNWRAShvA1XJdXFBuglj1HB8WZqGpVFV5Y1ENr8MFVqTMcoWZE3Nng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798110323;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Tzto/Qr7lV4j9HG2Va+rGAmb31EqRwoAZgEYlkKMevk=;
-	b=1lEBxVPJQvLlwiM+6T3nXkmp0KUFlLp0hEayJo458TRngf26kT/ZROI0+2uucyUBw/w8
-	 qWNgJ8ZoSg17k4heW1t/mc5SUItaJP9Z7eDTR2fz8sI+kttYHQ5pbsNIR3p+OK6JoGU++
-	 HNnThq2qmmW3hoGhr95DH+/VRTQWAq1t2+DXJ8vB27AwpYO8d587S138undlvU3YB4TLq
-	 8635zQtujsf4w13UvfLo9HBrIhg5+9EvsVpD9Vxw/xabbz5gDU3YRfofcDls5/zT3fKpa
-	 km/2yg+kfH+Cu9n1pLb8sz8J+Mr9JnOkYGQdluKkP2KheJXue8S+XmOiIsS3EC3nqAg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=NkTje8Sx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.23
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012023.outbound.protection.outlook.com [52.101.53.23])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798181301;
+	b=TTFfWUY6HBiPpxHWA8Bw58nmtsqMHA3nXe01OFI/YdjG0ysajN3Zm3x38GNY4jIsxGTX
+	 j4u51ph3PCoCbv0AGACLw0cWaEVuIcwjncd0Q9NwF3km6FRsUtr00F9n0paVnd459goXK
+	 zvvumQnDTzYUZLuB9/dqFtQf1iUMRnzQpRIggR6u3cEORQ0626pGy0++SE6RtAEgMXI4n
+	 JQCy7Po9EIBQSBPt1cb0Mcp3179g8H1pRlIOofMdwl+geaPT94kFO6XEIOc6pzqED7pjY
+	 15QVOWz+/aczffG1loEvwGpwnGkMRHTGkPBSFlClkEhSuVIMSbx2eQUYTg0G5CCRpRA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798181301;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=yKMfk6h99hEc6tBYDZHuZuLIUrkoQXH47WHrR9WLX6g=;
+	b=K+7RlUuGq9L8oKFeWteVcUgRFBAMskTsf88elNAlDcEcz4SSjWZOmTRjusfBGepa9V7n
+	 5l+fvgCPYskplcaBkTexJUe5pXpzcH5FodFWRE7Igcs29KXizFz2k3tpQAzTuyunUNJy+
+	 tIOEPdjYMPtpkhyky6D7ZBhVzQmzyotaziRwkt8G4OvWZlKrTwe2R1S1U1luIpH7qymd9
+	 Ejt7R/O8TwyBcb26ufmujzmy9AAGCVBva6vsfhn3GYjEn/UPElIWY7WJDKATiEi2mVDQT
+	 ZHBqox/rRoQhDVrBdFQRvEFel5xFQuuQhxYAgLaN+QAnmAZoOUtRTlTT4K6geLZvWjA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zruc6LDz;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54389606A324;
-	Thu, 24 Dec 2026 11:05:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54389606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F72606A31F
+	for <linux-coco@lists.linux.dev>; Fri, 25 Dec 2026 06:48:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1F72606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=NkTje8Sx
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iTlH+uCqib3LTTII/kt8EFB4wOOJ3OEKDXd0igqtGoImDdXBZvbNG0wrZQISxkcUcbq5vxjmJI6oZYGgmWAfzYHiNzht5Ww8/c/cKQK6cWs62h9/V8kz1ggP2rcX4UejDZ5FXOvtMND/aA22HXTmKaXzNfsXAsBFjkqpuPCqDW+kA95l4qudCLxqiL0x83+3Y8ivwzoPHm7X4kowpSf3NFocPCYbAs41uGjQ9bCWYKPU6R7cf17gMerRdsNbB1BhPhh+kVn6KwwJTTzZzgHzYgRb/x7UnmHYgBCBUZVJLB/OG+cQBz2wHwduQC0PI/K3d+yWxHNsuGTfIQIh9ZPeBw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Tzto/Qr7lV4j9HG2Va+rGAmb31EqRwoAZgEYlkKMevk=;
- b=VF8YldZH7lZV+QkXTeCalTF5U5svUO4V8iUYzTkNjs8Bjoog6zSU9KCx3dW6MhxRk8s3zGBN4iqH14m/BMRbk4gZvh1im7Hok/Fih5JrY2mfblLmTeZBuMKaAGmTQ4eAh2s+66G38057KrdIRNdUHwBEdycSbCIUDqNjmTylmAn4XT2wKveaK47/DtrEfPGDp0i3x/SiRehu5ODUQA4aZYRGdtZaacX9msrdpgfr0zlEXD1y2jBbuWdQiMOda5kphEnO9Xs7XfpAOTdchQcj63JFh1WYgv422vTiSsgsxzyoQwsU+D+iB7ogyXSBC8AhBH1cJFxOTrtj3LBNJKUTbw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Tzto/Qr7lV4j9HG2Va+rGAmb31EqRwoAZgEYlkKMevk=;
- b=NkTje8SxxkCY+mUqjL+ZA1a9xCQAUQwOaC/NqGIaQblGS97dIz8DILafjZPqhPT338uhU3bWgAB0K4t9W1TKHwGkY8OWQ4k7Xt/rVNVcDlt2srVfpCS+03YYTGK82H1i8Yu12EVtiITpnjQNXsBDwrPQb5bjdGtHtlGK89D7SFk=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by SN7PR12MB7953.namprd12.prod.outlook.com
- (2603:10b6:806:345::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Thu, 24 Dec
- 2026 11:05:18 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
- 11:05:18 +0000
-Message-ID: <fef0f1a6-f42d-4b5d-bb82-ffcbcbc1f4ee@amd.com>
-Date: Thu, 24 Dec 2026 22:05:07 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the CoCo
- sharing granule
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
- patches@lists.linux.dev
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-17-aneesh.kumar@kernel.org>
- <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com> <yq5ao6alkazv.fsf@kernel.org>
- <yq5ald5pk82x.fsf@kernel.org> <95fc9bb4-bafc-4ef8-934e-5239eb5c0912@amd.com>
- <yq5a1p7gjsga.fsf@kernel.org> <2929e574-d04b-4cc4-b618-40f5f0aee83d@amd.com>
- <yq5ajykz3wzg.fsf@kernel.org> <b02e82b2-24aa-42a4-8491-a35e7975b115@amd.com>
- <yq5abj6b3sne.fsf@kernel.org>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <yq5abj6b3sne.fsf@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY5PR01CA0123.ausprd01.prod.outlook.com
- (2603:10c6:10:246::9) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zruc6LDz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798181300; x=1829717300;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=yKMfk6h99hEc6tBYDZHuZuLIUrkoQXH47WHrR9WLX6g=;
+  b=Zruc6LDzU2oyyBUd89y28BQ5W04e/gau62jbRr6zFUg6YTUQXE8CyYwG
+   mrh8EAjDmTMTB/N2MzQZDkHEpdcKIABYRMw7HPg/umDTrr46us3HCNExd
+   o1w5DQzmlDYLfvKU6bwOWb7Y7POZbJVF7X1wEoaFlenvC9IJRl3wd787w
+   IKTbUGoq7+jc8h8LeFRMd0854Wn6Vv3/NbUXQ3fuaxRylzI/OeM/o6bDH
+   FIaJhjX+SSwfNjQiOXEmPkQSRVWztFNfIBErXE1t0Anc1Sg/bD3z3lpgq
+   eotY8mC6kh48JwbrFwtYhvqQ2i413b2xUUeH2m0EN+n5vzGL8eFzA7mHa
+   Q==;
+X-CSE-ConnectionGUID: 8KaFVcy8SB6PJNs8H7WL7g==
+X-CSE-MsgGUID: RBwSPxVDTdCgF4eQGU5DOg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7273196"
+X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
+   d="scan'208";a="7273196"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 22:48:20 -0800
+X-CSE-ConnectionGUID: c1V1OhL/TZSLkSFXGNB7TA==
+X-CSE-MsgGUID: lsKZ4Bu1Tva9IikrZI7bJg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
+   d="scan'208";a="20022735"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by fmviesa007.fm.intel.com with ESMTP; 24 Dec 2026 22:48:15 -0800
+Date: Fri, 25 Dec 2026 14:34:08 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: "Tian, Kevin" <kevin.tian@intel.com>,
+	"Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
+	"Yao, Jiewen" <jiewen.yao@intel.com>,
+	"Reshetova, Elena" <elena.reshetova@intel.com>,
+	"kas@kernel.org" <kas@kernel.org>,
+	"seanjc@google.com" <seanjc@google.com>,
+	"Xu, Yilun" <yilun.xu@intel.com>,
+	"pbonzini@redhat.com" <pbonzini@redhat.com>,
+	"jgg@nvidia.com" <jgg@nvidia.com>,
+	"aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
+	"Fang, Peter" <peter.fang@intel.com>,
+	"Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
+	"Gao, Chao" <chao.gao@intel.com>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"x86@kernel.org" <x86@kernel.org>
+Subject: Re: [RFC] CoCo: Use MMIO-based protocols (instead of vmcalls) for
+ guest-host talk
+Message-ID: <ay4OYLjMjvpxiO8B@yilunxu-OptiPlex-7050>
+References: <axJscptf4J1BxIF7@yilunxu-OptiPlex-7050>
+ <9bcbfbf77489cfc06976decf7abf8d12f592ae57.camel@intel.com>
+ <CO1PR11MB4835CF246F3958A6B5AE7A1E8C532@CO1PR11MB4835.namprd11.prod.outlook.com>
+ <axv0NUofjLHxR8Bj@yilunxu-OptiPlex-7050>
+ <85ec21de-0f06-4170-806e-cfd8c556b0ef@amd.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -127,148 +99,176 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|SN7PR12MB7953:EE_
-X-MS-Office365-Filtering-Correlation-Id: 75260cd2-e0bc-4bae-f797-08df61adcbb4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|23010399003|366016|1800799024|7416014|376014|22082099003|18002099003|261102123227099003|10067099003|261009223027099003|261026140227099003|261022115727099003|261021121427099003|261026121527099003|261022105027099003|261028144727099003|56012099006|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	JnIfjWC+ZVmzDFnebq89mw8p+g8f8idb4zbgmz4u92fSy90SvlAFf87VCukVvmVn4QKw3UZanj9PoI1rbswORHfXK6jAo1rYXCpNlp0JxATwBHBD+9oQ0FqEZFvE3f5rHSxY6aKudgLrhB4P6t7onxpW6PMVu0BDLOcH+8PmrpjvRXSmw6r2gDmYqdRQIqE3TNvXLCKHbu/KF1CPlVw16gFD4Wy9iyW1vCr229HsJsfPudu9Z/OfK4+uRwdRNORfG8lSszlgMPEzVbj8mb6CMbLAhaTrpr7qtV/h6uTtCxHjosFOYe17BS6kjfcN0t0o+96KVasEQR6YojDX9zdnWs3u8HKLljgngq/qZuuSz/JfmHnmLi+6so4A0w3cqnRPaCYhuHZO/Z/yifh0tf45MYIrq68ADPKgD8rMIf1r3fzZJsDq+6AY9TT3aBQN9SwtxVVPfjzYGQ0hU+UACr0YrNpH4YSp2YzDoHTq+YBi3upFBEQusbVyobLEo7BhMGvuTFHmvLkv0koJdFKBpkSS5DkgQQjx0uFfntDOIJ6Ypyee/ZjRZ7aAvJUzNoC3nhdKfW1aXEis6qbpL8SGn3PY5211NB4k29dFmGnA2u1YTmXhem5gSctVUlveLChJwwi7
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(366016)(1800799024)(7416014)(376014)(22082099003)(18002099003)(261102123227099003)(10067099003)(261009223027099003)(261026140227099003)(261022115727099003)(261021121427099003)(261026121527099003)(261022105027099003)(261028144727099003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?QktCUFdUZ09kZUtveExQRHQyeWpRdXp2Yi90OFlGN1VnNGFuekhCMG5PUlhI?=
- =?utf-8?B?OWs0NG9MTTEvYmdZY042WkloV3g5eXMxWStybm8vWmhEWW1pWXNNRFZMcFhM?=
- =?utf-8?B?U1NMYjkzeXFLOWxwRDZSSCtiOU1kamRXQndvK1p2NCtnZFBxbldEblQ5T2xZ?=
- =?utf-8?B?TXk1R28rZkVXNGxMQXZSZklmRkVWekFVUk9NSDZ2c2xoOFp0TlArdVlYT2pI?=
- =?utf-8?B?MjhXaWtnSHkvY0o5dFZCc21UMEw4ZXNzazV3ZDJHVGhIRWNkMktDMFpLN3Qw?=
- =?utf-8?B?TlFBQzV4NE5wVkoxK2FqYUNUVHF5WjlKTzNFeHNjYlc4ekQ1MnhHUExqejNL?=
- =?utf-8?B?UHVQV3VxTlN2MTYyMTFnYW55OXdZZnlJVjN0WmZaZ254a2lIaUpoOWxXc3FR?=
- =?utf-8?B?Y3JXbXdiOW9vSEk5N1lFRVBxLzJOcmpxRkc3RThpY0Rhakg3OHBWaWRKY1Uv?=
- =?utf-8?B?MXVFSjl3YTFVYStuOGFRRGJBUnhsdVpueXJxM2JrTUpLc0t5SmlOVVVCNDhI?=
- =?utf-8?B?TUx5QXFHaEh3aXpoY3UwVHdxQkdZSXY3bWtnUjlkUTM4SnJKSEMwZEd0NkFw?=
- =?utf-8?B?aWtUUm1PVVI2ZDdSbGo0RjZvVy80cEZyU3VMOVBsbXUzU1JmcGlINUdFcW5u?=
- =?utf-8?B?Z0wrbC9XNGRjSlBpNlpDRzRFdnltb2ZRVlh3RHh3UU8zWVVmbnpLdy91UHNI?=
- =?utf-8?B?VWR6VUtYZWNZQ0s1L2lId002bmRwZURIUmpmMnlSS3B2ZFg3NDU2bVBvVlEr?=
- =?utf-8?B?WFdqZ2w4RHg3U1NXUmtqRHdyN0VBeUY3NmpmcllVRGpoUVJ0UGlOTjByQ2tl?=
- =?utf-8?B?cUZSOTZUaUZaNGJqM3B5eFFaM0ZOYzJFU0dGZjVnblVBMERlWlZ5dWZRQjdW?=
- =?utf-8?B?TlhMTDNZUDZWZzlTTWk5V1pmWUJPaHp1bDJDRmw1QjY5dm5FZ0JhK3d5UDBW?=
- =?utf-8?B?N1pJQUQ1TGpWbVFlVXhSTWkwelpxT0kzK2NCUWkxeUh5TmlOeHR5STgzbmp5?=
- =?utf-8?B?THNmQ2FRTXVVUkltV3BKc0RKK0xkbVFHM21rbVdIbkRON2VJWXpEZm1iZEtj?=
- =?utf-8?B?OElOMG5nclFRUG9BMWQ1eWtzQk9VeUZ6dWl1VSsyRTZLbGc2bDJQdStsT2hv?=
- =?utf-8?B?T28yNlQrYStFRy8wbmlFVlZjZHIyZ3JENCtnc2d3YWQ3U2NZbHJtek9tSWta?=
- =?utf-8?B?R0ZxWS9DVDdDYkt2SisvbndYRzd0VWs2TlRlSTlZZEhUaHdremRKdXBkbkVN?=
- =?utf-8?B?YURTUTVLYUFNMm5yVkZxUDlaOW5vOVc0TlNkR2ZJUEpMZ3hLcEVTMVdIb3RF?=
- =?utf-8?B?ZFcvVjFzZ1d2eSszUlFScTRXUXBwNzFMZWlnMWhPZE1CcCt2MlROMjhyVlR5?=
- =?utf-8?B?TDNXaW1iK3ZVVTBUQWdzOFY4TnowMU1BWTVvQnBDaHJUREw2aUdTVHVhZmNv?=
- =?utf-8?B?RjZ5elZhR1QrYmJwZDlUWHYxcU5GT0oyK3c5ZExQQTdvd1o3NW5pN0VCclhJ?=
- =?utf-8?B?VmxYS1VRRm1kQnNVRnVQd1VYaGZ0d3doRXJlSm1kWXFjdjl4Qm5GYWZIemp1?=
- =?utf-8?B?L2JVc0FvT200akQ5VStScEdRb25UV3NjSjhWeHVOUnNCWHRVQ2JLTTBreWNT?=
- =?utf-8?B?b3FDV1lVVDVxRVVMTUxsUTZWdWJQb1QyVVJlSnVLbnMzQkZoTW5RaDZDU1Mv?=
- =?utf-8?B?V3U5VmVZeEd0aDRPVWduSmw3YTUrTFFBM1NlQk9NTFIwd2lESFBqWFArUVlj?=
- =?utf-8?B?dGN2VjJFVVBYZlhIZlliN3JCeVp1UlhpWkJySWZiT1Q4NnptUkUxV2U3WFU0?=
- =?utf-8?B?TnRkWHpKandMeFFVend0akF6RFRWZzg1dFVNSUVBbE9jL1ZmVldtVHBBamNp?=
- =?utf-8?B?QVpzaVJyU1UyQU1uVFY3ZFFXMk02NVZoU2VRblNNMVZaWGRFaGFQRzR2bCt3?=
- =?utf-8?B?QVlOdWR6aHBhSjNpL2doKzFYWmhsNjlvbm1paWN2U0MySkRpSlNORU1pVkRi?=
- =?utf-8?B?dWhCWmZZY0xvRVJCbzB6ZzdpdkFKVm5WT3FDeUhzMTM4SFQ5REN0OGVUcGR2?=
- =?utf-8?B?M2EwelpHS0loWWlYWTBaZTcrMVl1S0t1NjAxM0NEUEI3a3hyb0U0ZUR0Y0sx?=
- =?utf-8?B?RXdtSWZSZGd6MzVqbTc1ZkRiSG5SQW0zV0VmWHZLekdnejJ2RnU2blVGbEhS?=
- =?utf-8?B?TGIyQUluT0lNZkNndDNYT2VabitGM1dScVdhdEQvVUlES3lYbnRpekthVlht?=
- =?utf-8?B?aFArVVByVWN1WEdJMTBvZDcrRFdzVDBxYy8ydHJNalpGOWI0N213ZDFva2t6?=
- =?utf-8?B?YmdsZDNXY2o1ZU5aeCtIbERuckdYQjVnakFIdzMrSE1Xa0VTeGdXQT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 75260cd2-e0bc-4bae-f797-08df61adcbb4
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 11:05:18.5804
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: iyBIkaHP6mV8sbRLq8utX4GpGaY8LYLJfBZirvWnkOHZDA+jKPN40Vb/eB8w09qhn+U7pBKI60e6eZPOOy6SMw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7953
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <85ec21de-0f06-4170-806e-cfd8c556b0ef@amd.com>
 
-On 24/12/26 21:00, Aneesh Kumar K.V wrote:
-> Alexey Kardashevskiy <aik@amd.com> writes:
+On Thu, Dec 24, 2026 at 01:41:27PM +1100, Alexey Kardashevskiy wrote:
+> On 12/12/26 00:01, Xu Yilun wrote:
+> > On Fri, Dec 11, 2026 at 02:33:33AM +0000, Tian, Kevin wrote:
+> > > > From: Edgecombe, Rick P <rick.p.edgecombe@intel.com>
+> > > > Sent: Thursday, December 10, 2026 1:46 AM
+> > > > 
+> > > > On Fri, 2026-12-04 at 15:32 +0800, Xu Yilun wrote:
+> > > > > Hi all,
+> > > > > 
+> > > > > This is to discuss the use of MMIO-based protocols for generic guest-host
+> > > > > communication, e.g., getting a TSM report, delivering TDISP requests...
+> > > > > 
+> > > > > Note this is not formal proposals that have been agreed internally, just
+> > > > > to start the conversation and gather feedback.
+> > > > 
+> > > > We briefly discussed this thread at PUCK. I suggested that we investigated
+> > > > this
+> > > > and I was surprised but didn't see an advantage. Sean said he was "resigned".
+> > > > So
+> > > > I think we can close this if we all agree on this thread.
+> > > > 
+> > > > But one lingering doubt I have is, should we expect the SNP exits to be like we
+> > > > expect? If there is going to be some SNP userspace exit already we can share,
+> > > > changing to MMIO may be worse. And given that it is mostly GPA based
+> > > > already
+> > > > there is not much left to tweak. But I wonder if we could get some idea from
+> > > > the
+> > > > SNP folks what they expect.
+> > > > 
+> > > > What do you all think?
+> > > 
+> > > [1] says SNP defines two exit reasons in current implementation:
+> > > 
+> > > "
+> > > 1) TDI operation: the host executes on the guest behalf:
+> > > - TDI bind/unbind to/from the SNP VM in the PSP;
+> > > - TDI start/stop which translates to TDISP interface start/stop.
+> > > 
+> > > 2) TIO guest request for an encrypted communication channel between
+> > > the SNP VM and the PSP, it follows the existing Extended Guest Request
+> > > pattern to read device evidence:
+> > > - get TDI status;
+> > > - validate MMIO ranges (a variant of the PVALIDATE instruction for
+> > >    MMIO RMPs);
+> > > - configure sDTE (a secure IOMMU descriptor).
+> > > "
+> > > 
+> > > I'm not sure why the two have to been separated. 1) has exact same match
+> > > to TDX as it's all about the tdisp state machine. some of 2) e.g. get TDI status
+> > > is general too.
+> > > 
+> > > Not sure whether any specific trick in 2) prevents it from sharing with TDX
+> > > (plus some vendor extended ops)
+> > > 
+> > > [1] https://lore.kernel.org/all/20260916115159.1938195-15-aik@amd.com/
+> > 
+> > Previously there are already SVM_VMGEXIT_GUEST_REQUEST &
+> > SVM_VMGEXIT_EXT_GUEST_REQUEST, but most of the commands of these kinds
+> > are directly passed to firmware driver, no generic GUEST_REQUEST KVM
+> > exit ABI.
 > 
->> On 24/12/26 19:26, Aneesh Kumar K.V wrote:
->>> Alexey Kardashevskiy <aik@amd.com> writes:
->>>
->>>> On 17/12/26 18:07, Aneesh Kumar K.V wrote:
->>>>> Alexey Kardashevskiy <aik@amd.com> writes:
->>>>>
->>>>>> On 16/12/26 18:17, Aneesh Kumar K.V wrote:
->>>>>>> Aneesh Kumar K.V <aneesh.kumar@kernel.org> writes:
->>>>>>>
->>>>>>>> Alexey Kardashevskiy <aik@amd.com> writes:
->>>>>>>>
->>>>>>>>> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
->>>>>
->>>>>     [ ... 141 lines skipped ... ]
->>>>>
->>>>>>
->>>>>> Back to my patch, I thought since we say "SWIOTLB is always shared",
->>>>>> enforcing it right away would be easier to follow.
->>>>>>
->>>>>
->>>>> We currently use shared SWIOTLB memory in CoCo guests, but we track that
->>>>> explicitly through io_tlb_mem::cc_shared. I think DMA addressing should
->>>>> follow that field rather than assume that every SWIOTLB allocation is
->>>>> shared.
->>>>
->>>> sure but returning modified attrs from an allocator is just weird imho
->>>> - the caller asked one thing and got something else. thanks,
->>>>
->>>
->>> Another option is to reject allocations from a decrypted swiotlb pool
->>> when the device's allocation request requires private memory, instead of
->>> changing the requested attributes to match the pool.
->>>
->>> The pool's cc_shared state would then have to match the allocation
->>> request; otherwise, the allocation would fail. We do this already.
->>>
->>> struct page *swiotlb_alloc(struct device *dev, size_t size, unsigned long attrs)
->>> ...
->>> 	if (mem->cc_shared != !!(attrs & __DMA_ATTR_ALLOC_CC_SHARED))
->>> 		return NULL;
->>
->> That's worse. I am doing only semi-legit thing:
->>
->> ===
->> diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
->> index 53119065ab630..fb1898cdd9c12 100644
->> --- a/kernel/dma/swiotlb.c
->> +++ b/kernel/dma/swiotlb.c
->> @@ -506,6 +506,7 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
->>                   return;
->>
->>           io_tlb_default_mem.force_bounce = swiotlb_force_bounce;
->> +       io_tlb_default_mem.for_alloc = true;
->> ===
->>
->> it is not so unimaginable config...
-> 
-> I don't follow you here. If we want to allow an allocation request
-> without __DMA_ATTR_ALLOC_CC_SHARED to use a shared SWIOTLB pool, we need
-> to account for the returned memory being shared when constructing the
-> DMA address and CPU mappings.
-> 
-> My patch updates the local allocation attributes to reflect that.
-> Otherwise, we need to reject the allocation. I am not sure what other
-> option you are suggesting.
+> I am pretty sure SVM_VMGEXIT_EXT_GUEST_REQUEST will end up exiting to QEMU too to handle the certificates/etc.
 
-The other option was here:
-https://lore.kernel.org/all/20260916115159.1938195-10-aik@amd.com/
+Yes, it sorts out the certificate request and made a *dedicated* KVM
+exit ABI, it is listed right below.
 
-May be is_swiotlb_for_alloc() should modify the attrs if its cc_shared==true.
-
+I mean we now don't have something like a generic GUEST_REQUEST KVM exit
+ABI, which could serve similar as the emulated MMIO approach - pass
+through requests.
 
 > 
-> -aneesh
+> > Only the tsm report request (SNP_MSG_REPORT_REQ) has a dedicated exit
+> > ABI:
+> > 
+> >    /* KVM_EXIT_SNP_REQ_CERTS */
+> >    struct kvm_exit_snp_req_certs {
+> > 	__u64 gpa;
+> > 	__u64 npages;
+> > 	__u64 ret;
+> >    };
+> > 
+> > [2] shows SNP TIO is trying to add a new ABI to shuttle vmgexit to
+> > userspace. Note this is not on recent public mail list yet, may not be
+> > the finally intent.
+> 
+> but it is.
+> 
+> > TIO_OP_BIND/UNBIND/RUN/STOP implements the TDISP state transition,
+> 
+> These are handled by the HV (which will go to the PSP to execute them).
+> 
+> > TIO_REQ_XXX_/CERTS/MEAS/REPORT implements the evidence collection.
+> > These are the common needs for Trusted I/O.
+> 
+> These are supposed to go straight to the PSP. The evidence things are attached on the return path to mimic the existing behavior of SVM_VMGEXIT_EXT_GUEST_REQUEST. I could move the evidence to the TIO_OP_BIND but TDI_INFO (the one with all the digests) is a TIO Guest Request and I want to keep the digests and the evidence together.
+> 
+> 
+> > TDISP state transition ABIs have no shared data pages to exchange.
+> > Evidence collection has data pages.
+> 
+> Right. What you see now is the result of evolution :) At the beginning there was no tio_op and bind/unbind/start/stop were implicitly attached to the guest requests which did not work well.
 
--- 
-Alexey
+Sorry, I can't remember why embed tio_ops in data pages is not a good
+idea.
 
+> 
+> > I think if we want a unified passthrough mechanism same as MMIO, we
+> > should not have so many exit reasons/op_code/types/flags. We should
+> > embed all these bifurcations in data pages.
+> 
+> Data pages are for the evidence only, I may just add another exit code just for that.
+> 
+> How many exits do you want here? Happy to move towards generalization. Thanks,
+
+Not a internal decision, I'm just thinking Trusted I/O is exactly the
+kind of requests that KVM wants to pass-through, so only one
+exit_reasion (such as KVM_EXIT_TRUSTED_IO), an device ID and a payload
+are good enough. No need to specify sub op_codes, they are all
+meaningless to KVM.
+
+> 
+> > 
+> > 
+> > struct kvm_user_vmgexit {
+> > #define KVM_USER_VMGEXIT_TIO_REQ	4
+> > #define KVM_USER_VMGEXIT_TIO_OP	5
+> > 	__u32 type; /* KVM_USER_VMGEXIT_* type */
+> > 	union {
+> > 		struct {
+> > 			__u32 guest_rid;	/* in */
+> > 			__u16 ret;		/* out */
+> > #define KVM_USER_VMGEXIT_TIO_REQ_FLAG_PARAM_STATE	BIT(0)
+> > #define KVM_USER_VMGEXIT_TIO_REQ_FLAG_PARAM_CERTS	BIT(1)
+> > #define KVM_USER_VMGEXIT_TIO_REQ_FLAG_PARAM_MEAS	BIT(2)
+> > #define KVM_USER_VMGEXIT_TIO_REQ_FLAG_PARAM_REPORT	BIT(3)
+> > #define KVM_USER_VMGEXIT_TIO_REQ_FLAG_MMIO_VALIDATE	BIT(4)
+> > #define KVM_USER_VMGEXIT_TIO_REQ_FLAG_MMIO_CONFIG	BIT(5)
+> > #define KVM_USER_VMGEXIT_TIO_REQ_FLAG_SDTE_VALIDATE	BIT(6)
+> > 			__u8  flags;		/* in */
+> > 			__u8  tdi_status;	/* out */
+> > 			__u64 data_gpa;		/* in */
+> > 			__u64 data_npages;	/* in/out */
+> > 			__u64 req_spa;		/* in */
+> > 			__u64 rsp_spa;		/* in */
+> > 			__u64 gpa;		/* MMIO or vTOM */
+> > 			__s32 fw_err;		/* out */
+> > 		} tio_req;
+> > 
+> > #define KVM_USER_SVM_VMGEXIT_SEV_TIO_OP_BIND	0
+> > #define KVM_USER_SVM_VMGEXIT_SEV_TIO_OP_UNBIND	1
+> > #define KVM_USER_SVM_VMGEXIT_SEV_TIO_OP_RUN	2
+> > #define KVM_USER_SVM_VMGEXIT_SEV_TIO_OP_STOP	3
+> > 		struct {
+> > 			__u32 guest_rid;	/* in */
+> > 			__u8 op;		/* in: SEV_TIO_OP_ */
+> > 			__u8 reserved[3];
+> > 			__s32 fw_err;		/* out */
+> > 			__s32 reserved2;
+> > 			__u64 fw_tdi_id;	/* out */
+> > 		} tio_op;
+> > 	};
+> > } __packed;
+> > 
+> > [2] https://github.com/AMDESE/linux-kvm/commit/07fb82367304fdfa438171aa18fc33bcc1d04d1b
+> > 
+> 
+> -- 
+> Alexey
+> 
