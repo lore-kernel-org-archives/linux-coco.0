@@ -1,65 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798455122;
-	b=3dZDy8e/Tc91kX8NDrVmzRLpwShHJiGLbCabPz4ERNL82GqAvcTWYdiORfnySH+DC3wd
-	 aO/cqTDLIN0mgkSp5EdAXS81/Pvo3eUCU8fINyBHskWMNl2bgtL+KyOSyV07pIlvSzRpU
-	 ckFqfYQHm/rvHNrYcanBFWjjvV56z/lGYbkfiiPi4j6957QuxbJ4kvWWJVnVZ9vnIOx5L
-	 sr0sE9Cdo6khrnXV9S/zahfUEyyYCgqIXgRT5i+66oJcZnqcrr8r1jiiYUVUyFl8xvKxS
-	 fNBQZ0l1yHMvnyg2+0NmT1tYZIMLGiJCb3udNhbcHzLkAVI1ma7wpvuh6YK01REbCUQ==
+	t=1798500552;
+	b=TuaSnp1ld5WFABRRsCcgysTGBy4oInPWZhpGN+xsM1HbS8Lbp8PlGziouCoWngSMaXTV
+	 W/1D+vl1OcVKRmhXBT+MLgTqcMx3eY2bOyEK6Jndu8OJg6m3BopIY0Qt65dnApGqd2jzW
+	 5g0r3Q9+dFBwpYx7O73e4wPUtL58RErjIVZw+vbNOr0FNvSO2+Jt8Ng5kUk83ZTYShGSP
+	 bf6ie9nD8qYaYMUTfDNhe2bf7QBOwYsSqHxaGzw+fyMwUQzU+F7UFWXBteH+D379HaRhD
+	 eV1WUMnkntA6NTIoKNwboLvtaIiUOektlZWMKcz+t4PDwXHaXlU4py5EHe9c4JLQoew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798455122;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=x4rICHy9mn7osc9BddwIEIPYqEmpg3YD3TLY7N/Oqr8=;
-	b=ieFHudVOQXrFSm967kImc2ib5Jn/cVqgbFx5ugLKH6qyCzV/XuRmB+b3CbAzlBIRwn9E
-	 VF9tsIFK9lT6nvxEIHI8Kuum6HXUBi7ZqKixclG028VxJjp3ptwgrSShrXvQITUSiFKAY
-	 LQlDmvF3eCLKSMBuEvj2VuNrNEAymhUYlBPtc9JAABQvqA/DDsGS3L4kCYTlf3xa1U3/l
-	 OSMmrXUsucUx38UktRTTJb2EQsODOMKrJDgw5pAXJmliizbynwYX9auhYkor3noAu73VQ
-	 UGfRgj/zBMefTcY5UJyuakjE/RvluuBiCoGuaIEhyeo6rKqncPeR/WcjK3kREilM33A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798500552;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=P/RAy1NR5ySeAOlJ1DZi951UQ0PuUzEQcqd9GiNzsBk=;
+	b=rjUyYJKjpSvO/XCFvwBldrZBy4wLSVrkBoTKCRu6RgJSKMjBQ2jQjkbxSol3KpQer0nU
+	 6z2zM5DGsevpPI3DghNkUD/xTaIfVLNJQCmCE4f5Zu37B4K2PV84HvoHOE82WVcMHi446
+	 +0Nt+nTE6FsKSy+hAMKGzzMJMmu+k5YpWQdHxu8129A4THQoEyNHS3HLFh3+jzsJtr5Tx
+	 9SH7g+ALXesqGngtvj+tHglfsx9GoVF1UF1lLhgFs6ocVz2AvdeQw7AZM6wVA2HPiuCBD
+	 2KaoRT0TwZhuIsi5U2Lz8zV3jpg/7H6yGIwfNcmNce57Vavub0NOSLBD1A7aIRQpWXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=virtuozzo.com;
-	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b="oG/A8vSd";
-	arc=none smtp.remote-ip=130.117.225.111
-Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6u6eUNn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A71606A31F;
-	Mon, 28 Dec 2026 10:52:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55A71606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B41F606A31F
+	for <linux-coco@lists.linux.dev>; Mon, 28 Dec 2026 23:29:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=oG/A8vSd
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
-	Content-Type; bh=x4rICHy9mn7osc9BddwIEIPYqEmpg3YD3TLY7N/Oqr8=; b=oG/A8vSdbAJ+
-	4FiL8JeD64If1/+eSmGlG65D4wUecKERVYyRdWEEPSwZ0mNOgiGjNdFt/QTBnUdYUKJc8NbLRlyM7
-	J5PtHPGmdvZKeA7MZbaYDM2ETw9hXi6MaX1/t0by2r+QZi+vPHyAP3sLw6ALN8XqanVw5VamQ4sHo
-	14REi5MSt4OPtmxXgveWPv/v4ZXXWB4zcZCKfLDFDzr5wYqhqKqRAgIhItaJcjhuzS73n8s7qbwGf
-	jQid+isSq8fIIOZXsi3AFuK735/7lfqHGaiqvdRkdCOZV4rJuFWWHHflBhamCAwsn7LdBNc+n2TS1
-	igrfO7VNdsVvAcfEkNXYrQ==;
-Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
-	by relay.virtuozzo.com with esmtp (Exim 4.96)
-	(envelope-from <eva.kurchatova@virtuozzo.com>)
-	id 1xi8KH-00CCYv-1J;
-	Mon, 28 Dec 2026 11:51:48 +0100
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-To: Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Shuah Khan <shuah@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
-	x86@kernel.org,
-	linux-coco@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH RESEND] selftests/tdx: skip when the TDX guest device is absent
-Date: Mon, 28 Dec 2026 12:51:49 +0200
-Message-ID: <20261228105152.3799387-1-eva.kurchatova@virtuozzo.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6u6eUNn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ADA61F000DB;
+	Mon, 28 Dec 2026 23:29:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798500551;
+	bh=P/RAy1NR5ySeAOlJ1DZi951UQ0PuUzEQcqd9GiNzsBk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=N6u6eUNns5K9RaqmY4iFVSmY33zrUX0cN/27n7ZJy1RknWjE/T2MMU/fB+7h9oDQs
+	 9jLRXqQFIvqQm/nIBWgzBfUEWorb4HSNe9RPonjd+I2l0etJsX/YLEvomJ64NuYQIe
+	 DzizbYqW+VVNj6ghufsEhn/RAxKkV272AK9G2aOfPnPWHSI7R5M1RCK/fMwHeNfHeo
+	 twxYmuZP7X9COSbzCI5iKNgQTZh/X3hgTeC/7NWlK47vrXN01wULL5mpGOlXUeaIfw
+	 U03J2L19xIdOl0YmIVLkFCNrml2lnfyTXyZvoenQHchD2w+y4rf6wY4zC+IuXyxmup
+	 /dYOTFZbHi1KQ==
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 7021F198003A;
+	Mon, 28 Dec 2026 18:29:07 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Mon, 28 Dec 2026 18:29:09 -0500
+X-ME-Sender: <xms:wvAya_3VF5l5yENQwgB0zxqH9FwsvVpacixFcQkcC7msKPfOrEMi5w>
+    <xme:wvAya7kac3TKh2AlLGJqAODXfSpOw9yWYG2oHL7klTN8sFMCnFOWnuaAKttixz9Eq
+    BNDN2NrnrWeAqxz-Njm_XX0e0WaONh8gZP1sfNFXAgVyhVGK9vEUrU>
+X-ME-Received: <xmr:wvAya7-sBRp3JEWrGnKEdithRDq9wTgm1F4bWmsY22iROaFVyYFHbXg66Q>
+X-ME-Proxy-Cause: dmFkZTEepQDmn/p0jQGM8AdYwTOKHQgMBL2/xkdmgGj6AVSaTFO8cBQvFPJKKI48xof3p5
+    C0w4Zbe6lBs45Qqt+UDWOjLcncv0vywxmyaP6iR+VV2ROnnNOUg2SWZmwvrIazmox27fD0
+    AdcebtXc0TMYivsCU53eVEFs1wbRDMJXjmpcCRfdvJaU2rAUhvJIlZWBdz6IyflX8YcyIV
+    R2da0TipEQeUibSeM1t3XkpCzfF4cQsFJKwk1aywwdxHeBKE6mxFQ25ZVexvVn6d1VqPML
+    I7Fs0KLbhGpBlRCFxqAY+bteYpHqQO1UyHu+r9pmjONUlc6KCVWsiBq1tgPMvDpCLjk/O6
+    xZmO6qC2Ne5dqMdvjf8edaMl23TjMphVWQ4D0I7CPoIV+Z+TqfNM7/B9Mz820v4pclxrpn
+    DgQGHEVfjKx/L8WB/ysBGiTJn9wEmcq2GOy/yPBvisvzT7vLshOhRB2yyW2ncsuOQSlO8F
+    R2yyvspK0ez3ZLBO+MiYixR6F051/iUa+nC7Z9hykmh+OGj9pvy4RoRln24ZsL+qKMTGSi
+    oIAbPhcOq/E6Z7j/wQxyw+TlcgEbsC2qEQujx1rkdla1hAmPjMLPJpKD1GDEE6nEcDej5l
+    O28xa2J9pWuilL+BZLxEOYaaTgkBBdBTzGreL+Khmni3tDUdgJxuO2APaNaA
+X-ME-Proxy: <xmx:wvAyayEPI66DpqnNwmR7r2uywiVRNFeb5cxCpcjeAG0kvE4dXkVkXg>
+    <xmx:wvAya0mYytD_JYxKNzAlw9TSx1pw6MEEOIFFWV8RL_SLXjmlPFXQiw>
+    <xmx:wvAyaxcoAOqld9skpxcx3xJP299YJpi_Xxrv1jlRVEQ3rG0BIinnWQ>
+    <xmx:wvAya6BNgnwvi76zgJeLH87vI4KYtyjufEfBU6BowZx-OWWtzXejeQ>
+    <xmx:w_Aya4yZ4DaNGwsgxI6ikdaiNnkeeJyjJ6Q0pbT1eVsDrTr6x743obZ0>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 28 Dec 2026 18:29:06 -0500 (EST)
+Date: Mon, 28 Dec 2026 15:29:05 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Chao Gao <chao.gao@intel.com>
+Cc: x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, yilun.xu@linux.intel.com, binbin.wu@linux.intel.com, 
+	tony.lindgren@linux.intel.com, rick.p.edgecombe@intel.com, nik.borisov@suse.com, 
+	Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, "H. Peter Anvin" <hpa@zytor.com>
+Subject: Re: [PATCH v5 00/11] TDX: Stop auto-generating the global metadata
+ code
+Message-ID: <azLwYytvi7gcgCn3@shutemov.name>
+References: <20261218084334.21974-1-chao.gao@intel.com>
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -69,33 +89,16 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218084334.21974-1-chao.gao@intel.com>
 
-verify_report fails outside a TDX guest, where /dev/tdx_guest does not
-exist.
+On Fri, Dec 18, 2026 at 12:43:04AM -0800, Chao Gao wrote:
+> This series cleans up the TDX global metadata code.
 
-Skip only when the device node is missing, so that a real open()
-failure, EPERM or EBUSY, still fails the test instead of being
-reported as a skip.
+Looks sane to me.
 
-Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
----
- tools/testing/selftests/tdx/tdx_guest_test.c | 2 ++
- 1 file changed, 2 insertions(+)
+Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 
-diff --git a/tools/testing/selftests/tdx/tdx_guest_test.c b/tools/testing/selftests/tdx/tdx_guest_test.c
-index dfaefa685519..c31cc77cc7df 100644
---- a/tools/testing/selftests/tdx/tdx_guest_test.c
-+++ b/tools/testing/selftests/tdx/tdx_guest_test.c
-@@ -135,6 +135,8 @@ TEST(verify_report)
- 	int devfd, i;
- 
- 	devfd = open(TDX_GUEST_DEVNAME, O_RDWR | O_SYNC);
-+	if (devfd < 0 && errno == ENOENT)
-+		SKIP(return, "TDX guest device is not available");
- 	ASSERT_LT(0, devfd);
- 
- 	/* Generate sample report data */
 -- 
-2.56.1
-
+  Kiryl Shutsemau / Kirill A. Shutemov
