@@ -1,87 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798504295;
-	b=vGIl3AdZ+MncEfQKig6TFR3TBedwu1+6oG2qniqRfRkQ4pkzIpaIStNSYrGBi8WaTWZH
-	 fQYiuYdwguzRXi+UP8WIF0dqkw7g5IvxuZKv8IJNF8/YdTBpsA4SED2v3+irdC/cW8b2F
-	 ZKnzYpjrtUmncey5v36Ve1209cwoP0lpqFswtxuYJOPj17cAJFKPQYD8laBUveTPEaVb+
-	 I0ieGEEU9Mm2zb/0t8PdeIfAFD3kDSfB82+fC0N25ImHZFZ9YGjHctVJ2g0D1coN5JLCl
-	 ISNs5QE/FIEXlT5KwVIQvLLgjKt5rP65yVtl+quWxkjfaqgdHO2xmL7vsKdwn4buHrA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798504295;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=OxR0GNVSlPGA54wBc8y3H2o+VUsAHjNaqkmFtPi3iX4=;
-	b=wBEPnW4nbBvvLtMfOndTgB8XDOxKBwrAozWT72ht2O+b/ztmfMH/HSV1Qiy50HbZlYj9
-	 0oezciFy2aqQz4pvQcLhWE53GL+43h315pB39+RAJ3+aXIpMax/GIdka1tMc8bTtJgdZy
-	 6BIbTlZlx5SuVCpUEJnuqXN3HhiOnWmbfsehC5Tv9Ma5ZPpN7ruZEosPN8ir7kxUfg8wm
-	 e0Pb4T1sprTBraoozrG8jO50ioBAYXwU29qyNbKDX6YUfbnHd9IidR9ix+Y3BQ9Pu/NEB
-	 I8CSPWXOfYaaOmdMGhRqj2hiFDU6S4Ryz/w4RnXmccdE5MekRJpoRh/i84vv9TUrHsA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gO/EASx8";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.65
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798594275;
+	b=G/p2dZSug/P1leoOryAcLMNSsCAr8ayjEKG4pRNzhOGTTLIhf6ZWugfCvXsDbyoo64Fw
+	 X7aHkFQL0K4F5h3oQ475ekQR+SjdJjbCvQSQgcpZZqzJcVN3GIdRyCb3lSdU/1G7ZNx35
+	 KTUFKEGzg2kD1JnJma4V+yOuicXFgbDnH1M+s0a1g2GxZdmS6O0UbzIgci5pqg2J/saKM
+	 KkfcLOcY8PsgDhRMZcx0y5Q2RF+OdSYqPh1lTj5QgF970msOO8hAc5fDmHDF3mumZQ0Or
+	 l7aUHBdxiZ7InbxgE/+1bhwzSRm6aQZqzIRcv7dVekpYFq84t3O+g84Rk+YWY/UAIEg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798594275;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=d8qSIQw2jY7Q0JcouiAwwQDklsHjchS5hZwr0Sn0NBk=;
+	b=lUKPjTEKFvmOTAWwzkRI63uzh7d1BNezxV0IhJeidRroLPWIuymycZOilbXgFrm+x8N+
+	 1BZSf4a2MQWsPYOoThlfF3TwRC6RtlXS3dLg68zUA4RwJf1Qg57/26qMcRcGpnPsE1jdh
+	 X9DWAOZMzmoFL1z9NK1lkTljicBWFGYQJZ5ulO8Hr/Pxu02zxbmdK3br+PmGfJHBvsPP1
+	 h8uekYH6VE4MCGuS1JvmSylP3pijCNWFZiSvpFQjuN11ZTq4ZuvPlSlFA+CWv8d7x5qlu
+	 3GVlzXB/BjILB+KsIL/YgjvtsmvhdPkur1RXxsK5yKaDCy5Fi4D8+rS4R+7+u5+Hs3g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=GJUTaCvF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.65
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011065.outbound.protection.outlook.com [40.93.194.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF85F606A31F
-	for <linux-coco@lists.linux.dev>; Tue, 29 Dec 2026 00:31:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 308BD606A686
+	for <linux-coco@lists.linux.dev>; Wed, 30 Dec 2026 01:31:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 308BD606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gO/EASx8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA9191F000D9;
-	Tue, 29 Dec 2026 00:31:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798504294;
-	bh=OxR0GNVSlPGA54wBc8y3H2o+VUsAHjNaqkmFtPi3iX4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gO/EASx8pUHHfYzV+rGrfN6xH6HCrIjEBONEQ0JyhJZUpZzpau8kxFfbKMYfQdqxc
-	 7+ZzK02njuIathyXbpc4Tx5MGLYISDOiwfareYtE4xQZHAcBeVjRES7uHJbZg1Hn38
-	 FI4tMdTzXsBvaRQwa/iHq28SzRgsHieXgjF4ZvyNmqVhpoqUJnyfBOXw5FAxQSe6b5
-	 IAt9+VV8iHUG8xrU8NocoAsLSESfgAacFbYQ/B5fjffaQjhIk0fDDgf8XYn0HNOWEH
-	 KUreXob+WQ3/VSRmFodMA63dMlGBRnTbOA1blYchpI3O/I5eL0jIshA5TEqSI+zrZF
-	 CZYSquTX8sjzw==
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 8D904198003A;
-	Mon, 28 Dec 2026 19:31:29 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Mon, 28 Dec 2026 19:31:32 -0500
-X-ME-Sender: <xms:Yf8ya4OgXmV3-z0JBXHUhgarvtVn43JX1UGbAbkFRa0dnIgv-mIqWA>
-    <xme:Yf8ya-OqQB-RbhvFW-bl32ir7YsOEPilIHSehQO4KyEW7wBljzMDNRFYQRR0sOaSZ
-    5jsXVc2r5t2oOtpn0BORPAt-S6sEcLoPiyN-WS8813vKSBNb72W-Hc>
-X-ME-Received: <xmr:Yf8ya7dJtQl5V7SLzaj2cGRgcE8RUEmBTIkJ2TRIo853dE0SRWw_gKx1fw>
-X-ME-Proxy-Cause: dmFkZTETr+6IacOoff49lfWf50QhAOSBiBwD1rg1zTr/wBB/HzEof0hNjCxsRSoAmKJh8w
-    KUnmvI5fZugMSU3ll9nGnDkFB3IYS9qpG7JhNtsOozjxR+dVfwC0EgmVyIhGZPUWqx72Wa
-    2N+3SvuQ/wByigCdYVUjuI6naV5PTlHoS3TpKiWrmka2XC+QUI4ZLP/OaKdYZprXX9/qHJ
-    UyL0hg+G6yn4UhQ4txgOYgFulIOFxaO0K3YpJZ8yhQjCTzJC9wmgPHFO6GSbiIKvEzncfg
-    Orc5pmaccROu/VF4liE5ZKJMRdy9zt1laDaXMcCl5Er9Lmp2qtMRj8ePEVRQrpA9iCvusm
-    f092UxLKimVBWCearrHJy8c7+416w8HwMzN9PhhyqX0L18cVkHrQNecjYIVzbU2zZIrpMp
-    SzyZENKZ80ubO2T9/whGScW0p8oA+cdVqV8TkVTJXtOX0eNCsbZp+6Y7Hus5t1SW5p8Npv
-    lgH8EZ1P4MlAQKwHEsJ/aYTLyAd5ggFzfWmp0h095/HFOS5cE+gsM0WL2mElJ5S39IMlro
-    5dx5zkl/K/wuDcxkIFi3siMyOdovhxOAPQg9CF09vhVEsTRF2AtDQzKgFaJm4ht7NqiO1g
-    TusfqDMJnmOxG22wSpyzCelyVo7EuxbjmIE4THODSCUUFdI2SgIw6XG/2YgA
-X-ME-Proxy: <xmx:Yf8ya7cFEEVFDJ06usJT5zHMgKisIWyIoJF0pIY3jecfoR91mf-JXQ>
-    <xmx:Yf8yazeF7cC_vqfJbkJZbOeOvPD0DoSHL6JY0UMw8qcafVVrxRdXhw>
-    <xmx:Yf8ya0lBxCm-uvkU8isQsh6lygSgQxC1vEUOc9hATO-GCqwdDqUT7w>
-    <xmx:Yf8ya15oNMW2JVRAVZRfu2OyQorsOiDGyf_G838iKbXYpwo32SD2qg>
-    <xmx:Yf8ya8srKDvJQHtgKv93Jp78A9IJq3O1dM52Iqtp506IQHCWXjibGHT3>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 28 Dec 2026 19:31:28 -0500 (EST)
-Date: Mon, 28 Dec 2026 16:31:27 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: Xiaoyao Li <xiaoyao.li@intel.com>
-Cc: Rick Edgecombe <rick.p.edgecombe@intel.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
-	Binbin Wu <binbin.wu@linux.intel.com>, Xu Yilun <yilun.xu@linux.intel.com>, 
-	linux-kernel@vger.kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org, 
-	chao.gao@intel.com, baolu.lu@linux.intel.com, zhenzhong.duan@intel.com, 
-	kevin.tian@intel.com
-Subject: Re: [RFC PATCH 0/3] x86/tdx: Consolidate TDCALL wrappers into a
- single __tdcall()
-Message-ID: <azL_E55EmiIR1gWv@shutemov.name>
-References: <20261216085857.342240-1-xiaoyao.li@intel.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=GJUTaCvF
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oWoJ6/tiJeJh5S1fq0uenZxtMa9RxW6fzbiAO592IsQTymqqldMLOUD/nzCZwdHiAHrIh/xuHTjvdVx8+1/mMJIsDs/D80xln0971F9XjOhZ5T8n9Fg2F5EGEVAQq+RF6dcIJ2HnewtAxd5fbM9vRbdx+BGGweYIjNRFK3vRvcZQXPxgV/ZFURAwb9TFtULCsTXq40fCUJ8j5/9qsiS6mb6s9ntkfqonPB3qZT4+Cw6KiMUvMGco8gvXKImeYSDKkyRGRIsPyfEOCHNXgedrST2xP/d3tMAPCA5u8zAP9S9HPGz4APuVdzIg17tSQ/R09P+k/XiLxB4hsZreWaSsiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=d8qSIQw2jY7Q0JcouiAwwQDklsHjchS5hZwr0Sn0NBk=;
+ b=V2ZmOBjH1tDBoJmB0VzrSPnLehkDBfITAgWmCgILYc7/JRR0KCqaIDHDLCKGQi5jv6a8aFw4Na0FBG5jsXp5Brijn3b/V68+pJR8rH6X7MxfEIzE+k/dy63zg/nOXGCOM72/6qZHYrEmsV0NP1rZaq67MCega+18AcnLoc5t5cYNkE2A60VmnOCISwKrmf+/pkJV5Z0X2jde8hLh0bp1Bjhw2n1H7J2xNAmvLLqPJxx5iTTUBSDOXlETETRwnTmZYfFnONrOtsLcYOe1MjXBRGXzYDM5+h8xMWKmTJWN7bt62YyfdT6l29Lqgi9xFR9ioVt+qgF9+/EfUagn0aFHVw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=d8qSIQw2jY7Q0JcouiAwwQDklsHjchS5hZwr0Sn0NBk=;
+ b=GJUTaCvFIne8BzW5nQ4bgbCeNo2nesuSLEjk1UggRypjzRi/R4FBzU+GP1JTvzJ9AjxUr0KXDR33rq10L8gA2NtC5+cN3HAMq1ldLIVsok3XlaeeUXo8jQQD1soFmejyD5zSm4Y1FhjxcUoiXWqDE24en1pdBcGZCZJANk0SODg=
+Received: from CH5PR04CA0017.namprd04.prod.outlook.com (2603:10b6:610:1f4::17)
+ by CY8PR12MB8242.namprd12.prod.outlook.com (2603:10b6:930:77::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Wed, 30 Dec
+ 2026 01:31:06 +0000
+Received: from CH2PEPF000166BC.namprd04.prod.outlook.com
+ (2603:10b6:610:1f4:cafe::53) by CH5PR04CA0017.outlook.office365.com
+ (2603:10b6:610:1f4::17) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.8 via Frontend Transport; Wed, 30
+ Dec 2026 01:31:06 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ CH2PEPF000166BC.mail.protection.outlook.com (10.167.252.6) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.779.7 via Frontend Transport; Wed, 30 Dec 2026 01:31:05 +0000
+Received: from aiemdee (10.180.168.240) by satlexmb09.amd.com (10.181.42.218)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 29 Dec
+ 2026 19:30:48 -0600
+From: Alexey Kardashevskiy <aik@amd.com>
+To: <x86@kernel.org>
+CC: <linux-kernel@vger.kernel.org>, <kvm@vger.kernel.org>,
+	<linux-crypto@vger.kernel.org>, Thomas Gleixner <tglx@kernel.org>, "Ingo
+ Molnar" <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+	<dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, "Sean
+ Christopherson" <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
+	"Tom Lendacky" <thomas.lendacky@amd.com>, Herbert Xu
+	<herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>,
+	Ashish Kalra <ashish.kalra@amd.com>, Aneesh Kumar K.V
+	<aneesh.kumar@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>, Lukas Wunner
+	<lukas@wunner.de>, Jonathan Cameron <jic23@kernel.org>, Kuppuswamy
+ Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, "Tycho Andersen
+ (AMD)" <tycho@kernel.org>, Ard Biesheuvel <ardb@kernel.org>, Eric Biggers
+	<ebiggers@kernel.org>, Michael Roth <michael.roth@amd.com>, "Luiz Augusto von
+ Dentz" <luiz.von.dentz@intel.com>, Simon Horman <horms@kernel.org>, Stephen
+ Hemminger <stephen@networkplumber.org>, "Jakub Kicinski" <kuba@kernel.org>,
+	Jiri Pirko <jiri@resnulli.us>, Randy Dunlap <rdunlap@infradead.org>, Alex
+ Williamson <alex@shazbot.org>, Vinod Koul <vkoul@kernel.org>, "Christophe
+ Leroy (CS GROUP)" <chleroy@kernel.org>, Vladimir Oltean
+	<vladimir.oltean@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Takashi Iwai <tiwai@suse.de>, Sanyog Kale <sanyog.r.kale@intel.com>, Timur
+ Tabi <timur@freescale.com>, Rijo Thomas <Rijo-john.Thomas@amd.com>, Alistair
+ Francis <alistair.francis@wdc.com>, Stepan Ionichev <sozdayvek@gmail.com>,
+	Alper Ak <alperyasinak1@gmail.com>, "Pratik R. Sampat" <prsampat@amd.com>,
+	<linux-coco@lists.linux.dev>, "Santosh Shukla" <santosh.shukla@amd.com>,
+	Scott Soule Cheloha <scott.cheloha@amd.com>, Ackerley Tng
+	<ackerleytng@google.com>, Fuad Tabba <tabba@google.com>, "Xu Yilun"
+	<yilun.xu@linux.intel.com>, Alexey Kardashevskiy <aik@amd.com>,
+	<aik@ozlabs.ru>
+Subject: [PATCH kernel v2 0/5] Move AMD SEV TIO host driver to drivers/tsm
+Date: Wed, 30 Dec 2026 12:30:32 +1100
+Message-ID: <20261230013037.2314048-1-aik@amd.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -91,54 +130,94 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216085857.342240-1-xiaoyao.li@intel.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
+ (10.181.42.218)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH2PEPF000166BC:EE_|CY8PR12MB8242:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4dd4e955-38a1-4166-12b3-08df661492e9
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|36860700016|7416014|376014|82310400026|261223233116899003|18002099003|10067099003|261022105027099003|261026140227099003|261022075727099003|261028144727099003|261026121527099003|261021121427099003|261021123027099003|261102123227099003|261009221227099003|261009223027099003|11063799006|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	mGCSAAKB5htTgOM2skCfSa1xaNpLr0PcEzMm1dRFOw1PcFG8Y9/ayFybItJ+PqBY9xyUOdYV1aKiwjVUTjwDilil3/bRj9TNDmCqQFSEI4a08xQt0qd+KLVcmFDERQKUa/sFrsyTr0toiT9Yb0UCUQyDKEZm7dU9MYJMz95QmwXUiuQAYpC6mtVkKU9oM+0ccFE2RfaRkd/vZ8piOndxtjK0D/iAet4CcVatCVkxW+Ql5YIajVfH4KQ6LJ21rKrVKa9Khrc9fJbquAY/Z2NyhQbseAI0a8ksvAFSb1Ifs7QcI0x3kLpIiF8kSidJvMUzhxOCt3xrhpHnjj9T6I9CUO9a6DIHO4OImjXpzeSoiajM/LbOXLcCOLT5zJ0R6kZlQlPggYHIjsdOGD4XunfG5XYSLbsPw9a23Vz2Ub5Srz1Kqvqfe+tGUrq40Nz5XKRGcI84UOhoyt39YbzQ6/0ZLa/QsGfJlWgSiCf2cSPMU2R5gvgCqN1QVcd57sFI2SCbC30x4TmzSSbLlrOsLcrgviVyOKmOGTy+dUCu/J/nbRn0Em6PE6IGwFdcquCsXD3su6Cgwt2M0CF8hK1aDHicwL1Uz9cqV3cUCH8ZhG6UHgR41UYaQ7GEfpA6y71FaUtimMPc5RFM8mnkCWyIgxT3YA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(36860700016)(7416014)(376014)(82310400026)(261223233116899003)(18002099003)(10067099003)(261022105027099003)(261026140227099003)(261022075727099003)(261028144727099003)(261026121527099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009221227099003)(261009223027099003)(11063799006)(56012099006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	iqmm9PGT/J6rSGOdtjase81Ztij5OUMTXfh2QjqkfiPkgh22FqpRmxuOnVIYxF7N+A8Npwj5KaRo6YpRCxFHSQ4TQFeMx2EwaNSQPpFKxBKyhH8rmSW+qJ6pc/fWsK6UUtwiEPlrpT4s68zI6kBLE6kRAKeaQgychZ+cWrKKtuvfU2TdPE1YHwFF1CeclMeJ/wPId0e/tXkjDBihom+AnpeBVvSxLOiGCbkEOFdyMddlKNxweld71RDz1uZXOK6hy0geJAL1l4rm5/YR+yBwzrraXJbOPYZuepOFE5g+QJ8uGVIZ4GGXFwxkrgst2qlPzPU3ujJaN2m1JcChjPkLrlw6bJrCkKQTS5ZTqB0RW57S/OKdy/kSe6cWUhav0njQjF5BAdW2X25vL4y0IJ2+0CU2baQRSESxFITdCHgFdC3osfL6vmlq6v+LviM2aQRG
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 01:31:05.9430
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4dd4e955-38a1-4166-12b3-08df661492e9
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH2PEPF000166BC.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB8242
 
-On Wed, Dec 16, 2026 at 08:58:54AM +0000, Xiaoyao Li wrote:
-> Dave, this is not ready for you to look at. I posted it to collect
-> feedback on whether it is an acceptable direction for upstream.
-> 
-> This series is motivated by the discussion in [1], which found that the
-> TDX Connect guest support [2] needs yet another TDCALL wrapper,
-> __tdcall_saved(). Instead of adding another variant, this series
-> unifies the TDCALL wrappers into a single one that works for all TDCALL
-> leafs, so users no longer have to worry about which one to pick.
-> 
-> There are three TDCALL wrappers, __tdcall(), __tdcall_ret() and
-> __tdcall_saved_ret() in the kernel. They only differ in which registers
-> in 'struct tdx_module_args' they pass to and copy back from the TDX
-> module. This puts the burden on every caller to know exactly which
-> registers its TDCALL leaf uses for input and output, and to pick the
-> matching wrapper. Picking the wrong one isn't caught at build time, but
-> silently breaks at runtime: __tdcall() drops all output registers, and
-> neither __tdcall() nor __tdcall_ret() loads R12-R15, RBX, RDI or RSI
-> from 'struct tdx_module_args', so the TDX module sees whatever values
-> happen to be in those registers instead. Every new combination of input
-> and output registers, like the __tdcall_saved() that TDX Connect needs,
-> adds yet another assembly stub, declaration and comment, and reviewers
-> have to check each caller's choice of wrapper against the TDX module
-> spec.
-> 
-> All this complexity buys very little. Using a narrower wrapper only
-> saves a few dozen instructions, which is trivial compared to the cost
-> of the TDCALL instruction itself and the work the TDX module performs
-> for each TDCALL.
+Here is another attempt to move the AMD SEV TIO code from
+the CCP driver to the TSM subsystem (vs the attestation subsystem
+in v1) so the TSM code lives under one umbrealla and the CCP driver
+does not need to know about TSM and can simply forward SEV TIO commands
+to the PSP.
 
-I am not sure about this.
+Assisted by AI.
 
-"Only saves a few dozen instructions" needs numbers. Could you measure a
-cheap leaf in a loop, like TDG.VP.INFO, before and after? And the paths
-where it can matter: TDG.VP.VEINFO.GET on #VE and 4K TDG.MEM.PAGE.ACCEPT.
+The previous conversations are there:
+https://lore.kernel.org/r/20261211103813.3880585-1-aik@amd.com
+https://lore.kernel.org/r/20261209144446.GR139675@nvidia.com
 
-I also don't like that __tdcall() now overwrites @args. Today a caller can
-retry with the same args. It gets worse if the host side follows:
-sc_retry() reuses args on TDX_RND_NO_ENTROPY.
+This is based on sha1
+8a37805349ebe Jason Gunthorpe "attestation: Move AMD SEV Guest tsm_report driver".
 
-Would two wrappers work? Both pass all input registers, __tdcall() leaves
-@args alone and __tdcall_ret() writes the output back. TDX Connect
-doesn't need __tdcall_saved() then, and the only choice left is whether
-the caller needs the output.
+Please comment. Thanks.
+
+and happy New Year :)
+
+
+Alexey Kardashevskiy (5):
+  crypto/ccp/tio: Rename struct tsm_dsm_tio to struct tio_dsm_data
+  crypto/ccp/tio: Do not ask the TIO code for the SEV-TIO command
+    lengths
+  crypto/ccp/tio: Keep the SEV-TIO host state in the TSM device driver
+    data
+  crypto/ccp/tio: Let KVM create and destroy the SEV-TIO host TSM
+  crypto/ccp/tio: Move the SEV-TIO host TSM to drivers/tsm/amd as a
+    module
+
+ drivers/Kconfig                                              |   2 +
+ drivers/tsm/Kconfig                                          |   6 +
+ drivers/tsm/amd/Kconfig                                      |  12 ++
+ drivers/Makefile                                             |   1 +
+ drivers/crypto/ccp/Makefile                                  |   4 -
+ drivers/tsm/Makefile                                         |   2 +
+ drivers/tsm/amd/Makefile                                     |   3 +
+ arch/x86/include/asm/sev.h                                   |  17 +++
+ drivers/crypto/ccp/sev-dev.h                                 |  11 +-
+ drivers/{crypto/ccp/sev-dev-tio.h => tsm/amd/sev-host.h}     |  26 ++--
+ include/linux/psp-sev.h                                      |   1 +
+ arch/x86/kvm/svm/sev.c                                       |   4 +
+ drivers/crypto/ccp/sev-dev.c                                 |  71 ++++++-----
+ drivers/{crypto/ccp/sev-dev-tio.c => tsm/amd/sev-host-psp.c} |  85 ++++++-------
+ drivers/{crypto/ccp/sev-dev-tsm.c => tsm/amd/sev-host.c}     | 131 +++++++++++++++-----
+ MAINTAINERS                                                  |   3 +-
+ 16 files changed, 243 insertions(+), 136 deletions(-)
+ create mode 100644 drivers/tsm/Kconfig
+ create mode 100644 drivers/tsm/amd/Kconfig
+ create mode 100644 drivers/tsm/Makefile
+ create mode 100644 drivers/tsm/amd/Makefile
+ rename drivers/{crypto/ccp/sev-dev-tio.h => tsm/amd/sev-host.h} (80%)
+ rename drivers/{crypto/ccp/sev-dev-tio.c => tsm/amd/sev-host-psp.c} (91%)
+ rename drivers/{crypto/ccp/sev-dev-tsm.c => tsm/amd/sev-host.c} (74%)
 
 -- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+2.55.0
+
+
+
