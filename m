@@ -1,101 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798762453;
-	b=ibbmP08uqzZ32UF82nQjCR8coy/bdCqo3TnU+vK2kZhlv/FG/TWpHVhYPgBc99Chopzl
-	 yLDnUyXecvYb02qWC0eqvElHCW8R4xYChVhor40mmCrGzfNdftnBNLnQmGrNv3I5SjiuA
-	 b82JWzsqdXnxEu1vTgjovFqHZsjdOOS+y9ENN33qn4+K+RmW7T8fXkZ7X5oFi1fwRR3Ah
-	 bPdQhjZlEsKMDFvNp/fGYTb1m6J4l32JeEzROp3dUaLhGkftdO9+su2fsekd9g8jKhwVZ
-	 Ak1TFCfhfOytpUa/8tn+Dswp6cVRVNpFLzzQt+5KEqZ2c5glqvN+HXuslYurmt4vdow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762453;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=QtzUFYex++dGIMhmmJYKQduqyTSmbZK8p7G8zqQXarI=;
-	b=aA7aPu23Q/h5KobJt+q95JrhIcvZVDcYaPii6MtOrUg6R0gNYM3Du8khPNrJ58N9iCQy
-	 LtD+DCS9WR2DmkVwrNf+7SwNXyJG0pyrHNJwGhGDmzYnArgQ7Ux7pBmP2KCAxNtc25m7Z
-	 0wl/gVrQ9AN8kXxBN7RWEy5lPVcVOD3eMvlQT2xVyoVx66sBRoUYgGHbFKHnnlzwX4FjY
-	 9vTnSVaBtP3JIIMZ9pr5sxME5sDkZAQLsu01GDR8Hb9GBeuPNhwvcbTKrNbpwisbf90pA
-	 NXLgNg7LscMHi1bUS4udF24K9qpSI2/3P2hVdr/n+9ixm45hAX1eAcNqyQbF3znLRoQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flashbots.net;
-	spf=pass smtp.mailfrom=flashbots.net;
-	dkim=pass header.d=flashbots.net header.i=@flashbots.net header.a=rsa-sha256 header.s=google header.b=CptnE1AY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
-Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.120.2.184
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798895858;
+	b=45DOu7w5KkQe2jM1SPmCGJhnAzr5hGo9BfTuCoJZ6fXIPq0FBCAlkXmgtcbMn7aHQAfY
+	 m01iYgTtjpmYmy49qAodiC/fNlGUEofAsz2/6xQiECb5cgrrHUA2fsMSbnZQVWQcgVx5t
+	 awD8869g/40UPLsW58PQx8ycgHh6jOtxxW0Y0iIPQADfaRyZouDQMC5mcUOhSYraOLC28
+	 GSm+2lUhKntj5g5vy/L//1BurENXDLNdxOu9xKLqLJBDbDvLj5PH3C+6A1pyw7TAtZHYw
+	 nNLJFhnEOXROlc+hfZB52mgNkJAFUjwLFWtjXZBnwj2vFFsfE/xcA1/1RqRXKLZ5Icg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798895858;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=1TPEwes4aeB58bFKkPqwmfYTp6r+Hrkd8Nb1+Y0GFw8=;
+	b=II+23yDklbSqX57NokKYQrNX1LP57yNde6eTwhecpGXrEYfi7HTl+z8kD4v362tGk51/
+	 TexHimkoBtnfqnvnSO3A7weHsklGuL1TZYqjG0cJzNZZC8DOp3DxbaqkUcmHL/ty5zcxS
+	 KRG2uCJJPQoY3mgRtqXQRas1VdeWE6Q9CDWbf84Ympm9zLcxBRe689Bs/Y/o2pbu70Xg1
+	 8iWwELgs5k5m1/aQLaYko+tgm8QY4DEgdLeVxasD/c8fRkEReqD0QXlPXqki6olMndhpP
+	 1/Bk6oFMOkaOr4QRFuM8rWX44IifLiMNRzfGp296rF/Va/YRrtsNisFDgTMx/1a5F5g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sjtu.edu.cn;
+	spf=pass smtp.mailfrom=sjtu.edu.cn;
+	dkim=pass header.d=sjtu.edu.cn header.i=@sjtu.edu.cn header.a=rsa-sha256 header.s=default header.b=rpCja9Ek;
+	arc=none smtp.remote-ip=202.120.2.184
+Received: from smtp184.sjtu.edu.cn (smtp184.sjtu.edu.cn [202.120.2.184])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98B2D606A683
-	for <linux-coco@lists.linux.dev>; Fri,  1 Jan 2027 00:14:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98B2D606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=flashbots.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flashbots.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86815606A31F
+	for <linux-coco@lists.linux.dev>; Sat,  2 Jan 2027 13:17:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86815606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sjtu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sjtu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flashbots.net header.i=@flashbots.net header.a=rsa-sha256 header.s=google header.b=CptnE1AY
-Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-866c37181a4so2104326a34.2
-        for <linux-coco@lists.linux.dev>; Thu, 31 Dec 2026 16:14:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798762452; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ppyyLV6D5ecKx3Dc4UZTg7dk2ZLqXerakhxaZ7HvyVub+J9aS73K3D0exGSHBdA04S
-         nmBnAlCSyju0aEg7Nrv6fxKzE7yDimZsDh5Ui25iW8dv0tnwKOnEX3vQfU8a0T0n9GaM
-         DVVmkyLOoxb4/V9EEw2Y681MtOnkCUrydTK3WAD7vqCL5M5b7lK+o9+4w2P0wQUzCQc/
-         V9voUmJ5JiY4yCkKYEW5HMiF6S7L6CBsweRQsE0I2EXvmJH7iZHlTMCwSUSIK6KZiJdN
-         oL6LJ7CCrHNlxek8GkpjTOU0Mtbnd2lZr4zubw/s4uReTwx1tMNg6+m0jGN5ypy/XjFI
-         h2XQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=QtzUFYex++dGIMhmmJYKQduqyTSmbZK8p7G8zqQXarI=;
-        fh=3/J/9SuIr3ewerdjUZ0Tek5AEmk2CbbigFEU/rhMELY=;
-        b=NzvkuGzglbjV6IoziHlbaFvaO6oc2OpN6j2waT8GLn9Z2X1BwyvHH/Vis5oVsEEVR4
-         f+/yykcU8L0tS+UyFK6tWbodklxt4a+Wbcggn7rBYiVPr8CV7GxCY0Clykrj1/NQifeA
-         D/apSa58jgBeByIbSllroR3lYxOySNgZXvtH532Z5+vbBIklJTmEo37CCGCMYb+GlK3Y
-         CfmVq1oMIDuV6pccKlecnKqc/pRGJE/GiECz0OLhO3EU5tai/H9QWFzUbd8Xq9MF/BGs
-         HGB8mq7WHCbM0QwjRz6qam82rE9n0RVFDjC1TH03mOJqAK/nNMJylQhrSS7MEV18RdtD
-         H1SQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flashbots.net; s=google; t=1798762452; x=1799367252; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QtzUFYex++dGIMhmmJYKQduqyTSmbZK8p7G8zqQXarI=;
-        b=CptnE1AY1GCFv7bDTi6EuFNsMaGDrI1eLDVAFX/agfmAjtAsQkLjC9HHRMIia3dkJH
-         v/f+iHqZu9Z6wAtPrfSva+pvXxz/hyfC22Q6lPBK029L35pdL8iRpIoJp3vUbyKWyuvY
-         IjESg9nPp0mRM5M+D16oerVIyGK81CFp4L7l+6J+k38vdGSRVU793SWH4Uh/LPpxfKWQ
-         n0VDs/CsaFCvB6etqLr7L5mk0fdHp4iZTfHCwciue0jZW5uYBlQ5MmGYy3WvX4ySv2e/
-         9WG0xU9d5/TPN2AmmwXWuEYjONT8kOuyiUBhhA+AkCOsFuggaeEOVkkSrF1UXiFiVXXC
-         FL0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762452; x=1799367252;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=QtzUFYex++dGIMhmmJYKQduqyTSmbZK8p7G8zqQXarI=;
-        b=0V9Dwq4bxzX3IzwY84tjM55QV+sb8vtEzj8eaFBsNFkXb+0F3AFvIwGF5sissTb/nW
-         LG9X+zRj/4UtQXzIgrmbzVOAu1W2BLpMDimoODD8dLn5rTAFfsx7Kf9kt3QcodgjSRIw
-         WHDnL1e1jKLQHHi5S6JRMCyUhg34LqTYQSBldV+dkE/E4PEEOc3BKM6rw5oXaw4Xxi+0
-         SmsE+O5qbpvm5+KHMujJM8XoLd/zBVpI/Q/ruxzVwoOvNmIA1Elfe13KS6Bb44tz8OIb
-         wVqUPhGqm4I6dym+HD/j7rKztwp5bLisg/Ir9RQ6hCTFmZ5ewR8aJFI5miMycH4JnvVO
-         9jcQ==
-X-Forwarded-Encrypted: i=1; AL+hErGlu5m20Llc4WHJ5JCT9iu2yDT46W+MzmPwWz/QgCHqq+hDV4Pgwpe4Fi7ezH7XwHpm7HkKt97HtsOX@lists.linux.dev
-X-Gm-Message-State: AB4q+uGd6yq5VCXGLpCp2kiyy9Uk16Ljb0l9R9rHyA1XW0gQRjbrZfNP
-	oSaNo9GA+PU3lC3XPsMfZm1XXdRalwT7C0QSnh8iNW9aX9XdSRIMQstCF4sEukgxAhPtJEOVjo6
-	wYMLlXUP2w4TIlTVDo0PKcXui1Y4P8TSbpHYar2p0zg==
-X-Gm-Gg: AZFdTZd+GyWUHPpG1YKFRkNweRGG5cFhaDyd0qLTqi3jhs0JBn9geK9bW7Ucmxy1BYx
-	Rqw9tEFLKySO+mKS9D10zNRsjm7OD990ifzT+VGsqlAjLqJK5qJsTMNvI1OAypimDZgvkUnE6QW
-	yMO8bsLSOsuvbzUOMIqwYDjFQzAI14ODlO6tl40TDIsoQSuCjjkd2uYbmSIm34pASwdm5UmRwXt
-	3iIJ5DhA8hUfjCMvv3D0VPP0zZDMSTDL1zVWtvOOaYRdfA5rTvgP0Oz1O6bybQikrFmG7orA3ev
-	ctsUQ074VLGfLX/OPC5MvT6Xy0+uKBpF1c0/M8mEPFALXdK5FdmcGsCNQ6J2D4oidyj77dDNcGt
-	q7aeBziBdN+4le/ntgKHVY9GawaPEfo2zpoBgni2Syg4lFW+iHS4617BXa/CsfSPiuiHIdInJGr
-	F7WTNDbsZzbMhMqAqTWSr1DLzgb3WuAtulsNZRSYEIhVV0NBvfIw35arN+FeoCrtJ21tq9oXoWY
-	+PzAiIsCd+xV1u07tfyeztU8DllrylcEo4/DYR9PoOxT0/rMTr9qGm1YZazjLOQZ4VNUBrbVU0x
-X-Received: by 2002:a05:6808:5395:b0:588:2177:92aa with SMTP id
- 5614622812f47-5899d4b95b0mr21917310b6e.10.1798762452440; Thu, 31 Dec 2026
- 16:14:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=sjtu.edu.cn header.i=@sjtu.edu.cn header.a=rsa-sha256 header.s=default header.b=rpCja9Ek
+Received: from proxy189.sjtu.edu.cn (unknown [202.120.2.189])
+	by smtp184.sjtu.edu.cn (Postfix) with ESMTPS id 878E51421DD;
+	Sat, 02 Jan 2027 13:17:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sjtu.edu.cn; s=default;
+	t=1798895846;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=1TPEwes4aeB58bFKkPqwmfYTp6r+Hrkd8Nb1+Y0GFw8=;
+	b=rpCja9EkEMJtE1XW2oYUqf1aERptPMUoY85fBsXT1MzqUXjQHA23JMC8InvytMGksHSpUC
+	6WGsIw8csUxHoKuQZ985UU4rkC08HhK8EmF6yvbtx0qFmV0/hSFCLKuWHOtSYQ+cL//BIx
+	WFzjebbT41bXgWSyJIKss+DMDa+z0/RfnWu7y7NdRjutkJFgFzsHEkuzLgo42kR9eM46e2
+	z819Ojj1WKJvwNFcuJkzTtA8E1ilqnp0BKCt4uQJ4x9CHY+GkkDCRYcTW69cPUUraxbgGB
+	tyt1lz1/SpO+wp2p6TaRgITUyGt8rpLyPW3fNZJMbq6Yayn+gwZZwBVKUE1kHA==
+Received: from appleA3448 (unknown [202.120.38.199])
+	by proxy189.sjtu.edu.cn (Postfix) with ESMTPSA id 777A8260001;
+	Sat,  2 Jan 2027 21:17:25 +0800 (CST)
+From: Yuhan Ren <meandssh@sjtu.edu.cn>
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
+	linux-efi@vger.kernel.org,
+	linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] efi/libstub: Measure into both TCG2 and CC protocols when present
+Date: Sat,  2 Jan 2027 08:17:25 -0500
+Message-ID: <20270102131725.35282-1-meandssh@sjtu.edu.cn>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-coco@lists.linux.dev
 List-Id: <linux-coco.lists.linux.dev>
 List-Post: <mailto:linux-coco@lists.linux.dev>
@@ -105,53 +69,189 @@ List-Unsubscribe: <mailto:linux-coco+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-coco+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-tdx-guest-quote-poll-v4-0-d89f26854b88@flashbots.net>
- <20261125-tdx-guest-quote-poll-v4-2-d89f26854b88@flashbots.net> <ayzPZIXS3fYjISHE@intel.com>
-In-Reply-To: <ayzPZIXS3fYjISHE@intel.com>
-From: Moe Mahhouk <moe@flashbots.net>
-Date: Fri, 1 Jan 2027 00:14:00 +0000
-X-Gm-Features: Aa3M54pD6D-65NeUCEm3su0MCgoJC14X8FYzhVcU2_qxCWd3JPhfRTO15VJMYbA
-Message-ID: <CAKV3HMMQmX-uU3ufp7YzktcvrNP9Es=Qh1Kkr0kMU64Yt8=ARQ@mail.gmail.com>
-Subject: =?UTF-8?Q?Re=3A_=5B=F0=9F=9A=A8ext=5D_Re=3A_=5BPATCH_v4_2=2F2=5D_virt=3A_tdx=2Dguest=3A_Po?=
-	=?UTF-8?Q?ll_Quote_status_every_10_ms?=
-To: Peter Fang <peter.fang@intel.com>
-Cc: Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, Erdem Aktas <erdemaktas@google.com>, 
-	Tom Lendacky <thomas.lendacky@amd.com>, Dan Williams <djbw@kernel.org>, 
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, 
-	Xiaoyao Li <xiaoyao.li@intel.com>, Jun Miao <jun.miao@intel.com>, x86@kernel.org, 
-	linux-coco@lists.linux.dev, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2026-12-23 at 23:53 -0800, Peter Fang wrote:
-> "every Quote request takes at least one second" is inaccurate, since
-> some requests could be processed before the buffer status is checked. I
-> feel that this whole paragraph could be written in plainer language.
+efi_measure_tagged_event() only checks EFI_CC_MEASUREMENT_PROTOCOL when
+EFI_TCG2_PROTOCOL is absent. Both protocols can be present at the same
+time on a confidential guest: unified OVMF builds (OvmfPkgX64.dsc with
+TPM2_ENABLE and CC_MEASUREMENT_ENABLE) install both whenever a TPM2
+device is attached, and some deployments expose a vTPM alongside
+hardware CC attestation. When that happens, the stub extends the command
+line and initrd into TPM PCR9 only, leaving TDX RTMR2 and CCEL
+unextended.
 
-Agreed. v5 will say:
+Flipping the order to prefer CC over TCG2 would break setups that rely
+on the vTPM for PCR measurements. Measure into both protocols
+independently when present, as shim and systemd-stub already do, and
+return EFI_UNSUPPORTED only if neither is found.
 
-  The driver checks the status of a GetQuote request immediately and
-  then once per second. If the Quote is not ready at the first check,
-  the request takes at least one second, even if the host needs only a
-  few milliseconds.
+With both protocols called directly, the method union is no longer
+needed, so switch to efi_call_proto(). Also pass a local mr_index to
+map_pcr_to_mr_index() instead of the address of the packed header field.
 
-> I don't find this paragraph very useful. Not sure why it is describing
-> the behavior of msleep_interruptible(). Plus, the "and adds one" seems
-> wrong?
+Fixes: ac93cbfc2a2c ("efi/libstub: Measure into CC protocol if TCG2 protocol is absent")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuhan Ren <meandssh@sjtu.edu.cn>
+---
+I left efi_retrieve_eventlog() in libstub/tpm.c alone since it only
+populates the single LINUX_EFI_TPM_EVENT_LOG_GUID table, while TDX
+exposes CCEL via ACPI.
 
-It is wrong. Commit 4381b895f544 ("timers: Remove historical extra
-jiffie for timeout in msleep()") removed the extra jiffy from
-msleep_interruptible(). The extra tick in my measurements comes from the
-timer wheel, which rounds up. I will remove this explanation from the
-changelog and from the code comment.
+I tested this on Intel TDX with OVMF (TPM2_ENABLE=TRUE,
+CC_MEASUREMENT_ENABLE=TRUE) and swtpm (tpm-tis and tpm-crb). RTMR2
+stayed all zeros before the patch and matched PCR9 SHA-384 with it.
+I also built efi-stub-helper.stub.o with GCC and Clang (W=1) for x86_64
+(EFI_MIXED=y/n), i386, arm, arm64, riscv and loongarch.
 
-> Please mention why READ_ONCE() is used here when the existing code uses
-> a raw read. This is a separate change.
+ .../firmware/efi/libstub/efi-stub-helper.c    | 116 +++++++++---------
+ 1 file changed, 60 insertions(+), 56 deletions(-)
 
-The VMM can write the status while the guest reads it, and READ_ONCE()
-marks that read. It does not change the behavior, because the loop
-already reads the status again after each sleep. I will add this to the
-changelog. I can also drop READ_ONCE() from this patch if you prefer.
+diff --git a/drivers/firmware/efi/libstub/efi-stub-helper.c b/drivers/firmware/efi/libstub/efi-stub-helper.c
+index 8e43eb3..798f37e 100644
+--- a/drivers/firmware/efi/libstub/efi-stub-helper.c
++++ b/drivers/firmware/efi/libstub/efi-stub-helper.c
+@@ -250,80 +250,84 @@ static efi_status_t efi_measure_tagged_event(unsigned long load_addr,
+ 					     enum efistub_event_type event)
+ {
+ 	static efi_guid_t tcg2_guid = EFI_TCG2_PROTOCOL_GUID;
+-	union {
+-		efi_status_t
+-		(__efiapi *hash_log_extend_event)(void *, u64, efi_physical_addr_t,
+-						  u64, const union efistub_event *);
+-		struct { u32 hash_log_extend_event; } mixed_mode;
+-	} method;
++	static efi_guid_t cc_guid = EFI_CC_MEASUREMENT_PROTOCOL_GUID;
+ 	struct efistub_measured_event *evt __free(efi_pool) = NULL;
+ 	int size = struct_size(evt, tagged_event.tagged_event_data,
+ 			       events[event].event_data_len);
+ 	efi_tcg2_protocol_t *tcg2 = NULL;
+-	union efistub_event ev;
++	efi_cc_protocol_t *cc = NULL;
++	efi_status_t ret = EFI_SUCCESS;
+ 	efi_status_t status;
+-	void *protocol;
+ 
+-	efi_bs_call(locate_protocol, &tcg2_guid, NULL, (void **)&tcg2);
++	if (efi_bs_call(locate_protocol, &tcg2_guid, NULL,
++			(void **)&tcg2) != EFI_SUCCESS)
++		tcg2 = NULL;
++	if (efi_bs_call(locate_protocol, &cc_guid, NULL,
++			(void **)&cc) != EFI_SUCCESS)
++		cc = NULL;
++	if (!tcg2 && !cc)
++		return EFI_UNSUPPORTED;
++
++	status = efi_bs_call(allocate_pool, EFI_LOADER_DATA, size,
++			     (void **)&evt);
++	if (status != EFI_SUCCESS) {
++		efi_warn("Failed to measure data for event %d: 0x%lx\n",
++			 event, status);
++		return status;
++	}
++
++	evt->tagged_event.tagged_event_id = events[event].event_id;
++	evt->tagged_event.tagged_event_data_size = events[event].event_data_len;
++	memcpy(evt->tagged_event.tagged_event_data, events[event].event_data,
++	       events[event].event_data_len);
++
+ 	if (tcg2) {
+-		ev.tcg2_data = (struct efi_tcg2_event){
++		efi_tcg2_event_t *tcg2_ev = &evt->event_data.tcg2_data;
++
++		*tcg2_ev = (efi_tcg2_event_t){
+ 			.event_size			= size,
+-			.event_header.header_size	= sizeof(ev.tcg2_data.event_header),
++			.event_header.header_size	= sizeof(tcg2_ev->event_header),
+ 			.event_header.header_version	= EFI_TCG2_EVENT_HEADER_VERSION,
+ 			.event_header.pcr_index		= events[event].pcr_index,
+ 			.event_header.event_type	= EV_EVENT_TAG,
+ 		};
+-		protocol = tcg2;
+-		method.hash_log_extend_event =
+-			(void *)efi_table_attr(tcg2, hash_log_extend_event);
+-	} else {
+-		static efi_guid_t cc_guid = EFI_CC_MEASUREMENT_PROTOCOL_GUID;
+-		efi_cc_protocol_t *cc = NULL;
+ 
+-		efi_bs_call(locate_protocol, &cc_guid, NULL, (void **)&cc);
+-		if (!cc)
+-			return EFI_UNSUPPORTED;
++		status = efi_call_proto(tcg2, hash_log_extend_event, 0,
++					load_addr, load_size, tcg2_ev);
++		if (status != EFI_SUCCESS) {
++			efi_warn("Failed to measure data for event %d (TCG2): 0x%lx\n",
++				 event, status);
++			ret = status;
++		}
++	}
+ 
+-		ev.cc_data = (struct efi_cc_event){
+-			.event_size			= size,
+-			.event_header.header_size	= sizeof(ev.cc_data.event_header),
+-			.event_header.header_version	= EFI_CC_EVENT_HEADER_VERSION,
+-			.event_header.event_type	= EV_EVENT_TAG,
+-		};
++	if (cc) {
++		efi_cc_mr_index_t mr_index;
+ 
+ 		status = efi_call_proto(cc, map_pcr_to_mr_index,
+-					events[event].pcr_index,
+-					&ev.cc_data.event_header.mr_index);
+-		if (status != EFI_SUCCESS)
+-			goto fail;
+-
+-		protocol = cc;
+-		method.hash_log_extend_event =
+-			(void *)efi_table_attr(cc, hash_log_extend_event);
++					events[event].pcr_index, &mr_index);
++		if (status == EFI_SUCCESS) {
++			efi_cc_event_t *cc_ev = &evt->event_data.cc_data;
++
++			*cc_ev = (efi_cc_event_t){
++				.event_size			= size,
++				.event_header.header_size	= sizeof(cc_ev->event_header),
++				.event_header.header_version	= EFI_CC_EVENT_HEADER_VERSION,
++				.event_header.mr_index		= mr_index,
++				.event_header.event_type	= EV_EVENT_TAG,
++			};
++			status = efi_call_proto(cc, hash_log_extend_event, 0,
++						load_addr, load_size, cc_ev);
++		}
++		if (status != EFI_SUCCESS) {
++			efi_warn("Failed to measure data for event %d (CC): 0x%lx\n",
++				 event, status);
++			if (ret == EFI_SUCCESS)
++				ret = status;
++		}
+ 	}
+ 
+-	status = efi_bs_call(allocate_pool, EFI_LOADER_DATA, size, (void **)&evt);
+-	if (status != EFI_SUCCESS)
+-		goto fail;
+-
+-	*evt = (struct efistub_measured_event) {
+-		.event_data			     = ev,
+-		.tagged_event.tagged_event_id	     = events[event].event_id,
+-		.tagged_event.tagged_event_data_size = events[event].event_data_len,
+-	};
+-
+-	memcpy(evt->tagged_event.tagged_event_data, events[event].event_data,
+-	       events[event].event_data_len);
+-
+-	status = efi_fn_call(&method, hash_log_extend_event, protocol, 0,
+-			     load_addr, load_size, &evt->event_data);
+-
+-	if (status == EFI_SUCCESS)
+-		return EFI_SUCCESS;
+-
+-fail:
+-	efi_warn("Failed to measure data for event %d: 0x%lx\n", event, status);
+-	return status;
++	return ret;
+ }
+ 
+ /*
+-- 
+2.53.0
 
-The driver moved to drivers/attestation/intel/ in this merge window. I
-will rebase and send v5 after 7.5-rc1.
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
